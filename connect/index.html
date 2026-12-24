@@ -10,7 +10,7 @@
     <title>DaCrew Connect — DaCrew Help Desk</title>
     <meta
       name="description"
-      content="DaCrew Connect to rozmowy w aplikacji DaCrew Help Desk. Łączysz je kontem Twitch, którego używasz w DaCrew."
+      content="DaCrew Connect to rozmowy w aplikacji DaCrew Help Desk. Używasz tego samego konta Twitch co w DaCrew."
     />
     <meta name="theme-color" content="#100e1a" />
     <meta name="color-scheme" content="dark" />
@@ -33,8 +33,8 @@
     <meta name="twitter:description" content="Rozmowy, profile i wspólne transmisje w aplikacji DaCrew Help Desk." />
     <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
     <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
+    <script type="module" crossorigin src="/assets/main-dmJXa-J7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Zr0zeWPP.css">
   </head>
   <body>
     <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -71,7 +71,7 @@
         <p class="kicker">DaCrew Connect</p>
         <h1>Rozmowy z innymi osobami z DaCrew.</h1>
         <p class="section-lead">
-          Connect działa w aplikacji na Windows. Używasz konta Twitch, którego używasz w DaCrew.
+          Connect działa w aplikacji na Windows. Używasz tego samego konta Twitch co w DaCrew.
           Pozostałe narzędzia DaCrew działają także bez Connect.
         </p>
       </section>
@@ -89,7 +89,7 @@
         <div id="connect-on" hidden>
           <div id="connect-gate">
             <div class="connect-notice">
-              <p>Przy pierwszym wejściu potwierdź konto Twitch. Użyj konta Twitch, którego używasz w DaCrew.</p>
+              <p>Przy pierwszym wejściu potwierdź konto Twitch. Użyj tego samego konta Twitch co w DaCrew.</p>
               <p>
                 Connect korzysta z Supabase. Logowanie udostępnia tej usłudze dane identyfikacyjne Twitch, w tym e-mail.
                 Użytkownicy widzą Twój nick, awatar, opis i status. Wiadomości są przechowywane na serwerze bez szyfrowania end-to-end.
@@ -136,6 +136,8 @@
             <div class="connect-channels" id="connect-channels"></div>
             <div class="connect-messages" id="connect-messages" aria-live="polite"></div>
             <p class="note" id="connect-reply" hidden></p>
+            <p class="note" id="connect-news-note" hidden>Ogłoszenia publikuje tylko twórca.</p>
+            <button class="btn btn-ghost" id="connect-older" type="button" hidden>Pokaż starsze wiadomości</button>
             <form id="connect-composer" class="connect-form">
               <label for="connect-body">Wiadomość, najwyżej 2000 znaków</label>
               <textarea id="connect-body" maxlength="2000" rows="3"></textarea>
@@ -161,7 +163,7 @@
             <h3>Znajomi i grupy</h3>
             <p>
               W Znajomych wyszukasz nick i wybierzesz Napisz, żeby otworzyć prywatną rozmowę.
-              Grupę utworzysz z 2 do 15 wzajemnych znajomych.
+              Grupę utworzysz, dodając od 2 do 15 wzajemnych znajomych.
               Blokada zatrzymuje prywatne wiadomości w obie strony i ukrywa wpisy zablokowanej osoby.
               Wyciszenie nie ukrywa treści.
               Te funkcje są w aplikacji.
@@ -210,7 +212,7 @@
               <li>Pozwól przeglądarce wrócić do aplikacji.</li>
             </ol>
             <p>
-              Nie zakładasz osobnego konta do Connect. Używasz konta Twitch, którego używasz w DaCrew.
+              Nie zakładasz osobnego konta do Connect. Używasz tego samego konta Twitch co w DaCrew.
               Nie przekazuj nikomu kodu ani zaproszenia na czacie.
             </p>
             <p>
@@ -223,7 +225,8 @@
               Jeśli połączenie nie działa, sprawdź sieć i czy konto jest to samo, potem ponów logowanie.
             </p>
             <p>
-              Prywatne rozmowy, grupy, znajomi, ranking, osiągnięcia, licencja i panel administracyjny zostają w aplikacji.
+              Prywatne rozmowy, grupy, znajomi, ranking i osiągnięcia zostają w aplikacji.
+              Zgłaszanie wiadomości i blokowanie osób jest w aplikacji.
               Na tej stronie nie ma usuwania konta. Wylogowanie zachowuje historię.
             </p>
           </article>
@@ -237,7 +240,7 @@
   <div class="wrap footer-grid">
     <div>
       <p class="brand-foot">DaCrew Help Desk</p>
-      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
       <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
     </div>
     <div>
@@ -252,6 +255,9 @@
     <div>
       <p>
         <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
       </p>
       <p>
         <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
