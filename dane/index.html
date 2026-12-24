@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dane i publiczne klipy — DaCrew Help Desk</title>
+    <meta
+      name="description"
+      content="Co DaCrew Help Desk zostawia na komputerze, co idzie przez sieć i kiedy SHOT tworzy publiczny klip na Twitchu."
+    />
+    <meta name="theme-color" content="#100e1a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://dacrew.pl/dane/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dacrew.pl/dane/" />
+    <meta property="og:title" content="Dane i publiczne klipy — DaCrew Help Desk" />
+    <meta property="og:description" content="Co zostaje na komputerze, co idzie przez sieć i jak ustawić tylko ręczne SHOT." />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dane i publiczne klipy — DaCrew Help Desk" />
+    <meta name="twitter:description" content="Co zostaje na komputerze, co idzie przez sieć i jak ustawić tylko ręczne SHOT." />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>
+        <strong>DaCrew</strong>
+        <em>Help Desk</em>
+      </span>
+    </a>
+    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+      Pobierz betę
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Strony serwisu">
+    <div class="wrap tabs-scroll" data-tabs>
+      <a href="/" data-tab="home">Start</a>
+      <a href="/start/" data-tab="start">Pierwsze kroki</a>
+      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
+      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
+      <a href="/connect/" data-tab="connect">Connect</a>
+      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
+      <a href="/dane/" data-tab="dane" aria-current="page">Dane</a>
+      <a href="/autor/" data-tab="autor">Autor</a>
+    </div>
+  </nav>
+</header>
+
+    <main id="tresc">
+      <section class="page-hero wrap">
+        <p class="kicker">Dane</p>
+        <h1>Co zostaje u Ciebie, a co wychodzi na zewnątrz.</h1>
+        <p class="section-lead">
+          To opis działania aplikacji na podstawie instrukcji. Nie zastępuje osobnych dokumentów,
+          jeśli autor je później opublikuje.
+        </p>
+      </section>
+
+      <div class="wrap plain-stack">
+        <article class="plain-card" id="na-komputerze">
+          <h2>Co zostaje na komputerze</h2>
+          <ul>
+            <li>Profil, ustawienia i układ nakładki zostają na tym komputerze.</li>
+            <li>Lokalne MP4, montaże i raport z Logi i raport zostają na dysku. Program nie wysyła raportu sam.</li>
+            <li>Demo działa na przykładowych danych. Po zamknięciu okna zmiany z dema znikają.</li>
+            <li>Rozmowa z lokalnym modelem i analiza nagrań nie wysyłają filmów do zewnętrznego asystenta.</li>
+            <li>Zapamiętana sesja jest szyfrowana przez Windows. Na wspólnym komputerze jej nie zapisuj.</li>
+          </ul>
+        </article>
+
+        <article class="plain-card" id="siec">
+          <h2>Co idzie przez sieć</h2>
+          <ul>
+            <li>Logowanie i funkcje transmisji łączą się z Twitchem.</li>
+            <li>Pierwszy start pobiera narzędzia z GitHub i Hugging Face. Te serwery widzą żądanie pliku.</li>
+            <li>OBS łączysz lokalnie przez WebSocket, zwykle na porcie 4455.</li>
+            <li>Pilot w telefonie działa w sieci lokalnej. HTTP nie szyfruje tego ruchu.</li>
+            <li>Adres nakładki jest tylko do odczytu na tym komputerze. Nie pokazuj go publicznie.</li>
+          </ul>
+        </article>
+
+        <article class="plain-card" id="publiczny-klip">
+          <h2>Każdy nowy SHOT na live tworzy publiczny klip</h2>
+          <p>
+            Podczas transmisji każdy nowy SHOT, również automatyczny, zleca utworzenie
+            <strong>publicznego klipu na Twitchu</strong>.
+            Dotyczy to przycisku, skrótu, komendy głosu, komendy czatu i automatu.
+          </p>
+          <p>
+            Próba przed transmisją nie tworzy publicznego klipu.
+            Prywatny znacznik nie publikuje klipu.
+            Wcześniejsze prywatne znaczniki nie są publikowane.
+          </p>
+          <p>
+            Odrzucenie lokalnej kopii nie usuwa publicznego klipu z Twitcha.
+            W Klipach sprawdzasz osobno potwierdzenie Twitcha i lokalny plik.
+          </p>
+        </article>
+
+        <article class="plain-card" id="tylko-reczne">
+          <h2>Jak korzystać tylko z ręcznych SHOT</h2>
+          <ol>
+            <li>Przed włączeniem nasłuchu otwórz Shoty → Reguły i skrót.</li>
+            <li>Wybierz „Tylko ręczne”.</li>
+            <li>Kliknij „Zapisz reguły”.</li>
+          </ol>
+          <p>
+            Wtedy SHOT robisz przyciskiem albo skrótem.
+            Wyłączenie samego automatu zostawia komendy, więc sprawdź też czat i głos.
+            Ręczny SHOT na live nadal tworzy publiczny klip.
+          </p>
+          <p>
+            Jeśli chcesz, żeby automat zapisywał tylko prywatne propozycje, włącz obserwatora przed transmisją.
+            Przycisk, skrót i aktywne komendy nadal tworzą publiczny klip.
+          </p>
+        </article>
+
+        <article class="plain-card" id="connect">
+          <h2>Connect</h2>
+          <p>
+            Connect przechowuje wiadomości, relacje i profil na serwerze usługi.
+            Usługa logowania może dostać adres e-mail z Twitcha.
+            Inni uczestnicy widzą nick, awatar, opis, status i dane, które sam udostępnisz.
+          </p>
+          <p>
+            Prywatne wiadomości mają kontrolę dostępu na serwerze.
+            Nie są szyfrowane end-to-end.
+            Po odsłonięciu prywatnej rozmowy jej treść może być widoczna przy przechwytywaniu ekranu w OBS.
+          </p>
+          <p>
+            Ranking miesięczny włączasz sam.
+            Przy udziale usługa dostaje identyfikator transmisji, kategorię i liczbę widzów.
+            Nie są potrzebne nagrania ani listy widzów.
+            Wyłączenie udziału zatrzymuje pomiar i ukrywa wyniki.
+          </p>
+          <p>
+            Gdy logowanie na stronie Connect jest włączone, przeglądarka zapisuje tylko sesję.
+            Wylogowanie na stronie kończy tę sesję i nie wylogowuje aplikacji.
+          </p>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-foot">DaCrew Help Desk</p>
+      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+    </div>
+    <div>
+      <p><a href="/start/">Pierwsze kroki</a></p>
+      <p><a href="/funkcje/">Funkcje</a></p>
+      <p><a href="/pomoc/">Pomoc</a></p>
+      <p><a href="/connect/">DaCrew Connect</a></p>
+      <p><a href="/nowosci/">Nowości</a></p>
+      <p><a href="/dane/">Dane i klipy publiczne</a></p>
+      <p><a href="/autor/">Autor</a></p>
+    </div>
+    <div>
+      <p>
+        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
+      </p>
+      <p id="legal-links" hidden></p>
+    </div>
+    <p class="disclaimer">
+      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>
