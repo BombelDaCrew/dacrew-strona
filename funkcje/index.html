@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
@@ -20,1212 +20,1626 @@
     <meta property="og:url" content="https://dacrew.pl/funkcje/" />
     <meta property="og:title" content="Funkcje — DaCrew Help Desk" />
     <meta property="og:description" content="Co robi każda część aplikacji i czego potrzebuje." />
-    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Funkcje — DaCrew Help Desk" />
     <meta name="twitter:description" content="Co robi każda część aplikacji i czego potrzebuje." />
-    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css">
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=studio1"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
+    <link rel="stylesheet" href="/assets/web.css" />
+    <script type="module" src="/assets/web.js"></script>
   </head>
   <body>
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
-<header class="top">
-  <div class="wrap top-bar">
-    <a class="brand" href="/">
-      <img src="/favicon.svg" width="36" height="36" alt="" />
-      <span>
-        <strong>DaCrew</strong>
-        <em>Help Desk</em>
-      </span>
-    </a>
-    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
-      Pobierz betę
-    </a>
-  </div>
-  <nav class="tabs" aria-label="Strony serwisu">
-    <div class="wrap tabs-scroll" data-tabs>
-      <a href="/" data-tab="home">Start</a>
-      <a href="/start/" data-tab="start">Pierwsze kroki</a>
-      <a href="/funkcje/" data-tab="funkcje" aria-current="page">Funkcje</a>
-      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
-      <a href="/connect/" data-tab="connect">Connect</a>
-      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
-      <a href="/dane/" data-tab="dane">Dane</a>
-      <a href="/autor/" data-tab="autor">Autor</a>
-    </div>
-  </nav>
-</header>
+    <header class="mast">
+      <div class="frame">
+        <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+          ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+        >
+        <nav id="webnav" aria-label="Główne">
+          <a href="/">Start</a><a href="/funkcje/" aria-current="page">Funkcje</a><a href="/tworcy/">Twórcy</a
+          ><a href="/ranking/">Ranking</a><a href="/galeria/">Galeria</a><a href="/pomoc/">Pomoc</a
+          ><a class="narrow-only" href="/osiagniecia/">Osiągnięcia</a
+          ><a class="narrow-only" href="/start/">Pierwsze kroki</a>
+        </nav>
+        <a class="d-btn purple" href="/connect/"
+          ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
+            />
+          </svg>
+          Connect</a
+        ><button id="burger" aria-controls="webnav" aria-expanded="false" aria-label="Menu">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-menu"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
     <main id="tresc">
       <section class="page-hero wrap">
         <p class="kicker">Funkcje</p>
         <h1>Co jest w aplikacji.</h1>
         <p class="section-lead">
-          Lista dotyczy bety 2.4.4. Przy każdej funkcji jest krótki opis i wymagania.
-          Przy funkcjach dostępnych w wersji demonstracyjnej jest o tym informacja.
+          Lista dotyczy bety 2.4.4. Przy każdej funkcji jest krótki opis i wymagania. Przy funkcjach dostępnych w wersji
+          demonstracyjnej jest o tym informacja.
         </p>
         <div class="feature-filter">
           <label for="feature-area">Pokaż obszar</label>
           <select id="feature-area">
             <option value="">Wszystkie obszary</option>
-            <option value="demo">Demo</option><option value="pulpit">Pulpit</option><option value="shoty">Shoty</option><option value="montaz">Montaż i publikacje</option><option value="po-transmisji">Po transmisji</option><option value="studio-live">Studio LIVE</option><option value="overlay">Overlay Studio</option><option value="obs">Reżyserka OBS</option><option value="czat">Gry i czat</option><option value="glos">Głos i pilot</option><option value="statystyki">Statystyki</option><option value="connect">Connect</option><option value="ranking">Ranking i osiągnięcia</option><option value="wspolpraca">Współpraca</option><option value="asystent">Asystent i AI</option><option value="creator">Creator Studio</option><option value="ustawienia">Konta i ustawienia</option><option value="kanaly">Kanał i raport</option>
+            <option value="demo">Demo</option>
+            <option value="pulpit">Pulpit</option>
+            <option value="shoty">Shoty</option>
+            <option value="montaz">Montaż i publikacje</option>
+            <option value="po-transmisji">Po transmisji</option>
+            <option value="studio-live">Studio LIVE</option>
+            <option value="overlay">Overlay Studio</option>
+            <option value="obs">Reżyserka OBS</option>
+            <option value="czat">Gry i czat</option>
+            <option value="glos">Głos i pilot</option>
+            <option value="statystyki">Statystyki</option>
+            <option value="connect">Connect</option>
+            <option value="ranking">Ranking i osiągnięcia</option>
+            <option value="wspolpraca">Współpraca</option>
+            <option value="asystent">Asystent i AI</option>
+            <option value="creator">Creator Studio</option>
+            <option value="ustawienia">Konta i ustawienia</option>
+            <option value="kanaly">Kanał i raport</option>
           </select>
         </div>
         <nav class="feature-toc" aria-label="Obszary funkcji">
-          <a href="#demo">Demo <span>1</span></a><a href="#pulpit">Pulpit <span>12</span></a><a href="#shoty">Shoty <span>10</span></a><a href="#montaz">Montaż i publikacje <span>5</span></a><a href="#po-transmisji">Po transmisji <span>7</span></a><a href="#studio-live">Studio LIVE <span>10</span></a><a href="#overlay">Overlay Studio <span>10</span></a><a href="#obs">Reżyserka OBS <span>7</span></a><a href="#czat">Gry i czat <span>9</span></a><a href="#glos">Głos i pilot <span>7</span></a><a href="#statystyki">Statystyki <span>4</span></a><a href="#connect">Connect <span>10</span></a><a href="#ranking">Ranking i osiągnięcia <span>3</span></a><a href="#wspolpraca">Współpraca <span>4</span></a><a href="#asystent">Asystent i AI <span>12</span></a><a href="#creator">Creator Studio <span>3</span></a><a href="#ustawienia">Konta i ustawienia <span>9</span></a><a href="#kanaly">Kanał i raport <span>4</span></a>
+          <a href="#demo">Demo <span>1</span></a
+          ><a href="#pulpit">Pulpit <span>12</span></a
+          ><a href="#shoty">Shoty <span>10</span></a
+          ><a href="#montaz">Montaż i publikacje <span>5</span></a
+          ><a href="#po-transmisji">Po transmisji <span>7</span></a
+          ><a href="#studio-live">Studio LIVE <span>10</span></a
+          ><a href="#overlay">Overlay Studio <span>10</span></a
+          ><a href="#obs">Reżyserka OBS <span>7</span></a
+          ><a href="#czat">Gry i czat <span>9</span></a
+          ><a href="#glos">Głos i pilot <span>7</span></a
+          ><a href="#statystyki">Statystyki <span>4</span></a
+          ><a href="#connect">Connect <span>10</span></a
+          ><a href="#ranking">Ranking i osiągnięcia <span>3</span></a
+          ><a href="#wspolpraca">Współpraca <span>4</span></a
+          ><a href="#asystent">Asystent i AI <span>12</span></a
+          ><a href="#creator">Creator Studio <span>3</span></a
+          ><a href="#ustawienia">Konta i ustawienia <span>9</span></a
+          ><a href="#kanaly">Kanał i raport <span>4</span></a>
         </nav>
       </section>
       <div class="wrap feature-areas">
         <section class="feature-area" id="demo" data-area="demo">
-        <h2>Demo</h2>
-        <p class="feature-count">1 funkcja</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Wersja demonstracyjna</h3>
-            <p>Na ekranie logowania wybierasz demo i dostajesz osobne studio z przykładowym wyścigiem. Możesz nacisnąć SHOT, edytować ujęcie i obejrzeć wynik. Gry i czat działają tylko w tej sesji, a po zamknięciu okna zmiany znikają.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Bez konta i bez logowania. Połączenia z kontami, nasłuch, pełny montaż MP4 i publikacje wymagają pełnej wersji.</p>
-            <p class="feature-meta"><strong>Demo:</strong> Tak. To jest demo.</p>
-            <p><a href="/pomoc/#demo">Pomoc: Wersja demonstracyjna</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="07-demo" data-alt="Demo z przykładowym wyścigiem.">
-      <picture>
-        <source type="image/avif" srcset="/screens/07-demo.avif" />
-        <source type="image/webp" srcset="/screens/07-demo.webp" />
-        <img src="/screens/07-demo.webp" width="1600" height="900" alt="Demo z przykładowym wyścigiem." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article></div>
-      </section>
-<section class="feature-area" id="pulpit" data-area="pulpit">
-        <h2>Pulpit</h2>
-        <p class="feature-count">12 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Pulpit transmisji</h3>
-            <p>Na pulpicie widzisz nasłuch, poziom dźwięku, czat i przycisk SHOT. Masz też szybki dostęp do reżyserki i głośności wybranego źródła OBS.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i połączony Twitch. Głośność źródła wymaga OBS.</p>
-            
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z przyciskiem SHOT.">
-      <picture>
-        <source type="image/avif" srcset="/screens/01-pulpit.avif" />
-        <source type="image/webp" srcset="/screens/01-pulpit.webp" />
-        <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z przyciskiem SHOT." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Widok kompaktowy</h3>
-            <p>Widok kompaktowy daje szybki dostęp do reżyserki, kontroli transmisji i głośności wybranego źródła OBS, bez pełnego pulpitu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Sterowanie głośnością wymaga OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Dopasuj pulpit do live</h3>
-            <p>Ta opcja zmienia podpowiedzi przed transmisją, na żywo i przez dwie godziny po zakończeniu. Możesz ją wyłączyć.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Więcej opcji i tryb Skupienie</h3>
-            <p>Więcej opcji otwiera Autopilota, dźwięki, kolejkę, doradcę, funkcje i wyszukiwanie. Skupienie ukrywa dodatkowe narzędzia, a pełny widok je przywraca.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Katalog funkcji</h3>
-            <p>W katalogu przeglądasz funkcje w kategoriach i szukasz po nazwie. Gwiazdką przypinasz do pięciu skrótów na pulpicie tego kanału i komputera.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Skróty do zablokowanego AI wymagają odblokowania.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Wyszukiwarka Ctrl+K</h3>
-            <p>Ctrl+K otwiera wyszukiwarkę z dowolnej zakładki i przenosi Cię do wybranego miejsca w programie. Samo wyszukiwanie nie tworzy klipu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kontrola gotowości</h3>
-            <p>Sprawdź gotowość pokazuje, co jeszcze nie działa przed transmisją. Przy błędzie rozwijasz instrukcję i przechodzisz do właściwego miejsca. Sama kontrola nie publikuje klipu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Poza live test może użyć mikrofonu i zapisać lokalną próbę OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Cele, przypomnienia i licznik sponsora</h3>
-            <p>Ustawiasz jeden cel transmisji i do ośmiu przypomnień. Licznik sponsora zlicza czas wybranej sceny OBS poza trybem prywatności.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Licznik sponsora wymaga OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Układ kafli</h3>
-            <p>Kafle pulpitu przesuwasz w kolumnie, ukrywasz i skalujesz osobno dla kanału i kategorii.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Soundboard</h3>
-            <p>Masz osiem efektów DaCrew albo własne pliki WAV, MP3 lub OGG, do 12 przycisków. Dźwięk odtworzysz kliknięciem, skrótem, komendą widza albo zdarzeniem.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Własne pliki do 5 MB i 30 sekund. Nagrody za punkty wymagają odczytu punktów kanału na Twitchu. Żeby efekt był w transmisji, OBS musi przechwycić wyjście.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Autopilot</h3>
-            <p>Autopilot jest domyślnie wyłączony. Po połączeniu Twitcha, OBS i reguł SHOT przechodzisz cztery kroki i uruchamiasz kontrolę. Transmisję włączasz sam w OBS.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Twitch, OBS, mikrofon i reguły SHOT. Automat może utworzyć publiczny klip.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Pamięć kategorii gry</h3>
-            <p>Zapamiętaj tę kategorię zapisuje progi, montaż i pilota dla bieżącej gry. Profile AI według kategorii włączasz osobno.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Funkcje AI wymagają odblokowania w bieżącej sesji.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="shoty" data-area="shoty">
-        <h2>Shoty</h2>
-        <p class="feature-count">10 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Ręczny SHOT</h3>
-            <p>Przycisk, skrót albo głos zleca SHOT. Na żywej transmisji każdy nowy SHOT, także automatyczny, tworzy publiczny klip na Twitchu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja, Twitch i uprawnienie clips:edit. Kanał musi pozwalać na klipy.</p>
-            <p class="feature-meta"><strong>Demo:</strong> W demie użyjesz przycisku SHOT na przykładowym wyścigu.</p>
-            <p><a href="/pomoc/#shot-publiczny">Pomoc: Ręczny SHOT</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z przyciskiem SHOT.">
-      <picture>
-        <source type="image/avif" srcset="/screens/01-pulpit.avif" />
-        <source type="image/webp" srcset="/screens/01-pulpit.webp" />
-        <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z przyciskiem SHOT." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Reguły i skrót</h3>
-            <p>Ustawiasz skrót, komendę czatu, domyślnie !shot, uprawnienia widzów i reakcje. Tylko ręczne zostawia przycisk i skrót. Wyłączenie samego automatu zostawia komendy.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Przed live sprawdź czas pomijania początku transmisji.</p>
-            
-            <p><a href="/pomoc/#tylko-reczne">Pomoc: Reguły i skrót</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Głosowy SHOT</h3>
-            <p>Po włączeniu nasłuchu program rozpoznaje ustawione hasła, domyślnie shot, szot, shota i szota. Rozpoznawanie bywa niedokładne. Komenda „Shot minuta” zleca publiczny klip na Twitchu do 60 sekund.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon, pobrany Whisper i potwierdzona transmisja. Na live głosowy SHOT tworzy publiczny klip.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Automatyczny SHOT</h3>
-            <p>Automat czeka na reakcję, porównuje głos, obraz i czat i może zlecić publiczny klip. Nie ma gwarancji liczby klipów. Progi zmieniasz i zapisujesz.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Nasłuch, mikrofon i Twitch. Wymaga pełnej wersji.</p>
-            
-            <p><a href="/pomoc/#shot-publiczny">Pomoc: Automatyczny SHOT</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Selekcja momentów AI</h3>
-            <p>Selekcja może odrzucić zbyt słabą automatyczną reakcję, zanim powstanie publiczny klip. Ręczny SHOT, skrót i komendy działają na dotychczasowych zasadach. Wyłączenie automatu ma pierwszeństwo.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI, automat i nasłuch. Działa lokalnie na CPU.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Dodatkowe shoty z puenty</h3>
-            <p>Ta opcja jest domyślnie wyłączona. Po włączeniu automat może utworzyć publiczny klip także po spokojnie wypowiedzianej puencie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Automat, odblokowane studio, selekcja, rozpoznawanie mowy i nasłuch. Profil nie może być eco.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Obserwator</h3>
-            <p>Obserwator zamienia automatyczne reakcje na prywatne propozycje. Przycisk, skrót i aktywne komendy nadal tworzą publiczny klip.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i nasłuch. Profile gotowe to CS2, League of Legends, GTA RP i Just Chatting albo własny profil.</p>
-            
-            <p><a href="/pomoc/#obserwator">Pomoc: Obserwator</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Klipy</h3>
-            <p>W Klipach sprawdzasz osobno potwierdzenie Twitcha i lokalny MP4. Twoja ocena ma pierwszeństwo przed oceną automatyczną.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Twitch. Lokalny plik wymaga bufora powtórek OBS albo własnego VOD.</p>
-            
-            <p><a href="/pomoc/#brak-mp4">Pomoc: Klipy</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Klipy i kolejka montażu.">
-      <picture>
-        <source type="image/avif" srcset="/screens/02-shoty.avif" />
-        <source type="image/webp" srcset="/screens/02-shoty.webp" />
-        <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Klipy i kolejka montażu." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Prywatny znacznik</h3>
-            <p>Prywatny hit albo komenda „oznacz moment” zapisuje znacznik bez publikacji. Wcześniejsze prywatne znaczniki nie są publikowane.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Golden SHOT</h3>
-            <p>Golden SHOT zbiera wyróżnione momenty. TOP 3 uwzględnia Twoją ręczną ocenę. Warstwa na nakładce pojawia się przy wpisie i nie potwierdza pobrania pliku.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Warstwa wymaga Overlay Studio i OBS, jeśli chcesz ją pokazać.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="montaz" data-area="montaz">
-        <h2>Montaż i publikacje</h2>
-        <p class="feature-count">5 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Montaż pionowy</h3>
-            <p>Z wybranego ujęcia składasz pionowy film z napisami na swoim komputerze. Przed zapisem sprawdzasz kadr, głośność, miniaturę i napisy. Eksport sam nie publikuje filmu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i narzędzia montażowe pobierane przy pierwszym starcie. Demo pozwala edytować ujęcie i obejrzeć wynik.</p>
-            <p class="feature-meta"><strong>Demo:</strong> W demie edytujesz ujęcie i oglądasz wynik. Pełny montaż MP4 wymaga pełnej wersji.</p>
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="08-demo-webm" data-alt="Podgląd filmu w demie.">
-      <picture>
-        <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
-        <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
-        <img src="/screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd filmu w demie." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Presety i trzy wersje</h3>
-            <p>W montażu są presety Meme, Cinematic, Competitive, Rage i Clean. Zapis trzech wersji tworzy wariant dynamiczny, spokojny i widok akcji. Możesz też zaznaczyć warianty A, B albo C. Po przerwaniu serii wybierasz Wznów brakujące.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i wolne miejsce na dysku.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Druga perspektywa</h3>
-            <p>Do montażu dodajesz drugie nagranie do 5 minut i ustawiasz przesunięcie. Słychać pierwsze źródło. Po restarcie wskazujesz drugi plik ponownie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Drugi plik dodajesz za zgodą jego twórcy.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Publikacje oraz Twitch i VOD</h3>
-            <p>W Shotach są też zakładki Publikacje oraz Twitch i VOD. Publikacja zostaje osobną decyzją. Odrzucenie lokalnej kopii nie usuwa klipu z Twitcha.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i Twitch.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Usuwanie lokalnego MP4</h3>
-            <p>Odrzuć usuwa po potwierdzeniu rozpoznany plik źródłowy DaCrew. Tej operacji nie cofniesz. Klip na Twitchu zostaje.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="po-transmisji" data-area="po-transmisji">
-        <h2>Po transmisji</h2>
-        <p class="feature-count">7 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>TOP 3 i wybór ujęć</h3>
-            <p>Po streamie przeglądasz najwyżej ocenione ujęcia, poprawiasz oceny i wybierasz materiał do montażu. Możesz szukać po grze, nazwie, dacie i tagu. TOP 5 pomija sąsiadujące ujęcia do 45 sekund z tej samej transmisji.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Klipy i kolejka montażu.">
-      <picture>
-        <source type="image/avif" srcset="/screens/02-shoty.avif" />
-        <source type="image/webp" srcset="/screens/02-shoty.webp" />
-        <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Klipy i kolejka montażu." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Podsumowanie sesji</h3>
-            <p>Po transmisji porównujesz wykres widowni i części. Pobierasz rozdziały TXT, prywatne znaczniki albo tabelę CSV. Początek VOD sprawdzasz ręcznie przed udostępnieniem.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Część pomiarów wymaga dodatkowych uprawnień Twitch.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>AI Coach</h3>
-            <p>AI Coach porównuje ciszę, pytania, aktywność i momenty z zakończonego live. Sugestie liczą reguły na podstawie zapisanych pomiarów.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i zapisane pomiary z czasu działania studia.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kompilacje</h3>
-            <p>Z własnych pionowych montaży przygotujesz kompilację. Są formaty: minuta z ostatniej transmisji, poziomy film YouTube z bocznymi pasami oraz poprzedni miesiąc. Plik zostaje lokalnie. Przed publikacją sprawdzasz wynik w bibliotece.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Od 2 do 12 różnych własnych montaży pionowych z rozpoznanym czasem outro.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kontrola MP4 i odzyskiwanie</h3>
-            <p>Kontrola po live sprawdza MP4 z ostatniej doby i ostrzega o ciszy albo czarnym obrazie. Gdy źródła brakuje, program może odzyskać kopię z własnego VOD, jeśli odzyskiwanie jest włączone.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Lokalne pliki albo dostępne własne archiwum Twitch.</p>
-            
-            <p><a href="/pomoc/#brak-mp4">Pomoc: Kontrola MP4 i odzyskiwanie</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Lokalny TOP 3 po live</h3>
-            <p>Jeśli włączysz tę opcję przed końcem streamu, po wykryciu końca powstają maksymalnie trzy lokalne filmy. Nie są wysyłane do serwisów społecznościowych.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane AI, wolne miejsce, ścieżka audio i narzędzia montażowe.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kompilacja tygodnia</h3>
-            <p>Kompilacja tygodnia łączy 2–3 różne gotowe pionowe montaże z poprzedniego tygodnia od poniedziałku do niedzieli. Plik zostaje lokalnie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Rozpoznany czas outro. Włączasz automat i zostawiasz aplikację otwartą poza transmisją albo klikasz Przygotuj teraz.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="studio-live" data-area="studio-live">
-        <h2>Studio LIVE</h2>
-        <p class="feature-count">10 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Scenariusz i teleprompter</h3>
-            <p>Układasz plan transmisji z częściami, listą kontrolną i prywatnym tekstem telepromptera. Tekst telepromptera nie trafia do nakładki. Eksport planu udostępniasz ostrożnie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Plan ma od 1 do 36 części.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Zegar na antenie</h3>
-            <p>Start planu uruchamia zegar, ale nie włącza Twitcha ani OBS. Każdy start części oznacza rozdział. Próba offline nie tworzy klipu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Arena czatu</h3>
-            <p>Widzowie głosują w pojedynku komendami !a i !b. Wynik może zostać na nakładce. Widzów informujesz sam.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Aktywna transmisja, czat i nakładka w OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Limit inteligentnego studia</h3>
-            <p>Ustawiasz, ile akcji automat wybierze w oknie czasu. Domyślnie automat wybiera do 10 akcji w ruchomym oknie 4 godzin. Ręczny SHOT i wymuszone frazy działają poza limitem i na live tworzą publiczny klip.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Włączony automat i nasłuch.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>DaCrew Replay</h3>
-            <p>Powtórkę z bufora OBS pokazujesz na nakładce po potwierdzeniu emisji. Wideo jest wyciszone. Ukryj kończy pokaz.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Bufor powtórek OBS, powtórki w DaCrew i źródło Overlay Studio.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Makra warsztatu</h3>
-            <p>Składasz jedno makro na kanał z kroków. Próba nie łączy się z OBS i nic nie publikuje. Krok SHOT na uzbrojonej transmisji tworzy publiczny klip.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. SHOT w makrze wymaga włączonego automatu i wyłączonego obserwatora.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Głosowanie na klipy</h3>
-            <p>Wybierasz 2–5 potwierdzonych klipów i wklejasz listę na czat. Widz głosuje komendą !hit i numerem. Liczy się ostatni głos.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Potwierdzone klipy z bieżącej transmisji i czat Twitch.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Trener</h3>
-            <p>Trener porównuje dostępne próbki z maksymalnie 10 poprzednimi transmisjami. Spadek o co najmniej 25% przy dostatecznej liczbie próbek daje sugestię. Nie wskazuje przyczyny.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Historia własnych transmisji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Wznowienie planu po restarcie</h3>
-            <p>Program zapisuje stan zegara w trakcie pracy. Po ponownym uruchomieniu sprawdzasz plan i wznawiasz zegar. Po awarii może brakować ostatnich sekund.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Historia ustawień</h3>
-            <p>Historia ustawień zawiera 20 ostatnich kopii konfiguracji Studio LIVE. Przywrócenie wymaga ponownego uzbrojenia makra.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="overlay" data-area="overlay">
-        <h2>Overlay Studio</h2>
-        <p class="feature-count">10 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Projekt nakładki</h3>
-            <p>Dodajesz warstwy albo zaczynasz od szablonu. Przesuwasz je, zmieniasz kolor, podpis, animację i rozmiar. Projekt zostaje na komputerze.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i zalogowany Twitch. Układ mieści do 32 warstw.</p>
-            
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="03-overlay" data-alt="Overlay Studio z licznikami.">
-      <picture>
-        <source type="image/avif" srcset="/screens/03-overlay.avif" />
-        <source type="image/webp" srcset="/screens/03-overlay.webp" />
-        <img src="/screens/03-overlay.webp" width="1600" height="900" alt="Overlay Studio z licznikami." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Źródło w OBS</h3>
-            <p>Nakładkę dodajesz do OBS jako źródło przeglądarkowe 1920 × 1080 na tym samym komputerze. Adres jest tylko do odczytu. Nie pokazuj go publicznie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS na tym samym komputerze. Najpierw uruchom DaCrew, potem OBS.</p>
-            
-            <p><a href="/pomoc/#obs-brak-obrazu">Pomoc: Źródło w OBS</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Liczniki, stoper i odliczanie</h3>
-            <p>Licznik zmieniasz w edytorze, w pilocie albo komendą głosową. Wynik korygujesz przyciskiem. Sprawdź, czy tej samej akcji nie liczysz ręcznie i automatycznie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Nakładka włączona. Komendy głosowe wymagają nasłuchu i mikrofonu.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Licznik przekleństw</h3>
-            <p>Licznik rozpoznaje wybrane słowa w nasłuchu i pokazuje liczbę na nakładce. Pomija czat. Rozpoznanie trwa kilka sekund i może się mylić.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Nasłuch, Whisper i transmisja. Mikrofon ogranicza zliczanie do Twojego wejścia.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kolory i czcionka</h3>
-            <p>Dla warstwy ustawiasz kolory, krój, grubość, wielkość, wyrównanie i obramowanie. Własne fonty sprawdzasz w OBS.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio. Żeby zmiana trafiła do OBS, klikasz Zastosuj zmiany.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Banery partnerów</h3>
-            <p>Baner pokazuje Twoje hasła albo logo PNG, JPG lub WebP. Grafiki są zmniejszane lokalnie. Używaj materiałów, które możesz pokazać na transmisji.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i źródło w OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>OCR napisów z gry</h3>
-            <p>Opcjonalny odczyt szuka podanych fraz na obrazie gry i może dodać punkt. Krótki albo ozdobny napis może zostać pominięty.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS, samo przechwytywanie gry i pakiet OCR języka gry w Windows.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Eksport i import układu</h3>
-            <p>Kilka układów zachowujesz przez eksport i import. Plik zawiera teksty, nazwy źródeł i grafiki. Import wyłącza OCR do ponownego włączenia.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Warstwy scenariusza i czatu</h3>
-            <p>Możesz dodać warstwy części transmisji, belkę, pojedynek czatu i energię czatu. Tytuły części mogą być publiczne.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Plansze studia</h3>
-            <p>Plansze początku, przerwy i końca wymagają warstwy „Plansza studia”.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i OBS.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="obs" data-area="obs">
-        <h2>Reżyserka OBS</h2>
-        <p class="feature-count">7 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Połączenie z OBS</h3>
-            <p>DaCrew łączy się z OBS przez WebSocket. Wpisujesz ten sam port, domyślnie 4455, i to samo hasło. Potem łączysz OBS w reżyserce.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS Studio z włączonym serwerem WebSocket.</p>
-            
-            <p><a href="/pomoc/#obs-polaczenie">Pomoc: Połączenie z OBS</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Reżyserka OBS.">
-      <picture>
-        <source type="image/avif" srcset="/screens/05-obs.avif" />
-        <source type="image/webp" srcset="/screens/05-obs.webp" />
-        <img src="/screens/05-obs.webp" width="1600" height="900" alt="Reżyserka OBS." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Sceny, mikrofon i muzyka</h3>
-            <p>Z reżyserki przełączasz sceny, mikrofon i muzykę. Ciszej i Głośniej zmieniają wybrane źródło o 3 dB.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony OBS. Źródło musi obsługiwać dźwięk.</p>
-            
-            <p><a href="/pomoc/#blad-604">Pomoc: Sceny, mikrofon i muzyka</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Reżyserka OBS.">
-      <picture>
-        <source type="image/avif" srcset="/screens/05-obs.avif" />
-        <source type="image/webp" srcset="/screens/05-obs.webp" />
-        <img src="/screens/05-obs.webp" width="1600" height="900" alt="Reżyserka OBS." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Bufor powtórek</h3>
-            <p>Bufor powtórek w OBS jest potrzebny do lokalnego MP4 i do powtórki ostatniej akcji. Włączasz go w Wyjściu OBS i uruchamiasz.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS. Kopie włączasz także w DaCrew.</p>
-            
-            <p><a href="/pomoc/#brak-mp4">Pomoc: Bufor powtórek</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Scena prywatności</h3>
-            <p>Prywatność przełącza wskazaną scenę i wycisza mikrofon. Wracam nie odblokowuje mikrofonu. Nawet przy ochronie nie pokazuj danych prywatnych.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS, bezpieczna scena i mikrofon OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Strażnik transmisji</h3>
-            <p>Strażnik pilnuje progu bitrate i może kontrolować obraz. Ostrzeżenia są przybliżone i nie zastępują Twojej kontroli.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Dane z OBS. Do wykrycia mowy przy wyciszeniu potrzebny jest osobny sygnał.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Przygotuj stream</h3>
-            <p>Przygotowanie włącza obsługę OBS, powtórki i nasłuch. Wybierasz tylko zaufane lokalne programy. Start transmisji wymaga Twojej zgody.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS i wybrane lokalne programy.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Game Intelligence</h3>
-            <p>Funkcja eksperymentalna, domyślnie wyłączona. Odczytuje wybrane napisy z obrazu gry. Przed włączeniem robisz test bez akcji.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS, wskazane źródło gry i OCR Windows.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="czat" data-area="czat">
-        <h2>Gry i czat</h2>
-        <p class="feature-count">9 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Gry dla widzów</h3>
-            <p>Włączasz gry i w czasie live zaczynasz rundę. Widzowie odpowiadają komendami na czacie. Do samych gier wystarczy odbiór czatu i nakładka.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Twitch, działający czat i źródło nakładki w OBS. Wysyłanie przez bota włączasz osobno.</p>
-            <p class="feature-meta"><strong>Demo:</strong> Gry oraz czat działają w demie tylko w tej sesji.</p>
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Gry dla widzów.">
-      <picture>
-        <source type="image/avif" srcset="/screens/04-gry.avif" />
-        <source type="image/webp" srcset="/screens/04-gry.webp" />
-        <img src="/screens/04-gry.webp" width="1600" height="900" alt="Gry dla widzów." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Rodzaje gier</h3>
-            <p>Są między innymi quiz, przeciąganie liny, pamięć, sejf i gra drużynowa. W grach indywidualnych zwycięzca dostaje 10 punktów. W nowych grach zespołowych każda osoba ze zwycięskiej strony dostaje 5 punktów. Przy ręcznym przerwaniu rundy nagród nie ma.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Włączone gry i czat.</p>
-            
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Gry dla widzów.">
-      <picture>
-        <source type="image/avif" srcset="/screens/04-gry.avif" />
-        <source type="image/webp" srcset="/screens/04-gry.webp" />
-        <img src="/screens/04-gry.webp" width="1600" height="900" alt="Gry dla widzów." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Bot czatu</h3>
-            <p>Bot może pisać na czacie, ale domyślnie jest wyłączony. Wybierasz konto, sprawdzasz uprawnienia i zapisujesz. Odpowiedzi są ograniczane.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Twitch i uprawnienia konta bota. Osobne konto potwierdzasz w przeglądarce.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Ankiety</h3>
-            <p>Widzowie głosują numerami opcji. W ankiecie wpisujesz pytanie i od 2 do 5 odpowiedzi. Nakładka pokazuje głosy bez nazw głosujących.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Czat Twitch. Ogłoszenie ankiety przez bota ma osobny przełącznik.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Punkty i sklep</h3>
-            <p>Punkty są wirtualne i mają znaczenie w grze na kanale. Sklep pokazuje listę zamówień. Odrzucenie zwraca punkty raz.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Włączone gry i czat.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Przerwa</h3>
-            <p>Przerwa zbiera pytania, nowe osoby i zdarzenia. Wracam kończy podsumowanie. Scena zostaje bez zmian.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Działa także bez OBS. Pełny nasłuch i przerwa działają bez odblokowania studia AI.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Odpowiedzi i tłumaczenie</h3>
-            <p>Oznaczasz odpowiedzi widzów i sprawdzasz sugestie spamu. Tłumaczenie jest opcjonalne.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Tłumaczenie wymaga własnego LibreTranslate na tym komputerze.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Zapamiętanie czatu</h3>
-            <p>Zapamiętanie treści publicznego czatu włączasz osobno. Widzów trzeba o tym poinformować. Wyłączenie zapisu usuwa ostatnie wiadomości z bieżącego profilu gier.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kolejka i wyzwania widzów</h3>
-            <p>Widzowie zapisują się do kolejki komendami !gram, !dolacz albo !join i wychodzą przez !wychodze. Widz może zaproponować wyzwanie przez !wyzwanie i tekst. Treść zatwierdzasz sam.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Włączony czat.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="glos" data-area="glos">
-        <h2>Głos i pilot</h2>
-        <p class="feature-count">7 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Komendy głosowe</h3>
-            <p>Po imieniu asystenta możesz zapytać o stream, widzów albo czat, zapisać notatkę albo ustawić przypomnienie. Polecenia nie uruchamiają transmisji.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon, nasłuch i pobrany Whisper. Między poleceniami zostaw około trzech sekund.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Sterowanie reżyserką głosem</h3>
-            <p>Osobny mikrofon reżyserki obsługuje komendy takie jak głośniej, przerwa, wracam i prywatność. Możesz też zmieniać sceny ręcznie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon i OBS przy komendach, które sterują sceną albo dźwiękiem.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Odpowiedzi głosowe</h3>
-            <p>Odpowiedzi głosowe są domyślnie wyłączone. Wybierasz osobne słuchawki i sprawdzasz próbne nagranie OBS.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Lokalny polski głos SAPI w Windows. Nie kieruj głosu do urządzenia słyszalnego w mikrofonie.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Profile sesji</h3>
-            <p>Głosem wybierasz tryb, na przykład tryhard, horror albo prywatny. Tryhard ogranicza komunikaty. Prywatność wymaga bezpiecznej sceny.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Nasłuch i mikrofon. Prywatność wymaga OBS.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Pilot w telefonie</h3>
-            <p>Telefon łączy się z aplikacją w sieci lokalnej. Pilot ma pięć zakładek, w tym ostatnie klipy, czat i głośność. Przycisk SHOT w telefonie na live tworzy publiczny klip.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Zaufana sieć lokalna. HTTP nie szyfruje ruchu. Nie pokazuj kodu QR na streamie.</p>
-            
-            <p><a href="/pomoc/#pilot">Pomoc: Pilot w telefonie</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Własny pilot na pulpicie</h3>
-            <p>Na pulpicie ustawiasz do 12 akcji pilota. Stan ostatniego SHOT możesz sprawdzić ponownie, osobno dla Twitcha i lokalnego MP4.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Dźwięki pilota mają te same limity co soundboard.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Preferencje AI głosem</h3>
-            <p>Po włączeniu rozmowy i preferencji AI możesz powiedzieć na przykład „dzisiaj rób shoty głównie z zabawnych sytuacji” albo „resetuj preferencje”. Preferencje dotyczą sesji i kończą się z transmisją.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon, nasłuch i odblokowane studio AI.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="statystyki" data-area="statystyki">
-        <h2>Statystyki</h2>
-        <p class="feature-count">4 funkcje</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Transmisje live</h3>
-            <p>Porównujesz wskaźniki z czasu działania studia, zapisy, znaczniki i wskazówki. Możesz zestawić dwie transmisje.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Część pomiarów wymaga dodatkowych uprawnień. Wyniki są przybliżone.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Doradca streamera</h3>
-            <p>Doradca porównuje ostatnie 7 i 30 dni z poprzednimi okresami. Najpierw zbierz historię swoich transmisji. Raport nie wymaga odblokowania AI.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Historia własnych transmisji. Mała liczba streamów może zniekształcić wynik.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Raport po transmisji</h3>
-            <p>Raport powstaje po wykryciu końca live przez Twitch i zawiera pomiary z czasu działania programu. Dostępnych jest 30 raportów.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Twitch i działający program w czasie transmisji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Raporty PDF</h3>
-            <p>W Creator Studio znajdziesz raporty PDF. Przed udostępnieniem sprawdzasz gotowy plik.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="connect" data-area="connect">
-        <h2>Connect</h2>
-        <p class="feature-count">10 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Połączenie Connect</h3>
-            <p>Connect łączysz tym samym kontem Twitch co w DaCrew. Nie zakładasz osobnego konta. Bez połączenia pozostałe narzędzia DaCrew działają dalej.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja, Twitch i zgoda na informację o danych.</p>
-            
-            <p><a href="/pomoc/#connect-logowanie">Pomoc: Połączenie Connect</a></p>
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="DaCrew Connect.">
-      <picture>
-        <source type="image/avif" srcset="/screens/06-connect.avif" />
-        <source type="image/webp" srcset="/screens/06-connect.webp" />
-        <img src="/screens/06-connect.webp" width="1600" height="900" alt="DaCrew Connect." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Kanały publiczne</h3>
-            <p>Na kanałach czytasz i piszesz wiadomości, odpowiadasz, dodajesz reakcje oraz poprawiasz albo usuwasz własny tekst. Kanał Ogólny jest wspólny. Ogłoszenia publikuje twórca. Wiadomość ma do 2000 znaków.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            <figure>
-    <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="DaCrew Connect.">
-      <picture>
-        <source type="image/avif" srcset="/screens/06-connect.avif" />
-        <source type="image/webp" srcset="/screens/06-connect.webp" />
-        <img src="/screens/06-connect.webp" width="1600" height="900" alt="DaCrew Connect." />
-      </picture>
-      <span class="zoom-hint">Powiększ zrzut</span>
-    </button>
-    <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
-  </figure>
-          </article><article class="feature-card">
-            <h3>Znajomi, rozmowy prywatne i grupy</h3>
-            <p><span data-connect-when="off">Wyszukujesz nick, piszesz prywatnie albo tworzysz grupę, dodając od 2 do 15 wzajemnych znajomych. Blokada zatrzymuje prywatne wiadomości w obie strony.</span><span data-connect-when="on" hidden>Po zalogowaniu na stronie Connect wyszukasz nick, napiszesz prywatnie, dodasz znajomego i zablokujesz osobę. Istniejące grupy otworzysz na stronie. Grupę utworzysz w aplikacji, dodając od 2 do 15 wzajemnych znajomych. Blokada zatrzymuje prywatne wiadomości w obie strony.</span></p>
-            <p class="feature-meta"><strong>Wymagania:</strong> <span data-connect-when="off">Połączony Connect. Przy wyłączonym logowaniu na stronie te funkcje są w aplikacji.</span><span data-connect-when="on" hidden>Połączony Connect. Tworzenie grup zostaje w aplikacji.</span></p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Profile uczestników</h3>
-            <p><span data-connect-when="off">W aplikacji lista pokazuje osoby z Connect. Na profilu porównasz wyniki, napiszesz wiadomość, dodasz znajomego, ustawisz alerty, zablokujesz osobę albo otworzysz link do Twitcha. Swój opis i status zmieniasz w Moim profilu.</span><span data-connect-when="on" hidden>Po zalogowaniu na stronie Connect wyszukasz osobę po nicku i otworzysz profil: nick, awatar, opis, oznaczenie twórcy oraz grę, język i godziny, gdy osoba je udostępnia. Z profilu napiszesz wiadomość, dodasz znajomego albo zablokujesz osobę. Porównanie wyników, alerty i link do Twitcha zostają w aplikacji. Swój opis i status zmieniasz na stronie.</span></p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Powiadomienia Connect</h3>
-            <p>Możesz ograniczyć wyskakujące wiadomości podczas live. Zasłanianie prywatnych rozmów jest domyślnie włączone. Po odsłonięciu treść może być widoczna w OBS.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Wstawki na czacie</h3>
-            <p>Do wiadomości wstawisz publiczny shot, propozycję rajdu, termin albo opis ustawień. Program nie uruchamia rajdu i nie wysyła plików z komputera.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Wylogowanie Connect</h3>
-            <p>Wyloguj Connect odłącza tę instalację i zachowuje historię. Po pierwszym połączeniu aplikacja sama wznawia sesję tego samego konta.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            <p><a href="/pomoc/#connect-wyloguj">Pomoc: Wylogowanie Connect</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Wydarzenia</h3>
-            <p>Wydarzenia pokazują zaproszenia z Twoich rozmów. Reakcja ✅ oznacza udział. Inna reakcja zastępuje ją.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Ta funkcja jest w aplikacji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Zgłaszanie wiadomości</h3>
-            <p>Zgłoszenie wiadomości jest dostępne w rozmowie. W Socjalna → Zgłoś sprawdzasz, jaka wiadomość i opis zostaną wysłane. Moje sprawy zawierają decyzje i odwołania.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Zgłaszanie jest w aplikacji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Przypięta wiadomość</h3>
-            <p>Przypięcie zapamiętuje na komputerze wyłącznie numer wiadomości i działa dla wczytanej historii.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Ta funkcja jest w aplikacji.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="ranking" data-area="ranking">
-        <h2>Ranking i osiągnięcia</h2>
-        <p class="feature-count">3 funkcje</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Ranking miesięczny</h3>
-            <p>Ranking liczy średnią widownię i czas streamowania. Udział włączasz sam. Klasyfikacja zaczyna się po 15 minutach. Możesz przeglądać 12 miesięcy.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Otwarte DaCrew i połączony Connect podczas transmisji. Ranking jest w aplikacji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Osiągnięcia</h3>
-            <p>Jest 144 cele. Postęp sumuje się przez kolejne miesiące. Widzogodzina to na przykład 2 widzów przez pół godziny.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Osiągnięcia są w aplikacji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Odznaki</h3>
-            <p>Możesz zdobyć do 48 odznak i przypiąć trzy do profilu. Żeby zmienić komplet, odpinasz jedną z nich. Edycja działa tylko na Twoim profilu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="wspolpraca" data-area="wspolpraca">
-        <h2>Współpraca</h2>
-        <p class="feature-count">4 funkcje</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Wspólny stream</h3>
-            <p>Ze znajomymi ustalasz termin i dołączasz do pokoju. Gospodarz może zacząć DaCrew Party. Każdy osobno pilnuje swojej transmisji.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Connect i pokój spotkania.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Multi-SHOT</h3>
-            <p>Multi-SHOT wymaga zgody. Znacznik może utworzyć publiczny klip na każdym uzbrojonym kanale. Wynik sprawdzasz w Klipach.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Aktywna transmisja, internet i wyłączona ochrona przy odbiorze automatycznym.</p>
-            
-            <p><a href="/pomoc/#shot-publiczny">Pomoc: Multi-SHOT</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Twórcy</h3>
-            <p>Wśród osób z Connect wyszukujesz twórców i wysyłasz zaproszenia. Widoczność oraz liczby shotów i montaży włączasz sam.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Biblioteka ustawień, pomysły i ankiety</h3>
-            <p>W bibliotece udostępniasz ustawienia po podglądzie. Import zastępuje ustawienia wybranej kategorii. Osobno są pomysły, głosy i ankiety.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="asystent" data-area="asystent">
-        <h2>Asystent i AI</h2>
-        <p class="feature-count">12 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Nasłuch i Whisper</h3>
-            <p>Nasłuch korzysta z lokalnego modelu Whisper. Domyślny model obsługuje polski. Transkrypcja może się mylić.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon i pobrane narzędzia. Pierwszy start wymaga internetu.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Rozmowa z lokalnym modelem</h3>
-            <p>Możesz zapytać lokalny model o tytuł klipu albo szkic montażu. Odpowiedź nic nie publikuje. Nie zakładasz konta w usłudze AI.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja, Twitch i pobrany model Qwen. Model 4B to około 2,50 GB, domyślny 8B około 5,03 GB.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Analiza własnych shotów</h3>
-            <p>Analizujesz własne pliki albo listę klipów kanału. Widzisz ocenę, granice i sygnały. Analiza archiwum nic nie publikuje.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Materiał do 5 minut. Brakujące MP4 z Twitcha wymagają potwierdzenia.</p>
-            <p class="feature-meta"><strong>Demo:</strong> W demie model ocenia przykładowe sygnały i tekst.</p>
-            
-            
-          </article><article class="feature-card">
-            <h3>Profile AI</h3>
-            <p>Profil trzyma reguły, wzorce i ustawienia montażu. Możesz go zduplikować dla gry albo stylu. Analizy są wspólne dla konta, a reguły należą do profilu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Pamięć i komendy studia</h3>
-            <p>Komendy zapisują wzór, ocenę albo regułę montażu. Działają także bez modelu rozmowy. Nic nie publikują.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i połączony Twitch.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Laboratorium AI</h3>
-            <p>Po live porównujesz warianty na własnym nagraniu. Próba nie zapisuje shotów na Twitchu i podczas live czeka.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Własne nagranie do 24 godzin. Mowa wymaga lokalnego Whisper.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Trening i porównanie A/B</h3>
-            <p>Oznaczasz lepsze ujęcie i porównujesz dwa profile. Zmiana dotyczy lokalnego wyboru momentów. Nie zmienia modelu rozmowy.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane AI, pamięć i nauka w aktywnym profilu.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Podgląd trzech klatek</h3>
-            <p>Model obrazu może opisać trzy klatki przy szczycie akcji. Nie ogląda całego nagrania.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Ukończona analiza i osobne pobranie modelu obrazu, około 1,56 GB.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Dyktowanie</h3>
-            <p>Dyktowanie nagrywa do 10 sekund, a Ty poprawiasz tekst i wysyłasz go sam. Na live próby rób poza transmisją, bo nasłuch może rozpoznać hasło SHOT.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon i lokalny Whisper.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Trening modelu selekcji</h3>
-            <p>Po live rozwijasz Trening modelu selekcji i wybierasz Trenuj z ocen LIVE. Potrzeba minimum trzech transmisji, 8 przykładów treningowych i 2 kontrolnych, w obu grupach z dobrymi i słabymi momentami.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI i oceny z transmisji.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Uczenie z wyświetleń</h3>
-            <p>Ucz z wyświetleń Twitch pobiera liczby wyświetleń własnych klipów na żądanie. Potrzeba przynajmniej sześciu powiązanych przykładów i co najmniej pięciu wyświetleń w górnej grupie. Wyświetlenia mają mniejszą wagę od Twojej oceny.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI i własne klipy na Twitchu.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Pamięć i historia rozmów</h3>
-            <p>W polu Co asystent ma pamiętać wpisujesz do 1000 znaków. Zapis przechowuje lokalnie maksymalnie 30 rozmów po 60 wymian. Pliki lokalne nie są szyfrowane.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="creator" data-area="creator">
-        <h2>Creator Studio</h2>
-        <p class="feature-count">3 funkcje</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Reguły automatów</h3>
-            <p>Ustawiasz sygnał, próg, scenę, akcję i opóźnienie. Automat może sterować OBS. Scenę prywatności sprawdzasz ręcznie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS, jeśli reguła ma zmienić scenę. Testuj poza transmisją.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Tryb oszczędny gry</h3>
-            <p>Dla wybranej gry możesz włączyć rzadszy odczyt napisów. Najpierw ustawiasz źródło i sprawdzasz rozpoznawanie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> OBS i OCR.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Automatyzacje</h3>
-            <p>W AI i reguły → Automatyzacje dodajesz do 6 warunków i 6 akcji na regułę. Ustawiasz próg 1–9999 i opóźnienie 0–120 sekund. Limit to 20 reguł. Tryb prywatny i AFK zatrzymują działanie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Próba nie uruchamia OBS. W regułach tego edytora znacznik pozostaje prywatny.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="ustawienia" data-area="ustawienia">
-        <h2>Konta i ustawienia</h2>
-        <p class="feature-count">9 funkcji</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Logowanie Twitch</h3>
-            <p>Pełną wersję otwierasz logowaniem przez Twitch. Uprawnienia do transmisji potwierdzasz osobno w zakładce Konta.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Konto Twitch i dostęp przyznany przez DaCrew.</p>
-            <p class="feature-meta"><strong>Demo:</strong> Demo nie wymaga logowania.</p>
-            <p><a href="/pomoc/#logowanie-twitch">Pomoc: Logowanie Twitch</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Zapamiętana sesja i PIN</h3>
-            <p>Na prywatnym komputerze możesz zapamiętać logowanie. Po starcie DaCrew wznawia sesję. PIN jest opcjonalny. Na wspólnym komputerze wyłącz zapamiętywanie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Sesja jest szyfrowana przez Windows.</p>
-            
-            <p><a href="/pomoc/#sesja">Pomoc: Zapamiętana sesja i PIN</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Skróty klawiszowe</h3>
-            <p>Skrót może działać tylko w oknie DaCrew albo globalnie. Globalny może przejąć klawisz gry, więc lepiej użyć kombinacji z Ctrl, Alt albo Shift.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Powtórka ostatniej akcji wymaga bufora OBS i źródła DaCrew.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Skróty i Stream Deck</h3>
-            <p>Globalny skrót ustawiasz jako kombinację i tę samą akcję możesz przypisać na Stream Decku. Skrót SHOT ustawiasz osobno.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Pobierz i napraw</h3>
-            <p>Przycisk sprawdza i dociąga FFmpeg, FFprobe, yt-dlp, Whisper i model small. Anulowanie zachowuje gotowe pakiety.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Internet oraz dostęp do GitHub i Hugging Face. Około 4 GB wolnego miejsca.</p>
-            
-            <p><a href="/pomoc/#pierwszy-start">Pomoc: Pobierz i napraw</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Foldery narzędzi</h3>
-            <p>W ustawieniach sprawdzasz ścieżki narzędzi i modelu mowy. Usunięcie własnej ścieżki przywraca narzędzie DaCrew. Program nie nadpisuje Twoich plików.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Kopia ustawień</h3>
-            <p>Kopia zapisuje wybrane progi, montaż, skrót i pilota. Nie przenosi kont, logowania, filmów ani historii. Plik przechowuj prywatnie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Profile AI trafiają do kopii po odblokowaniu.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Ręczne aktualizacje</h3>
-            <p>Aktualizacje instalujesz ręcznie. Przed instalacją zamknij program także w zasobniku i zachowaj kopię profilu.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> To samo konto Windows.</p>
-            
-            <p><a href="/pomoc/#zasobnik">Pomoc: Ręczne aktualizacje</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Tryb awaryjny</h3>
-            <p>Po awarii uruchamiania zamykasz program także w zasobniku i wybierasz tryb awaryjny z menu Start.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Windows.</p>
-            
-            
-            
-          </article></div>
-      </section>
-<section class="feature-area" id="kanaly" data-area="kanaly">
-        <h2>Kanał i raport</h2>
-        <p class="feature-count">4 funkcje</p>
-        <div class="feature-list"><article class="feature-card">
-            <h3>Planowanie postów</h3>
-            <p>Wpisy kopiujesz ze schowka i publikujesz samodzielnie. Program nie publikuje ich za Ciebie.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Rejestr finansów kanału</h3>
-            <p>Prowadzisz własny rejestr w złotówkach: terminy, saldo i cel miesięczny. Zapis zostaje w profilu kanału i nie jest szyfrowany.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Nie wpisuj numerów kart, danych kont ani haseł.</p>
-            
-            
-            
-          </article><article class="feature-card">
-            <h3>Logi i raport</h3>
-            <p>Opisujesz, co nie działa, i zapisujesz raport JSON albo dziennik TXT. Program nie wysyła raportu sam. Plik zostaje na komputerze.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Nie wpisuj haseł ani kodów.</p>
-            
-            <p><a href="/pomoc/#raport">Pomoc: Logi i raport</a></p>
-            
-          </article><article class="feature-card">
-            <h3>Zgłoszenie przez czat</h3>
-            <p>W Logi i raport → Podgląd zgłoszenia przez czat sprawdzasz do 500 znaków opisu i maksymalnie 8 ostatnich ostrzeżeń albo błędów bieżącej sesji. Zatwierdzasz dopiero po sprawdzeniu treści.</p>
-            <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i połączony Connect. Zapis lokalnego raportu działa osobno.</p>
-            
-            <p><a href="/pomoc/#raport">Pomoc: Zgłoszenie przez czat</a></p>
-            
-          </article></div>
-      </section>
+          <h2>Demo</h2>
+          <p class="feature-count">1 funkcja</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Wersja demonstracyjna</h3>
+              <p>
+                Na ekranie logowania wybierasz demo i dostajesz osobne studio z przykładowym wyścigiem. Możesz nacisnąć
+                SHOT, edytować ujęcie i obejrzeć wynik. Gry i czat działają tylko w tej sesji, a po zamknięciu okna
+                zmiany znikają.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Bez konta i bez logowania. Połączenia z kontami, nasłuch, pełny montaż MP4 i
+                publikacje wymagają pełnej wersji.
+              </p>
+              <p class="feature-meta"><strong>Demo:</strong> Tak. To jest demo.</p>
+              <p><a href="/pomoc/#demo">Pomoc: Wersja demonstracyjna</a></p>
+              <figure>
+                <button
+                  class="shot-open"
+                  type="button"
+                  data-lightbox="07-demo"
+                  data-alt="Demo z przykładowym wyścigiem."
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/screens/07-demo.avif" />
+                    <source type="image/webp" srcset="/screens/07-demo.webp" />
+                    <img src="/screens/07-demo.webp" width="1600" height="900" alt="Demo z przykładowym wyścigiem." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="pulpit" data-area="pulpit">
+          <h2>Pulpit</h2>
+          <p class="feature-count">12 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Pulpit transmisji</h3>
+              <p>
+                Na pulpicie widzisz nasłuch, poziom dźwięku, czat i przycisk SHOT. Masz też szybki dostęp do reżyserki i
+                głośności wybranego źródła OBS.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i połączony Twitch. Głośność źródła wymaga OBS.
+              </p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z przyciskiem SHOT.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/01-pulpit.avif" />
+                    <source type="image/webp" srcset="/screens/01-pulpit.webp" />
+                    <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z przyciskiem SHOT." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Widok kompaktowy</h3>
+              <p>
+                Widok kompaktowy daje szybki dostęp do reżyserki, kontroli transmisji i głośności wybranego źródła OBS,
+                bez pełnego pulpitu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Sterowanie głośnością wymaga OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Dopasuj pulpit do live</h3>
+              <p>
+                Ta opcja zmienia podpowiedzi przed transmisją, na żywo i przez dwie godziny po zakończeniu. Możesz ją
+                wyłączyć.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Więcej opcji i tryb Skupienie</h3>
+              <p>
+                Więcej opcji otwiera Autopilota, dźwięki, kolejkę, doradcę, funkcje i wyszukiwanie. Skupienie ukrywa
+                dodatkowe narzędzia, a pełny widok je przywraca.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Katalog funkcji</h3>
+              <p>
+                W katalogu przeglądasz funkcje w kategoriach i szukasz po nazwie. Gwiazdką przypinasz do pięciu skrótów
+                na pulpicie tego kanału i komputera.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Skróty do zablokowanego AI wymagają odblokowania.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Wyszukiwarka Ctrl+K</h3>
+              <p>
+                Ctrl+K otwiera wyszukiwarkę z dowolnej zakładki i przenosi Cię do wybranego miejsca w programie. Samo
+                wyszukiwanie nie tworzy klipu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Kontrola gotowości</h3>
+              <p>
+                Sprawdź gotowość pokazuje, co jeszcze nie działa przed transmisją. Przy błędzie rozwijasz instrukcję i
+                przechodzisz do właściwego miejsca. Sama kontrola nie publikuje klipu.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Poza live test może użyć mikrofonu i zapisać lokalną próbę
+                OBS.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Cele, przypomnienia i licznik sponsora</h3>
+              <p>
+                Ustawiasz jeden cel transmisji i do ośmiu przypomnień. Licznik sponsora zlicza czas wybranej sceny OBS
+                poza trybem prywatności.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Licznik sponsora wymaga OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Układ kafli</h3>
+              <p>Kafle pulpitu przesuwasz w kolumnie, ukrywasz i skalujesz osobno dla kanału i kategorii.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Soundboard</h3>
+              <p>
+                Masz osiem efektów DaCrew albo własne pliki WAV, MP3 lub OGG, do 12 przycisków. Dźwięk odtworzysz
+                kliknięciem, skrótem, komendą widza albo zdarzeniem.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Własne pliki do 5 MB i 30 sekund. Nagrody za punkty wymagają odczytu punktów
+                kanału na Twitchu. Żeby efekt był w transmisji, OBS musi przechwycić wyjście.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Autopilot</h3>
+              <p>
+                Autopilot jest domyślnie wyłączony. Po połączeniu Twitcha, OBS i reguł SHOT przechodzisz cztery kroki i
+                uruchamiasz kontrolę. Transmisję włączasz sam w OBS.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Twitch, OBS, mikrofon i reguły SHOT. Automat może utworzyć publiczny klip.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Pamięć kategorii gry</h3>
+              <p>
+                Zapamiętaj tę kategorię zapisuje progi, montaż i pilota dla bieżącej gry. Profile AI według kategorii
+                włączasz osobno.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Funkcje AI wymagają odblokowania w bieżącej sesji.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="shoty" data-area="shoty">
+          <h2>Shoty</h2>
+          <p class="feature-count">10 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Ręczny SHOT</h3>
+              <p>
+                Przycisk, skrót albo głos zleca SHOT. Na żywej transmisji każdy nowy SHOT, także automatyczny, tworzy
+                publiczny klip na Twitchu.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja, Twitch i uprawnienie clips:edit. Kanał musi pozwalać na klipy.
+              </p>
+              <p class="feature-meta"><strong>Demo:</strong> W demie użyjesz przycisku SHOT na przykładowym wyścigu.</p>
+              <p><a href="/pomoc/#shot-publiczny">Pomoc: Ręczny SHOT</a></p>
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z przyciskiem SHOT.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/01-pulpit.avif" />
+                    <source type="image/webp" srcset="/screens/01-pulpit.webp" />
+                    <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z przyciskiem SHOT." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Reguły i skrót</h3>
+              <p>
+                Ustawiasz skrót, komendę czatu, domyślnie !shot, uprawnienia widzów i reakcje. Tylko ręczne zostawia
+                przycisk i skrót. Wyłączenie samego automatu zostawia komendy.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Przed live sprawdź czas pomijania początku transmisji.
+              </p>
+
+              <p><a href="/pomoc/#tylko-reczne">Pomoc: Reguły i skrót</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Głosowy SHOT</h3>
+              <p>
+                Po włączeniu nasłuchu program rozpoznaje ustawione hasła, domyślnie shot, szot, shota i szota.
+                Rozpoznawanie bywa niedokładne. Komenda „Shot minuta” zleca publiczny klip na Twitchu do 60 sekund.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Mikrofon, pobrany Whisper i potwierdzona transmisja. Na live głosowy SHOT
+                tworzy publiczny klip.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Automatyczny SHOT</h3>
+              <p>
+                Automat czeka na reakcję, porównuje głos, obraz i czat i może zlecić publiczny klip. Nie ma gwarancji
+                liczby klipów. Progi zmieniasz i zapisujesz.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Nasłuch, mikrofon i Twitch. Wymaga pełnej wersji.</p>
+
+              <p><a href="/pomoc/#shot-publiczny">Pomoc: Automatyczny SHOT</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Selekcja momentów AI</h3>
+              <p>
+                Selekcja może odrzucić zbyt słabą automatyczną reakcję, zanim powstanie publiczny klip. Ręczny SHOT,
+                skrót i komendy działają na dotychczasowych zasadach. Wyłączenie automatu ma pierwszeństwo.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Odblokowane studio AI, automat i nasłuch. Działa lokalnie na CPU.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Dodatkowe shoty z puenty</h3>
+              <p>
+                Ta opcja jest domyślnie wyłączona. Po włączeniu automat może utworzyć publiczny klip także po spokojnie
+                wypowiedzianej puencie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Automat, odblokowane studio, selekcja, rozpoznawanie mowy i nasłuch. Profil
+                nie może być eco.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Obserwator</h3>
+              <p>
+                Obserwator zamienia automatyczne reakcje na prywatne propozycje. Przycisk, skrót i aktywne komendy nadal
+                tworzą publiczny klip.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i nasłuch. Profile gotowe to CS2, League of Legends, GTA RP i
+                Just Chatting albo własny profil.
+              </p>
+
+              <p><a href="/pomoc/#obserwator">Pomoc: Obserwator</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Klipy</h3>
+              <p>
+                W Klipach sprawdzasz osobno potwierdzenie Twitcha i lokalny MP4. Twoja ocena ma pierwszeństwo przed
+                oceną automatyczną.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Twitch. Lokalny plik wymaga bufora powtórek OBS albo własnego VOD.
+              </p>
+
+              <p><a href="/pomoc/#brak-mp4">Pomoc: Klipy</a></p>
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Klipy i kolejka montażu.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/02-shoty.avif" />
+                    <source type="image/webp" srcset="/screens/02-shoty.webp" />
+                    <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Klipy i kolejka montażu." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Prywatny znacznik</h3>
+              <p>
+                Prywatny hit albo komenda „oznacz moment” zapisuje znacznik bez publikacji. Wcześniejsze prywatne
+                znaczniki nie są publikowane.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Golden SHOT</h3>
+              <p>
+                Golden SHOT zbiera wyróżnione momenty. TOP 3 uwzględnia Twoją ręczną ocenę. Warstwa na nakładce pojawia
+                się przy wpisie i nie potwierdza pobrania pliku.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Warstwa wymaga Overlay Studio i OBS, jeśli chcesz ją pokazać.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="montaz" data-area="montaz">
+          <h2>Montaż i publikacje</h2>
+          <p class="feature-count">5 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Montaż pionowy</h3>
+              <p>
+                Z wybranego ujęcia składasz pionowy film z napisami na swoim komputerze. Przed zapisem sprawdzasz kadr,
+                głośność, miniaturę i napisy. Eksport sam nie publikuje filmu.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i narzędzia montażowe pobierane przy pierwszym starcie. Demo
+                pozwala edytować ujęcie i obejrzeć wynik.
+              </p>
+              <p class="feature-meta">
+                <strong>Demo:</strong> W demie edytujesz ujęcie i oglądasz wynik. Pełny montaż MP4 wymaga pełnej wersji.
+              </p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="08-demo-webm" data-alt="Podgląd filmu w demie.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
+                    <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
+                    <img src="/screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd filmu w demie." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Presety i trzy wersje</h3>
+              <p>
+                W montażu są presety Meme, Cinematic, Competitive, Rage i Clean. Zapis trzech wersji tworzy wariant
+                dynamiczny, spokojny i widok akcji. Możesz też zaznaczyć warianty A, B albo C. Po przerwaniu serii
+                wybierasz Wznów brakujące.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i wolne miejsce na dysku.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Druga perspektywa</h3>
+              <p>
+                Do montażu dodajesz drugie nagranie do 5 minut i ustawiasz przesunięcie. Słychać pierwsze źródło. Po
+                restarcie wskazujesz drugi plik ponownie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Drugi plik dodajesz za zgodą jego twórcy.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Publikacje oraz Twitch i VOD</h3>
+              <p>
+                W Shotach są też zakładki Publikacje oraz Twitch i VOD. Publikacja zostaje osobną decyzją. Odrzucenie
+                lokalnej kopii nie usuwa klipu z Twitcha.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i Twitch.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Usuwanie lokalnego MP4</h3>
+              <p>
+                Odrzuć usuwa po potwierdzeniu rozpoznany plik źródłowy DaCrew. Tej operacji nie cofniesz. Klip na
+                Twitchu zostaje.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="po-transmisji" data-area="po-transmisji">
+          <h2>Po transmisji</h2>
+          <p class="feature-count">7 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>TOP 3 i wybór ujęć</h3>
+              <p>
+                Po streamie przeglądasz najwyżej ocenione ujęcia, poprawiasz oceny i wybierasz materiał do montażu.
+                Możesz szukać po grze, nazwie, dacie i tagu. TOP 5 pomija sąsiadujące ujęcia do 45 sekund z tej samej
+                transmisji.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Klipy i kolejka montażu.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/02-shoty.avif" />
+                    <source type="image/webp" srcset="/screens/02-shoty.webp" />
+                    <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Klipy i kolejka montażu." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Podsumowanie sesji</h3>
+              <p>
+                Po transmisji porównujesz wykres widowni i części. Pobierasz rozdziały TXT, prywatne znaczniki albo
+                tabelę CSV. Początek VOD sprawdzasz ręcznie przed udostępnieniem.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Część pomiarów wymaga dodatkowych uprawnień Twitch.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>AI Coach</h3>
+              <p>
+                AI Coach porównuje ciszę, pytania, aktywność i momenty z zakończonego live. Sugestie liczą reguły na
+                podstawie zapisanych pomiarów.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i zapisane pomiary z czasu działania studia.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Kompilacje</h3>
+              <p>
+                Z własnych pionowych montaży przygotujesz kompilację. Są formaty: minuta z ostatniej transmisji, poziomy
+                film YouTube z bocznymi pasami oraz poprzedni miesiąc. Plik zostaje lokalnie. Przed publikacją
+                sprawdzasz wynik w bibliotece.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Od 2 do 12 różnych własnych montaży pionowych z rozpoznanym czasem outro.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Kontrola MP4 i odzyskiwanie</h3>
+              <p>
+                Kontrola po live sprawdza MP4 z ostatniej doby i ostrzega o ciszy albo czarnym obrazie. Gdy źródła
+                brakuje, program może odzyskać kopię z własnego VOD, jeśli odzyskiwanie jest włączone.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Lokalne pliki albo dostępne własne archiwum Twitch.
+              </p>
+
+              <p><a href="/pomoc/#brak-mp4">Pomoc: Kontrola MP4 i odzyskiwanie</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Lokalny TOP 3 po live</h3>
+              <p>
+                Jeśli włączysz tę opcję przed końcem streamu, po wykryciu końca powstają maksymalnie trzy lokalne filmy.
+                Nie są wysyłane do serwisów społecznościowych.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Odblokowane AI, wolne miejsce, ścieżka audio i narzędzia montażowe.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Kompilacja tygodnia</h3>
+              <p>
+                Kompilacja tygodnia łączy 2–3 różne gotowe pionowe montaże z poprzedniego tygodnia od poniedziałku do
+                niedzieli. Plik zostaje lokalnie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Rozpoznany czas outro. Włączasz automat i zostawiasz aplikację otwartą poza
+                transmisją albo klikasz Przygotuj teraz.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="studio-live" data-area="studio-live">
+          <h2>Studio LIVE</h2>
+          <p class="feature-count">10 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Scenariusz i teleprompter</h3>
+              <p>
+                Układasz plan transmisji z częściami, listą kontrolną i prywatnym tekstem telepromptera. Tekst
+                telepromptera nie trafia do nakładki. Eksport planu udostępniasz ostrożnie.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Plan ma od 1 do 36 części.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Zegar na antenie</h3>
+              <p>
+                Start planu uruchamia zegar, ale nie włącza Twitcha ani OBS. Każdy start części oznacza rozdział. Próba
+                offline nie tworzy klipu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Arena czatu</h3>
+              <p>
+                Widzowie głosują w pojedynku komendami !a i !b. Wynik może zostać na nakładce. Widzów informujesz sam.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Aktywna transmisja, czat i nakładka w OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Limit inteligentnego studia</h3>
+              <p>
+                Ustawiasz, ile akcji automat wybierze w oknie czasu. Domyślnie automat wybiera do 10 akcji w ruchomym
+                oknie 4 godzin. Ręczny SHOT i wymuszone frazy działają poza limitem i na live tworzą publiczny klip.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Włączony automat i nasłuch.</p>
+            </article>
+            <article class="feature-card">
+              <h3>DaCrew Replay</h3>
+              <p>
+                Powtórkę z bufora OBS pokazujesz na nakładce po potwierdzeniu emisji. Wideo jest wyciszone. Ukryj kończy
+                pokaz.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Bufor powtórek OBS, powtórki w DaCrew i źródło Overlay Studio.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Makra warsztatu</h3>
+              <p>
+                Składasz jedno makro na kanał z kroków. Próba nie łączy się z OBS i nic nie publikuje. Krok SHOT na
+                uzbrojonej transmisji tworzy publiczny klip.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. SHOT w makrze wymaga włączonego automatu i wyłączonego
+                obserwatora.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Głosowanie na klipy</h3>
+              <p>
+                Wybierasz 2–5 potwierdzonych klipów i wklejasz listę na czat. Widz głosuje komendą !hit i numerem. Liczy
+                się ostatni głos.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Potwierdzone klipy z bieżącej transmisji i czat Twitch.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Trener</h3>
+              <p>
+                Trener porównuje dostępne próbki z maksymalnie 10 poprzednimi transmisjami. Spadek o co najmniej 25%
+                przy dostatecznej liczbie próbek daje sugestię. Nie wskazuje przyczyny.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Historia własnych transmisji.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Wznowienie planu po restarcie</h3>
+              <p>
+                Program zapisuje stan zegara w trakcie pracy. Po ponownym uruchomieniu sprawdzasz plan i wznawiasz
+                zegar. Po awarii może brakować ostatnich sekund.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Historia ustawień</h3>
+              <p>
+                Historia ustawień zawiera 20 ostatnich kopii konfiguracji Studio LIVE. Przywrócenie wymaga ponownego
+                uzbrojenia makra.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="overlay" data-area="overlay">
+          <h2>Overlay Studio</h2>
+          <p class="feature-count">10 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Projekt nakładki</h3>
+              <p>
+                Dodajesz warstwy albo zaczynasz od szablonu. Przesuwasz je, zmieniasz kolor, podpis, animację i rozmiar.
+                Projekt zostaje na komputerze.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i zalogowany Twitch. Układ mieści do 32 warstw.
+              </p>
+
+              <figure>
+                <button
+                  class="shot-open"
+                  type="button"
+                  data-lightbox="03-overlay"
+                  data-alt="Overlay Studio z licznikami."
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/screens/03-overlay.avif" />
+                    <source type="image/webp" srcset="/screens/03-overlay.webp" />
+                    <img src="/screens/03-overlay.webp" width="1600" height="900" alt="Overlay Studio z licznikami." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Źródło w OBS</h3>
+              <p>
+                Nakładkę dodajesz do OBS jako źródło przeglądarkowe 1920 × 1080 na tym samym komputerze. Adres jest
+                tylko do odczytu. Nie pokazuj go publicznie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> OBS na tym samym komputerze. Najpierw uruchom DaCrew, potem OBS.
+              </p>
+
+              <p><a href="/pomoc/#obs-brak-obrazu">Pomoc: Źródło w OBS</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Liczniki, stoper i odliczanie</h3>
+              <p>
+                Licznik zmieniasz w edytorze, w pilocie albo komendą głosową. Wynik korygujesz przyciskiem. Sprawdź, czy
+                tej samej akcji nie liczysz ręcznie i automatycznie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Nakładka włączona. Komendy głosowe wymagają nasłuchu i mikrofonu.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Licznik przekleństw</h3>
+              <p>
+                Licznik rozpoznaje wybrane słowa w nasłuchu i pokazuje liczbę na nakładce. Pomija czat. Rozpoznanie trwa
+                kilka sekund i może się mylić.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Nasłuch, Whisper i transmisja. Mikrofon ogranicza zliczanie do Twojego
+                wejścia.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Kolory i czcionka</h3>
+              <p>
+                Dla warstwy ustawiasz kolory, krój, grubość, wielkość, wyrównanie i obramowanie. Własne fonty sprawdzasz
+                w OBS.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Overlay Studio. Żeby zmiana trafiła do OBS, klikasz Zastosuj zmiany.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Banery partnerów</h3>
+              <p>
+                Baner pokazuje Twoje hasła albo logo PNG, JPG lub WebP. Grafiki są zmniejszane lokalnie. Używaj
+                materiałów, które możesz pokazać na transmisji.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i źródło w OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>OCR napisów z gry</h3>
+              <p>
+                Opcjonalny odczyt szuka podanych fraz na obrazie gry i może dodać punkt. Krótki albo ozdobny napis może
+                zostać pominięty.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> OBS, samo przechwytywanie gry i pakiet OCR języka gry w Windows.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Eksport i import układu</h3>
+              <p>
+                Kilka układów zachowujesz przez eksport i import. Plik zawiera teksty, nazwy źródeł i grafiki. Import
+                wyłącza OCR do ponownego włączenia.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Warstwy scenariusza i czatu</h3>
+              <p>
+                Możesz dodać warstwy części transmisji, belkę, pojedynek czatu i energię czatu. Tytuły części mogą być
+                publiczne.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Plansze studia</h3>
+              <p>Plansze początku, przerwy i końca wymagają warstwy „Plansza studia”.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Overlay Studio i OBS.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="obs" data-area="obs">
+          <h2>Reżyserka OBS</h2>
+          <p class="feature-count">7 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Połączenie z OBS</h3>
+              <p>
+                DaCrew łączy się z OBS przez WebSocket. Wpisujesz ten sam port, domyślnie 4455, i to samo hasło. Potem
+                łączysz OBS w reżyserce.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS Studio z włączonym serwerem WebSocket.</p>
+
+              <p><a href="/pomoc/#obs-polaczenie">Pomoc: Połączenie z OBS</a></p>
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Reżyserka OBS.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/05-obs.avif" />
+                    <source type="image/webp" srcset="/screens/05-obs.webp" />
+                    <img src="/screens/05-obs.webp" width="1600" height="900" alt="Reżyserka OBS." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Sceny, mikrofon i muzyka</h3>
+              <p>
+                Z reżyserki przełączasz sceny, mikrofon i muzykę. Ciszej i Głośniej zmieniają wybrane źródło o 3 dB.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony OBS. Źródło musi obsługiwać dźwięk.</p>
+
+              <p><a href="/pomoc/#blad-604">Pomoc: Sceny, mikrofon i muzyka</a></p>
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Reżyserka OBS.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/05-obs.avif" />
+                    <source type="image/webp" srcset="/screens/05-obs.webp" />
+                    <img src="/screens/05-obs.webp" width="1600" height="900" alt="Reżyserka OBS." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Bufor powtórek</h3>
+              <p>
+                Bufor powtórek w OBS jest potrzebny do lokalnego MP4 i do powtórki ostatniej akcji. Włączasz go w
+                Wyjściu OBS i uruchamiasz.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS. Kopie włączasz także w DaCrew.</p>
+
+              <p><a href="/pomoc/#brak-mp4">Pomoc: Bufor powtórek</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Scena prywatności</h3>
+              <p>
+                Prywatność przełącza wskazaną scenę i wycisza mikrofon. Wracam nie odblokowuje mikrofonu. Nawet przy
+                ochronie nie pokazuj danych prywatnych.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS, bezpieczna scena i mikrofon OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Strażnik transmisji</h3>
+              <p>
+                Strażnik pilnuje progu bitrate i może kontrolować obraz. Ostrzeżenia są przybliżone i nie zastępują
+                Twojej kontroli.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Dane z OBS. Do wykrycia mowy przy wyciszeniu potrzebny jest osobny sygnał.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Przygotuj stream</h3>
+              <p>
+                Przygotowanie włącza obsługę OBS, powtórki i nasłuch. Wybierasz tylko zaufane lokalne programy. Start
+                transmisji wymaga Twojej zgody.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS i wybrane lokalne programy.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Game Intelligence</h3>
+              <p>
+                Funkcja eksperymentalna, domyślnie wyłączona. Odczytuje wybrane napisy z obrazu gry. Przed włączeniem
+                robisz test bez akcji.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS, wskazane źródło gry i OCR Windows.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="czat" data-area="czat">
+          <h2>Gry i czat</h2>
+          <p class="feature-count">9 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Gry dla widzów</h3>
+              <p>
+                Włączasz gry i w czasie live zaczynasz rundę. Widzowie odpowiadają komendami na czacie. Do samych gier
+                wystarczy odbiór czatu i nakładka.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Twitch, działający czat i źródło nakładki w OBS. Wysyłanie przez bota
+                włączasz osobno.
+              </p>
+              <p class="feature-meta"><strong>Demo:</strong> Gry oraz czat działają w demie tylko w tej sesji.</p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Gry dla widzów.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/04-gry.avif" />
+                    <source type="image/webp" srcset="/screens/04-gry.webp" />
+                    <img src="/screens/04-gry.webp" width="1600" height="900" alt="Gry dla widzów." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Rodzaje gier</h3>
+              <p>
+                Są między innymi quiz, przeciąganie liny, pamięć, sejf i gra drużynowa. W grach indywidualnych zwycięzca
+                dostaje 10 punktów. W nowych grach zespołowych każda osoba ze zwycięskiej strony dostaje 5 punktów. Przy
+                ręcznym przerwaniu rundy nagród nie ma.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Włączone gry i czat.</p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Gry dla widzów.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/04-gry.avif" />
+                    <source type="image/webp" srcset="/screens/04-gry.webp" />
+                    <img src="/screens/04-gry.webp" width="1600" height="900" alt="Gry dla widzów." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Bot czatu</h3>
+              <p>
+                Bot może pisać na czacie, ale domyślnie jest wyłączony. Wybierasz konto, sprawdzasz uprawnienia i
+                zapisujesz. Odpowiedzi są ograniczane.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Twitch i uprawnienia konta bota. Osobne konto potwierdzasz w przeglądarce.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Ankiety</h3>
+              <p>
+                Widzowie głosują numerami opcji. W ankiecie wpisujesz pytanie i od 2 do 5 odpowiedzi. Nakładka pokazuje
+                głosy bez nazw głosujących.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Czat Twitch. Ogłoszenie ankiety przez bota ma osobny przełącznik.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Punkty i sklep</h3>
+              <p>
+                Punkty są wirtualne i mają znaczenie w grze na kanale. Sklep pokazuje listę zamówień. Odrzucenie zwraca
+                punkty raz.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Włączone gry i czat.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Przerwa</h3>
+              <p>
+                Przerwa zbiera pytania, nowe osoby i zdarzenia. Wracam kończy podsumowanie. Scena zostaje bez zmian.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Działa także bez OBS. Pełny nasłuch i przerwa działają bez odblokowania
+                studia AI.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Odpowiedzi i tłumaczenie</h3>
+              <p>Oznaczasz odpowiedzi widzów i sprawdzasz sugestie spamu. Tłumaczenie jest opcjonalne.</p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Tłumaczenie wymaga własnego LibreTranslate na tym komputerze.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Zapamiętanie czatu</h3>
+              <p>
+                Zapamiętanie treści publicznego czatu włączasz osobno. Widzów trzeba o tym poinformować. Wyłączenie
+                zapisu usuwa ostatnie wiadomości z bieżącego profilu gier.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Kolejka i wyzwania widzów</h3>
+              <p>
+                Widzowie zapisują się do kolejki komendami !gram, !dolacz albo !join i wychodzą przez !wychodze. Widz
+                może zaproponować wyzwanie przez !wyzwanie i tekst. Treść zatwierdzasz sam.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Włączony czat.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="glos" data-area="glos">
+          <h2>Głos i pilot</h2>
+          <p class="feature-count">7 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Komendy głosowe</h3>
+              <p>
+                Po imieniu asystenta możesz zapytać o stream, widzów albo czat, zapisać notatkę albo ustawić
+                przypomnienie. Polecenia nie uruchamiają transmisji.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Mikrofon, nasłuch i pobrany Whisper. Między poleceniami zostaw około trzech
+                sekund.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Sterowanie reżyserką głosem</h3>
+              <p>
+                Osobny mikrofon reżyserki obsługuje komendy takie jak głośniej, przerwa, wracam i prywatność. Możesz też
+                zmieniać sceny ręcznie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Mikrofon i OBS przy komendach, które sterują sceną albo dźwiękiem.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Odpowiedzi głosowe</h3>
+              <p>
+                Odpowiedzi głosowe są domyślnie wyłączone. Wybierasz osobne słuchawki i sprawdzasz próbne nagranie OBS.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Lokalny polski głos SAPI w Windows. Nie kieruj głosu do urządzenia
+                słyszalnego w mikrofonie.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Profile sesji</h3>
+              <p>
+                Głosem wybierasz tryb, na przykład tryhard, horror albo prywatny. Tryhard ogranicza komunikaty.
+                Prywatność wymaga bezpiecznej sceny.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Nasłuch i mikrofon. Prywatność wymaga OBS.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Pilot w telefonie</h3>
+              <p>
+                Telefon łączy się z aplikacją w sieci lokalnej. Pilot ma pięć zakładek, w tym ostatnie klipy, czat i
+                głośność. Przycisk SHOT w telefonie na live tworzy publiczny klip.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Zaufana sieć lokalna. HTTP nie szyfruje ruchu. Nie pokazuj kodu QR na
+                streamie.
+              </p>
+
+              <p><a href="/pomoc/#pilot">Pomoc: Pilot w telefonie</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Własny pilot na pulpicie</h3>
+              <p>
+                Na pulpicie ustawiasz do 12 akcji pilota. Stan ostatniego SHOT możesz sprawdzić ponownie, osobno dla
+                Twitcha i lokalnego MP4.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Dźwięki pilota mają te same limity co soundboard.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Preferencje AI głosem</h3>
+              <p>
+                Po włączeniu rozmowy i preferencji AI możesz powiedzieć na przykład „dzisiaj rób shoty głównie z
+                zabawnych sytuacji” albo „resetuj preferencje”. Preferencje dotyczą sesji i kończą się z transmisją.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon, nasłuch i odblokowane studio AI.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="statystyki" data-area="statystyki">
+          <h2>Statystyki</h2>
+          <p class="feature-count">4 funkcje</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Transmisje live</h3>
+              <p>
+                Porównujesz wskaźniki z czasu działania studia, zapisy, znaczniki i wskazówki. Możesz zestawić dwie
+                transmisje.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Część pomiarów wymaga dodatkowych uprawnień. Wyniki są
+                przybliżone.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Doradca streamera</h3>
+              <p>
+                Doradca porównuje ostatnie 7 i 30 dni z poprzednimi okresami. Najpierw zbierz historię swoich
+                transmisji. Raport nie wymaga odblokowania AI.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Historia własnych transmisji. Mała liczba streamów może zniekształcić wynik.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Raport po transmisji</h3>
+              <p>
+                Raport powstaje po wykryciu końca live przez Twitch i zawiera pomiary z czasu działania programu.
+                Dostępnych jest 30 raportów.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Twitch i działający program w czasie transmisji.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Raporty PDF</h3>
+              <p>W Creator Studio znajdziesz raporty PDF. Przed udostępnieniem sprawdzasz gotowy plik.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="connect" data-area="connect">
+          <h2>Connect</h2>
+          <p class="feature-count">10 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Połączenie Connect</h3>
+              <p>
+                Connect łączysz tym samym kontem Twitch co w DaCrew. Nie zakładasz osobnego konta. Bez połączenia
+                pozostałe narzędzia DaCrew działają dalej.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja, Twitch i zgoda na informację o danych.
+              </p>
+
+              <p><a href="/pomoc/#connect-logowanie">Pomoc: Połączenie Connect</a></p>
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="DaCrew Connect.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/06-connect.avif" />
+                    <source type="image/webp" srcset="/screens/06-connect.webp" />
+                    <img src="/screens/06-connect.webp" width="1600" height="900" alt="DaCrew Connect." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Kanały publiczne</h3>
+              <p>
+                Na kanałach czytasz i piszesz wiadomości, odpowiadasz, dodajesz reakcje oraz poprawiasz albo usuwasz
+                własny tekst. Kanał Ogólny jest wspólny. Ogłoszenia publikuje twórca. Wiadomość ma do 2000 znaków.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+
+              <figure>
+                <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="DaCrew Connect.">
+                  <picture>
+                    <source type="image/avif" srcset="/screens/06-connect.avif" />
+                    <source type="image/webp" srcset="/screens/06-connect.webp" />
+                    <img src="/screens/06-connect.webp" width="1600" height="900" alt="DaCrew Connect." />
+                  </picture>
+                  <span class="zoom-hint">Powiększ zrzut</span>
+                </button>
+                <figcaption>Zrzut z aplikacji. Dane demonstracyjne.</figcaption>
+              </figure>
+            </article>
+            <article class="feature-card">
+              <h3>Znajomi, rozmowy prywatne i grupy</h3>
+              <p>
+                <span data-connect-when="off"
+                  >Wyszukujesz nick, piszesz prywatnie albo tworzysz grupę, dodając od 2 do 15 wzajemnych znajomych.
+                  Blokada zatrzymuje prywatne wiadomości w obie strony.</span
+                ><span data-connect-when="on" hidden
+                  >Po zalogowaniu na stronie Connect wyszukasz nick, napiszesz prywatnie, dodasz znajomego i zablokujesz
+                  osobę. Istniejące grupy otworzysz na stronie. Grupę utworzysz w aplikacji, dodając od 2 do 15
+                  wzajemnych znajomych. Blokada zatrzymuje prywatne wiadomości w obie strony.</span
+                >
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong>
+                <span data-connect-when="off"
+                  >Połączony Connect. Przy wyłączonym logowaniu na stronie te funkcje są w aplikacji.</span
+                ><span data-connect-when="on" hidden>Połączony Connect. Tworzenie grup zostaje w aplikacji.</span>
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Profile uczestników</h3>
+              <p>
+                <span data-connect-when="off"
+                  >W aplikacji lista pokazuje osoby z Connect. Na profilu porównasz wyniki, napiszesz wiadomość, dodasz
+                  znajomego, ustawisz alerty, zablokujesz osobę albo otworzysz link do Twitcha. Swój opis i status
+                  zmieniasz w Moim profilu.</span
+                ><span data-connect-when="on" hidden
+                  >Po zalogowaniu na stronie Connect wyszukasz osobę po nicku i otworzysz profil: nick, awatar, opis,
+                  oznaczenie twórcy oraz grę, język i godziny, gdy osoba je udostępnia. Z profilu napiszesz wiadomość,
+                  dodasz znajomego albo zablokujesz osobę. Porównanie wyników, alerty i link do Twitcha zostają w
+                  aplikacji. Swój opis i status zmieniasz na stronie.</span
+                >
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Powiadomienia Connect</h3>
+              <p>
+                Możesz ograniczyć wyskakujące wiadomości podczas live. Zasłanianie prywatnych rozmów jest domyślnie
+                włączone. Po odsłonięciu treść może być widoczna w OBS.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Wstawki na czacie</h3>
+              <p>
+                Do wiadomości wstawisz publiczny shot, propozycję rajdu, termin albo opis ustawień. Program nie
+                uruchamia rajdu i nie wysyła plików z komputera.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Wylogowanie Connect</h3>
+              <p>
+                Wyloguj Connect odłącza tę instalację i zachowuje historię. Po pierwszym połączeniu aplikacja sama
+                wznawia sesję tego samego konta.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+
+              <p><a href="/pomoc/#connect-wyloguj">Pomoc: Wylogowanie Connect</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Wydarzenia</h3>
+              <p>
+                Wydarzenia pokazują zaproszenia z Twoich rozmów. Reakcja ✅ oznacza udział. Inna reakcja zastępuje ją.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Ta funkcja jest w aplikacji.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Zgłaszanie wiadomości</h3>
+              <p>
+                Zgłoszenie wiadomości jest dostępne w rozmowie. W Socjalna → Zgłoś sprawdzasz, jaka wiadomość i opis
+                zostaną wysłane. Moje sprawy zawierają decyzje i odwołania.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Zgłaszanie jest w aplikacji.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Przypięta wiadomość</h3>
+              <p>Przypięcie zapamiętuje na komputerze wyłącznie numer wiadomości i działa dla wczytanej historii.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect. Ta funkcja jest w aplikacji.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="ranking" data-area="ranking">
+          <h2>Ranking i osiągnięcia</h2>
+          <p class="feature-count">3 funkcje</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Ranking miesięczny</h3>
+              <p>
+                Ranking liczy średnią widownię i czas streamowania. Udział włączasz sam. Klasyfikacja zaczyna się po 15
+                minutach. Możesz przeglądać 12 miesięcy.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Otwarte DaCrew i połączony Connect podczas transmisji. Po dodatkowej zgodzie
+                wynik widać też w <a href="/ranking/">publicznym rankingu</a>.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Osiągnięcia</h3>
+              <p>
+                Jest 144 cele. Postęp sumuje się przez kolejne miesiące. Widzogodzina to na przykład 2 widzów przez pół
+                godziny.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Połączony Connect. Sprawdź <a href="/osiagniecia/">wszystkie cele</a> i
+                pokaż odznaki na publicznym profilu.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Odznaki</h3>
+              <p>
+                Możesz zdobyć do 48 odznak i przypiąć trzy do profilu. Żeby zmienić komplet, odpinasz jedną z nich.
+                Edycja działa tylko na Twoim profilu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="wspolpraca" data-area="wspolpraca">
+          <h2>Współpraca</h2>
+          <p class="feature-count">4 funkcje</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Wspólny stream</h3>
+              <p>
+                Ze znajomymi ustalasz termin i dołączasz do pokoju. Gospodarz może zacząć DaCrew Party. Każdy osobno
+                pilnuje swojej transmisji.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Connect i pokój spotkania.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Multi-SHOT</h3>
+              <p>
+                Multi-SHOT wymaga zgody. Znacznik może utworzyć publiczny klip na każdym uzbrojonym kanale. Wynik
+                sprawdzasz w Klipach.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Aktywna transmisja, internet i wyłączona ochrona przy odbiorze
+                automatycznym.
+              </p>
+
+              <p><a href="/pomoc/#shot-publiczny">Pomoc: Multi-SHOT</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Twórcy</h3>
+              <p>
+                Wśród osób z Connect wyszukujesz twórców i wysyłasz zaproszenia. Widoczność oraz liczby shotów i montaży
+                włączasz sam.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Biblioteka ustawień, pomysły i ankiety</h3>
+              <p>
+                W bibliotece udostępniasz ustawienia po podglądzie. Import zastępuje ustawienia wybranej kategorii.
+                Osobno są pomysły, głosy i ankiety.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Połączony Connect.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="asystent" data-area="asystent">
+          <h2>Asystent i AI</h2>
+          <p class="feature-count">12 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Nasłuch i Whisper</h3>
+              <p>
+                Nasłuch korzysta z lokalnego modelu Whisper. Domyślny model obsługuje polski. Transkrypcja może się
+                mylić.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Mikrofon i pobrane narzędzia. Pierwszy start wymaga internetu.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Rozmowa z lokalnym modelem</h3>
+              <p>
+                Możesz zapytać lokalny model o tytuł klipu albo szkic montażu. Odpowiedź nic nie publikuje. Nie
+                zakładasz konta w usłudze AI.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja, Twitch i pobrany model Qwen. Model 4B to około 2,50 GB,
+                domyślny 8B około 5,03 GB.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Analiza własnych shotów</h3>
+              <p>
+                Analizujesz własne pliki albo listę klipów kanału. Widzisz ocenę, granice i sygnały. Analiza archiwum
+                nic nie publikuje.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Materiał do 5 minut. Brakujące MP4 z Twitcha wymagają
+                potwierdzenia.
+              </p>
+              <p class="feature-meta"><strong>Demo:</strong> W demie model ocenia przykładowe sygnały i tekst.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Profile AI</h3>
+              <p>
+                Profil trzyma reguły, wzorce i ustawienia montażu. Możesz go zduplikować dla gry albo stylu. Analizy są
+                wspólne dla konta, a reguły należą do profilu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Pamięć i komendy studia</h3>
+              <p>
+                Komendy zapisują wzór, ocenę albo regułę montażu. Działają także bez modelu rozmowy. Nic nie publikują.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja i połączony Twitch.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Laboratorium AI</h3>
+              <p>
+                Po live porównujesz warianty na własnym nagraniu. Próba nie zapisuje shotów na Twitchu i podczas live
+                czeka.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Własne nagranie do 24 godzin. Mowa wymaga lokalnego Whisper.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Trening i porównanie A/B</h3>
+              <p>
+                Oznaczasz lepsze ujęcie i porównujesz dwa profile. Zmiana dotyczy lokalnego wyboru momentów. Nie zmienia
+                modelu rozmowy.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane AI, pamięć i nauka w aktywnym profilu.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Podgląd trzech klatek</h3>
+              <p>Model obrazu może opisać trzy klatki przy szczycie akcji. Nie ogląda całego nagrania.</p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Ukończona analiza i osobne pobranie modelu obrazu, około 1,56 GB.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Dyktowanie</h3>
+              <p>
+                Dyktowanie nagrywa do 10 sekund, a Ty poprawiasz tekst i wysyłasz go sam. Na live próby rób poza
+                transmisją, bo nasłuch może rozpoznać hasło SHOT.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Mikrofon i lokalny Whisper.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Trening modelu selekcji</h3>
+              <p>
+                Po live rozwijasz Trening modelu selekcji i wybierasz Trenuj z ocen LIVE. Potrzeba minimum trzech
+                transmisji, 8 przykładów treningowych i 2 kontrolnych, w obu grupach z dobrymi i słabymi momentami.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI i oceny z transmisji.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Uczenie z wyświetleń</h3>
+              <p>
+                Ucz z wyświetleń Twitch pobiera liczby wyświetleń własnych klipów na żądanie. Potrzeba przynajmniej
+                sześciu powiązanych przykładów i co najmniej pięciu wyświetleń w górnej grupie. Wyświetlenia mają
+                mniejszą wagę od Twojej oceny.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI i własne klipy na Twitchu.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Pamięć i historia rozmów</h3>
+              <p>
+                W polu Co asystent ma pamiętać wpisujesz do 1000 znaków. Zapis przechowuje lokalnie maksymalnie 30
+                rozmów po 60 wymian. Pliki lokalne nie są szyfrowane.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Odblokowane studio AI.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="creator" data-area="creator">
+          <h2>Creator Studio</h2>
+          <p class="feature-count">3 funkcje</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Reguły automatów</h3>
+              <p>
+                Ustawiasz sygnał, próg, scenę, akcję i opóźnienie. Automat może sterować OBS. Scenę prywatności
+                sprawdzasz ręcznie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> OBS, jeśli reguła ma zmienić scenę. Testuj poza transmisją.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Tryb oszczędny gry</h3>
+              <p>
+                Dla wybranej gry możesz włączyć rzadszy odczyt napisów. Najpierw ustawiasz źródło i sprawdzasz
+                rozpoznawanie.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> OBS i OCR.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Automatyzacje</h3>
+              <p>
+                W AI i reguły → Automatyzacje dodajesz do 6 warunków i 6 akcji na regułę. Ustawiasz próg 1–9999 i
+                opóźnienie 0–120 sekund. Limit to 20 reguł. Tryb prywatny i AFK zatrzymują działanie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Próba nie uruchamia OBS. W regułach tego edytora znacznik
+                pozostaje prywatny.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="ustawienia" data-area="ustawienia">
+          <h2>Konta i ustawienia</h2>
+          <p class="feature-count">9 funkcji</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Logowanie Twitch</h3>
+              <p>
+                Pełną wersję otwierasz logowaniem przez Twitch. Uprawnienia do transmisji potwierdzasz osobno w zakładce
+                Konta.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Konto Twitch i dostęp przyznany przez DaCrew.</p>
+              <p class="feature-meta"><strong>Demo:</strong> Demo nie wymaga logowania.</p>
+              <p><a href="/pomoc/#logowanie-twitch">Pomoc: Logowanie Twitch</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Zapamiętana sesja i PIN</h3>
+              <p>
+                Na prywatnym komputerze możesz zapamiętać logowanie. Po starcie DaCrew wznawia sesję. PIN jest
+                opcjonalny. Na wspólnym komputerze wyłącz zapamiętywanie.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Sesja jest szyfrowana przez Windows.</p>
+
+              <p><a href="/pomoc/#sesja">Pomoc: Zapamiętana sesja i PIN</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Skróty klawiszowe</h3>
+              <p>
+                Skrót może działać tylko w oknie DaCrew albo globalnie. Globalny może przejąć klawisz gry, więc lepiej
+                użyć kombinacji z Ctrl, Alt albo Shift.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Powtórka ostatniej akcji wymaga bufora OBS i źródła DaCrew.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Skróty i Stream Deck</h3>
+              <p>
+                Globalny skrót ustawiasz jako kombinację i tę samą akcję możesz przypisać na Stream Decku. Skrót SHOT
+                ustawiasz osobno.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Pobierz i napraw</h3>
+              <p>
+                Przycisk sprawdza i dociąga FFmpeg, FFprobe, yt-dlp, Whisper i model small. Anulowanie zachowuje gotowe
+                pakiety.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Internet oraz dostęp do GitHub i Hugging Face. Około 4 GB wolnego miejsca.
+              </p>
+
+              <p><a href="/pomoc/#pierwszy-start">Pomoc: Pobierz i napraw</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Foldery narzędzi</h3>
+              <p>
+                W ustawieniach sprawdzasz ścieżki narzędzi i modelu mowy. Usunięcie własnej ścieżki przywraca narzędzie
+                DaCrew. Program nie nadpisuje Twoich plików.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Kopia ustawień</h3>
+              <p>
+                Kopia zapisuje wybrane progi, montaż, skrót i pilota. Nie przenosi kont, logowania, filmów ani historii.
+                Plik przechowuj prywatnie.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Profile AI trafiają do kopii po odblokowaniu.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Ręczne aktualizacje</h3>
+              <p>
+                Aktualizacje instalujesz ręcznie. Przed instalacją zamknij program także w zasobniku i zachowaj kopię
+                profilu.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> To samo konto Windows.</p>
+
+              <p><a href="/pomoc/#zasobnik">Pomoc: Ręczne aktualizacje</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Tryb awaryjny</h3>
+              <p>Po awarii uruchamiania zamykasz program także w zasobniku i wybierasz tryb awaryjny z menu Start.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Windows.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature-area" id="kanaly" data-area="kanaly">
+          <h2>Kanał i raport</h2>
+          <p class="feature-count">4 funkcje</p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Planowanie postów</h3>
+              <p>Wpisy kopiujesz ze schowka i publikujesz samodzielnie. Program nie publikuje ich za Ciebie.</p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Rejestr finansów kanału</h3>
+              <p>
+                Prowadzisz własny rejestr w złotówkach: terminy, saldo i cel miesięczny. Zapis zostaje w profilu kanału
+                i nie jest szyfrowany.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja. Nie wpisuj numerów kart, danych kont ani haseł.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Logi i raport</h3>
+              <p>
+                Opisujesz, co nie działa, i zapisujesz raport JSON albo dziennik TXT. Program nie wysyła raportu sam.
+                Plik zostaje na komputerze.
+              </p>
+              <p class="feature-meta"><strong>Wymagania:</strong> Pełna wersja. Nie wpisuj haseł ani kodów.</p>
+
+              <p><a href="/pomoc/#raport">Pomoc: Logi i raport</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Zgłoszenie przez czat</h3>
+              <p>
+                W Logi i raport → Podgląd zgłoszenia przez czat sprawdzasz do 500 znaków opisu i maksymalnie 8 ostatnich
+                ostrzeżeń albo błędów bieżącej sesji. Zatwierdzasz dopiero po sprawdzeniu treści.
+              </p>
+              <p class="feature-meta">
+                <strong>Wymagania:</strong> Pełna wersja i połączony Connect. Zapis lokalnego raportu działa osobno.
+              </p>
+
+              <p><a href="/pomoc/#raport">Pomoc: Zgłoszenie przez czat</a></p>
+            </article>
+          </div>
+        </section>
       </div>
     </main>
     <footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="brand-foot">DaCrew Help Desk</p>
-      <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
-      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
-    </div>
-    <div>
-      <p><a href="/start/">Pierwsze kroki</a></p>
-      <p><a href="/funkcje/">Funkcje</a></p>
-      <p><a href="/pomoc/">Pomoc</a></p>
-      <p><a href="/connect/">DaCrew Connect</a></p>
-      <p><a href="/nowosci/">Nowości</a></p>
-      <p><a href="/dane/">Dane i klipy publiczne</a></p>
-      <p><a href="/autor/">Autor</a></p>
-    </div>
-    <div>
-      <p>
-        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
-      </p>
-      <p>
-        <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
-      </p>
-      <p>
-        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
-      </p>
-      <p id="legal-links" hidden></p>
-    </div>
-    <p class="disclaimer">
-      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
-    </p>
-  </div>
-</footer>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+            ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+          >
+          <p>
+            <a href="/tworcy/">Twórcy</a> · <a href="/ranking/">Ranking</a> · <a href="/osiagniecia/">Osiągnięcia</a> ·
+            <a href="/galeria/">Galeria</a>
+          </p>
+          <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
+          <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+        </div>
+        <div>
+          <p><a href="/start/">Pierwsze kroki</a></p>
+          <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/pomoc/">Pomoc</a></p>
+          <p><a href="/connect/">DaCrew Connect</a></p>
+          <p><a href="/nowosci/">Nowości</a></p>
+          <p><a href="/dane/">Dane i klipy publiczne</a></p>
+          <p><a href="/autor/">Autor</a></p>
+        </div>
+        <div>
+          <p>
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+          </p>
+          <p>
+            <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
+          </p>
+          <p>
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer"
+              >Wydania na GitHubie</a
+            >
+          </p>
+          <p id="legal-links" hidden></p>
+        </div>
+        <p class="disclaimer">DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
+      </div>
+    </footer>
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox-bar">

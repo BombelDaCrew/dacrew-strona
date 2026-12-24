@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
@@ -20,119 +20,200 @@
     <meta property="og:url" content="https://dacrew.pl/nowosci/" />
     <meta property="og:title" content="Nowości — DaCrew Help Desk" />
     <meta property="og:description" content="Co zmieniło się w wydaniach 2.4.4, 2.4.3 i 2.4.2." />
-    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nowości — DaCrew Help Desk" />
     <meta name="twitter:description" content="Co zmieniło się w wydaniach 2.4.4, 2.4.3 i 2.4.2." />
-    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css">
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=studio1"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
+    <link rel="stylesheet" href="/assets/web.css" />
+    <script type="module" src="/assets/web.js"></script>
   </head>
   <body>
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
-<header class="top">
-  <div class="wrap top-bar">
-    <a class="brand" href="/">
-      <img src="/favicon.svg" width="36" height="36" alt="" />
-      <span>
-        <strong>DaCrew</strong>
-        <em>Help Desk</em>
-      </span>
-    </a>
-    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
-      Pobierz betę
-    </a>
-  </div>
-  <nav class="tabs" aria-label="Strony serwisu">
-    <div class="wrap tabs-scroll" data-tabs>
-      <a href="/" data-tab="home">Start</a>
-      <a href="/start/" data-tab="start">Pierwsze kroki</a>
-      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
-      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
-      <a href="/connect/" data-tab="connect">Connect</a>
-      <a href="/nowosci/" data-tab="nowosci" aria-current="page">Nowości</a>
-      <a href="/dane/" data-tab="dane">Dane</a>
-      <a href="/autor/" data-tab="autor">Autor</a>
-    </div>
-  </nav>
-</header>
+    <header class="mast">
+      <div class="frame">
+        <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+          ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+        >
+        <nav id="webnav" aria-label="Główne">
+          <a href="/">Start</a><a href="/funkcje/">Funkcje</a><a href="/tworcy/">Twórcy</a
+          ><a href="/ranking/">Ranking</a><a href="/galeria/">Galeria</a><a href="/pomoc/">Pomoc</a
+          ><a class="narrow-only" href="/osiagniecia/">Osiągnięcia</a
+          ><a class="narrow-only" href="/start/">Pierwsze kroki</a>
+        </nav>
+        <a class="d-btn purple" href="/connect/"
+          ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
+            />
+          </svg>
+          Connect</a
+        ><button id="burger" aria-controls="webnav" aria-expanded="false" aria-label="Menu">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-menu"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
     <main id="tresc">
       <section class="page-hero wrap">
         <p class="kicker">Nowości</p>
         <h1>Co zmieniło się w becie.</h1>
-        <p class="section-lead">
-          Najnowsze wydanie jest pierwsze. Opis dotyczy tego, co widzisz w aplikacji.
-        </p>
+        <p class="section-lead">Najnowsze wydanie jest pierwsze. Opis dotyczy tego, co widzisz w aplikacji.</p>
       </section>
       <div class="wrap release-list">
         <article class="release" id="v2.4.4">
-        <p class="kicker">2.4.4 · 24 grudnia 2026</p>
-        <h2>Wracasz do studia po restarcie</h2>
-        <ul><li>Na prywatnym komputerze możesz zapamiętać logowanie. Po uruchomieniu DaCrew wznawia zapisaną sesję. Jeśli ustawisz PIN, aplikacja o niego poprosi. Na wspólnym komputerze wyłącz zapamiętywanie.</li><li>W Ustawienia → Ogólne wylogujesz się z DaCrew i zapomnisz urządzenie.</li><li>Connect po pierwszym połączeniu sam wznawia sesję tego samego konta. Rozłączysz go w Socjalna → Mój profil → Wyloguj Connect.</li><li>W Socjalna → Wszyscy użytkownicy są profile osób z Connect, także offline. Z profilu porównasz wyniki, napiszesz wiadomość albo dodasz znajomego.</li><li>Ranking miesięczny liczy średnią widownię i czas streamowania. Udział włączasz sam. Klasyfikacja zaczyna się po 15 minutach pomiarów. Możesz przeglądać 12 miesięcy. Wyłączenie udziału ukrywa wyniki i zatrzymuje pomiar.</li><li>Osiągnięcia obejmują 144 cele. Możesz zdobyć do 48 odznak i przypiąć trzy do profilu.</li><li>Bez konta nadal wybierzesz wersję demonstracyjną. Do pełnego studia potrzebujesz dostępu i powiązanego konta Twitch.</li><li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li></ul>
-        <p class="note">
-          <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">Wydanie 2.4.4 na GitHubie</a>
-          · SHA-256: <code>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
-        </p>
-      </article>
-<article class="release" id="v2.4.3">
-        <p class="kicker">2.4.3 · 24 grudnia 2026</p>
-        <h2>Demo bez logowania</h2>
-        <ul><li>Na ekranie logowania wybierzesz wersję demonstracyjną. Złapiesz moment przyciskiem SHOT, sprawdzisz ocenę i przytniesz przykładowe nagranie. Możesz też uruchomić grę dla czatu i zmienić licznik na nakładce.</li><li>Demo działa na przykładowych danych, bez dostępu do Twojego kanału. Po zamknięciu okna zmiany znikają.</li><li>Pełną wersję aktywujesz po zalogowaniu przez Twitch. Jeśli konto nie ma jeszcze dostępu, wpisujesz kod albo zaproszenie od twórcy. Gdy dostęp jest już przypisany, aplikacja pomija ten krok.</li><li>W DaCrew i w Connect używaj tego samego konta Twitch. Uprawnienia do obsługi transmisji potwierdzasz osobno w zakładce Konta.</li><li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li></ul>
-        <p class="note">
-          <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.3" rel="noopener noreferrer">Wydanie 2.4.3 na GitHubie</a>
-          · SHA-256: <code>e4b88e4e0cb863d1a5aa364593b1f1dca17836f826a0d9dc605a99d825657dd7</code>
-        </p>
-      </article>
-<article class="release" id="v2.4.2">
-        <p class="kicker">2.4.2 · 22 grudnia 2026</p>
-        <h2>Aktywacja po logowaniu Twitch</h2>
-        <ul><li>Po zalogowaniu przez Twitch aktywujesz dostęp kodem albo jednorazowym zaproszeniem od twórcy. PIN urządzenia wpisujesz w osobnym polu.</li><li>Jeśli masz już przypisany dostęp, aplikacja pomija aktywację. Przy następnym logowaniu wybierz to samo konto Twitch.</li><li>Na swoim komputerze możesz zapamiętać urządzenie i ustawić własny PIN. Wylogowanie i zapomnienie urządzenia usuwa zapamiętane logowanie.</li><li>Tymczasowe przepustki nie są przywracane.</li><li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li></ul>
-        <p class="note">
-          <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.2" rel="noopener noreferrer">Wydanie 2.4.2 na GitHubie</a>
-          · SHA-256: <code>f033d4ce5fbb1969fdd968a4942022e50703832d2599ed37142621e1a34ca37c</code>
-        </p>
-      </article>
+          <p class="kicker">2.4.4 · 24 grudnia 2026</p>
+          <h2>Wracasz do studia po restarcie</h2>
+          <ul>
+            <li>
+              Na prywatnym komputerze możesz zapamiętać logowanie. Po uruchomieniu DaCrew wznawia zapisaną sesję. Jeśli
+              ustawisz PIN, aplikacja o niego poprosi. Na wspólnym komputerze wyłącz zapamiętywanie.
+            </li>
+            <li>W Ustawienia → Ogólne wylogujesz się z DaCrew i zapomnisz urządzenie.</li>
+            <li>
+              Connect po pierwszym połączeniu sam wznawia sesję tego samego konta. Rozłączysz go w Socjalna → Mój profil
+              → Wyloguj Connect.
+            </li>
+            <li>
+              W Socjalna → Wszyscy użytkownicy są profile osób z Connect, także offline. Z profilu porównasz wyniki,
+              napiszesz wiadomość albo dodasz znajomego.
+            </li>
+            <li>
+              Ranking miesięczny liczy średnią widownię i czas streamowania. Udział włączasz sam. Klasyfikacja zaczyna
+              się po 15 minutach pomiarów. Możesz przeglądać 12 miesięcy. Wyłączenie udziału ukrywa wyniki i zatrzymuje
+              pomiar.
+            </li>
+            <li>Osiągnięcia obejmują 144 cele. Możesz zdobyć do 48 odznak i przypiąć trzy do profilu.</li>
+            <li>
+              Bez konta nadal wybierzesz wersję demonstracyjną. Do pełnego studia potrzebujesz dostępu i powiązanego
+              konta Twitch.
+            </li>
+            <li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li>
+          </ul>
+          <p class="note">
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer"
+              >Wydanie 2.4.4 na GitHubie</a
+            >
+            · SHA-256: <code>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
+          </p>
+        </article>
+        <article class="release" id="v2.4.3">
+          <p class="kicker">2.4.3 · 24 grudnia 2026</p>
+          <h2>Demo bez logowania</h2>
+          <ul>
+            <li>
+              Na ekranie logowania wybierzesz wersję demonstracyjną. Złapiesz moment przyciskiem SHOT, sprawdzisz ocenę
+              i przytniesz przykładowe nagranie. Możesz też uruchomić grę dla czatu i zmienić licznik na nakładce.
+            </li>
+            <li>
+              Demo działa na przykładowych danych, bez dostępu do Twojego kanału. Po zamknięciu okna zmiany znikają.
+            </li>
+            <li>
+              Pełną wersję aktywujesz po zalogowaniu przez Twitch. Jeśli konto nie ma jeszcze dostępu, wpisujesz kod
+              albo zaproszenie od twórcy. Gdy dostęp jest już przypisany, aplikacja pomija ten krok.
+            </li>
+            <li>
+              W DaCrew i w Connect używaj tego samego konta Twitch. Uprawnienia do obsługi transmisji potwierdzasz
+              osobno w zakładce Konta.
+            </li>
+            <li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li>
+          </ul>
+          <p class="note">
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.3" rel="noopener noreferrer"
+              >Wydanie 2.4.3 na GitHubie</a
+            >
+            · SHA-256: <code>e4b88e4e0cb863d1a5aa364593b1f1dca17836f826a0d9dc605a99d825657dd7</code>
+          </p>
+        </article>
+        <article class="release" id="v2.4.2">
+          <p class="kicker">2.4.2 · 22 grudnia 2026</p>
+          <h2>Aktywacja po logowaniu Twitch</h2>
+          <ul>
+            <li>
+              Po zalogowaniu przez Twitch aktywujesz dostęp kodem albo jednorazowym zaproszeniem od twórcy. PIN
+              urządzenia wpisujesz w osobnym polu.
+            </li>
+            <li>
+              Jeśli masz już przypisany dostęp, aplikacja pomija aktywację. Przy następnym logowaniu wybierz to samo
+              konto Twitch.
+            </li>
+            <li>
+              Na swoim komputerze możesz zapamiętać urządzenie i ustawić własny PIN. Wylogowanie i zapomnienie
+              urządzenia usuwa zapamiętane logowanie.
+            </li>
+            <li>Tymczasowe przepustki nie są przywracane.</li>
+            <li>Instalator nie ma podpisu Authenticode. Windows może pokazać ostrzeżenie.</li>
+          </ul>
+          <p class="note">
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.2" rel="noopener noreferrer"
+              >Wydanie 2.4.2 na GitHubie</a
+            >
+            · SHA-256: <code>f033d4ce5fbb1969fdd968a4942022e50703832d2599ed37142621e1a34ca37c</code>
+          </p>
+        </article>
       </div>
     </main>
     <footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="brand-foot">DaCrew Help Desk</p>
-      <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
-      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
-    </div>
-    <div>
-      <p><a href="/start/">Pierwsze kroki</a></p>
-      <p><a href="/funkcje/">Funkcje</a></p>
-      <p><a href="/pomoc/">Pomoc</a></p>
-      <p><a href="/connect/">DaCrew Connect</a></p>
-      <p><a href="/nowosci/">Nowości</a></p>
-      <p><a href="/dane/">Dane i klipy publiczne</a></p>
-      <p><a href="/autor/">Autor</a></p>
-    </div>
-    <div>
-      <p>
-        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
-      </p>
-      <p>
-        <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
-      </p>
-      <p>
-        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
-      </p>
-      <p id="legal-links" hidden></p>
-    </div>
-    <p class="disclaimer">
-      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
-    </p>
-  </div>
-</footer>
-
+      <div class="wrap footer-grid">
+        <div>
+          <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+            ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+          >
+          <p>
+            <a href="/tworcy/">Twórcy</a> · <a href="/ranking/">Ranking</a> · <a href="/osiagniecia/">Osiągnięcia</a> ·
+            <a href="/galeria/">Galeria</a>
+          </p>
+          <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
+          <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+        </div>
+        <div>
+          <p><a href="/start/">Pierwsze kroki</a></p>
+          <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/pomoc/">Pomoc</a></p>
+          <p><a href="/connect/">DaCrew Connect</a></p>
+          <p><a href="/nowosci/">Nowości</a></p>
+          <p><a href="/dane/">Dane i klipy publiczne</a></p>
+          <p><a href="/autor/">Autor</a></p>
+        </div>
+        <div>
+          <p>
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+          </p>
+          <p>
+            <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
+          </p>
+          <p>
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer"
+              >Wydania na GitHubie</a
+            >
+          </p>
+          <p id="legal-links" hidden></p>
+        </div>
+        <p class="disclaimer">DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
+      </div>
+    </footer>
   </body>
 </html>

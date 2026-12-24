@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
@@ -23,127 +23,770 @@
       property="og:description"
       content="Mówisz SHOT na streamie i masz publiczny klip na Twitchu. Po streamie montujesz pionowy film z napisami."
     />
-    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="DaCrew Help Desk — pulpit aplikacji z przyciskiem SHOT" />
+    <meta property="og:image:alt" content="DaCrew Help Desk — Mówisz SHOT. Masz klip." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DaCrew Help Desk" />
     <meta
       name="twitter:description"
       content="Mówisz SHOT na streamie i masz publiczny klip na Twitchu. Po streamie montujesz pionowy film z napisami."
     />
-    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <link rel="preload" href="/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css">
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=studio1"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
+    <link rel="stylesheet" href="/assets/web.css" />
+    <script type="module" src="/assets/web.js"></script>
+    <link rel="preload" href="/assets/shot.webp" as="image" fetchpriority="high" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DaCrew Help Desk",
+        "url": "https://dacrew.pl/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "inLanguage": "pl-PL",
+        "image": "https://dacrew.pl/og.jpg",
+        "description": "Narzędzia dla streamerów Twitch. Twórz klipy głosem, montuj pionowe filmy z napisami i przygotowuj nakładki OBS."
+      }
+    </script>
   </head>
   <body class="has-mobile-bar">
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
-<header class="top">
-  <div class="wrap top-bar">
-    <a class="brand" href="/">
-      <img src="/favicon.svg" width="36" height="36" alt="" />
-      <span>
-        <strong>DaCrew</strong>
-        <em>Help Desk</em>
-      </span>
-    </a>
-    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
-      Pobierz betę
-    </a>
-  </div>
-  <nav class="tabs" aria-label="Strony serwisu">
-    <div class="wrap tabs-scroll" data-tabs>
-      <a href="/" data-tab="home" aria-current="page">Start</a>
-      <a href="/start/" data-tab="start">Pierwsze kroki</a>
-      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
-      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
-      <a href="/connect/" data-tab="connect">Connect</a>
-      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
-      <a href="/dane/" data-tab="dane">Dane</a>
-      <a href="/autor/" data-tab="autor">Autor</a>
-    </div>
-  </nav>
-</header>
-
+    <header class="mast">
+      <div class="frame">
+        <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+          ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+        >
+        <nav id="webnav" aria-label="Główne">
+          <a href="/" aria-current="page">Start</a><a href="/funkcje/">Funkcje</a><a href="/tworcy/">Twórcy</a
+          ><a href="/ranking/">Ranking</a><a href="/galeria/">Galeria</a><a href="/pomoc/">Pomoc</a
+          ><a class="narrow-only" href="/osiagniecia/">Osiągnięcia</a
+          ><a class="narrow-only" href="/start/">Pierwsze kroki</a>
+        </nav>
+        <a class="d-btn purple" href="/connect/"
+          ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
+            />
+          </svg>
+          Connect</a
+        ><button id="burger" aria-controls="webnav" aria-expanded="false" aria-label="Menu">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-menu"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
     <main id="tresc">
-      <section class="hero wrap" id="gora">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            Beta <span data-version>2.4.4</span> · Windows 10 / 11 · x64
-          </p>
-          <h1>Mówisz „SHOT”. Masz klip na Twitchu.</h1>
-          <p class="lead">
-            DaCrew Help Desk to aplikacja na Windows dla streamerów Twitcha.
-            Na streamie mówisz „SHOT” i powstaje <strong>publiczny klip</strong>.
-            Po streamie montujesz z niego pionowy film z napisami.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
-              Pobierz betę na Windows
-            </a>
-            <a class="btn btn-ghost" href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">
-              Napisz po dostęp na Discordzie
-            </a>
-          </div>
-          <p class="note">
-            Chcesz dostęp do aplikacji? Napisz na naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.
-          </p>
-          <p class="meta-line">
-            Wersja <span data-version>2.4.4</span>
-            · <span data-size>153,5 MB</span>
-            · <a data-release href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">wydanie i SHA-256</a>
-          </p>
-          <p class="honest">
-            To beta. Instalator nie ma jeszcze podpisu Authenticode, więc Windows może pokazać ostrzeżenie.
-            Sumę SHA-256 sprawdzisz na
-            <a data-release href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">stronie wydania</a>.
-          </p>
-          <div class="store-slot" id="store-slot">
-            <p class="store-pending">Wersja w Microsoft Store czeka na weryfikację.</p>
-          </div>
-          <ul class="facts">
-            <li>Demo działa bez logowania i bez konta.</li>
-            <li>Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew.</li>
-            <li>SHOT tworzy publiczny klip na Twitchu.</li>
-          </ul>
-        </div>
-
-        <figure class="hero-shot">
-          <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów.">
-            <picture>
-              <source type="image/avif" srcset="/screens/01-pulpit.avif" />
-              <source type="image/webp" srcset="/screens/01-pulpit.webp" />
-              <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów." />
-            </picture>
-            <span class="zoom-hint">Powiększ zrzut</span>
-          </button>
-          <figcaption>Pulpit z danymi demonstracyjnymi. Przycisk SHOT zleca publiczny klip na Twitchu.</figcaption>
-        </figure>
-
-        <div class="hero-sha">
-          <details class="sha-box">
-            <summary>Pokaż SHA-256 instalatora</summary>
-            <p class="sha" data-sha-wrap>
-              SHA-256: <code data-sha>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
+      <section id="gora" class="splash">
+        <div class="hero-art"></div>
+        <div class="frame">
+          <div class="hero-txt">
+            <div class="brow">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-audio-lines"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 10v3" />
+                <path d="M6 6v11" />
+                <path d="M10 3v18" />
+                <path d="M14 8v7" />
+                <path d="M18 5v13" />
+                <path d="M22 10v3" />
+              </svg>
+              Dla streamerów Twitch
+            </div>
+            <h1>Mówisz <em>SHOT.</em><br />Masz klip.</h1>
+            <p>
+              Powiedz jedno słowo na żywo. DaCrew zapisze publiczny klip na Twitchu. Po streamie zmontujesz go w pionie
+              z napisami na swoim komputerze.
             </p>
-          </details>
+            <div class="actions">
+              <a
+                class="d-btn fire"
+                data-download
+                href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe"
+                ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M1 3.8 10.4 2.5V11H1zm11-1.6L23 .7V11H12zM1 12.5h9.4v9L1 20.2zm11 0h11v10.8l-11-1.6z" />
+                </svg>
+                Pobierz na Windows</a
+              ><button class="d-btn outline" id="tour">
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle-play"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+                  />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+                Zobacz, jak działa
+              </button>
+            </div>
+            <div class="spec">
+              Windows 10 / 11 x64 <b>·</b> Beta <span data-version>2.4.4</span> <b>·</b>
+              <span data-size>153,5 MB</span> <b>·</b> <a href="#wymagania">Wymagania</a>
+            </div>
+            <div class="spec access">
+              Demo bez konta <b>·</b>
+              <a href="https://discord.gg/BQWqXMk94u" rel="noreferrer">Poproś o pełny dostęp ↗</a>
+            </div>
+          </div>
+          <div class="waveplate" aria-hidden="true">
+            <div class="record"></div>
+            <div class="wave">
+              <i style="--h: 8%; --n: -0ms"></i><i style="--h: 15%; --n: -89ms"></i><i style="--h: 28%; --n: -178ms"></i
+              ><i style="--h: 14%; --n: -267ms"></i><i style="--h: 50%; --n: -356ms"></i
+              ><i style="--h: 79%; --n: -445ms"></i><i style="--h: 31%; --n: -534ms"></i
+              ><i style="--h: 50%; --n: -623ms"></i><i style="--h: 16%; --n: -712ms"></i
+              ><i style="--h: 35%; --n: -801ms"></i><i style="--h: 100%; --n: -890ms"></i
+              ><i style="--h: 61%; --n: -979ms"></i><i style="--h: 24%; --n: -1068ms"></i
+              ><i style="--h: 71%; --n: -1157ms"></i><i style="--h: 26%; --n: -1246ms"></i
+              ><i style="--h: 38%; --n: -1335ms"></i><i style="--h: 12%; --n: -1424ms"></i
+              ><i style="--h: 22%; --n: -1513ms"></i><i style="--h: 10%; --n: -1602ms"></i
+              ><i style="--h: 8%; --n: -1691ms"></i>
+            </div>
+            SHOT!
+          </div>
         </div>
       </section>
-
+      <div class="brands">
+        <div class="frame">
+          <small>W Twoim streamie</small
+          ><span
+            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
+              />
+            </svg>
+            Twitch</span
+          ><span
+            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"
+              />
+            </svg>
+            OBS Studio</span
+          ><span
+            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+              />
+            </svg>
+            TikTok</span
+          ><span
+            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              />
+            </svg>
+            YouTube</span
+          ><span
+            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+              />
+            </svg>
+            Discord</span
+          >
+        </div>
+      </div>
+      <section class="frame block" id="funkcje">
+        <div class="brow"><span></span> DaCrew Help Desk</div>
+        <div class="split">
+          <h2 class="display">Twoje centrum <em>streamu.</em></h2>
+          <a href="/funkcje/"
+            >Wszystkie funkcje
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-arrow-up-right"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+        <div class="feature-tabs">
+          <button aria-pressed="true">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-layout-dashboard"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+            Pulpit</button
+          ><button aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-clapperboard"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+              <path d="m6.2 5.3 3.1 3.9" />
+              <path d="m12.4 3.4 3.1 4" />
+              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+            </svg>
+            Klipy</button
+          ><button aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-layers"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+              />
+              <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+              <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+            </svg>
+            Overlay</button
+          ><button aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-gamepad-2"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="6" x2="10" y1="11" y2="11" />
+              <line x1="8" x2="8" y1="9" y2="13" />
+              <line x1="15" x2="15.01" y1="12" y2="12" />
+              <line x1="18" x2="18.01" y1="10" y2="10" />
+              <path
+                d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"
+              />
+            </svg>
+            Gry z czatem</button
+          ><button aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-sliders-horizontal"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 5H3" />
+              <path d="M12 19H3" />
+              <path d="M14 3v4" />
+              <path d="M16 17v4" />
+              <path d="M21 12h-9" />
+              <path d="M21 19h-5" />
+              <path d="M21 5h-7" />
+              <path d="M8 10v4" />
+              <path d="M8 12H3" />
+            </svg>
+            Reżyserka</button
+          ><button aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-messages-square"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+              />
+              <path
+                d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
+              />
+            </svg>
+            Connect
+          </button>
+        </div>
+        <div class="dc-pane">
+          <button
+            data-lightbox="01-pulpit"
+            data-alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów."
+            title="Powiększ"
+          >
+            <img
+              loading="lazy"
+              src="/screens/01-pulpit.webp"
+              alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów."
+            />
+          </button>
+          <p>Sprawdź nasłuch, czat i stan transmisji. Zrób SHOT jednym kliknięciem.</p>
+        </div>
+        <div class="dc-pane" hidden>
+          <button
+            data-lightbox="02-shoty"
+            data-alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu."
+            title="Powiększ"
+          >
+            <img
+              loading="lazy"
+              src="/screens/02-shoty.webp"
+              alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu."
+            />
+          </button>
+          <p>Wybierz najlepszy moment, popraw ocenę i przygotuj montaż 9:16.</p>
+        </div>
+        <div class="dc-pane" hidden>
+          <button
+            data-lightbox="03-overlay"
+            data-alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału."
+            title="Powiększ"
+          >
+            <img
+              loading="lazy"
+              src="/screens/03-overlay.webp"
+              alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału."
+            />
+          </button>
+          <p>Zaprojektuj nakładkę z licznikami, timerami i banerami do OBS.</p>
+        </div>
+        <div class="dc-pane" hidden>
+          <button
+            data-lightbox="04-gry"
+            data-alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny."
+            title="Powiększ"
+          >
+            <img
+              loading="lazy"
+              src="/screens/04-gry.webp"
+              alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny."
+            />
+          </button>
+          <p>Uruchom rundę na czacie i pokaż widzom wyniki na nakładce.</p>
+        </div>
+        <div class="dc-pane" hidden>
+          <button data-lightbox="05-obs" data-alt="Sterowanie scenami OBS, mikrofonem i muzyką." title="Powiększ">
+            <img loading="lazy" src="/screens/05-obs.webp" alt="Sterowanie scenami OBS, mikrofonem i muzyką." />
+          </button>
+          <p>Zmieniaj sceny OBS i steruj dźwiękiem podczas transmisji.</p>
+        </div>
+        <div class="dc-pane" hidden>
+          <button
+            data-lightbox="06-connect"
+            data-alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect."
+            title="Powiększ"
+          >
+            <img
+              loading="lazy"
+              src="/screens/06-connect.webp"
+              alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect."
+            />
+          </button>
+          <p>Poznaj innych streamerów i umów wspólną transmisję w Connect.</p>
+        </div>
+      </section>
+      <section class="frame block" id="dalej">
+        <div class="brow"><span></span> Społeczność</div>
+        <div class="split">
+          <h2 class="display">Znajdź swoją <em>ekipę.</em></h2>
+          <a href="/connect/"
+            >Otwórz Connect
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-arrow-up-right"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+        <div class="tiles">
+          <a href="/tworcy/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-users"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            <h3>
+              Twórcy
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Znajdź partnera na wspólny stream albo udostępnij wizytówkę swojego kanału.</p></a
+          ><a href="/ranking/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trophy"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />
+              <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />
+              <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+              <path d="M6 9H4.5a1 1 0 0 1 0-5H6" />
+            </svg>
+            <h3>
+              Ranking
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Sprawdź, kto w tym miesiącu gromadzi widzów i regularnie nadaje.</p></a
+          ><a href="/osiagniecia/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-medal"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"
+              />
+              <path d="M11 12 5.12 2.2" />
+              <path d="m13 12 5.88-9.8" />
+              <path d="M8 7h8" />
+              <circle cx="12" cy="17" r="5" />
+              <path d="M12 18v-2h-.5" />
+            </svg>
+            <h3>
+              Osiągnięcia
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Wybierz kolejny cel spośród 144 wyzwań. Pokaż zdobyte odznaki na profilu.</p></a
+          ><a href="/galeria/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-clapperboard"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+              <path d="m6.2 5.3 3.1 3.9" />
+              <path d="m12.4 3.4 3.1 4" />
+              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+            </svg>
+            <h3>
+              Galeria shotów
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Zgłoś swój najlepszy klip z Twitcha i zbieraj serca społeczności.</p></a
+          >
+        </div>
+      </section>
+      <dialog id="walk" aria-labelledby="walk-h">
+        <button class="exit" aria-label="Zamknij">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-x"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+        <div class="brow">Symulacja · bez mikrofonu</div>
+        <h2 id="walk-h">Złap moment</h2>
+        <img src="/screens/07-demo.webp" loading="lazy" alt="Przykładowy wyścig" />
+        <p></p>
+        <button class="d-btn fire" id="next-shot">SHOT</button>
+      </dialog>
+      <section class="section wrap" id="shot">
+        <p class="kicker">Jak działa SHOT</p>
+        <h2>Trzy kroki od reakcji na streamie do pionowego filmu.</h2>
+        <p class="section-lead">
+          SHOT możesz wywołać głosem, skrótem klawiszowym albo przyciskiem. Na żywej transmisji każdy nowy SHOT, także
+          automatyczny, zleca utworzenie
+          <strong>publicznego klipu na Twitchu</strong>.
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Złap moment</h3>
+            <p>
+              Powiedz „SHOT”, użyj skrótu albo kliknij przycisk. Możesz też włączyć automatyczne wykrywanie na podstawie
+              głosu i czatu.
+            </p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Powstaje publiczny klip</h3>
+            <p>
+              DaCrew zleca Twitchowi utworzenie publicznego klipu. Potwierdzenie z Twitcha i lokalny zapis sprawdzasz
+              osobno w zakładce klipów.
+            </p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>Zmontuj pionowy film</h3>
+            <p>
+              Po streamie przejrzyj trzy najwyżej ocenione ujęcia, popraw oceny i na swoim komputerze przygotuj pionowy
+              film z napisami.
+            </p>
+          </li>
+        </ol>
+        <p class="note">
+          Jeśli chcesz korzystać wyłącznie z przycisku i skrótu, w aplikacji wybierz reguły ręczne. Wcześniejsze
+          prywatne znaczniki nie są publikowane.
+          <a href="/dane/#tylko-reczne">Jak ustawić tylko ręczne SHOT</a>.
+        </p>
+      </section>
+      <section class="section wrap demo" id="demo">
+        <p class="kicker">Demo</p>
+        <h2>Wypróbuj bez logowania i bez konta.</h2>
+        <p class="section-lead">
+          Na ekranie logowania wybierasz wersję demonstracyjną. Otwiera się osobne studio z przykładowym wyścigiem.
+          Użyjesz przycisku SHOT, edytujesz ujęcie i obejrzysz wynik. Gry oraz czat działają tylko w tej sesji. Model
+          ocenia przykładowe sygnały i tekst. Po zamknięciu okna sesja znika.
+        </p>
+        <div class="demo-grid">
+          <figure>
+            <button
+              class="shot-open"
+              type="button"
+              data-lightbox="07-demo"
+              data-alt="Wyścig i czat w demonstracji offline."
+            >
+              <picture>
+                <source type="image/avif" srcset="/screens/07-demo.avif" />
+                <source type="image/webp" srcset="/screens/07-demo.webp" />
+                <img
+                  src="/screens/07-demo.webp"
+                  width="1600"
+                  height="900"
+                  alt="Wyścig i czat w demonstracji offline."
+                />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>Wyścig i czat w demonstracji offline.</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot-open"
+              type="button"
+              data-lightbox="08-demo-webm"
+              data-alt="Podgląd pionowego filmu z przykładowego wyścigu."
+            >
+              <picture>
+                <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
+                <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
+                <img
+                  src="/screens/08-demo-webm.webp"
+                  width="1600"
+                  height="900"
+                  alt="Podgląd pionowego filmu z przykładowego wyścigu."
+                />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>Podgląd pionowego filmu z przykładowego wyścigu.</figcaption>
+          </figure>
+        </div>
+        <p class="note">
+          Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew. Chcesz dostęp do aplikacji? Napisz na
+          naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na
+          <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew. Pierwsze
+          uruchomienie opisuje strona <a href="/start/">Pierwsze kroki</a>.
+        </p>
+      </section>
       <section class="phone-card wrap" id="telefon" aria-labelledby="telefon-tytul">
         <div>
           <h2 id="telefon-tytul">Jesteś na telefonie?</h2>
           <p>
-            Aplikacja działa na komputerze z Windows. Skopiuj link albo udostępnij go,
-            a potem otwórz tę stronę na PC i pobierz instalator.
+            Aplikacja działa na komputerze z Windows. Skopiuj link albo udostępnij go, a potem otwórz tę stronę na PC i
+            pobierz instalator.
           </p>
         </div>
         <div class="phone-actions">
@@ -158,230 +801,9 @@
           <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
         </div>
       </section>
-
-      <section class="section wrap" id="dalej">
-        <p class="kicker">Dalej na tej stronie</p>
-        <h2>Instalacja, pomoc i to, co staje się publiczne.</h2>
-        <div class="next-grid">
-          <a href="/start/">
-            <strong>Pierwsze kroki</strong>
-            <span>Od pobrania i ostrzeżenia Windows do pierwszego SHOT.</span>
-          </a>
-          <a href="/pomoc/">
-            <strong>Pomoc</strong>
-            <span>Najczęstsze problemy i wyszukiwarka odpowiedzi.</span>
-          </a>
-          <a href="/dane/">
-            <strong>Dane i klipy</strong>
-            <span>Co zostaje na komputerze i kiedy SHOT tworzy publiczny klip.</span>
-          </a>
-          <a href="/connect/">
-            <strong>DaCrew Connect</strong>
-            <span>Rozmowy w aplikacji i logowanie tym samym kontem Twitch.</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section wrap" id="shot">
-        <p class="kicker">Jak działa SHOT</p>
-        <h2>Trzy kroki od reakcji na streamie do pionowego filmu.</h2>
-        <p class="section-lead">
-          SHOT możesz wywołać głosem, skrótem klawiszowym albo przyciskiem.
-          Na żywej transmisji każdy nowy SHOT, także automatyczny, zleca utworzenie
-          <strong>publicznego klipu na Twitchu</strong>.
-        </p>
-        <ol class="steps">
-          <li>
-            <span class="step-num">1</span>
-            <h3>Złap moment</h3>
-            <p>Powiedz „SHOT”, użyj skrótu albo kliknij przycisk. Możesz też włączyć automatyczne wykrywanie na podstawie głosu i czatu.</p>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <h3>Powstaje publiczny klip</h3>
-            <p>DaCrew zleca Twitchowi utworzenie publicznego klipu. Potwierdzenie z Twitcha i lokalny zapis sprawdzasz osobno w zakładce klipów.</p>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <h3>Zmontuj pionowy film</h3>
-            <p>Po streamie przejrzyj trzy najwyżej ocenione ujęcia, popraw oceny i na swoim komputerze przygotuj pionowy film z napisami.</p>
-          </li>
-        </ol>
-        <p class="note">
-          Jeśli chcesz korzystać wyłącznie z przycisku i skrótu, w aplikacji wybierz reguły ręczne.
-          Wcześniejsze prywatne znaczniki nie są publikowane.
-          <a href="/dane/#tylko-reczne">Jak ustawić tylko ręczne SHOT</a>.
-        </p>
-      </section>
-
-      <section class="section wrap" id="funkcje">
-        <p class="kicker">Najważniejsze funkcje</p>
-        <h2>Jedno studio do transmisji, klipów i montażu.</h2>
-        <p class="section-lead">
-          Na pulpicie sprawdzisz poziom dźwięku, przeczytasz czat i zapiszesz klip bez przechodzenia do innego okna.
-          Zrzuty pokazują dane demonstracyjne.
-          Pełna lista jest na stronie <a href="/funkcje/">Funkcje</a>.
-        </p>
-
-        <article class="feature">
-          <div class="feature-copy">
-            <h3>Shoty i TOP 3</h3>
-            <p>Po zakończeniu streamu przejrzyj trzy najwyżej ocenione ujęcia, popraw oceny i wybierz materiał do montażu. Ranking TOP 3 pozwala ręcznie zmienić oceny klipów.</p>
-            <ul>
-              <li>Tworzenie klipów głosem, skrótem lub przyciskiem</li>
-              <li>Automatyczne wykrywanie momentów z głosu i czatu</li>
-              <li>Lokalny montaż pionowych filmów z napisami</li>
-            </ul>
-          </div>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu.">
-              <picture>
-                <source type="image/avif" srcset="/screens/02-shoty.avif" />
-                <source type="image/webp" srcset="/screens/02-shoty.webp" />
-                <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>TOP 3 i kolejka montażu. Dane demonstracyjne.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature reverse">
-          <div class="feature-copy">
-            <h3>Overlay Studio</h3>
-            <p>Zaprojektujesz nakładkę do OBS z licznikami, timerami i banerami. Układ zostaje na Twoim komputerze i trafia do OBS jako źródło przeglądarkowe.</p>
-          </div>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="03-overlay" data-alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału.">
-              <picture>
-                <source type="image/avif" srcset="/screens/03-overlay.avif" />
-                <source type="image/webp" srcset="/screens/03-overlay.webp" />
-                <img src="/screens/03-overlay.webp" width="1600" height="900" alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Liczniki, timer i baner w Overlay Studio. Dane demonstracyjne.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature">
-          <div class="feature-copy">
-            <h3>Gry i czat widzów</h3>
-            <p>Zaproś widzów do quizu albo przeciągania liny i pokaż wyniki na transmisji. Są też ankiety oraz podsumowanie pytań i zdarzeń po przerwie.</p>
-          </div>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny.">
-              <picture>
-                <source type="image/avif" srcset="/screens/04-gry.avif" />
-                <source type="image/webp" srcset="/screens/04-gry.webp" />
-                <img src="/screens/04-gry.webp" width="1600" height="900" alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Gry dla widzów, w tym przeciąganie liny. Dane demonstracyjne.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature reverse">
-          <div class="feature-copy">
-            <h3>Reżyserka OBS</h3>
-            <p>Sterujesz scenami i głośnością źródeł w OBS Studio. Z pulpitu albo z reżyserki zmienisz scenę, mikrofon i muzykę bez szukania okna OBS.</p>
-          </div>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Sterowanie scenami OBS, mikrofonem i muzyką.">
-              <picture>
-                <source type="image/avif" srcset="/screens/05-obs.avif" />
-                <source type="image/webp" srcset="/screens/05-obs.webp" />
-                <img src="/screens/05-obs.webp" width="1600" height="900" alt="Sterowanie scenami OBS, mikrofonem i muzyką." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Sceny, mikrofon i muzyka w reżyserce OBS. Dane demonstracyjne.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature">
-          <div class="feature-copy">
-            <h3>DaCrew Connect</h3>
-            <p>Rozmowy grupowe i prywatne w DaCrew Connect. Zaplanujesz wspólną transmisję na czacie grupowym i porównasz statystyki transmisji.</p>
-            <p><a href="/connect/">Więcej o Connect</a></p>
-          </div>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect.">
-              <picture>
-                <source type="image/avif" srcset="/screens/06-connect.avif" />
-                <source type="image/webp" srcset="/screens/06-connect.webp" />
-                <img src="/screens/06-connect.webp" width="1600" height="900" alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Czat grupowy DaCrew Connect. Dane demonstracyjne.</figcaption>
-          </figure>
-        </article>
-      </section>
-
-      <section class="section wrap demo" id="demo">
-        <p class="kicker">Demo</p>
-        <h2>Wypróbuj bez logowania i bez konta.</h2>
-        <p class="section-lead">
-          Na ekranie logowania wybierasz wersję demonstracyjną. Otwiera się osobne studio z przykładowym wyścigiem.
-          Użyjesz przycisku SHOT, edytujesz ujęcie i obejrzysz wynik. Gry oraz czat działają tylko w tej sesji.
-          Model ocenia przykładowe sygnały i tekst. Po zamknięciu okna sesja znika.
-        </p>
-        <div class="demo-grid">
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="07-demo" data-alt="Wyścig i czat w demonstracji offline.">
-              <picture>
-                <source type="image/avif" srcset="/screens/07-demo.avif" />
-                <source type="image/webp" srcset="/screens/07-demo.webp" />
-                <img src="/screens/07-demo.webp" width="1600" height="900" alt="Wyścig i czat w demonstracji offline." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Wyścig i czat w demonstracji offline.</figcaption>
-          </figure>
-          <figure>
-            <button class="shot-open" type="button" data-lightbox="08-demo-webm" data-alt="Podgląd pionowego filmu z przykładowego wyścigu.">
-              <picture>
-                <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
-                <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
-                <img src="/screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd pionowego filmu z przykładowego wyścigu." />
-              </picture>
-              <span class="zoom-hint">Powiększ zrzut</span>
-            </button>
-            <figcaption>Podgląd pionowego filmu z przykładowego wyścigu.</figcaption>
-          </figure>
-        </div>
-        <p class="note">
-          Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew.
-          Chcesz dostęp do aplikacji? Napisz na naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.
-          Pierwsze uruchomienie opisuje strona <a href="/start/">Pierwsze kroki</a>.
-        </p>
-      </section>
-
-      <section class="section wrap" id="nowosci">
-        <p class="kicker">Nowości w 2.4.4</p>
-        <h2>Wracasz do studia po restarcie.</h2>
-        <div class="news">
-          <article>
-            <h3>Wznawianie sesji</h3>
-            <p>Na prywatnym komputerze możesz zapamiętać logowanie. Po uruchomieniu DaCrew wznawia zapisaną sesję. Na wspólnym komputerze wyłącz tę opcję. Connect po pierwszym połączeniu sam wznawia sesję właściwego konta.</p>
-          </article>
-          <article>
-            <h3>Profile i ranking miesięczny</h3>
-            <p>W Connect są profile uczestników. Ranking miesięczny uwzględnia średnią widownię oraz czas streamowania. Udział włączasz sam. Klasyfikacja zaczyna się po 15 minutach pomiarów. Możesz przeglądać 12 miesięcy.</p>
-          </article>
-          <article>
-            <h3>144 osiągnięcia</h3>
-            <p>Osiągnięcia obejmują 144 cele na sześciu poziomach trudności. Możesz zdobyć do 48 odznak i przypiąć trzy do profilu.</p>
-          </article>
-        </div>
-        <p class="note"><a href="/nowosci/">Cała historia wydań</a></p>
-      </section>
-
       <section class="section wrap" id="wymagania">
         <p class="kicker">Wymagania</p>
-        <h2>Windows na komputerze, nie na telefonie.</h2>
+        <h2>Przed instalacją</h2>
         <div class="req-grid">
           <article>
             <h3>System</h3>
@@ -389,44 +811,79 @@
           </article>
           <article>
             <h3>Pierwszy start</h3>
-            <p>Pierwsze uruchomienie wymaga internetu. Aplikacja pobiera narzędzia do nasłuchu i montażu. Nie potrzebujesz Node.js ani Pythona.</p>
+            <p>
+              Pierwsze uruchomienie wymaga internetu. Aplikacja pobiera narzędzia do nasłuchu i montażu. Nie
+              potrzebujesz Node.js ani Pythona.
+            </p>
           </article>
           <article>
             <h3>Pełna wersja</h3>
-            <p>Do aktywacji pełnej wersji potrzebujesz internetu, konta Twitch oraz dostępu przyznanego przez DaCrew. Przy pierwszym logowaniu użyj zaproszenia lub kodu aktywacyjnego, jeśli konto nie ma jeszcze przypisanego dostępu.</p>
+            <p>
+              Do aktywacji pełnej wersji potrzebujesz internetu, konta Twitch oraz dostępu przyznanego przez DaCrew.
+              Przy pierwszym logowaniu użyj zaproszenia lub kodu aktywacyjnego, jeśli konto nie ma jeszcze przypisanego
+              dostępu.
+            </p>
           </article>
           <article>
             <h3>Dodatki</h3>
-            <p>Wybrane funkcje wymagają OBS Studio, mikrofonu albo pobrania dodatkowych narzędzi i modeli. Demo możesz uruchomić bez logowania.</p>
+            <p>
+              Wybrane funkcje wymagają OBS Studio, mikrofonu albo pobrania dodatkowych narzędzi i modeli. Demo możesz
+              uruchomić bez logowania.
+            </p>
           </article>
         </div>
         <p class="note">
-          Instalator nie ma podpisu Windows Authenticode. Porównaj SHA-256 z wydaniem.
-          Instrukcja pierwszego uruchomienia jest przy
-          <a data-setup href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/PIERWSZE-URUCHOMIENIE.txt" rel="noopener noreferrer">pliku wydania</a>
+          Instalator nie ma podpisu Windows Authenticode. Porównaj SHA-256 z wydaniem. Instrukcja pierwszego
+          uruchomienia jest przy
+          <a
+            data-setup
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/PIERWSZE-URUCHOMIENIE.txt"
+            rel="noopener noreferrer"
+            >pliku wydania</a
+          >
           i na stronie <a href="/start/">Pierwsze kroki</a>.
         </p>
       </section>
-
+      <div class="frame proof">
+        <details class="installer-proof">
+          <summary>Pokaż SHA-256 instalatora</summary>
+          <p class="sha" data-sha-wrap>
+            SHA-256: <code data-sha>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
+          </p>
+        </details>
+        <div id="store-slot"></div>
+      </div>
       <section class="section wrap" id="faq">
         <p class="kicker">FAQ</p>
         <h2>Krótko, zanim pobierzesz betę.</h2>
         <div class="faq">
           <details>
             <summary>Czy demo wymaga konta?</summary>
-            <p>Nie. Demo działa bez logowania i bez konta. Zmiany z wersji demonstracyjnej znikają po zamknięciu okna.</p>
+            <p>
+              Nie. Demo działa bez logowania i bez konta. Zmiany z wersji demonstracyjnej znikają po zamknięciu okna.
+            </p>
           </details>
           <details>
             <summary>Czy SHOT tworzy publiczny klip?</summary>
-            <p>Tak. Podczas transmisji każdy nowy SHOT, również automatyczny, zleca utworzenie publicznego klipu na Twitchu.</p>
+            <p>
+              Tak. Podczas transmisji każdy nowy SHOT, również automatyczny, zleca utworzenie publicznego klipu na
+              Twitchu.
+            </p>
           </details>
           <details>
             <summary>Jak dostać pełną wersję?</summary>
-            <p>Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew. Chcesz dostęp do aplikacji? Napisz na naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.</p>
+            <p>
+              Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew. Chcesz dostęp do aplikacji? Napisz na
+              naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na
+              <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.
+            </p>
           </details>
           <details>
             <summary>Dlaczego Windows pokazuje ostrzeżenie?</summary>
-            <p>Instalator bety nie ma jeszcze podpisu Authenticode. Sprawdź nazwę pliku i sumę SHA-256 na stronie wydania.</p>
+            <p>
+              Instalator bety nie ma jeszcze podpisu Authenticode. Sprawdź nazwę pliku i sumę SHA-256 na stronie
+              wydania.
+            </p>
           </details>
           <details>
             <summary>Czy aplikacja jest już w Microsoft Store?</summary>
@@ -439,12 +896,16 @@
         </div>
         <p class="note"><a href="/pomoc/">Więcej odpowiedzi w Pomocy</a></p>
       </section>
-
+      <div id="nowosci" class="frame"><a href="/nowosci/">Co nowego w DaCrew? →</a></div>
       <section class="section wrap download-end" id="pobierz">
         <h2>Pobierz betę na komputer z Windows.</h2>
         <p>Wersja <span data-version>2.4.4</span> · <span data-size>153,5 MB</span></p>
         <div class="cta-row">
-          <a class="btn btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+          <a
+            class="btn btn-orange"
+            data-download
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe"
+          >
             Pobierz betę na Windows
           </a>
           <a class="btn btn-ghost" href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">
@@ -452,54 +913,71 @@
           </a>
         </div>
         <p class="note">
-          Chcesz dostęp do aplikacji? Napisz na naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.
+          Chcesz dostęp do aplikacji? Napisz na naszym
+          <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na
+          <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew.
         </p>
         <p class="honest">
-          To beta. Instalator nie ma jeszcze podpisu Authenticode, więc Windows może pokazać ostrzeżenie.
-          SHA-256 jest na
-          <a data-release href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">stronie wydania</a>.
+          To beta. Instalator nie ma jeszcze podpisu Authenticode, więc Windows może pokazać ostrzeżenie. SHA-256 jest
+          na
+          <a
+            data-release
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4"
+            rel="noopener noreferrer"
+            >stronie wydania</a
+          >.
         </p>
       </section>
     </main>
 
     <footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="brand-foot">DaCrew Help Desk</p>
-      <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
-      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
-    </div>
-    <div>
-      <p><a href="/start/">Pierwsze kroki</a></p>
-      <p><a href="/funkcje/">Funkcje</a></p>
-      <p><a href="/pomoc/">Pomoc</a></p>
-      <p><a href="/connect/">DaCrew Connect</a></p>
-      <p><a href="/nowosci/">Nowości</a></p>
-      <p><a href="/dane/">Dane i klipy publiczne</a></p>
-      <p><a href="/autor/">Autor</a></p>
-    </div>
-    <div>
-      <p>
-        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
-      </p>
-      <p>
-        <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
-      </p>
-      <p>
-        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
-      </p>
-      <p id="legal-links" hidden></p>
-    </div>
-    <p class="disclaimer">
-      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
-    </p>
-  </div>
-</footer>
-
+      <div class="wrap footer-grid">
+        <div>
+          <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+            ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+          >
+          <p>
+            <a href="/tworcy/">Twórcy</a> · <a href="/ranking/">Ranking</a> · <a href="/osiagniecia/">Osiągnięcia</a> ·
+            <a href="/galeria/">Galeria</a>
+          </p>
+          <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
+          <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+        </div>
+        <div>
+          <p><a href="/start/">Pierwsze kroki</a></p>
+          <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/pomoc/">Pomoc</a></p>
+          <p><a href="/connect/">DaCrew Connect</a></p>
+          <p><a href="/nowosci/">Nowości</a></p>
+          <p><a href="/dane/">Dane i klipy publiczne</a></p>
+          <p><a href="/autor/">Autor</a></p>
+        </div>
+        <div>
+          <p>
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+          </p>
+          <p>
+            <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
+          </p>
+          <p>
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer"
+              >Wydania na GitHubie</a
+            >
+          </p>
+          <p id="legal-links" hidden></p>
+        </div>
+        <p class="disclaimer">DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
+      </div>
+    </footer>
 
     <div class="mobile-bar" role="region" aria-label="Szybkie działania">
       <button class="btn btn-ghost" type="button" id="copy-link-bar">Kopiuj link</button>
-      <a class="btn btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">Pobierz betę</a>
+      <a
+        class="btn btn-orange"
+        data-download
+        href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe"
+        >Pobierz betę</a
+      >
     </div>
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
@@ -516,9 +994,11 @@
     <noscript>
       <p class="wrap honest">
         Bez JavaScriptu pobierzesz betę 2.4.4:
-        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">instalator Windows x64</a>.
+        <a
+          href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe"
+          >instalator Windows x64</a
+        >.
       </p>
     </noscript>
-
   </body>
 </html>

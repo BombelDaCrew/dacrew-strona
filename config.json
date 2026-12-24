@@ -6,6 +6,6 @@
   "privacyUrl": "",
   "termsUrl": "",
   "connect": {
-    "enabled": false
+    "enabled": true
   }
 }
