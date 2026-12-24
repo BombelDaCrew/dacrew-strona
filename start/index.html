@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pierwsze kroki — DaCrew Help Desk</title>
+    <meta
+      name="description"
+      content="Jak pobrać DaCrew Help Desk, sprawdzić SHA-256, uruchomić demo, zalogować Twitch, połączyć OBS i zrobić pierwszy SHOT."
+    />
+    <meta name="theme-color" content="#100e1a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://dacrew.pl/start/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dacrew.pl/start/" />
+    <meta property="og:title" content="Pierwsze kroki — DaCrew Help Desk" />
+    <meta property="og:description" content="Od pobrania bety do pierwszego SHOT na komputerze z Windows." />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pierwsze kroki — DaCrew Help Desk" />
+    <meta name="twitter:description" content="Od pobrania bety do pierwszego SHOT na komputerze z Windows." />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>
+        <strong>DaCrew</strong>
+        <em>Help Desk</em>
+      </span>
+    </a>
+    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+      Pobierz betę
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Strony serwisu">
+    <div class="wrap tabs-scroll" data-tabs>
+      <a href="/" data-tab="home">Start</a>
+      <a href="/start/" data-tab="start" aria-current="page">Pierwsze kroki</a>
+      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
+      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
+      <a href="/connect/" data-tab="connect">Connect</a>
+      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
+      <a href="/dane/" data-tab="dane">Dane</a>
+      <a href="/autor/" data-tab="autor">Autor</a>
+    </div>
+  </nav>
+</header>
+
+    <main id="tresc">
+      <section class="page-hero wrap">
+        <p class="kicker">Pierwsze kroki</p>
+        <h1>Od pobrania do pierwszego SHOT.</h1>
+        <p class="section-lead">
+          Aplikacja działa na Windows 10 od wersji 1803 albo Windows 11, tylko x64.
+          Zrzuty pokazują dane demonstracyjne. Na zrzutach widać wcześniejszy numer bety.
+        </p>
+      </section>
+
+      <div class="wrap guide">
+        <article class="guide-step" id="pobranie">
+          <p class="kicker">Krok 1</p>
+          <h2>Pobierz jeden instalator</h2>
+          <p>
+            Pobierz tylko plik <code>DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe</code>.
+            Nie potrzebujesz archiwów, części .001 ani dodatkowych instalatorów DaCrew.
+          </p>
+          <p>
+            <a class="btn btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">Pobierz betę <span data-version>2.4.4</span></a>
+          </p>
+          <p>Rozmiar: <span data-size>153,5 MB</span>. Zostaw około 4 GB wolnego miejsca.</p>
+        </article>
+
+        <article class="guide-step" id="windows">
+          <p class="kicker">Krok 2</p>
+          <h2>Windows może pokazać ostrzeżenie</h2>
+          <p>
+            To beta. Instalator nie ma jeszcze podpisu Authenticode, więc Windows może pokazać ostrzeżenie.
+            Nie wyłączaj ochrony systemu. Nie dodawaj wyjątków antywirusowych.
+          </p>
+          <p>
+            Jeśli program poprosi o biblioteki Visual C++ x64, użyj oficjalnej wersji Microsoft:
+            <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener noreferrer">vc_redist.x64.exe</a>.
+          </p>
+        </article>
+
+        <article class="guide-step" id="sha">
+          <p class="kicker">Krok 3</p>
+          <h2>Sprawdź SHA-256</h2>
+          <p>Porównaj sumę pobranego pliku z sumą wydania. Dla bety 2.4.4 suma to:</p>
+          <p class="sha"><code data-sha>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code></p>
+          <p>
+            W PowerShell użyj:
+            <code>Get-FileHash -Algorithm SHA256 -LiteralPath "ścieżka do EXE"</code>.
+          </p>
+          <p>
+            Przy rozbieżności albo wykryciu zagrożenia przerwij instalację.
+            Zachowaj nazwę wykrycia z Historii ochrony.
+            Sumę sprawdzisz też na
+            <a data-release href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">stronie wydania</a>.
+          </p>
+        </article>
+
+        <article class="guide-step" id="instalacja">
+          <p class="kicker">Krok 4</p>
+          <h2>Zainstaluj dla obecnego użytkownika</h2>
+          <p>
+            Zamknij poprzednią wersję, także w zasobniku. Zachowaj kopię folderu
+            <code>%APPDATA%\DaCrew Help Desk</code> i własnych filmów.
+          </p>
+          <p>
+            Użyj standardowej instalacji dla obecnego użytkownika.
+            Opcja przenośna przechowuje osobny profil.
+            Aktualizację instaluj na tym samym koncie Windows.
+          </p>
+        </article>
+
+        <article class="guide-step" id="pierwszy-start">
+          <p class="kicker">Krok 5</p>
+          <h2>Pierwszy start wymaga internetu</h2>
+          <p>
+            Po wybraniu „Pobierz i sprawdź” aplikacja pobiera brakujące narzędzia do nasłuchu i montażu:
+            Whisper small, FFmpeg, FFprobe i yt-dlp. Pobranie całości to około 700 MB.
+            Narzędzia pochodzą z GitHub i Hugging Face. Nie potrzebujesz Node.js ani Pythona.
+          </p>
+          <p>
+            Zaczekaj na potwierdzenie gotowości. Jeśli sieć się przerwie, użyj „Pobierz i napraw”.
+            Po wybraniu „Później” pobieranie uruchomisz tym samym przyciskiem.
+          </p>
+        </article>
+
+        <article class="guide-step" id="demo">
+          <p class="kicker">Krok 6</p>
+          <h2>Najpierw możesz wypróbować demo</h2>
+          <p>
+            Na ekranie logowania wybierz „Wypróbuj wersję demonstracyjną”.
+            Otworzy się osobne studio z przykładowym wyścigiem.
+            Użyj przycisku SHOT, edytuj ujęcie i obejrzyj wynik.
+            Gry oraz czat działają tylko w tej sesji. Po zamknięciu okna zmiany znikają.
+          </p>
+          <p>
+            Demo nie łączy się z Twoim kanałem. Połączenia z kontami, nasłuch, pełny montaż MP4 i publikacje wymagają normalnego dostępu.
+          </p>
+          <figure>
+            <button class="shot-open" type="button" data-lightbox="07-demo" data-alt="Wyścig i czat w demonstracji offline.">
+              <picture>
+                <source type="image/avif" srcset="/screens/07-demo.avif" />
+                <source type="image/webp" srcset="/screens/07-demo.webp" />
+                <img src="/screens/07-demo.webp" width="1600" height="900" alt="Wyścig i czat w demonstracji offline." />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>Demo: przykładowy wyścig, czat i przycisk SHOT. Bez połączenia z Twitch i OBS.</figcaption>
+          </figure>
+          <figure>
+            <button class="shot-open" type="button" data-lightbox="08-demo-webm" data-alt="Podgląd pionowego filmu z przykładowego wyścigu.">
+              <picture>
+                <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
+                <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
+                <img src="/screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd pionowego filmu z przykładowego wyścigu." />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>W demie przycinasz ujęcie i oglądasz film WebM w pamięci. Eksport MP4 wymaga pełnej wersji.</figcaption>
+          </figure>
+        </article>
+
+        <article class="guide-step" id="aktywacja">
+          <p class="kicker">Krok 7</p>
+          <h2>Dostęp, aktywacja i logowanie Twitch</h2>
+          <p>
+            Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew.
+            Żeby dostać dostęp, napisz na Twitchu do
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Bombel_DaCrew</a>.
+          </p>
+          <ol>
+            <li>Wybierz „Zaloguj przez Twitch”. Dokończ logowanie w domyślnej przeglądarce.</li>
+            <li>Użyj tego samego konta w DaCrew i później w Connect.</li>
+            <li>Jeśli konto nie ma jeszcze dostępu, wpisz zaproszenie albo kod aktywacyjny, który dostałeś. Nie pokazuj go na streamie.</li>
+            <li>Jeśli dostęp jest już przypisany, aplikacja pominie ten krok. Przy następnym logowaniu wybierz to samo konto Twitch.</li>
+            <li>Potwierdzenie uprawnień do obsługi transmisji w zakładce Konta to osobny krok.</li>
+          </ol>
+          <p>
+            Na swoim komputerze możesz zaznaczyć „Zaufaj temu urządzeniu” i ustawić własny PIN.
+            Na wspólnym komputerze wyłącz zapamiętywanie.
+          </p>
+        </article>
+
+        <article class="guide-step" id="obs">
+          <p class="kicker">Krok 8</p>
+          <h2>Połącz OBS</h2>
+          <p>
+            W zakładce Konta połącz Twitch. Do tworzenia klipów potrzebujesz uprawnienia <code>clips:edit</code>
+            i zgody kanału na klipy.
+          </p>
+          <ol>
+            <li>W OBS włącz serwer WebSocket w menu Narzędzia. Ustaw hasło.</li>
+            <li>W DaCrew otwórz Ustawienia → Nasłuch i OBS. Wpisz ten sam port, domyślnie 4455, i to samo hasło.</li>
+            <li>Włącz bufor powtórek w Wyjściu OBS i uruchom go. Włącz kopie także w DaCrew, jeśli chcesz lokalne MP4.</li>
+            <li>Najpierw uruchom DaCrew, potem OBS. Jeśli OBS wystartował wcześniej i nie ma obrazu nakładki, odśwież źródło w OBS.</li>
+          </ol>
+          <figure>
+            <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Reżyserka OBS z przyciskiem Połącz OBS, scenami i głośnością.">
+              <picture>
+                <source type="image/avif" srcset="/screens/05-obs.avif" />
+                <source type="image/webp" srcset="/screens/05-obs.webp" />
+                <img src="/screens/05-obs.webp" width="1600" height="900" alt="Reżyserka OBS z przyciskiem Połącz OBS, scenami i głośnością." />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>Reżyserka OBS. Na dole jest przycisk „Połącz OBS”. Dane demonstracyjne.</figcaption>
+          </figure>
+        </article>
+
+        <article class="guide-step" id="pierwszy-shot">
+          <p class="kicker">Krok 9</p>
+          <h2>Zrób pierwszy SHOT</h2>
+          <p>
+            Przed transmisją wybierz mikrofon, włącz nasłuch i sprawdź gotowość.
+            Próba przed live zostawia lokalną powtórkę. Nie tworzy publicznego klipu.
+          </p>
+          <p>
+            Na żywej transmisji każdy nowy SHOT, także automatyczny, zleca utworzenie
+            <strong>publicznego klipu na Twitchu</strong>.
+            SHOT wywołasz przyciskiem, skrótem albo głosem.
+          </p>
+          <p>
+            Jeśli chcesz tylko przycisk i skrót, przed włączeniem nasłuchu otwórz
+            Shoty → Reguły i skrót, wybierz „Tylko ręczne” i zapisz reguły.
+            Więcej o tym jest na stronie <a href="/dane/#tylko-reczne">Dane</a>.
+          </p>
+          <figure>
+            <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z przyciskiem Zrób shota i podpisem Publiczny klip Twitch.">
+              <picture>
+                <source type="image/avif" srcset="/screens/01-pulpit.avif" />
+                <source type="image/webp" srcset="/screens/01-pulpit.webp" />
+                <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z przyciskiem Zrób shota i podpisem Publiczny klip Twitch." />
+              </picture>
+              <span class="zoom-hint">Powiększ zrzut</span>
+            </button>
+            <figcaption>Pulpit z przyciskiem SHOT. Podpis mówi, że powstaje publiczny klip Twitch. Dane demonstracyjne.</figcaption>
+          </figure>
+          <p class="note">
+            Gdy coś nie zadziała, zajrzyj do <a href="/pomoc/">Pomocy</a>.
+            Raport zapiszesz w aplikacji w Logi i raport. Zostaje na komputerze.
+          </p>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-foot">DaCrew Help Desk</p>
+      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+    </div>
+    <div>
+      <p><a href="/start/">Pierwsze kroki</a></p>
+      <p><a href="/funkcje/">Funkcje</a></p>
+      <p><a href="/pomoc/">Pomoc</a></p>
+      <p><a href="/connect/">DaCrew Connect</a></p>
+      <p><a href="/nowosci/">Nowości</a></p>
+      <p><a href="/dane/">Dane i klipy publiczne</a></p>
+      <p><a href="/autor/">Autor</a></p>
+    </div>
+    <div>
+      <p>
+        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
+      </p>
+      <p id="legal-links" hidden></p>
+    </div>
+    <p class="disclaimer">
+      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
+    </p>
+  </div>
+</footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-bar">
+        <p id="lightbox-title">Zrzut aplikacji</p>
+        <button class="btn btn-ghost" type="button" id="lightbox-close">Zamknij</button>
+      </div>
+      <p class="lightbox-hint">Przesuń zrzut, żeby odczytać tekst. Na telefonie obraz jest szerszy niż ekran.</p>
+      <div class="lightbox-scroll">
+        <img id="lightbox-image" alt="" />
+      </div>
+    </dialog>
+  </body>
+</html>
