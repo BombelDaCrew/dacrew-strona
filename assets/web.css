@@ -1150,3 +1150,45 @@ body:has(.webintro[hidden]) .hublinks {
     mask-image: linear-gradient(to right, transparent, #000 38%);
   }
 }
+.promo {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 55px;
+  border: 1px solid #413253;
+  background: radial-gradient(ellipse at 86% 30%, #3a2166, transparent 58%), #15121d;
+  padding: clamp(24px, 3vw, 54px);
+  border-radius: 20px;
+}
+.promo h2 {
+  margin-top: 16px;
+  font-size: clamp(38px, 3.8vw, 60px);
+}
+.promo p {
+  color: var(--muted);
+  max-width: 510px;
+  margin: 14px 0 25px;
+}
+.promo .actions {
+  gap: 20px;
+  font-size: 14px;
+}
+.promo > a {
+  text-align: center;
+  color: #ddd0fc;
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+}
+.promo img {
+  width: 100%;
+  max-width: 445px;
+}
+@media (max-width: 850px) {
+  .promo {
+    grid-template-columns: 1fr;
+  }
+}
