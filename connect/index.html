@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://static-cdn.jtvnw.net; font-src 'self'; connect-src 'self' https://nctkegwtgmjdboexmoyg.supabase.co wss://nctkegwtgmjdboexmoyg.supabase.co; media-src 'none'; worker-src 'none'"
+      content="default-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://static-cdn.jtvnw.net; font-src 'self'; connect-src 'self' https://nctkegwtgmjdboexmoyg.supabase.co wss://nctkegwtgmjdboexmoyg.supabase.co; manifest-src 'self'; media-src 'none'; worker-src 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DaCrew Connect — DaCrew Help Desk</title>
@@ -33,8 +33,8 @@
     <meta name="twitter:description" content="Rozmowy, profile i wspólne transmisje w aplikacji DaCrew Help Desk." />
     <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
     <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-dmJXa-J7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-Zr0zeWPP.css">
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css">
   </head>
   <body>
     <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -90,15 +90,8 @@
           <div id="connect-gate">
             <div class="connect-notice">
               <p>Przy pierwszym wejściu potwierdź konto Twitch. Użyj tego samego konta Twitch co w DaCrew.</p>
-              <p>
-                Connect korzysta z Supabase. Logowanie udostępnia tej usłudze dane identyfikacyjne Twitch, w tym e-mail.
-                Użytkownicy widzą Twój nick, awatar, opis i status. Wiadomości są przechowywane na serwerze bez szyfrowania end-to-end.
-                Dostęp do prywatnych rozmów w aplikacji mają ich uczestnicy.
-              </p>
-              <p>
-                Ta strona zapisuje w przeglądarce tylko sesję logowania.
-                Wylogowanie tutaj kończy sesję na tej stronie. Aplikacja zostaje zalogowana.
-              </p>
+              <p>Connect korzysta z Supabase. Logowanie udostępnia tej usłudze dane identyfikacyjne Twitch, w tym e-mail. Użytkownicy widzą Twój nick, awatar, opis i status. Wiadomości są przechowywane na serwerze bez szyfrowania end-to-end. Dostęp do prywatnej rozmowy mają jej uczestnicy.</p>
+              <p>Ta strona zapisuje w przeglądarce sesję logowania oraz listę osób i rozmów bez treści wiadomości. Treść prywatnych wiadomości zostaje tylko w pamięci tej karty. Wylogowanie tutaj kończy sesję na tej stronie. Aplikacja zostaje zalogowana.</p>
             </div>
             <label class="connect-consent">
               <input id="connect-consent" type="checkbox" />
@@ -119,30 +112,72 @@
               </div>
               <button class="btn btn-ghost" id="connect-signout" type="button">Wyloguj z tej strony</button>
             </div>
-            <form id="connect-profile-form" class="connect-form">
-              <label for="connect-bio">Opis, najwyżej 180 znaków</label>
-              <textarea id="connect-bio" maxlength="180" rows="3"></textarea>
-              <label for="connect-presence">Status</label>
-              <select id="connect-presence">
-                <option value="online">Dostępny</option>
-                <option value="away">Zaraz wracam</option>
-                <option value="dnd">Nie przeszkadzać</option>
-                <option value="hidden">Niewidoczny</option>
-              </select>
-              <button class="btn btn-ghost" type="submit">Zapisz profil</button>
-            </form>
+            <details class="connect-own-profile">
+              <summary>Twój profil</summary>
+              <form id="connect-profile-form" class="connect-form">
+                <label for="connect-bio">Opis, najwyżej 180 znaków</label>
+                <textarea id="connect-bio" maxlength="180" rows="3"></textarea>
+                <label for="connect-presence">Status</label>
+                <select id="connect-presence">
+                  <option value="online">Dostępny</option>
+                  <option value="away">Zaraz wracam</option>
+                  <option value="dnd">Nie przeszkadzać</option>
+                  <option value="hidden">Niewidoczny</option>
+                </select>
+                <button class="btn btn-ghost" type="submit">Zapisz profil</button>
+              </form>
+            </details>
 
-            <h3>Kanały publiczne</h3>
-            <div class="connect-channels" id="connect-channels"></div>
-            <div class="connect-messages" id="connect-messages" aria-live="polite"></div>
-            <p class="note" id="connect-reply" hidden></p>
-            <p class="note" id="connect-news-note" hidden>Ogłoszenia publikuje tylko twórca.</p>
-            <button class="btn btn-ghost" id="connect-older" type="button" hidden>Pokaż starsze wiadomości</button>
-            <form id="connect-composer" class="connect-form">
-              <label for="connect-body">Wiadomość, najwyżej 2000 znaków</label>
-              <textarea id="connect-body" maxlength="2000" rows="3"></textarea>
-              <button class="btn btn-orange" type="submit">Wyślij</button>
-            </form>
+            <div class="connect-tabs" role="tablist" aria-label="Connect">
+              <button class="btn btn-ghost" id="tab-channels" type="button" role="tab" aria-selected="true" aria-controls="panel-channels">Kanały</button>
+              <button class="btn btn-ghost" id="tab-private" type="button" role="tab" aria-selected="false" aria-controls="panel-private">Prywatne</button>
+              <button class="btn btn-ghost" id="tab-people" type="button" role="tab" aria-selected="false" aria-controls="panel-people">Ludzie</button>
+            </div>
+
+            <div class="connect-confirm" id="connect-confirm" hidden>
+              <p id="connect-confirm-text"></p>
+              <button class="btn btn-orange" id="connect-confirm-yes" type="button">Potwierdź</button>
+              <button class="btn btn-ghost" id="connect-confirm-no" type="button">Anuluj</button>
+            </div>
+
+            <div class="connect-workspace" id="connect-workspace">
+              <div class="connect-side" id="panel-channels" role="tabpanel" aria-labelledby="tab-channels">
+                <h3>Kanały publiczne</h3>
+                <div class="connect-channels" id="connect-channels"></div>
+              </div>
+              <div class="connect-side" id="panel-private" role="tabpanel" aria-labelledby="tab-private" hidden>
+                <h3>Rozmowy</h3>
+                <p class="note">Grupę utworzysz w aplikacji.</p>
+                <div class="connect-room-list" id="connect-private-list"></div>
+                <p class="note" id="connect-private-empty" hidden>Nie masz jeszcze rozmów. Otwórz Ludzie, wybierz osobę i kliknij Napisz.</p>
+              </div>
+              <div class="connect-side" id="panel-people" role="tabpanel" aria-labelledby="tab-people" hidden>
+                <label for="connect-people-search">Szukaj po nicku</label>
+                <input id="connect-people-search" type="search" autocomplete="off" />
+                <label class="connect-filter">
+                  <input id="connect-friends-only" type="checkbox" />
+                  Znajomi
+                </label>
+                <div id="connect-invites"></div>
+                <div class="connect-people-list" id="connect-people-list"></div>
+                <article class="connect-person-card" id="connect-person-card" hidden></article>
+              </div>
+
+              <div class="connect-thread" id="connect-thread">
+                <button class="btn btn-ghost" id="connect-back" type="button" hidden>Wróć do listy</button>
+                <h3 id="connect-thread-title">Ogólny</h3>
+                <div class="connect-messages" id="connect-messages" aria-live="polite"></div>
+                <p class="note" id="connect-reply" hidden></p>
+                <p class="note" id="connect-news-note" hidden>Ogłoszenia publikuje tylko twórca.</p>
+                <button class="btn btn-ghost" id="connect-older" type="button" hidden>Pokaż starsze wiadomości</button>
+                <p class="note" id="connect-private-note" hidden>Wiadomości są przechowywane na serwerze bez szyfrowania end-to-end.</p>
+                <form id="connect-composer" class="connect-form">
+                  <label for="connect-body">Wiadomość, najwyżej 2000 znaków</label>
+                  <textarea id="connect-body" maxlength="2000" rows="3"></textarea>
+                  <button class="btn btn-orange" type="submit">Wyślij</button>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -162,20 +197,15 @@
           <article class="plain-card">
             <h3>Znajomi i grupy</h3>
             <p>
-              W Znajomych wyszukasz nick i wybierzesz Napisz, żeby otworzyć prywatną rozmowę.
-              Grupę utworzysz, dodając od 2 do 15 wzajemnych znajomych.
-              Blokada zatrzymuje prywatne wiadomości w obie strony i ukrywa wpisy zablokowanej osoby.
-              Wyciszenie nie ukrywa treści.
-              Te funkcje są w aplikacji.
+              <span data-connect-when="off">W Znajomych wyszukasz nick i wybierzesz Napisz, żeby otworzyć prywatną rozmowę. Grupę utworzysz, dodając od 2 do 15 wzajemnych znajomych. Blokada zatrzymuje prywatne wiadomości w obie strony i ukrywa wpisy zablokowanej osoby. Wyciszenie nie ukrywa treści. Przy wyłączonym logowaniu na tej stronie te funkcje są w aplikacji.</span>
+              <span data-connect-when="on" hidden>Po zalogowaniu na tej stronie wyszukasz nick, otworzysz prywatną rozmowę, dodasz znajomego i zablokujesz osobę. Istniejące grupy też tu otworzysz. Grupę utworzysz w aplikacji, dodając od 2 do 15 wzajemnych znajomych. Blokada zatrzymuje prywatne wiadomości w obie strony. Wyciszenie nie ukrywa treści.</span>
             </p>
           </article>
           <article class="plain-card">
             <h3>Profile, ranking i osiągnięcia</h3>
             <p>
-              Socjalna → Wszyscy użytkownicy pokazuje profile osób z Connect, także offline.
-              Z profilu porównasz wyniki, napiszesz wiadomość albo dodasz znajomego.
-              Ranking miesięczny włączasz sam. Osiągnięcia obejmują 144 cele i do 48 odznak.
-              Ranking, osiągnięcia i pełne profile są w aplikacji.
+              <span data-connect-when="off">Socjalna → Wszyscy użytkownicy pokazuje profile osób z Connect. Z profilu porównasz wyniki, napiszesz wiadomość albo dodasz znajomego. Ranking miesięczny włączasz sam. Osiągnięcia obejmują 144 cele i do 48 odznak. Przy wyłączonym logowaniu na tej stronie profile, ranking i osiągnięcia są w aplikacji.</span>
+              <span data-connect-when="on" hidden>Po zalogowaniu na tej stronie wyszukasz profil po nicku. Zobaczysz nick, awatar, opis i oznaczenie twórcy oraz grę, język i godziny, gdy osoba je udostępnia. Porównanie wyników, ranking i osiągnięcia zostają w aplikacji. Ranking miesięczny włączasz sam. Osiągnięcia obejmują 144 cele i do 48 odznak.</span>
             </p>
           </article>
           <article class="plain-card">
@@ -225,9 +255,8 @@
               Jeśli połączenie nie działa, sprawdź sieć i czy konto jest to samo, potem ponów logowanie.
             </p>
             <p>
-              Prywatne rozmowy, grupy, znajomi, ranking i osiągnięcia zostają w aplikacji.
-              Zgłaszanie wiadomości i blokowanie osób jest w aplikacji.
-              Na tej stronie nie ma usuwania konta. Wylogowanie zachowuje historię.
+              <span data-connect-when="off">Przy wyłączonym logowaniu na tej stronie prywatne rozmowy, znajomi, profile i blokowanie są w aplikacji. Tworzenie grup, ranking, osiągnięcia i zgłaszanie wiadomości zostają w aplikacji. Na tej stronie nie ma usuwania konta. Wylogowanie zachowuje historię.</span>
+              <span data-connect-when="on" hidden>Po zalogowaniu strona pokazuje kanały, prywatne rozmowy, istniejące grupy, wyszukiwanie profili, znajomych i blokowanie. Tworzenie grup, ranking, osiągnięcia i zgłaszanie wiadomości zostają w aplikacji. Na tej stronie nie ma usuwania konta. Wylogowanie zachowuje historię.</span>
             </p>
           </article>
         </div>
