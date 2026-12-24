@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pomoc — DaCrew Help Desk</title>
+    <meta
+      name="description"
+      content="Odpowiedzi na najczęstsze problemy z DaCrew Help Desk: instalacja, SHA-256, demo, Twitch, OBS, SHOT i Connect."
+    />
+    <meta name="theme-color" content="#100e1a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://dacrew.pl/pomoc/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dacrew.pl/pomoc/" />
+    <meta property="og:title" content="Pomoc — DaCrew Help Desk" />
+    <meta property="og:description" content="Wyszukaj odpowiedź albo otwórz link do konkretnego problemu." />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pomoc — DaCrew Help Desk" />
+    <meta name="twitter:description" content="Wyszukaj odpowiedź albo otwórz link do konkretnego problemu." />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>
+        <strong>DaCrew</strong>
+        <em>Help Desk</em>
+      </span>
+    </a>
+    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+      Pobierz betę
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Strony serwisu">
+    <div class="wrap tabs-scroll" data-tabs>
+      <a href="/" data-tab="home">Start</a>
+      <a href="/start/" data-tab="start">Pierwsze kroki</a>
+      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
+      <a href="/pomoc/" data-tab="pomoc" aria-current="page">Pomoc</a>
+      <a href="/connect/" data-tab="connect">Connect</a>
+      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
+      <a href="/dane/" data-tab="dane">Dane</a>
+      <a href="/autor/" data-tab="autor">Autor</a>
+    </div>
+  </nav>
+</header>
+
+    <main id="tresc">
+      <section class="page-hero wrap">
+        <p class="kicker">Pomoc</p>
+        <h1>Najpierw sprawdź odpowiedź tutaj.</h1>
+        <p class="section-lead">
+          Wpisz słowo, na przykład OBS, SHA albo klip. Każda odpowiedź ma własny link.
+          Jeśli nic nie pasuje, zapisz raport w aplikacji i napisz do Bombel_DaCrew na Twitchu.
+        </p>
+        <div class="help-tools">
+          <label for="help-search">Szukaj w pomocy</label>
+          <input id="help-search" type="search" name="q" autocomplete="off" placeholder="Na przykład: bufor OBS" />
+          <p class="help-count" id="help-count" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="wrap help-list">
+        <p class="help-empty" id="help-empty" hidden>Brak odpowiedzi dla tego hasła. Spróbuj krótszego słowa albo otwórz pierwsze kroki.</p>
+
+        <article class="help-item" id="windows-ostrzezenie" data-search="windows ostrzezenie authenticode smartscreen beta podpis">
+          <h2>Windows pokazuje ostrzeżenie przy instalacji</h2>
+          <p>Instalator bety nie ma jeszcze podpisu Authenticode. Windows może pokazać ostrzeżenie. Nie wyłączaj ochrony systemu. Sprawdź nazwę pliku i SHA-256. Jeśli suma się nie zgadza, przerwij instalację.</p>
+          <a class="permalink" href="#windows-ostrzezenie">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="sha-niezgodne" data-search="sha sha256 suma hash get-filehash niezgodne plik">
+          <h2>SHA-256 się nie zgadza</h2>
+          <p>W PowerShell użyj <code>Get-FileHash -Algorithm SHA256 -LiteralPath "ścieżka do EXE"</code>. Porównaj wynik z sumą na stronie wydania. Dla 2.4.4 suma to <code>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>. Przy rozbieżności przerwij instalację i nie uruchamiaj pliku.</p>
+          <a class="permalink" href="#sha-niezgodne">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="antywirus" data-search="antywirus ochrona wyjatek wykrycie historia">
+          <h2>Program antywirusowy coś wykrył</h2>
+          <p>Przerwij instalację. Zachowaj nazwę wykrycia z Historii ochrony. Nie dodawaj wyjątków antywirusowych i nie wyłączaj zabezpieczeń Windows.</p>
+          <a class="permalink" href="#antywirus">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="visual-cpp" data-search="visual c++ biblioteki vc_redist microsoft">
+          <h2>Program prosi o Visual C++</h2>
+          <p>Jeśli instalator albo aplikacja poprosi o biblioteki Visual C++ x64, użyj oficjalnej wersji Microsoft: <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener noreferrer">https://aka.ms/vs/17/release/vc_redist.x64.exe</a>.</p>
+          <a class="permalink" href="#visual-cpp">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="pierwszy-start" data-search="pierwszy start internet pobierz napraw whisper ffmpeg yt-dlp 700">
+          <h2>Pierwszy start nie kończy pobierania</h2>
+          <p>Pierwsze uruchomienie wymaga internetu. Aplikacja pobiera Whisper small, FFmpeg, FFprobe i yt-dlp, około 700 MB, z GitHub i Hugging Face. Po przerwaniu sieci kliknij „Pobierz i napraw”. Nie potrzebujesz Node.js ani Pythona. Zostaw około 4 GB wolnego miejsca.</p>
+          <a class="permalink" href="#pierwszy-start">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="demo" data-search="demo demonstracyjna bez logowania konto wyscig">
+          <h2>Chcę wypróbować bez konta</h2>
+          <p>Na ekranie logowania wybierz „Wypróbuj wersję demonstracyjną”. Demo działa na przykładowym wyścigu, bez Twojego kanału. SHOT, edycja ujęcia i podgląd działają w tej sesji. Po zamknięciu okna zmiany znikają. Nasłuch, pełny montaż MP4 i publikacje wymagają pełnego dostępu.</p>
+          <a class="permalink" href="#demo">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="brak-dostepu" data-search="dostep aktywacja kod zaproszenie twitch bombel">
+          <h2>Nie mam jeszcze dostępu do pełnej wersji</h2>
+          <p>Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew. Napisz na Twitchu do Bombel_DaCrew. Przy pierwszej aktywacji wpisz zaproszenie albo kod, który dostałeś. Nie pokazuj go na streamie i nie wysyłaj w raporcie. Jeśli dostęp jest już przypisany, aplikacja pominie ten krok.</p>
+          <a class="permalink" href="#brak-dostepu">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="logowanie-twitch" data-search="logowanie twitch konto przegladarka to samo konto">
+          <h2>Logowanie Twitch nie kończy się albo otwiera złe konto</h2>
+          <p>Wybierz „Zaloguj przez Twitch” i dokończ logowanie w domyślnej przeglądarce. Sprawdź, czy w przeglądarce jest właściwe konto. W DaCrew i w Connect używaj tego samego konta. Uprawnienia do obsługi transmisji potwierdzasz osobno w zakładce Konta. Przy problemie zaloguj się ponownie przez Twitch.</p>
+          <a class="permalink" href="#logowanie-twitch">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="sesja" data-search="sesja zaufaj urzadzenie pin wyloguj zapomnij restart">
+          <h2>Po restarcie muszę logować się od nowa</h2>
+          <p>Na prywatnym komputerze zostaw włączone „Zaufaj temu urządzeniu i zapamiętaj logowanie”. Po aktualizacji ze starszej wersji bez zapisanej sesji zaloguj się jeden raz. Jeśli ustawisz PIN, aplikacja o niego poprosi. Pięć błędnych prób usuwa lokalną sesję. Żeby zapomnieć sesję, otwórz Ustawienia → Ogólne → Wyloguj z DaCrew i zapomnij urządzenie. To zamknie program.</p>
+          <a class="permalink" href="#sesja">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="shot-publiczny" data-search="shot publiczny klip twitch automatyczny live transmisja">
+          <h2>Czy SHOT tworzy publiczny klip?</h2>
+          <p>Tak. Podczas transmisji każdy nowy SHOT, również automatyczny, zleca utworzenie publicznego klipu na Twitchu. Dotyczy to przycisku, skrótu, głosu i automatu. Próba przed live nie tworzy publicznego klipu. Prywatny znacznik też nie publikuje klipu.</p>
+          <a class="permalink" href="#shot-publiczny">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="tylko-reczne" data-search="tylko reczne reguly skrot automat wylacz">
+          <h2>Chcę tylko ręczne SHOT</h2>
+          <p>Przed włączeniem nasłuchu otwórz Shoty → Reguły i skrót. Wybierz „Tylko ręczne” i kliknij „Zapisz reguły”. Wtedy działają przycisk i skrót. Wyłączenie samego automatu zostawia włączone komendy, więc sprawdź też komendę czatu i głos. Ręczny SHOT na live nadal tworzy publiczny klip.</p>
+          <a class="permalink" href="#tylko-reczne">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="brak-mp4" data-search="mp4 brak pliku bufor powtorek vod lokalny zapis">
+          <h2>Jest klip na Twitchu, ale nie ma lokalnego MP4</h2>
+          <p>Potwierdzenie Twitcha i lokalny zapis sprawdzasz osobno w Shoty → Klipy. Do MP4 włącz bufor powtórek w OBS i uruchom go. Włącz kopie także w DaCrew. Jeśli nie ma powtórki, zostaje znacznik i próba odzyskania z własnego VOD. Odrzucenie lokalnej kopii nie usuwa klipu z Twitcha.</p>
+          <a class="permalink" href="#brak-mp4">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="clips-edit" data-search="clips:edit uprawnienie klipy kanal twitch">
+          <h2>Twitch nie tworzy klipu</h2>
+          <p>Sprawdź uprawnienie <code>clips:edit</code> i czy kanał pozwala na klipy. W Klipach zobaczysz osobno potwierdzenie Twitcha. Odmowa albo brak potwierdzenia nie zatrzymuje lokalnej kopii. W razie wątpliwości sprawdź klipy na Twitchu.</p>
+          <a class="permalink" href="#clips-edit">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="obs-polaczenie" data-search="obs websocket port 4455 haslo polacz">
+          <h2>DaCrew nie łączy się z OBS</h2>
+          <p>W OBS włącz serwer WebSocket w menu Narzędzia i ustaw hasło. W DaCrew otwórz Ustawienia → Nasłuch i OBS. Wpisz ten sam port, domyślnie 4455, i to samo hasło. Potem w reżyserce kliknij „Połącz OBS”.</p>
+          <a class="permalink" href="#obs-polaczenie">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="obs-brak-obrazu" data-search="obs brak obrazu nakladka zrodlo przegladarka odswiez">
+          <h2>W OBS nie ma obrazu nakładki</h2>
+          <p>Najpierw uruchom DaCrew, potem OBS. Jeśli OBS wystartował wcześniej, po zalogowaniu odśwież źródło w OBS. Sprawdź, czy źródło jest widoczne na wybranej scenie. Adres nakładki działa na tym komputerze. Nie pokazuj go publicznie. Źródło przeglądarkowe ustaw na 1920 × 1080.</p>
+          <a class="permalink" href="#obs-brak-obrazu">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="blad-604" data-search="604 glosnosc obs zrodlo audio">
+          <h2>Przy głośności OBS pojawia się 604</h2>
+          <p>604 oznacza, że wybrane źródło może nie obsługiwać dźwięku. Wybierz wejście, które ma sygnał. Ciszej i Głośniej zmieniają głośność o 3 dB. Wyciszenie sprawdź w OBS.</p>
+          <a class="permalink" href="#blad-604">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="pilot" data-search="pilot telefon siec lokalna http qr">
+          <h2>Pilot w telefonie</h2>
+          <p>Pilota używaj tylko w zaufanej sieci lokalnej. HTTP nie szyfruje ruchu. Nie pokazuj kodu QR na streamie i nie otwieraj portu w internecie. Aplikacja DaCrew nadal działa na komputerze z Windows, nie na telefonie.</p>
+          <a class="permalink" href="#pilot">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="connect-logowanie" data-search="connect logowanie socjalna zgoda twitch">
+          <h2>Jak połączyć Connect</h2>
+          <p>Połącz Twitch w zakładce Konta. Otwórz Socjalna, przeczytaj informację o danych, zaznacz zgodę i potwierdź to samo konto Twitch w przeglądarce. Nie zakładasz osobnego konta. Kroki są też na stronie <a href="/connect/#logowanie-w-aplikacji">Connect</a>.</p>
+          <a class="permalink" href="#connect-logowanie">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="connect-serwer" data-search="connect serwer nie jest skonfigurowany polaczenie">
+          <h2>Connect pokazuje, że serwer nie jest skonfigurowany</h2>
+          <p>Komunikat „Serwer Connect nie jest skonfigurowany” oznacza, że nie masz jeszcze połączenia z usługą. Pozostałe narzędzia DaCrew działają niezależnie. Jeśli połączenie nie działa, sprawdź sieć i zgodność konta, potem ponów logowanie.</p>
+          <a class="permalink" href="#connect-serwer">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="connect-wyloguj" data-search="wyloguj connect moj profil sesja">
+          <h2>Jak rozłączyć Connect</h2>
+          <p>Po pierwszym połączeniu Connect sam wznawia sesję tego samego konta. Żeby ją usunąć, wybierz Socjalna → Mój profil → Wyloguj Connect. To odłącza tę instalację. Historia zostaje. Logowanie do Twitcha, Connect i platform publikacji są osobne.</p>
+          <a class="permalink" href="#connect-wyloguj">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="zasobnik" data-search="zasobnik zamknij ikona aktualizacja">
+          <h2>Zamknąłem okno, a program dalej działa</h2>
+          <p>Ukrycie w zasobniku zostawia program uruchomiony. Przed aktualizacją albo ponowną instalacją zamknij DaCrew także w zasobniku.</p>
+          <a class="permalink" href="#zasobnik">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="obserwator" data-search="obserwator prywatne propozycje automat">
+          <h2>Chcę sprawdzić automat bez publicznych klipów</h2>
+          <p>Włącz obserwatora przed transmisją. Automatyczne reakcje tworzą wtedy prywatne propozycje zamiast klipów Twitch. Przycisk SHOT, skrót oraz aktywne komendy głosu i czatu nadal zlecają publiczny klip. Wyłączenie obserwatora przywraca automatyczne publiczne SHOT zgodnie z regułami.</p>
+          <a class="permalink" href="#obserwator">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="raport" data-search="raport logi co nie dziala json txt">
+          <h2>Jak zgłosić problem</h2>
+          <p>Otwórz Logi i raport. W polu „Co nie działa?” opisz czynność, godzinę, oczekiwany i rzeczywisty wynik. Nie podawaj haseł, kodów ani prywatnych danych. Zapisz raport JSON albo dziennik TXT. Sprawdź plik przed udostępnieniem. Program nie wysyła raportu sam. Raport zostaje na komputerze.</p>
+          <a class="permalink" href="#raport">Link do tej odpowiedzi</a>
+        </article>
+
+        <article class="help-item" id="store" data-search="microsoft store weryfikacja sklep">
+          <h2>Czy aplikacja jest w Microsoft Store?</h2>
+          <p>Wersja w Microsoft Store czeka na weryfikację. Teraz pobierasz betę na Windows z publicznego wydania na GitHubie.</p>
+          <a class="permalink" href="#store">Link do tej odpowiedzi</a>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-foot">DaCrew Help Desk</p>
+      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+    </div>
+    <div>
+      <p><a href="/start/">Pierwsze kroki</a></p>
+      <p><a href="/funkcje/">Funkcje</a></p>
+      <p><a href="/pomoc/">Pomoc</a></p>
+      <p><a href="/connect/">DaCrew Connect</a></p>
+      <p><a href="/nowosci/">Nowości</a></p>
+      <p><a href="/dane/">Dane i klipy publiczne</a></p>
+      <p><a href="/autor/">Autor</a></p>
+    </div>
+    <div>
+      <p>
+        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
+      </p>
+      <p id="legal-links" hidden></p>
+    </div>
+    <p class="disclaimer">
+      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>
