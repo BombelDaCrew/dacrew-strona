@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://static-cdn.jtvnw.net; font-src 'self'; connect-src 'self' https://nctkegwtgmjdboexmoyg.supabase.co wss://nctkegwtgmjdboexmoyg.supabase.co; media-src 'none'; worker-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DaCrew Connect — DaCrew Help Desk</title>
+    <meta
+      name="description"
+      content="DaCrew Connect to rozmowy w aplikacji DaCrew Help Desk. Łączysz je kontem Twitch, którego używasz w DaCrew."
+    />
+    <meta name="theme-color" content="#100e1a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://dacrew.pl/connect/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dacrew.pl/connect/" />
+    <meta property="og:title" content="DaCrew Connect" />
+    <meta property="og:description" content="Rozmowy, profile i wspólne transmisje w aplikacji DaCrew Help Desk." />
+    <meta property="og:image" content="https://dacrew.pl/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DaCrew Connect" />
+    <meta name="twitter:description" content="Rozmowy, profile i wspólne transmisje w aplikacji DaCrew Help Desk." />
+    <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
+    <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>
+        <strong>DaCrew</strong>
+        <em>Help Desk</em>
+      </span>
+    </a>
+    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+      Pobierz betę
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Strony serwisu">
+    <div class="wrap tabs-scroll" data-tabs>
+      <a href="/" data-tab="home">Start</a>
+      <a href="/start/" data-tab="start">Pierwsze kroki</a>
+      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
+      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
+      <a href="/connect/" data-tab="connect" aria-current="page">Connect</a>
+      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
+      <a href="/dane/" data-tab="dane">Dane</a>
+      <a href="/autor/" data-tab="autor">Autor</a>
+    </div>
+  </nav>
+</header>
+
+    <main id="tresc">
+      <section class="page-hero wrap">
+        <p class="kicker">DaCrew Connect</p>
+        <h1>Rozmowy z innymi osobami z DaCrew.</h1>
+        <p class="section-lead">
+          Connect działa w aplikacji na Windows. Używasz konta Twitch, którego używasz w DaCrew.
+          Pozostałe narzędzia DaCrew działają także bez Connect.
+        </p>
+      </section>
+
+      <section class="section wrap" id="connect-app" aria-labelledby="logowanie-connect-tytul">
+        <h2 id="logowanie-connect-tytul">Logowanie do Connect</h2>
+        <p class="connect-status" id="connect-status" role="status" aria-live="polite" hidden></p>
+
+        <div id="connect-off">
+          <p class="section-lead">
+            Logowanie na tej stronie jest wyłączone. Connect łączysz w aplikacji, krokami poniżej.
+          </p>
+        </div>
+
+        <div id="connect-on" hidden>
+          <div id="connect-gate">
+            <div class="connect-notice">
+              <p>Przy pierwszym wejściu potwierdź konto Twitch. Użyj konta Twitch, którego używasz w DaCrew.</p>
+              <p>
+                Connect korzysta z Supabase. Logowanie udostępnia tej usłudze dane identyfikacyjne Twitch, w tym e-mail.
+                Użytkownicy widzą Twój nick, awatar, opis i status. Wiadomości są przechowywane na serwerze bez szyfrowania end-to-end.
+                Dostęp do prywatnych rozmów w aplikacji mają ich uczestnicy.
+              </p>
+              <p>
+                Ta strona zapisuje w przeglądarce tylko sesję logowania.
+                Wylogowanie tutaj kończy sesję na tej stronie. Aplikacja zostaje zalogowana.
+              </p>
+            </div>
+            <label class="connect-consent">
+              <input id="connect-consent" type="checkbox" />
+              Chcę korzystać z Connect na tym koncie
+            </label>
+            <p class="note" id="connect-consent-hint">Zaznacz zgodę, zanim połączysz konto Twitch.</p>
+            <p>
+              <button class="btn btn-orange" id="connect-signin" type="button" disabled>Połącz przez Twitch</button>
+            </p>
+          </div>
+
+          <div id="connect-session" hidden>
+            <div class="connect-profile">
+              <img id="connect-avatar" width="56" height="56" alt="" hidden />
+              <div>
+                <p class="kicker">Twój profil</p>
+                <h3 id="connect-nick">Twoje konto</h3>
+              </div>
+              <button class="btn btn-ghost" id="connect-signout" type="button">Wyloguj z tej strony</button>
+            </div>
+            <form id="connect-profile-form" class="connect-form">
+              <label for="connect-bio">Opis, najwyżej 180 znaków</label>
+              <textarea id="connect-bio" maxlength="180" rows="3"></textarea>
+              <label for="connect-presence">Status</label>
+              <select id="connect-presence">
+                <option value="online">Dostępny</option>
+                <option value="away">Zaraz wracam</option>
+                <option value="dnd">Nie przeszkadzać</option>
+                <option value="hidden">Niewidoczny</option>
+              </select>
+              <button class="btn btn-ghost" type="submit">Zapisz profil</button>
+            </form>
+
+            <h3>Kanały publiczne</h3>
+            <div class="connect-channels" id="connect-channels"></div>
+            <div class="connect-messages" id="connect-messages" aria-live="polite"></div>
+            <p class="note" id="connect-reply" hidden></p>
+            <form id="connect-composer" class="connect-form">
+              <label for="connect-body">Wiadomość, najwyżej 2000 znaków</label>
+              <textarea id="connect-body" maxlength="2000" rows="3"></textarea>
+              <button class="btn btn-orange" type="submit">Wyślij</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <h2>Co robi Connect</h2>
+        <div class="plain-stack">
+          <article class="plain-card">
+            <h3>Rozmowy</h3>
+            <p>
+              W Rozmowach wybierasz kanał. Kanał Ogólny jest wspólny dla uczestników Connect.
+              Ogłoszenia publikuje twórca. Enter wysyła wiadomość. Shift+Enter zaczyna nowy wiersz.
+              Możesz odpowiedzieć, dodać reakcję, poprawić albo usunąć własny tekst.
+              Jedna wiadomość może mieć do 2000 znaków.
+            </p>
+          </article>
+          <article class="plain-card">
+            <h3>Znajomi i grupy</h3>
+            <p>
+              W Znajomych wyszukasz nick i wybierzesz Napisz, żeby otworzyć prywatną rozmowę.
+              Grupę utworzysz z 2 do 15 wzajemnych znajomych.
+              Blokada zatrzymuje prywatne wiadomości w obie strony i ukrywa wpisy zablokowanej osoby.
+              Wyciszenie nie ukrywa treści.
+              Te funkcje są w aplikacji.
+            </p>
+          </article>
+          <article class="plain-card">
+            <h3>Profile, ranking i osiągnięcia</h3>
+            <p>
+              Socjalna → Wszyscy użytkownicy pokazuje profile osób z Connect, także offline.
+              Z profilu porównasz wyniki, napiszesz wiadomość albo dodasz znajomego.
+              Ranking miesięczny włączasz sam. Osiągnięcia obejmują 144 cele i do 48 odznak.
+              Ranking, osiągnięcia i pełne profile są w aplikacji.
+            </p>
+          </article>
+          <article class="plain-card">
+            <h3>Wspólna transmisja</h3>
+            <p>
+              Na czacie możesz wstawić publiczny shot Twitch, zaproponować rajd, dodać termin
+              albo opis ustawień. Program nie uruchamia rajdu, nie publikuje filmu i nie przesyła plików z komputera.
+              Multi-SHOT wymaga zgody i na uzbrojonym kanale może utworzyć publiczny klip.
+            </p>
+          </article>
+        </div>
+        <figure class="hero-shot connect-shot">
+          <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="Czat grupowy DaCrew Connect z kanałem Ogólny.">
+            <picture>
+              <source type="image/avif" srcset="/screens/06-connect.avif" />
+              <source type="image/webp" srcset="/screens/06-connect.webp" />
+              <img src="/screens/06-connect.webp" width="1600" height="900" alt="Czat grupowy DaCrew Connect z kanałem Ogólny." />
+            </picture>
+            <span class="zoom-hint">Powiększ zrzut</span>
+          </button>
+          <figcaption>DaCrew Connect w zakładce Socjalna. Widać kanał Ogólny i rozmowę o wspólnej transmisji. Dane demonstracyjne.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section wrap" id="logowanie-w-aplikacji">
+        <h2>Jak połączyć Connect w aplikacji</h2>
+        <div class="guide">
+          <article class="guide-step">
+            <ol>
+              <li>Zainstaluj DaCrew Help Desk i zaloguj się przez Twitch. Pełna wersja wymaga dostępu przyznanego przez DaCrew.</li>
+              <li>W zakładce Konta połącz swoje konto Twitch.</li>
+              <li>Otwórz Socjalna.</li>
+              <li>Przeczytaj informację o danych, zaznacz zgodę i potwierdź to samo konto Twitch w przeglądarce.</li>
+              <li>Pozwól przeglądarce wrócić do aplikacji.</li>
+            </ol>
+            <p>
+              Nie zakładasz osobnego konta do Connect. Używasz konta Twitch, którego używasz w DaCrew.
+              Nie przekazuj nikomu kodu ani zaproszenia na czacie.
+            </p>
+            <p>
+              Po pierwszym połączeniu DaCrew wznawia sesję Connect na tym samym koncie.
+              Żeby ją usunąć, wybierz Socjalna → Mój profil → Wyloguj Connect.
+              Historia zostaje.
+            </p>
+            <p>
+              Jeśli widzisz „Serwer Connect nie jest skonfigurowany”, nie masz jeszcze połączenia z usługą.
+              Jeśli połączenie nie działa, sprawdź sieć i czy konto jest to samo, potem ponów logowanie.
+            </p>
+            <p>
+              Prywatne rozmowy, grupy, znajomi, ranking, osiągnięcia, licencja i panel administracyjny zostają w aplikacji.
+              Na tej stronie nie ma usuwania konta. Wylogowanie zachowuje historię.
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          Co Connect wysyła i co widzą inni, opisuje strona <a href="/dane/#connect">Dane</a>.
+        </p>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-foot">DaCrew Help Desk</p>
+      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+    </div>
+    <div>
+      <p><a href="/start/">Pierwsze kroki</a></p>
+      <p><a href="/funkcje/">Funkcje</a></p>
+      <p><a href="/pomoc/">Pomoc</a></p>
+      <p><a href="/connect/">DaCrew Connect</a></p>
+      <p><a href="/nowosci/">Nowości</a></p>
+      <p><a href="/dane/">Dane i klipy publiczne</a></p>
+      <p><a href="/autor/">Autor</a></p>
+    </div>
+    <div>
+      <p>
+        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
+      </p>
+      <p id="legal-links" hidden></p>
+    </div>
+    <p class="disclaimer">
+      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
+    </p>
+  </div>
+</footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-bar">
+        <p id="lightbox-title">Zrzut aplikacji</p>
+        <button class="btn btn-ghost" type="button" id="lightbox-close">Zamknij</button>
+      </div>
+      <p class="lightbox-hint">Przesuń zrzut, żeby odczytać tekst. Na telefonie obraz jest szerszy niż ekran.</p>
+      <div class="lightbox-scroll">
+        <img id="lightbox-image" alt="" />
+      </div>
+    </dialog>
+  </body>
+</html>
