@@ -11,13 +11,13 @@
     <meta name="theme-color" content="#100e1a" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://dacrew.pl/" />
-    <meta property="og:url" content="https://dacrew.pl/" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dacrew.pl/" />
     <meta property="og:title" content="DaCrew Help Desk" />
     <meta
       property="og:description"
@@ -35,35 +35,42 @@
       content="Mówisz SHOT na streamie i masz publiczny klip na Twitchu. Po streamie montujesz pionowy film z napisami."
     />
     <meta name="twitter:image" content="https://dacrew.pl/og.jpg" />
-    <link rel="preload" href="./fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin />
-    <script type="module" crossorigin src="/assets/index-DkzmSQE4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DfI6FeuV.css">
+    <link rel="preload" href="/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-TVsnlCB9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-Ck5Cu5Ga.css">
   </head>
-  <body>
+  <body class="has-mobile-bar">
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
-    <header class="top">
-      <div class="wrap top-bar">
-        <a class="brand" href="#gora">
-          <img src="./favicon.svg" width="36" height="36" alt="" />
-          <span>
-            <strong>DaCrew</strong>
-            <em>Help Desk</em>
-          </span>
-        </a>
-        <nav class="nav" aria-label="Sekcje strony">
-          <a href="#shot">SHOT</a>
-          <a href="#funkcje">Funkcje</a>
-          <a href="#demo">Demo</a>
-          <a href="#nowosci">2.4.4</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
-          Pobierz betę
-        </a>
-      </div>
-    </header>
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>
+        <strong>DaCrew</strong>
+        <em>Help Desk</em>
+      </span>
+    </a>
+    <a class="btn btn-small btn-orange" data-download href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/DaCrew-Setup-BETA-testy-2.4.4-Windows-x64.exe">
+      Pobierz betę
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Strony serwisu">
+    <div class="wrap tabs-scroll" data-tabs>
+      <a href="/" data-tab="home" aria-current="page">Start</a>
+      <a href="/start/" data-tab="start">Pierwsze kroki</a>
+      <a href="/funkcje/" data-tab="funkcje">Funkcje</a>
+      <a href="/pomoc/" data-tab="pomoc">Pomoc</a>
+      <a href="/connect/" data-tab="connect">Connect</a>
+      <a href="/nowosci/" data-tab="nowosci">Nowości</a>
+      <a href="/dane/" data-tab="dane">Dane</a>
+      <a href="/autor/" data-tab="autor">Autor</a>
+    </div>
+  </nav>
+</header>
+
 
     <main id="tresc">
       <section class="hero wrap" id="gora">
@@ -96,9 +103,6 @@
             Sumę SHA-256 sprawdzisz na
             <a data-release href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.4.4" rel="noopener noreferrer">stronie wydania</a>.
           </p>
-          <p class="sha" data-sha-wrap>
-            SHA-256: <code data-sha>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
-          </p>
           <div class="store-slot" id="store-slot">
             <p class="store-pending">Wersja w Microsoft Store czeka na weryfikację.</p>
           </div>
@@ -112,14 +116,23 @@
         <figure class="hero-shot">
           <button class="shot-open" type="button" data-lightbox="01-pulpit" data-alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów.">
             <picture>
-              <source type="image/avif" srcset="./screens/01-pulpit.avif" />
-              <source type="image/webp" srcset="./screens/01-pulpit.webp" />
-              <img src="./screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów." />
+              <source type="image/avif" srcset="/screens/01-pulpit.avif" />
+              <source type="image/webp" srcset="/screens/01-pulpit.webp" />
+              <img src="/screens/01-pulpit.webp" width="1600" height="900" alt="Pulpit z miernikami dźwięku, czatem i przyciskiem do tworzenia klipów." />
             </picture>
             <span class="zoom-hint">Powiększ zrzut</span>
           </button>
           <figcaption>Pulpit z danymi demonstracyjnymi. Przycisk SHOT zleca publiczny klip na Twitchu.</figcaption>
         </figure>
+
+        <div class="hero-sha">
+          <details class="sha-box">
+            <summary>Pokaż SHA-256 instalatora</summary>
+            <p class="sha" data-sha-wrap>
+              SHA-256: <code data-sha>1e3bd7cf66ad8e3c6771270c1b2a42f0c9e73d513cf1d05f09bac4262bcefa46</code>
+            </p>
+          </details>
+        </div>
       </section>
 
       <section class="phone-card wrap" id="telefon" aria-labelledby="telefon-tytul">
@@ -140,6 +153,29 @@
             <button class="btn btn-ghost" type="button" id="share-link" hidden>Udostępnij</button>
           </div>
           <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section wrap" id="dalej">
+        <p class="kicker">Dalej na tej stronie</p>
+        <h2>Instalacja, pomoc i to, co staje się publiczne.</h2>
+        <div class="next-grid">
+          <a href="/start/">
+            <strong>Pierwsze kroki</strong>
+            <span>Od pobrania i ostrzeżenia Windows do pierwszego SHOT.</span>
+          </a>
+          <a href="/pomoc/">
+            <strong>Pomoc</strong>
+            <span>Najczęstsze problemy i wyszukiwarka odpowiedzi.</span>
+          </a>
+          <a href="/dane/">
+            <strong>Dane i klipy</strong>
+            <span>Co zostaje na komputerze i kiedy SHOT tworzy publiczny klip.</span>
+          </a>
+          <a href="/connect/">
+            <strong>DaCrew Connect</strong>
+            <span>Rozmowy w aplikacji i logowanie tym samym kontem Twitch.</span>
+          </a>
         </div>
       </section>
 
@@ -171,6 +207,7 @@
         <p class="note">
           Jeśli chcesz korzystać wyłącznie z przycisku i skrótu, w aplikacji wybierz reguły ręczne.
           Wcześniejsze prywatne znaczniki nie są publikowane.
+          <a href="/dane/#tylko-reczne">Jak ustawić tylko ręczne SHOT</a>.
         </p>
       </section>
 
@@ -180,6 +217,7 @@
         <p class="section-lead">
           Na pulpicie sprawdzisz poziom dźwięku, przeczytasz czat i zapiszesz klip bez przechodzenia do innego okna.
           Zrzuty pokazują dane demonstracyjne.
+          Pełna lista jest na stronie <a href="/funkcje/">Funkcje</a>.
         </p>
 
         <article class="feature">
@@ -195,9 +233,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="02-shoty" data-alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu.">
               <picture>
-                <source type="image/avif" srcset="./screens/02-shoty.avif" />
-                <source type="image/webp" srcset="./screens/02-shoty.webp" />
-                <img src="./screens/02-shoty.webp" width="1600" height="900" alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu." />
+                <source type="image/avif" srcset="/screens/02-shoty.avif" />
+                <source type="image/webp" srcset="/screens/02-shoty.webp" />
+                <img src="/screens/02-shoty.webp" width="1600" height="900" alt="Trzy najwyżej ocenione klipy i kolejka materiałów do montażu." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -213,9 +251,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="03-overlay" data-alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału.">
               <picture>
-                <source type="image/avif" srcset="./screens/03-overlay.avif" />
-                <source type="image/webp" srcset="./screens/03-overlay.webp" />
-                <img src="./screens/03-overlay.webp" width="1600" height="900" alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału." />
+                <source type="image/avif" srcset="/screens/03-overlay.avif" />
+                <source type="image/webp" srcset="/screens/03-overlay.webp" />
+                <img src="/screens/03-overlay.webp" width="1600" height="900" alt="Projekt nakładki OBS z licznikami wygranych i punktów oraz odliczaniem do finału." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -231,9 +269,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="04-gry" data-alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny.">
               <picture>
-                <source type="image/avif" srcset="./screens/04-gry.avif" />
-                <source type="image/webp" srcset="./screens/04-gry.webp" />
-                <img src="./screens/04-gry.webp" width="1600" height="900" alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny." />
+                <source type="image/avif" srcset="/screens/04-gry.avif" />
+                <source type="image/webp" srcset="/screens/04-gry.webp" />
+                <img src="/screens/04-gry.webp" width="1600" height="900" alt="Wybór gry dla widzów i ustawienia rundy przeciągania liny." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -249,9 +287,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="05-obs" data-alt="Sterowanie scenami OBS, mikrofonem i muzyką.">
               <picture>
-                <source type="image/avif" srcset="./screens/05-obs.avif" />
-                <source type="image/webp" srcset="./screens/05-obs.webp" />
-                <img src="./screens/05-obs.webp" width="1600" height="900" alt="Sterowanie scenami OBS, mikrofonem i muzyką." />
+                <source type="image/avif" srcset="/screens/05-obs.avif" />
+                <source type="image/webp" srcset="/screens/05-obs.webp" />
+                <img src="/screens/05-obs.webp" width="1600" height="900" alt="Sterowanie scenami OBS, mikrofonem i muzyką." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -263,13 +301,14 @@
           <div class="feature-copy">
             <h3>DaCrew Connect</h3>
             <p>Rozmowy grupowe i prywatne w DaCrew Connect. Zaplanujesz wspólną transmisję na czacie grupowym i porównasz statystyki transmisji.</p>
+            <p><a href="/connect/">Więcej o Connect</a></p>
           </div>
           <figure>
             <button class="shot-open" type="button" data-lightbox="06-connect" data-alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect.">
               <picture>
-                <source type="image/avif" srcset="./screens/06-connect.avif" />
-                <source type="image/webp" srcset="./screens/06-connect.webp" />
-                <img src="./screens/06-connect.webp" width="1600" height="900" alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect." />
+                <source type="image/avif" srcset="/screens/06-connect.avif" />
+                <source type="image/webp" srcset="/screens/06-connect.webp" />
+                <img src="/screens/06-connect.webp" width="1600" height="900" alt="Planowanie wspólnej transmisji na czacie grupowym DaCrew Connect." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -290,9 +329,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="07-demo" data-alt="Wyścig i czat w demonstracji offline.">
               <picture>
-                <source type="image/avif" srcset="./screens/07-demo.avif" />
-                <source type="image/webp" srcset="./screens/07-demo.webp" />
-                <img src="./screens/07-demo.webp" width="1600" height="900" alt="Wyścig i czat w demonstracji offline." />
+                <source type="image/avif" srcset="/screens/07-demo.avif" />
+                <source type="image/webp" srcset="/screens/07-demo.webp" />
+                <img src="/screens/07-demo.webp" width="1600" height="900" alt="Wyścig i czat w demonstracji offline." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -301,9 +340,9 @@
           <figure>
             <button class="shot-open" type="button" data-lightbox="08-demo-webm" data-alt="Podgląd pionowego filmu z przykładowego wyścigu.">
               <picture>
-                <source type="image/avif" srcset="./screens/08-demo-webm.avif" />
-                <source type="image/webp" srcset="./screens/08-demo-webm.webp" />
-                <img src="./screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd pionowego filmu z przykładowego wyścigu." />
+                <source type="image/avif" srcset="/screens/08-demo-webm.avif" />
+                <source type="image/webp" srcset="/screens/08-demo-webm.webp" />
+                <img src="/screens/08-demo-webm.webp" width="1600" height="900" alt="Podgląd pionowego filmu z przykładowego wyścigu." />
               </picture>
               <span class="zoom-hint">Powiększ zrzut</span>
             </button>
@@ -313,6 +352,7 @@
         <p class="note">
           Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew.
           Żeby dostać dostęp, napisz na Twitchu do Bombel_DaCrew.
+          Pierwsze uruchomienie opisuje strona <a href="/start/">Pierwsze kroki</a>.
         </p>
       </section>
 
@@ -333,6 +373,7 @@
             <p>Osiągnięcia obejmują 144 cele na sześciu poziomach trudności. Możesz zdobyć do 48 odznak i przypiąć trzy do profilu.</p>
           </article>
         </div>
+        <p class="note"><a href="/nowosci/">Cała historia wydań</a></p>
       </section>
 
       <section class="section wrap" id="wymagania">
@@ -359,7 +400,8 @@
         <p class="note">
           Instalator nie ma podpisu Windows Authenticode. Porównaj SHA-256 z wydaniem.
           Instrukcja pierwszego uruchomienia jest przy
-          <a data-setup href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/PIERWSZE-URUCHOMIENIE.txt" rel="noopener noreferrer">pliku wydania</a>.
+          <a data-setup href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.4.4/PIERWSZE-URUCHOMIENIE.txt" rel="noopener noreferrer">pliku wydania</a>
+          i na stronie <a href="/start/">Pierwsze kroki</a>.
         </p>
       </section>
 
@@ -392,6 +434,7 @@
             <p>Nie. DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
           </details>
         </div>
+        <p class="note"><a href="/pomoc/">Więcej odpowiedzi w Pomocy</a></p>
       </section>
 
       <section class="section wrap download-end" id="pobierz">
@@ -414,26 +457,36 @@
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-grid">
-        <div>
-          <p class="brand-foot">DaCrew Help Desk</p>
-          <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
-          <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
-        </div>
-        <div>
-          <p>
-            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
-          </p>
-          <p>
-            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
-          </p>
-          <p id="legal-links" hidden></p>
-        </div>
-        <p class="disclaimer">
-          DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
-        </p>
-      </div>
-    </footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-foot">DaCrew Help Desk</p>
+      <p>Autor: Dawid · Twitch Bombel_DaCrew</p>
+      <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+    </div>
+    <div>
+      <p><a href="/start/">Pierwsze kroki</a></p>
+      <p><a href="/funkcje/">Funkcje</a></p>
+      <p><a href="/pomoc/">Pomoc</a></p>
+      <p><a href="/connect/">DaCrew Connect</a></p>
+      <p><a href="/nowosci/">Nowości</a></p>
+      <p><a href="/dane/">Dane i klipy publiczne</a></p>
+      <p><a href="/autor/">Autor</a></p>
+    </div>
+    <div>
+      <p>
+        <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+      </p>
+      <p>
+        <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer">Wydania na GitHubie</a>
+      </p>
+      <p id="legal-links" hidden></p>
+    </div>
+    <p class="disclaimer">
+      DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.
+    </p>
+  </div>
+</footer>
+
 
     <div class="mobile-bar" role="region" aria-label="Szybkie działania">
       <button class="btn btn-ghost" type="button" id="copy-link-bar">Kopiuj link</button>

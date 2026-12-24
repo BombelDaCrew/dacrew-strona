@@ -4,5 +4,8 @@
     "url": ""
   },
   "privacyUrl": "",
-  "termsUrl": ""
+  "termsUrl": "",
+  "connect": {
+    "enabled": false
+  }
 }
