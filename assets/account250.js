@@ -654,7 +654,83 @@ async function scryptAsync(password, salt, opts) {
   return scryptOutput(password, dkLen, B, V, tmp);
 }
 
+// sessions.js
+var portal = "dacrew-account-250";
+var chat = "dacrew-connect-session";
+var owner = "dc-connect-owner-v1";
+var page = location.pathname.split("/")[1];
+var chatViews = ["connect", "galeria", "tworcy"].includes(page);
+function read(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+var uid = (value) => read(value)?.user?.id || "";
+var current = () => uid(localStorage.getItem(portal));
+function forgetTab() {
+  for (const k of ["dacrew-connect-people", "dc-lookup", "dc-open-panel", "dc-return"]) sessionStorage.removeItem(k);
+}
+function conceal() {
+  if (!chatViews) return;
+  for (const id of ["connect-session", "studio", "public"]) {
+    const view = document.getElementById(id);
+    if (view) {
+      view.hidden = true;
+      view.replaceChildren();
+    }
+  }
+}
+async function endConnect() {
+  const token = read(localStorage.getItem(chat))?.access_token;
+  conceal();
+  forgetTab();
+  for (const k of [chat, chat + "-code-verifier", chat + "-user", owner]) localStorage.removeItem(k);
+  if (!token) return;
+  try {
+    const { apiOrigin, publishable } = await import("/assets/connect-client-tPBgaxlO.js?v=studio1");
+    await fetch(apiOrigin + "/auth/v1/logout?scope=local", {
+      method: "POST",
+      redirect: "error",
+      keepalive: true,
+      headers: { apikey: publishable, Authorization: "Bearer " + token },
+      signal: AbortSignal.timeout(3500)
+    });
+  } catch {
+  }
+}
+function guardSessions() {
+  const prior = localStorage.getItem(owner), user = current();
+  if (prior !== null && prior !== user || !prior && user && (localStorage.getItem(chat) || localStorage.getItem(chat + "-code-verifier"))) {
+    void endConnect();
+    if (chatViews) location.replace(location.pathname);
+  }
+  if (!localStorage.getItem(chat)) sessionStorage.removeItem("dacrew-connect-people");
+  document.getElementById("connect-signin")?.addEventListener("click", () => {
+    localStorage.setItem(owner, current());
+  }, true);
+  window.addEventListener("storage", (e) => {
+    if (e.storageArea !== localStorage) return;
+    const siteChange = e.key === portal && (!e.newValue || uid(e.newValue) !== uid(e.oldValue));
+    const chatChange = e.key === chat && (!e.newValue || uid(e.newValue) !== uid(e.oldValue));
+    if (!siteChange && !chatChange && e.key !== null) return;
+    forgetTab();
+    conceal();
+    if (page === "odzyskaj" && !location.search) return;
+    if (chatViews) location.replace(location.pathname);
+    else if (siteChange || e.key === null) location.reload();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      conceal();
+      location.reload();
+    }
+  });
+}
+
 // account.js
+guardSessions();
 var el = (id) => document.getElementById(id);
 var root = el("dc-content");
 var route = location.pathname.split("/")[1];
@@ -753,8 +829,10 @@ async function rpc(op, fields = {}) {
 }
 async function logout() {
   if (route === "odzyskaj") sessionStorage.removeItem(stamp);
-  const { error } = await auth.auth.signOut({ scope: "local" });
-  if (error) throw Error();
+  const cleanup = endConnect();
+  const out = await auth.auth.signOut({ scope: "local" }).catch(() => ({ error: true }));
+  if (out.error) for (const k of [key, key + "-user", key + "-code-verifier"]) localStorage.removeItem(k);
+  await cleanup;
   sessionStorage.removeItem("dc-return");
   location.replace("/logowanie/");
 }
@@ -914,8 +992,8 @@ function authForm(card) {
       const a = auth.auth;
       if (change) {
         if (!callback && !resetRemaining()) return expireReset();
-        const current = await a.getSession();
-        if (!recoveryUser || current.error || current.data?.session?.user?.id !== recoveryUser) return message("Sesja wygas\u0142a. Wr\xF3\u0107 do logowania i popro\u015B o nowy kod.");
+        const current2 = await a.getSession();
+        if (!recoveryUser || current2.error || current2.data?.session?.user?.id !== recoveryUser) return message("Sesja wygas\u0142a. Wr\xF3\u0107 do logowania i popro\u015B o nowy kod.");
         const res = await a.updateUser({ password: password2 });
         if (res.error) return message("Nie uda\u0142o si\u0119 zmieni\u0107 has\u0142a. Sprawd\u017A wymagania has\u0142a lub popro\u015B o nowy kod.");
         sessionStorage.removeItem(stamp);
@@ -935,6 +1013,7 @@ function authForm(card) {
       }
       const { data, error } = await a.signInWithPassword({ email: address, password: password2 });
       if (error || !data?.user?.email_confirmed_at) return message(error?.code === "email_not_confirmed" ? "Najpierw potwierd\u017A adres e-mail." : "Sprawd\u017A e-mail i has\u0142o. Starsze konto? U\u017Cyj opcji \u201EUstaw lub odzyskaj has\u0142o\u201D.");
+      await endConnect();
       location.replace("/konto/");
     } catch {
       message(hint);
@@ -1008,8 +1087,8 @@ function render() {
   }
   if (route === "oferta") {
     card("DaCrew Help Desk", "Wybierz dost\u0119p", `<div class="tiles"><article><h2>Demo</h2><p>Sprawd\u017A studio na przyk\u0142adowym materiale. Bez konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
-   <article><h2>Pe\u0142na beta</h2><p>Na zaproszenie. Dotychczasowe licencje zachowuj\u0105 wa\u017Cno\u015B\u0107.</p><a href="/konto/">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></article></div>
-   <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. Rejestracja jest bezp\u0142atna i nie uruchamia subskrypcji.</p>`);
+   <article><h2>Pe\u0142ny dost\u0119p</h2><strong>49,99 z\u0142 brutto</strong><p>Jedna p\u0142atno\u015B\u0107 w becie. Zachowujesz pe\u0142n\u0105 wersj\u0119 na sta\u0142e, tak\u017Ce po premierze.</p><a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></article></div>
+   <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. Ju\u017C teraz mo\u017Cesz bezp\u0142atnie aktywowa\u0107 kod. Dotychczasowe licencje zachowuj\u0105 wa\u017Cno\u015B\u0107.</p><p>Po becie planujemy abonament 29,99 z\u0142 miesi\u0119cznie dla nowych klient\xF3w. Zakup w becie i bezterminowy kod nie przechodz\u0105 na abonament.</p>`);
     return;
   }
   if (failed) {
@@ -1083,6 +1162,7 @@ async function init() {
         if (res.error) notice = route === "odzyskaj" ? "Poprzedni link nie dzia\u0142a. Popro\u015B o nowy kod z e-maila." : "Link wygas\u0142 lub zosta\u0142 otwarty w innej przegl\u0105darce. Spr\xF3buj si\u0119 zalogowa\u0107 lub popro\u015B o nowy link.";
         else if (route === "odzyskaj") resetSession = true;
         else {
+          await endConnect();
           await auth.auth.signOut({ scope: "local" });
           notice = "Adres potwierdzony. Zaloguj si\u0119 has\u0142em, aby doko\u0144czy\u0107 rejestracj\u0119.";
         }
@@ -1103,6 +1183,7 @@ async function init() {
       }
       const { data, error } = await auth.auth.getSession();
       if (error) failed = true;
+      if (route !== "odzyskaj" && localStorage.getItem("dc-connect-owner-v1") && !data.session && !error) await endConnect();
       if (resetSession || route === "odzyskaj" && data.session && sessionStorage.getItem(stamp)) await beginChange(data.session);
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
@@ -1125,18 +1206,6 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("click", (e) => {
   if (!el("dc-user").contains(e.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
-});
-window.addEventListener("storage", (e) => {
-  if (route === "odzyskaj" && !callback) return;
-  if (e.key !== key && e.key !== null) return;
-  try {
-    if (!e.newValue || JSON.parse(e.oldValue || "null")?.user?.id !== JSON.parse(e.newValue)?.user?.id) location.reload();
-  } catch {
-    location.reload();
-  }
-});
-window.addEventListener("pageshow", (e) => {
-  if (e.persisted && root) location.reload();
 });
 window.addEventListener("hashchange", header);
 var fold = () => {
