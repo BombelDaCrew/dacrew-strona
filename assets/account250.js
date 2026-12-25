@@ -1,3 +1,299 @@
+// ../src/shared/support251.ts
+function supportPanel(root2, call) {
+  const tag = (parent, k, text = "") => {
+    const e = document.createElement(k);
+    e.textContent = text;
+    parent.append(e);
+    return e;
+  };
+  root2.replaceChildren();
+  const form = tag(root2, "form"), term = tag(form, "input");
+  term.placeholder = "E-mail, nazwa, ID DaCrew lub Twitch";
+  term.maxLength = 100;
+  term.setAttribute("aria-label", "Szukaj u\u017Cytkownika");
+  tag(form, "button", "Szukaj").type = "submit";
+  const msg = tag(root2, "p");
+  msg.setAttribute("role", "status");
+  const list = tag(root2, "div"), pages = tag(root2, "div");
+  let offset = 0, q = "", busy2 = false;
+  function button(parent, label, work) {
+    const b = tag(parent, "button", label);
+    b.type = "button";
+    b.onclick = () => {
+      if (!busy2) work();
+    };
+    return b;
+  }
+  function lock(on) {
+    busy2 = on;
+    for (const el2 of root2.querySelectorAll("button,input")) el2.disabled = on;
+  }
+  async function load(start = 0, note = "") {
+    lock(true);
+    msg.textContent = "Wczytuj\u0119 konta\u2026";
+    list.replaceChildren();
+    pages.replaceChildren();
+    try {
+      const result = await call({ op: "people", q, offset: start });
+      if (!Array.isArray(result.rows)) throw Error();
+      offset = start;
+      for (const row of result.rows) render2(row);
+      if (start) button(pages, "\u2190 Poprzednie", () => void load(start - 12));
+      if (result.more) button(pages, "Nast\u0119pne \u2192", () => void load(start + 12));
+      msg.textContent = note || (result.rows.length ? "Konta " + (start + 1) + "\u2013" + (start + result.rows.length) : "Brak wynik\xF3w.");
+    } catch {
+      msg.textContent = "Nie mo\u017Cna pobra\u0107 kont. Sprawd\u017A logowanie w\u0142a\u015Bciciela, Authenticator i po\u0142\u0105czenie.";
+    } finally {
+      lock(false);
+    }
+  }
+  function render2(r) {
+    const card = tag(list, "details");
+    tag(card, "summary", (r.label || "Konto DaCrew") + " \xB7 " + r.email);
+    tag(card, "p", r.account + " \xB7 " + (r.license ? r.blocked ? "Zablokowano" : "Licencja przypisana" : "Bez licencji"));
+    tag(card, "p", "Authenticator \xB7 " + (r.verified ? "skonfigurowany" : "nieskonfigurowany") + (r.required ? " \xB7 wymagany" : " \xB7 opcjonalny"));
+    const reason = tag(tag(card, "label", "Pow\xF3d zmiany (5\u2013200 znak\xF3w)"), "input");
+    reason.maxLength = 200;
+    reason.placeholder = "Bez hase\u0142 i kod\xF3w";
+    const alert = tag(card, "p");
+    alert.setAttribute("role", "status");
+    async function save(op, label2, fields = {}, done = "Zapisano zmian\u0119.") {
+      if (reason.value.trim().length < 5) {
+        alert.textContent = "Wpisz pow\xF3d zmiany.";
+        reason.focus();
+        return;
+      }
+      if (!confirm(label2 + " \xB7 " + r.email + "?")) return;
+      lock(true);
+      alert.textContent = "Prosz\u0119 czeka\u0107\u2026";
+      try {
+        const reply = await call({ op, uid: r.uid, reason: reason.value.trim(), ...fields });
+        if (!reply?.ok) throw Error();
+        await load(offset, done);
+      } catch {
+        alert.textContent = "Nie potwierdzono operacji. Sprawd\u017A dane i od\u015Bwie\u017C list\u0119 przed ponowieniem.";
+      } finally {
+        lock(false);
+      }
+    }
+    tag(card, "h3", "Adres i dost\u0119p");
+    if (r.pending) tag(card, "p", "Oczekuj\u0105ca korekta \xB7 " + r.pending);
+    const email2 = tag(tag(card, "label", "Nowy adres e-mail"), "input");
+    email2.type = "email";
+    email2.maxLength = 254;
+    email2.autocomplete = "off";
+    button(card, "Zaproponuj zmian\u0119 e-maila", () => {
+      if (!email2.value.trim() || !email2.checkValidity()) {
+        alert.textContent = "Wpisz poprawny adres e-mail.";
+        return;
+      }
+      void save("email", "Zaproponowa\u0107 " + email2.value, { email: email2.value.trim(), previous: r.email }, "Propozycja czeka w sekcji Moje konto. U\u017Cytkownik potwierdzi nowy adres.");
+    });
+    if (r.pending) button(card, "Anuluj propozycj\u0119", () => void save("cancel", "Wycofa\u0107 propozycj\u0119", { previous: r.pending }));
+    button(card, "Wy\u015Blij kod odzyskiwania has\u0142a", () => void save("recover", "Wys\u0142a\u0107 kod na obecny e-mail", { previous: r.email }, "Zlecono wys\u0142anie kodu. U\u017Cytkownik ustawi has\u0142o na dacrew.pl/odzyskaj/#kod."));
+    button(card, r.required ? "Cofnij wym\xF3g 2FA" : "Wymagaj Authenticatora", () => void save("policy", r.required ? "Cofn\u0105\u0107 wym\xF3g bez usuwania urz\u0105dze\u0144" : "Wymaga\u0107 konfiguracji i kodu przy logowaniu", { required: !r.required }));
+    tag(card, "p", "Cofni\u0119cie wymogu pozostawia skonfigurowany Authenticator. Sesja offline mo\u017Ce dzia\u0142a\u0107 do 48 godzin.");
+    if (!r.license) return;
+    const label = tag(tag(card, "label", "Nazwa licencji"), "input");
+    label.value = r.label;
+    label.maxLength = 40;
+    button(card, "Zapisz nazw\u0119", () => void save("label", "Zmieni\u0107 nazw\u0119 licencji", { value: label.value.trim() }));
+    tag(card, "h3", "Platformy");
+    for (const [platform, external] of Object.entries(r.links || {})) {
+      tag(card, "p", platform + " \xB7 " + external);
+      if (platform !== "twitch") button(card, "Od\u0142\u0105cz " + platform, () => void save("detach", "Od\u0142\u0105czy\u0107 " + platform, { platform, external }));
+    }
+    const id = tag(tag(card, "label", "Nowe numeryczne ID Twitch (opcjonalne)"), "input");
+    id.inputMode = "numeric";
+    id.maxLength = 20;
+    id.value = r.expected || "";
+    tag(card, "p", "Korekta zwolni dotychczasowe powi\u0105zanie i wyloguje studio. Nowy kana\u0142 u\u017Cytkownik potwierdzi przez Twitch. Puste ID pozwoli wybra\u0107 kana\u0142 przy po\u0142\u0105czeniu.");
+    button(card, "Skoryguj Twitch", () => {
+      if (id.value && !/^[0-9]{1,20}$/.test(id.value)) {
+        alert.textContent = "Podaj numeryczne ID Twitch.";
+        return;
+      }
+      void save("twitch", "Zwolni\u0107 Twitch i " + (id.value ? "wymaga\u0107 ID " + id.value : "pozwoli\u0107 na ponowne po\u0142\u0105czenie"), { external: r.links?.twitch || "", value: id.value });
+    });
+    button(card, "Wyloguj studio", () => void save("kick", "Wylogowa\u0107 urz\u0105dzenia"));
+    button(card, r.blocked ? "Odblokuj dost\u0119p" : "Zablokuj dost\u0119p", () => void save("block", "Zmieni\u0107 dost\u0119p", { blocked: !r.blocked }));
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    if (!busy2) {
+      q = term.value.trim();
+      void load();
+    }
+  };
+  void load();
+}
+
+// security.js
+var get = (id) => document.getElementById(id);
+function webAdmin(auth2, root2) {
+  root2.innerHTML = '<details><summary>Darmowy kod dla u\u017Cytkownika</summary><p>Wyszukaj u\u017Cytkownika poni\u017Cej i wybierz konto z wynik\xF3w. Kod jest jednorazowy i wa\u017Cny 7 dni. Po aktywacji daje dost\u0119p bezterminowy na jednym urz\u0105dzeniu.</p><select aria-label="Odbiorca kodu"></select><button type="button" disabled>Wygeneruj kod</button><div role="status"></div></details><div></div>';
+  const target = root2.querySelector("select"), issue = root2.querySelector("button"), result = root2.querySelector("[role=status]");
+  let timer;
+  issue.onclick = async () => {
+    if (issue.disabled || !target.value || !confirm("Wygenerowa\u0107 kod dla " + target.selectedOptions[0].textContent + "?")) return;
+    issue.disabled = true;
+    clearTimeout(timer);
+    result.textContent = "";
+    try {
+      const hex = (b) => Array.from(new Uint8Array(b), (n) => n.toString(16).padStart(2, "0")).join("");
+      const code = "DC-" + hex(crypto.getRandomValues(new Uint8Array(20)));
+      const proof = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code.toLowerCase())));
+      const reply = await auth2.rpc("dc_support", { p: { op: "gift", uid: target.value, proof, reason: "Zaproszenie z panelu WWW" } });
+      if (!reply.data?.ok || reply.error) throw Error();
+      result.textContent = "Skopiuj i przeka\u017C prywatnie. Kod zniknie za 90 s.";
+      const input = document.createElement("input");
+      input.readOnly = true;
+      input.value = code;
+      input.onfocus = () => input.select();
+      result.append(input);
+      timer = setTimeout(() => result.replaceChildren(), 9e4);
+    } catch {
+      result.textContent = "Nie potwierdzono operacji. Sprawd\u017A konto przed ponowieniem.";
+    }
+  };
+  supportPanel(root2.lastElementChild, async (params) => {
+    const { data, error } = await auth2.rpc("dc_support", { p: params });
+    if (error || !data) throw Error();
+    if (params.op === "people") {
+      target.replaceChildren();
+      for (const row of data.rows.filter((u) => !u.license)) target.add(new Option(row.email, row.uid));
+      issue.disabled = !target.value;
+      if (!target.value) target.add(new Option("Brak kont bez licencji", ""));
+    }
+    if (params.op === "recover") {
+      if (!data.email) throw Error();
+      const result2 = await auth2.auth.resetPasswordForEmail(data.email, { redirectTo: location.origin + "/odzyskaj/" });
+      if (result2.error) throw Error();
+    }
+    return data;
+  });
+}
+async function enroll(auth2, container, required = false) {
+  const box = document.createElement("div");
+  box.className = "enroll251";
+  container.replaceChildren(box);
+  box.innerHTML = `<h2>Po\u0142\u0105cz Authenticator</h2><p>Dodaj konto w aplikacji na telefonie i zeskanuj poni\u017Cszy kod. Nie pokazuj go na transmisji.</p>
+ <p role="status">Przygotowuj\u0119 kod QR\u2026</p>`;
+  const notice2 = box.querySelector("[role=status]");
+  try {
+    const { data, error } = await auth2.auth.mfa.enroll({ factorType: "totp", issuer: "DaCrew", friendlyName: "DaCrew " + crypto.randomUUID().slice(0, 8) });
+    if (error || !data?.totp?.qr_code || !data.id) throw Error();
+    if (!box.isConnected) {
+      await auth2.auth.mfa.unenroll({ factorId: data.id });
+      return;
+    }
+    const img = new Image();
+    img.alt = "Kod QR do zeskanowania w aplikacji Authenticator";
+    if (!data.totp.qr_code.startsWith("data:image/svg+xml")) throw Error();
+    const qr = data.totp.qr_code;
+    const body = qr.slice(qr.indexOf(",") + 1);
+    img.src = body.includes("<svg") ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(body) : qr;
+    box.insertBefore(img, notice2);
+    const form = document.createElement("form");
+    form.innerHTML = `<details><summary>Nie mog\u0119 zeskanowa\u0107 kodu</summary><p>Wpisz ten klucz r\u0119cznie w aplikacji na telefonie. Zachowaj go w tajemnicy.</p><code></code></details>
+    <label>Kod z telefonu<input class="otp251" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+    <button type="submit">Potwierd\u017A i w\u0142\u0105cz</button><button type="button" class="quiet">Anuluj</button>`;
+    form.querySelector("code").textContent = data.totp.secret;
+    box.append(form);
+    notice2.textContent = "";
+    const field = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
+    cancel.onclick = async () => {
+      if (submit.disabled) return;
+      box.replaceChildren();
+      await auth2.auth.mfa.unenroll({ factorId: data.id }).catch(() => {
+      });
+      if (required) location.replace("/konto/");
+      else container.replaceChildren();
+    };
+    form.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (submit.disabled || !/^\d{6}$/.test(field.value)) return;
+      const code = field.value;
+      field.value = "";
+      submit.disabled = cancel.disabled = true;
+      try {
+        const reply = await auth2.auth.mfa.challengeAndVerify({ factorId: data.id, code });
+        if (reply.error) throw Error();
+        box.replaceChildren();
+        location.replace("/konto/#bezpieczenstwo");
+      } catch {
+        notice2.textContent = "Sprawd\u017A sze\u015B\u0107 cyfr i ustawienie czasu w telefonie. Spr\xF3buj ponownie.";
+      } finally {
+        submit.disabled = cancel.disabled = false;
+      }
+    };
+  } catch {
+    notice2.textContent = "Nie uda\u0142o si\u0119 doda\u0107 urz\u0105dzenia. Sprawd\u017A sesj\u0119 i od\u015Bwie\u017C stron\u0119.";
+  }
+}
+function security(auth2, account2, action2, message2) {
+  const box = get("bezpieczenstwo");
+  box.innerHTML = `<h2>Bezpiecze\u0144stwo</h2><p>Authenticator \xB7 ${account2.verified ? "w\u0142\u0105czony" : "wy\u0142\u0105czony"}${account2.required ? " \xB7 wymagany" : ""}</p>
+ <p>Kod z telefonu chroni dost\u0119p do konta i studia. Przed zmian\u0105 telefonu dodaj drugie urz\u0105dzenie.</p>
+ <button id="enroll" class="quiet">${account2.verified ? "Dodaj urz\u0105dzenie" : "W\u0142\u0105cz Authenticator"}</button>
+ <div id="enrollment"></div><div id="factors"></div><p><a href="/odzyskaj/">Ustaw nowe has\u0142o \u2192</a></p>`;
+  action2("enroll", async () => {
+    message2("");
+    if (get("enrollment").childElementCount) return;
+    await enroll(auth2, get("enrollment"));
+  });
+  if (account2.verified) void auth2.auth.mfa.listFactors().then(({ data, error }) => {
+    if (error || !box.isConnected) return;
+    const list = data?.totp || [];
+    for (const f of list) {
+      const item = document.createElement("p");
+      item.textContent = f.friendly_name || "Authenticator";
+      if (!account2.required || list.length > 1) {
+        const remove = document.createElement("button");
+        remove.className = "quiet";
+        remove.textContent = "Usu\u0144 urz\u0105dzenie";
+        remove.onclick = async () => {
+          if (!confirm(list.length > 1 ? "Usun\u0105\u0107 to urz\u0105dzenie?" : "Wy\u0142\u0105czy\u0107 weryfikacj\u0119 dwuetapow\u0105 na koncie?")) return;
+          remove.disabled = true;
+          try {
+            const res = await auth2.auth.mfa.unenroll({ factorId: f.id });
+            if (res.error) throw Error();
+            await auth2.auth.refreshSession();
+            location.reload();
+          } catch {
+            remove.disabled = false;
+            message2("Nie uda\u0142o si\u0119 od\u0142\u0105czy\u0107 urz\u0105dzenia. Zaloguj si\u0119 ponownie.");
+          }
+        };
+        item.append(" ", remove);
+      }
+      get("factors").append(item);
+    }
+  }).catch(() => {
+  });
+  if (account2.pending) {
+    const proposal = document.createElement("section");
+    proposal.innerHTML = '<h2>Propozycja zmiany e-maila</h2><p>Administrator zaproponowa\u0142 adres <strong></strong>. Potwierd\u017A tylko wtedy, gdy adres nale\u017Cy do Ciebie. Sprawd\u017A obie skrzynki.</p><button id="accept-email">Wy\u015Blij potwierdzenie</button> <button class="quiet" id="reject-email">Odrzu\u0107</button><p role="status"></p>';
+    proposal.querySelector("strong").textContent = account2.pending;
+    box.before(proposal);
+    action2("accept-email", async () => {
+      const r = await auth2.auth.updateUser({ email: account2.pending }, { emailRedirectTo: location.origin + "/konto/" });
+      message2("");
+      proposal.querySelector("[role=status]").textContent = r.error ? "Nie uda\u0142o si\u0119 rozpocz\u0105\u0107 zmiany. Sprawd\u017A sesj\u0119 i spr\xF3buj ponownie." : "Sprawd\u017A poczt\u0119 i potwierd\u017A zmian\u0119 zgodnie z instrukcjami w wiadomo\u015Bciach. Zaloguj si\u0119 ponownie po zatwierdzeniu.";
+    });
+    action2("reject-email", async () => {
+      const r = await auth2.rpc("dc_account", { p: { op: "decline_email", email: account2.pending } });
+      if (r.error || r.data?.error) throw Error();
+      location.reload();
+    });
+  }
+  if (account2.expected) {
+    const p = document.createElement("p");
+    p.textContent = "Po korekcie po\u0142\u0105cz w aplikacji Twitch o ID " + account2.expected + ".";
+    box.before(p);
+  }
+}
+
 // node_modules/@noble/hashes/utils.js
 /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 function isBytes(a) {
@@ -654,56 +950,6 @@ async function scryptAsync(password, salt, opts) {
   return scryptOutput(password, dkLen, B, V, tmp);
 }
 
-// payment.js
-async function payment(auth2, action2, message2) {
-  const box = document.getElementById("pay");
-  if (!box) return;
-  const invoke = async (op) => {
-    const { data, error } = await auth2.functions.invoke("dc-checkout", { body: { op } });
-    if (error || !data?.state) throw Error();
-    return data;
-  };
-  function show(state) {
-    if (!box.isConnected) return;
-    const returning = new URLSearchParams(location.search).has("platnosc");
-    if (state === "disabled") {
-      box.textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
-      return;
-    }
-    if (["pending", "creating", "licensed", "paid"].includes(state) || state === "open" && returning) {
-      box.innerHTML = '<p>Czekamy na potwierdzenie. Je\u015Bli p\u0142atno\u015B\u0107 zosta\u0142a zlecona, nie p\u0142a\u0107 ponownie.</p><button id="refresh-pay" class="quiet">Sprawd\u017A dost\u0119p</button>';
-      action2("refresh-pay", () => location.reload());
-      return;
-    }
-    if (!["none", "open", "canceled"].includes(state)) {
-      box.textContent = state === "wait" ? "Zbyt wiele pr\xF3b. Spr\xF3buj ponownie za godzin\u0119." : "Zam\xF3wienie wymaga sprawdzenia. Napisz do support@dacrew.pl.";
-      return;
-    }
-    box.innerHTML = '<h3>Pe\u0142ny dost\u0119p na sta\u0142e</h3><p>49,99 z\u0142 brutto jednorazowo. Bez abonamentu po becie. W HotPay wybierz BLIK i potwierd\u017A p\u0142atno\u015B\u0107 w banku.</p><p><a href="/regulamin/">Regulamin sprzeda\u017Cy i zwroty</a> \xB7 <a href="/dane/">Prywatno\u015B\u0107</a></p><button id="purchase"></button><p>Je\u015Bli pieni\u0105dze ju\u017C pobrano, od\u015Bwie\u017C stron\u0119 zamiast p\u0142aci\u0107 ponownie.</p>';
-    box.querySelector("#purchase").textContent = state === "open" ? "Wr\xF3\u0107 do p\u0142atno\u015Bci za 49,99 z\u0142" : "Przejd\u017A do HotPay \xB7 49,99 z\u0142";
-    action2("purchase", async () => {
-      try {
-        const result = await invoke("begin");
-        if (!box.isConnected) return;
-        if (result.state !== "open") {
-          message2("");
-          return show(result.state);
-        }
-        const url = new URL(result.url);
-        if (url.origin !== "https://platnosc.hotpay.pl" || url.username || url.password) throw Error();
-        location.assign(url.href);
-      } catch {
-        message2("Nie uda\u0142o si\u0119 otworzy\u0107 p\u0142atno\u015Bci. Od\u015Bwie\u017C stron\u0119 i sprawd\u017A stan zam\xF3wienia.");
-      }
-    });
-  }
-  try {
-    show((await invoke("status")).state);
-  } catch {
-    box.textContent = "Nie mo\u017Cna sprawdzi\u0107 p\u0142atno\u015Bci. Spr\xF3buj ponownie p\xF3\u017Aniej. Kody dzia\u0142aj\u0105 niezale\u017Cnie.";
-  }
-}
-
 // sessions.js
 var portal = "dacrew-account-250";
 var chat = "dacrew-connect-session";
@@ -788,6 +1034,8 @@ var key = "dacrew-account-250";
 var email = "";
 var resetSession = false;
 var notice = "";
+var forceEnroll = false;
+var isAdmin = () => account?.tier === "owner" && account.state === "active" && Array.isArray(account.devices) && !challenge && !failed;
 var auth;
 var account;
 var failed = false;
@@ -821,6 +1069,13 @@ function header() {
     summary.append(...link.childNodes);
     link.textContent = account.state === "register" ? "Doko\u0144cz rejestracj\u0119" : "Zarz\u0105dzaj kontem";
     menu.append(summary, link);
+    if (isAdmin()) {
+      const admin = document.createElement("a");
+      admin.href = "/konto/#administracja";
+      admin.textContent = "Panel administracyjny";
+      admin.className = "admin251";
+      menu.append(admin);
+    }
     const end = document.createElement("button");
     end.textContent = "Wyloguj ze strony";
     end.onclick = async () => {
@@ -869,6 +1124,13 @@ async function rpc(op, fields = {}) {
   const p = op === "status" ? { op } : { op, account: account.account, ...fields };
   const { data, error } = await auth.rpc("dc_account", { p });
   if (error || !data) throw Error();
+  if (data.error === "MFA" && op === "status") {
+    const fresh = await auth.auth.getUser();
+    if (fresh.error || !fresh.data.user) throw Error();
+    await checkSecondFactor(fresh.data.user);
+    forceEnroll = !challenge;
+    return true;
+  }
   if (data.error) {
     message(data.error === "WAIT" ? "Spr\xF3buj ponownie za " + Math.ceil(Number(data.seconds)) + " s." : data.error === "EXISTS" ? "Konto ma ju\u017C licencj\u0119. Od\u015Bwie\u017C stron\u0119." : data.error === "INVALID" ? "Kod jest nieprawid\u0142owy, wykorzystany lub wygas\u0142." : hint);
     return false;
@@ -898,12 +1160,15 @@ async function checkSecondFactor(user, required = false) {
 }
 function secondFactor(card) {
   card("DaCrew ID", "Potwierd\u017A logowanie", `<p>Wpisz aktualny kod DaCrew z aplikacji Authenticator. Nie udost\u0119pniaj go nikomu.</p>
- <form id="confirm-mfa"><label id="factor-label">Aplikacja uwierzytelniaj\u0105ca<select id="factor"></select></label>
- <label>Kod z aplikacji<input type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required id="totp"></label>
+ <form id="confirm-mfa" class="auth251"><label id="factor-label">Aplikacja uwierzytelniaj\u0105ca<select id="factor"></select></label>
+ <label>Kod z aplikacji<input type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required id="totp" class="otp251" placeholder="000000"></label>
  <button id="verify" type="submit">Potwierd\u017A kod</button></form>${signout}`);
   const picker = el("factor");
   el("factor-label").hidden = challenge.length === 1;
   for (const [i, f] of challenge.entries()) picker.add(new Option(f.friendly_name || "Authenticator " + (i + 1), String(i)));
+  el("totp").oninput = (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 6);
+  };
   action("logout", logout);
   el("confirm-mfa").onsubmit = async (ev) => {
     ev.preventDefault();
@@ -1136,9 +1401,16 @@ function render() {
     return;
   }
   if (route === "oferta") {
-    card("DaCrew Help Desk", "Wybierz dost\u0119p", `<div class="tiles"><article><h2>Demo</h2><p>Sprawd\u017A studio na przyk\u0142adowym materiale. Bez konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
-   <article><h2>Pe\u0142ny dost\u0119p</h2><strong>49,99 z\u0142 brutto</strong><p>Jedna p\u0142atno\u015B\u0107 w becie. Zachowujesz pe\u0142n\u0105 wersj\u0119 na sta\u0142e, tak\u017Ce po premierze.</p><a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></article></div>
-   <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. Ju\u017C teraz mo\u017Cesz bezp\u0142atnie aktywowa\u0107 kod. Dotychczasowe licencje zachowuj\u0105 wa\u017Cno\u015B\u0107.</p><p>Po becie planujemy abonament 29,99 z\u0142 miesi\u0119cznie dla nowych klient\xF3w. Zakup w becie i bezterminowy kod nie przechodz\u0105 na abonament.</p>`);
+    card("DaCrew Help Desk", "Wybierz dost\u0119p", `<section class="plan251">
+  <small class="eyebrow">Pe\u0142na wersja \xB7 Windows 10 i 11 x64</small>
+  <h2>Jedna p\u0142atno\u015B\u0107 w becie</h2><p class="price251">49,99 z\u0142 <small>brutto \xB7 jednorazowo</small></p>
+  <p>Pe\u0142ny dost\u0119p na sta\u0142e, tak\u017Ce po premierze. Bez automatycznego abonamentu.</p>
+  <ul><li>SHOT, sterowanie OBS i gry czatu</li><li>Lokalna analiza i monta\u017C klip\xF3w</li><li>Overlay Studio i DaCrew Connect</li></ul>
+  <button id="buy-beta" disabled>Kup dost\u0119p \xB7 49,99 z\u0142</button>
+  <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
+  <a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></section>
+  <div class="tiles"><article><h2>Bezp\u0142atne demo</h2><p>Przetestuj studio bez zak\u0142adania konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
+  <article><h2>Po becie</h2><p>Planowane 29,99 z\u0142 miesi\u0119cznie tylko dla nowych klient\xF3w. Dotychczasowe licencje i bezterminowe kody zachowuj\u0105 wa\u017Cno\u015B\u0107.</p></article></div>`);
     return;
   }
   if (failed) {
@@ -1149,6 +1421,16 @@ function render() {
   }
   if (challenge) {
     secondFactor(card);
+    return;
+  }
+  if (forceEnroll) {
+    card("Bezpiecze\u0144stwo", "Wymagany Authenticator", '<p>Administrator w\u0142\u0105czy\u0142 weryfikacj\u0119 dwuetapow\u0105. Przygotuj telefon i ukryj ekran przed widzami.</p><button id="setup">Skonfiguruj Authenticator</button><div id="setup-area"></div>' + signout);
+    action("logout", logout);
+    action("setup", async () => {
+      message("");
+      el("setup").hidden = true;
+      await enroll(auth, el("setup-area"), true);
+    });
     return;
   }
   if (!account || route === "odzyskaj") {
@@ -1167,9 +1449,20 @@ function render() {
   const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W wersji 2.5.0 zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p>
   <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<div id="pay" role="status"></div><p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
   <label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim">Aktywuj bezp\u0142atnie</button></div><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
-  card("Studio tw\xF3rcy", "Moje konto", who + `<section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
-  <h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
+  card("Studio tw\xF3rcy", "Moje konto", who + `<div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
+  <section id="bezpieczenstwo"></section><h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
   identity();
+  security(auth, account, action, message);
+  if (isAdmin()) {
+    el("owner-area").innerHTML = '<details id="administracja"><summary>Panel administracyjny</summary><p>Widok prywatny. Ukryj okno przed widzami. Zmiany wymagaj\u0105 podania powodu.</p><div class="support251" id="admin-people"></div></details>';
+    const panel = el("administracja");
+    panel.ontoggle = () => {
+      if (panel.open && isAdmin()) webAdmin(auth, el("admin-people"));
+      else el("admin-people").replaceChildren();
+    };
+    openAdmin();
+  }
+  if (location.hash === "#bezpieczenstwo") el("bezpieczenstwo").scrollIntoView();
   for (const [k, v] of Object.entries(account.links || {})) {
     const p = document.createElement("p");
     p.textContent = k + " \xB7 " + v;
@@ -1189,7 +1482,7 @@ function render() {
     devices();
   }
   if (inactive) {
-    void payment(auth, action, message);
+    el("pay").textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
     action("claim", claim);
     el("code").onkeydown = (ev) => {
       if (ev.key === "Enter") el("claim").click();
@@ -1239,7 +1532,7 @@ async function init() {
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
         if (!await rpc("status")) failed = true;
-        else if (route === "konto" && account.tier === "owner" && account.state === "active" && !account.devices) {
+        else if (route === "konto" && account?.tier === "owner" && account.state === "active" && !account.devices) {
           const fresh = await auth.auth.getUser();
           if (fresh.error || fresh.data.user?.id !== data.session.user.id) throw Error();
           await checkSecondFactor(fresh.data.user, true);
@@ -1258,7 +1551,16 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   if (!el("dc-user").contains(e.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
 });
-window.addEventListener("hashchange", header);
+function openAdmin() {
+  if (location.hash === "#administracja" && isAdmin() && el("administracja")) {
+    el("administracja").open = true;
+    el("administracja").scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", () => {
+  header();
+  openAdmin();
+});
 var fold = () => {
   const d = document.querySelector(".dc-fold");
   if (d && location.hash && d.contains(el(location.hash.slice(1)))) d.open = true;

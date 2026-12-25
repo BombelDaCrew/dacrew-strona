@@ -65,3 +65,32 @@ body.dc-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18%
 #credentials button{justify-content:center}
 #dc-msg{position:sticky;bottom:80px;z-index:5}
 #dc-msg:empty{display:none}
+/* Account controls share one flow at all zoom levels. */
+#dc-user details[open]{position:relative}
+#dc-user details[open]:has(.admin251)>a.admin251{top:calc(100% + 50px);border-radius:0;color:#ffbe8a}
+#dc-user details[open]:has(.admin251)>button{top:calc(100% + 94px)}
+#dc-user details[open]>*:not(summary){padding:0 15px;height:44px;min-height:44px;width:min(240px,85vw);max-width:85vw;white-space:normal;display:flex;align-items:center;font-size:14px;box-sizing:border-box}
+.dc-page [hidden]{display:none!important}
+.dc-page #confirm-mfa,.dc-page #credentials,.dc-page .support251 form,.dc-page .enroll251 form,.dc-page #setup-area{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:18px 0}
+.dc-page label{display:grid;gap:7px;min-width:0;font-size:15px;font-weight:600;line-height:1.45}
+.dc-page input,.dc-page select{display:block;width:100%;max-width:100%;min-width:0;font-size:16px}
+.dc-page select{color:#f9f6ff;background:#15101e;border:1px solid #766395;border-radius:10px;padding:12px}
+.dc-page form button,.dc-page #buy-beta{justify-content:center;line-height:1.4;min-height:46px}
+.dc-page #confirm-mfa{max-width:420px;padding:18px;border:1px solid #514064;border-radius:18px;background:#100e18}
+.dc-page #totp,.dc-page .otp251{padding:14px 0 14px .32em;letter-spacing:.32em;font:700 clamp(20px,5.4vw,30px)/1.2 ui-monospace,monospace;text-align:center;border-color:#9673da}
+.dc-page #totp::placeholder{color:#716282}
+.dc-page .enroll251 img{display:block;max-width:100%;width:228px;height:auto;padding:12px;background:white;border-radius:14px;margin:18px auto}
+.dc-page #who{flex-wrap:wrap}
+.dc-page .support251 details,#administracja{padding:clamp(12px,3vw,20px);border:1px solid #54436a;background:#161221;border-radius:16px;margin:12px 0;min-width:0}
+.dc-page .support251 button,.dc-page #factors button{margin:6px 6px 6px 0;font-size:14px;max-width:100%;white-space:normal}
+.dc-page .support251 label,.dc-page .support251 h3{margin:16px 0 6px}
+.dc-page summary{cursor:pointer;color:#f5dcff;font-weight:700}
+.dc-page #administracja>summary{color:#ffb77f;font-size:19px}
+.dc-page [role=status]{color:#ffcd9e}
+.dc-page .plan251{padding:clamp(18px,4vw,35px);background:radial-gradient(ellipse at 100% 0%,#62334e77,transparent 58%),linear-gradient(125deg,#2c1e49,#140f20);border-color:#9c6edc}
+.dc-page .plan251 h2{margin:24px 0 6px}
+.dc-page .price251{font-size:clamp(34px,6vw,52px);font-weight:850;line-height:1.15;color:#ffac72;margin:12px 0}
+.dc-page .price251 small{color:#e1cfff;margin-top:8px}
+.dc-page #buy-beta{width:100%;cursor:not-allowed;background:#584261;color:#fff4ed;opacity:1}
+.dc-page .plan251 ul{padding-left:20px;line-height:1.8}
+@media(max-width:480px){.dc-page #confirm-mfa{padding:12px}.dc-page #administracja,.dc-page .support251 details{padding:10px}.dc-head nav a{min-width:0;white-space:normal;line-height:1.15}.dc-page .support251 button{width:100%;justify-content:center}}
