@@ -145,3 +145,15 @@ body .appFounder,body .dc260 .appFounder,body button.crCard.appFounder{border:1p
 .dc260 #boardMsg{font-size:13px;color:var(--hl);min-height:1.6em}
 .dc260 .dcEvent b{color:var(--hl)}
 @media(max-width:850px){.dc260 .dcColumns{grid-template-columns:minmax(0,1fr)}.dc260 .dcItem{padding:12px}.dc260 button{font-size:12px;padding:7px 8px}}
+@media(max-width:850px){
+ .webhub .webintro h1.display,.webhub article.profile h1.display{font-size:clamp(26px,9vw,54px);max-width:100%;overflow-wrap:anywhere}
+ .webhub .board .rank{display:grid;grid-template-columns:32px 38px minmax(0,1fr) max-content;gap:6px;padding:12px}
+ .webhub .board .rank>strong:first-child{grid-area:1/1}
+ .webhub .board .rank>.face{grid-area:1/2;width:34px;height:34px}
+ .webhub .board .rank>b{grid-area:1/3;min-width:0;overflow-wrap:anywhere}
+ .webhub .board .rank>strong:last-child{grid-area:1/4;white-space:nowrap}
+ .webhub .board .rank>span:nth-child(4){grid-area:2/1/3/4}
+ .webhub .board .rank>span:nth-child(5){grid-area:2/4;text-align:right}
+ .webhub .board .rank em.dcOwner{display:flex!important;font-size:9px;letter-spacing:.3px;margin:4px 0 0;padding:4px 8px;white-space:normal}
+ .webhub .board .rank em.dcOwner:before{display:none}
+}
