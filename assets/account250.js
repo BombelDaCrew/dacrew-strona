@@ -666,6 +666,7 @@ var auth;
 var account;
 var failed = false;
 var busy = false;
+var challenge = null;
 var signout = '<button class="quiet" id="logout">Wyloguj ze strony</button>';
 var guestNav = el("dc-user").innerHTML;
 var initial = el("webnav").innerHTML;
@@ -756,11 +757,55 @@ async function logout() {
   sessionStorage.removeItem("dc-return");
   location.replace("/logowanie/");
 }
+async function checkSecondFactor(user, required = false) {
+  const factors = user?.factors?.filter((f) => f.status === "verified" && f.factor_type === "totp") || [];
+  if (!factors.length) {
+    if (required || user?.factors?.some((f) => f.status === "verified")) throw Error();
+    return;
+  }
+  const { data, error } = await auth.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error || !data) throw Error();
+  if (data.currentLevel !== "aal2") challenge = factors;
+}
+function secondFactor(card) {
+  card("DaCrew ID", "Potwierd\u017A logowanie", `<p>Wpisz aktualny kod DaCrew z aplikacji Authenticator. Nie udost\u0119pniaj go nikomu.</p>
+ <form id="confirm-mfa"><label id="factor-label">Aplikacja uwierzytelniaj\u0105ca<select id="factor"></select></label>
+ <label>Kod z aplikacji<input type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required id="totp"></label>
+ <button id="verify" type="submit">Potwierd\u017A kod</button></form>${signout}`);
+  const picker = el("factor");
+  el("factor-label").hidden = challenge.length === 1;
+  for (const [i, f] of challenge.entries()) picker.add(new Option(f.friendly_name || "Authenticator " + (i + 1), String(i)));
+  action("logout", logout);
+  el("confirm-mfa").onsubmit = async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const factorId = challenge[picker.selectedIndex]?.id, field = el("totp"), code = field.value;
+    if (!factorId || !/^\d{6}$/.test(code)) return;
+    const button = el("verify");
+    busy = true;
+    button.disabled = true;
+    field.value = "";
+    message("Sprawdzam kod\u2026");
+    try {
+      const { error } = await auth.auth.mfa.challengeAndVerify({ factorId, code });
+      if (error) return message(error.status === 429 ? "Zbyt wiele pr\xF3b. Zaczekaj i spr\xF3buj ponownie." : "Sprawd\u017A kod i czas na urz\u0105dzeniu. Spr\xF3buj ponownie.");
+      if (resetSession) {
+        challenge = null;
+        render();
+      } else location.replace("/konto/");
+    } catch {
+      message(hint);
+    } finally {
+      busy = false;
+      button.disabled = false;
+    }
+  };
+}
 function authForm(card) {
   const join = route === "rejestracja", forgot = route === "odzyskaj";
   const change = forgot && resetSession;
   const title = join ? "Za\u0142\xF3\u017C konto" : forgot ? change ? "Wybierz has\u0142o" : "Ustaw lub odzyskaj has\u0142o" : "Witaj ponownie";
-  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? change ? "Ustaw co najmniej 12 znak\xF3w." : "Wy\u015Blemy link na adres konta. Je\u015Bli korzystasz z 2.4.x, wpisz adres powi\u0105zany z dotychczasowym logowaniem Twitch." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
+  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? change ? "Ustaw co najmniej 12 znak\xF3w." : "Wy\u015Blemy link na adres konta. Otw\xF3rz go w tej samej przegl\u0105darce. Je\u015Bli korzystasz z 2.4.x, wpisz adres powi\u0105zany z dotychczasowym logowaniem Twitch." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
   const username = '<label>Login \xB7 e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres e-mail"></label>';
   const password = `<label>Has\u0142o DaCrew<input id="password" type="password" autocomplete="${join || change ? "new-password" : "current-password"}" minlength="${join || change ? 12 : 1}" maxlength="512" required placeholder="${join || change ? "Minimum 12 znak\xF3w" : "Has\u0142o"}"></label>`;
   card("DaCrew ID", title, `<p>${info}</p><form id="credentials">
@@ -883,6 +928,10 @@ function render() {
     action("logout", logout);
     return;
   }
+  if (challenge) {
+    secondFactor(card);
+    return;
+  }
   if (!account || route === "odzyskaj") {
     authForm(card);
     return;
@@ -950,9 +999,19 @@ async function init() {
       }
       const { data, error } = await auth.auth.getSession();
       if (error) failed = true;
+      if (resetSession) {
+        const fresh = await auth.auth.getUser();
+        if (fresh.error || !fresh.data?.user || fresh.data.user.id !== data.session?.user.id) throw Error();
+        await checkSecondFactor(fresh.data.user);
+      }
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
         if (!await rpc("status")) failed = true;
+        else if (route === "konto" && account.tier === "owner" && account.state === "active" && !account.devices) {
+          const fresh = await auth.auth.getUser();
+          if (fresh.error || fresh.data.user?.id !== data.session.user.id) throw Error();
+          await checkSecondFactor(fresh.data.user, true);
+        }
       }
     }
   } catch {
