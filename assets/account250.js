@@ -752,6 +752,7 @@ async function rpc(op, fields = {}) {
   return true;
 }
 async function logout() {
+  if (route === "odzyskaj") sessionStorage.removeItem(stamp);
   const { error } = await auth.auth.signOut({ scope: "local" });
   if (error) throw Error();
   sessionStorage.removeItem("dc-return");
@@ -801,20 +802,103 @@ function secondFactor(card) {
     }
   };
 }
+var recoveryKey = key + "-recovery";
+var stamp = recoveryKey + "-started";
+var recoveryUser = "";
+var resetLimit = 15 * 60 * 1e3;
+function resetRemaining() {
+  const age = Date.now() - Number(sessionStorage.getItem(stamp));
+  return Number.isFinite(age) && age >= 0 ? Math.max(0, resetLimit - age) : 0;
+}
+function expireReset() {
+  if (!resetSession || callback || resetRemaining()) return;
+  sessionStorage.removeItem(stamp);
+  sessionStorage.removeItem(recoveryKey);
+  location.replace("/odzyskaj/");
+}
+async function beginChange(session) {
+  if (!session?.user?.id) throw Error();
+  const fresh = await auth.auth.getUser();
+  if (fresh.error || fresh.data?.user?.id !== session.user.id) throw Error();
+  challenge = null;
+  await checkSecondFactor(fresh.data.user);
+  recoveryUser = session.user.id;
+  resetSession = true;
+  if (!callback) setTimeout(expireReset, resetRemaining() + 50);
+  notice = "";
+}
+function recoveryForm(card, codeStep = false, address = "", info = "") {
+  const heading = codeStep ? "Wpisz kod z e-maila" : "Ustaw lub odzyskaj has\u0142o";
+  const description = codeStep ? "Przepisz cyfry z najnowszej wiadomo\u015Bci DaCrew. To osobny kod od tego z aplikacji Authenticator." : "Podaj adres e-mail konta DaCrew. Je\u015Bli korzystasz z wersji 2.4.x, u\u017Cyj adresu powi\u0105zanego z Twitchem.";
+  card("DaCrew ID \xB7 " + (codeStep ? "Krok 2" : "Krok 1"), heading, `<p>${description}</p>
+  <form id="credentials">
+   <label>Adres e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres konta"></label>
+   ${codeStep ? '<label>Jednorazowy kod z e-maila<input id="mail-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" required placeholder="Wpisz cyfry z wiadomo\u015Bci"></label>' : ""}
+   <button id="submit" type="submit">${codeStep ? "Potwierd\u017A kod z e-maila" : "Wy\u015Blij kod na e-mail"}</button>
+   <button id="switch-step" type="button" class="quiet">${codeStep ? "Popro\u015B o nowy kod" : "Mam ju\u017C kod z e-maila"}</button>
+  </form><p><a href="/logowanie/">Wr\xF3\u0107 do logowania</a></p>`);
+  el("email").value = address;
+  message(info);
+  if (codeStep && address) el("mail-code").focus();
+  el("switch-step").onclick = () => {
+    if (busy) return;
+    history.replaceState(null, "", location.pathname + (codeStep ? "" : "#kod"));
+    recoveryForm(card, !codeStep, el("email").value.trim());
+  };
+  el("credentials").onsubmit = async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const email2 = el("email").value.trim(), button = el("submit"), other = el("switch-step");
+    busy = true;
+    button.disabled = true;
+    other.disabled = true;
+    message("Prosz\u0119 czeka\u0107\u2026");
+    try {
+      if (!codeStep) {
+        const res = await auth.auth.resetPasswordForEmail(email2, { redirectTo: location.origin + "/odzyskaj/" });
+        if (res.error && res.error.status !== 429) return message("Nie uda\u0142o si\u0119 wys\u0142a\u0107 wiadomo\u015Bci. Sprawd\u017A adres i po\u0142\u0105czenie.");
+        history.replaceState(null, "", location.pathname + "#kod");
+        recoveryForm(card, true, email2, res.error ? "Limit wysy\u0142ki. U\u017Cyj ostatniego kodu lub odczekaj co najmniej minut\u0119 przed kolejn\u0105 pr\xF3b\u0105." : "Sprawd\u017A poczt\u0119 i folder spam. Je\u015Bli konto istnieje, otrzymasz kod.");
+        return;
+      }
+      const field = el("mail-code"), token = field.value.trim();
+      field.value = "";
+      if (!/^[0-9]{6,10}$/.test(token)) return message("Wpisz cyfry z e-maila.");
+      const { data, error } = await auth.auth.verifyOtp({ email: email2, token, type: "recovery" });
+      if (error || !data?.session) return message(error?.status === 429 ? "Za du\u017Co pr\xF3b. Odczekaj chwil\u0119." : "Kod jest b\u0142\u0119dny, wykorzystany lub wygas\u0142. Sprawd\u017A adres i ostatni\u0105 wiadomo\u015B\u0107.");
+      sessionStorage.setItem(stamp, String(Date.now()));
+      history.replaceState(null, "", location.pathname);
+      try {
+        await beginChange(data.session);
+      } catch {
+        failed = true;
+      }
+      render();
+    } catch {
+      message(hint);
+    } finally {
+      busy = false;
+      button.disabled = false;
+      other.disabled = false;
+    }
+  };
+}
 function authForm(card) {
   const join = route === "rejestracja", forgot = route === "odzyskaj";
   const change = forgot && resetSession;
-  const title = join ? "Za\u0142\xF3\u017C konto" : forgot ? change ? "Wybierz has\u0142o" : "Ustaw lub odzyskaj has\u0142o" : "Witaj ponownie";
-  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? change ? "Ustaw co najmniej 12 znak\xF3w." : "Wy\u015Blemy link na adres konta. Otw\xF3rz go w tej samej przegl\u0105darce. Je\u015Bli korzystasz z 2.4.x, wpisz adres powi\u0105zany z dotychczasowym logowaniem Twitch." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
+  if (forgot && !change) return recoveryForm(card, location.hash === "#kod", "", notice);
+  const title = join ? "Za\u0142\xF3\u017C konto" : change ? "Wybierz nowe has\u0142o" : "Witaj ponownie";
+  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? "Wpisz dwukrotnie nowe has\u0142o. U\u017Cyj co najmniej 12 znak\xF3w." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
   const username = '<label>Login \xB7 e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres e-mail"></label>';
   const password = `<label>Has\u0142o DaCrew<input id="password" type="password" autocomplete="${join || change ? "new-password" : "current-password"}" minlength="${join || change ? 12 : 1}" maxlength="512" required placeholder="${join || change ? "Minimum 12 znak\xF3w" : "Has\u0142o"}"></label>`;
   card("DaCrew ID", title, `<p>${info}</p><form id="credentials">
-  ${change ? "" : username}${forgot && !change ? "" : password}
+  ${change ? "" : username}${password}
   ${join || change ? '<label>Powt\xF3rz has\u0142o<input type="password" autocomplete="new-password" maxlength="512" required id="repeat"></label>' : ""}
-  <button type="submit" id="submit">${join ? "Za\u0142\xF3\u017C konto" : forgot ? change ? "Zapisz nowe has\u0142o" : "Wy\u015Blij link" : "Zaloguj si\u0119"}</button>
-  </form><p>${join || forgot ? '<a href="/logowanie/">Wr\xF3\u0107 do logowania</a>' : '<a href="/odzyskaj/">Ustaw lub odzyskaj has\u0142o</a> \xB7 <a href="/rejestracja/">Za\u0142\xF3\u017C konto</a>'}</p>
+  <button type="submit" id="submit">${join ? "Za\u0142\xF3\u017C konto" : change ? "Zapisz nowe has\u0142o" : "Zaloguj si\u0119"}</button>
+  </form><p>${change ? signout : join ? '<a href="/logowanie/">Wr\xF3\u0107 do logowania</a>' : '<a href="/odzyskaj/">Ustaw lub odzyskaj has\u0142o</a> \xB7 <a href="/rejestracja/">Za\u0142\xF3\u017C konto</a>'}</p>
   ${join ? '<p><a href="/odzyskaj/">Ustaw has\u0142o do dotychczasowego konta</a></p>' : ""}
-  <small>Sesja zostaje w przegl\u0105darce do wylogowania lub wyga\u015Bni\u0119cia. Connect ma osobn\u0105 sesj\u0119. <a href="/dane/">Dane i prywatno\u015B\u0107</a></small>`);
+  <small>${change ? "Po zapisaniu has\u0142a zaloguj si\u0119 ponownie." : "Sesja zostaje w przegl\u0105darce do wylogowania lub wyga\u015Bni\u0119cia. Connect ma osobn\u0105 sesj\u0119."} <a href="/dane/">Dane i prywatno\u015B\u0107</a></small>`);
+  if (change) action("logout", logout);
   message(notice);
   el("credentials").onsubmit = async (ev) => {
     ev.preventDefault();
@@ -829,15 +913,21 @@ function authForm(card) {
     try {
       const a = auth.auth;
       if (change) {
+        if (!callback && !resetRemaining()) return expireReset();
+        const current = await a.getSession();
+        if (!recoveryUser || current.error || current.data?.session?.user?.id !== recoveryUser) return message("Sesja wygas\u0142a. Wr\xF3\u0107 do logowania i popro\u015B o nowy kod.");
         const res = await a.updateUser({ password: password2 });
-        if (res.error) return message("Nie uda\u0142o si\u0119 zmieni\u0107 has\u0142a. Popro\u015B o nowy link lub sprawd\u017A wymagania has\u0142a.");
-        await a.signOut({ scope: "local" });
+        if (res.error) return message("Nie uda\u0142o si\u0119 zmieni\u0107 has\u0142a. Sprawd\u017A wymagania has\u0142a lub popro\u015B o nowy kod.");
+        sessionStorage.removeItem(stamp);
         resetSession = false;
+        recoveryUser = "";
+        const result = await a.signOut({ scope: "local" }).catch(() => ({ error: true }));
+        if (result.error) sessionStorage.removeItem(recoveryKey);
         card("DaCrew ID", "Has\u0142o zapisane", '<a class="hot" href="/logowanie/">Zaloguj si\u0119</a>');
         return message("");
       }
-      if (join || forgot) {
-        const res = join ? await a.signUp({ email: address, password: password2, options: { emailRedirectTo: location.origin + "/konto/" } }) : await a.resetPasswordForEmail(address, { redirectTo: location.origin + "/odzyskaj/" });
+      if (join) {
+        const res = await a.signUp({ email: address, password: password2, options: { emailRedirectTo: location.origin + "/konto/" } });
         if (res.error) return message(res.error.status === 429 ? "Osi\u0105gni\u0119to limit wysy\u0142ki. Spr\xF3buj p\xF3\u017Aniej." : "Wysy\u0142ka nie powiod\u0142a si\u0119. Sprawd\u017A adres i dost\u0119pno\u015B\u0107 poczty DaCrew.");
         if (res.data?.session) await a.signOut({ scope: "local" });
         card("DaCrew ID", "Sprawd\u017A poczt\u0119", '<p>Je\u015Bli adres kwalifikuje si\u0119 do tej operacji, otrzymasz link. Otw\xF3rz go w tej samej przegl\u0105darce. Sprawd\u017A te\u017C spam.</p><a href="/logowanie/">Wr\xF3\u0107 do logowania</a> \xB7 <a href="/odzyskaj/">Mam ju\u017C konto</a>');
@@ -985,25 +1075,35 @@ async function init() {
   try {
     if (root || localStorage.getItem(key)) {
       const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=studio1");
-      auth = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: false, storageKey: key } });
+      if (route !== "odzyskaj" || callback) auth = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: false, storageKey: key } });
       if (callback && ["konto", "odzyskaj"].includes(route)) {
         const code = new URLSearchParams(location.search).get("code");
         history.replaceState(null, "", location.pathname);
         const res = code ? await auth.auth.exchangeCodeForSession(code) : { error: true };
-        if (res.error) notice = "Link wygas\u0142 lub zosta\u0142 otwarty w innej przegl\u0105darce. Spr\xF3buj si\u0119 zalogowa\u0107 lub popro\u015B o nowy link.";
+        if (res.error) notice = route === "odzyskaj" ? "Poprzedni link nie dzia\u0142a. Popro\u015B o nowy kod z e-maila." : "Link wygas\u0142 lub zosta\u0142 otwarty w innej przegl\u0105darce. Spr\xF3buj si\u0119 zalogowa\u0107 lub popro\u015B o nowy link.";
         else if (route === "odzyskaj") resetSession = true;
         else {
           await auth.auth.signOut({ scope: "local" });
           notice = "Adres potwierdzony. Zaloguj si\u0119 has\u0142em, aby doko\u0144czy\u0107 rejestracj\u0119.";
         }
       }
+      if (route === "odzyskaj" && !resetSession) {
+        if (callback || !resetRemaining()) {
+          sessionStorage.removeItem(stamp);
+          sessionStorage.removeItem(recoveryKey);
+        }
+        auth = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: {
+          flowType: "implicit",
+          storage: sessionStorage,
+          storageKey: recoveryKey,
+          persistSession: true,
+          autoRefreshToken: false,
+          detectSessionInUrl: false
+        } });
+      }
       const { data, error } = await auth.auth.getSession();
       if (error) failed = true;
-      if (resetSession) {
-        const fresh = await auth.auth.getUser();
-        if (fresh.error || !fresh.data?.user || fresh.data.user.id !== data.session?.user.id) throw Error();
-        await checkSecondFactor(fresh.data.user);
-      }
+      if (resetSession || route === "odzyskaj" && data.session && sessionStorage.getItem(stamp)) await beginChange(data.session);
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
         if (!await rpc("status")) failed = true;
@@ -1027,6 +1127,7 @@ document.addEventListener("click", (e) => {
   if (!el("dc-user").contains(e.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
 });
 window.addEventListener("storage", (e) => {
+  if (route === "odzyskaj" && !callback) return;
   if (e.key !== key && e.key !== null) return;
   try {
     if (!e.newValue || JSON.parse(e.oldValue || "null")?.user?.id !== JSON.parse(e.newValue)?.user?.id) location.reload();
