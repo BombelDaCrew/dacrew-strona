@@ -1,3 +1,316 @@
+// ../src/shared/community260.ts
+var kinds = { post: "Wpis", question: "Pytanie", shot: "Shot", poll: "Ankieta", crew: "Szukam ekipy" };
+var filters = { all: "Najnowsze", friends: "Obserwowani", crew: "Ekipa", plan: "M\xF3j kalendarz", poll: "Ankiety", shot: "Shoty", question: "Pytania", saved: "Zapisane", mine: "Moje" };
+var escape = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var when = (t) => new Date(t).toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+var ownerMark = '<em class="dcOwner">TW\xD3RCA APLIKACJI</em>';
+function mountBoard(root2, call, profile, demo = false) {
+  let alive = true, busy2 = false, mode = "all", q = "", page2 = 0, nonce = crypto.randomUUID(), board;
+  const expanded = /* @__PURE__ */ new Set();
+  root2.classList.add("dc260");
+  root2.innerHTML = `<div class="dc260top"><div><small>DACREW\u3000 /\u3000 COMMUNITY</small><h2>Tablica tw\xF3rc\xF3w</h2><div id="boardStats"></div></div><button data-new type="button">\uFF0B Dodaj wpis</button></div>
+ <form hidden id="boardCompose"><label>Rodzaj<select name="kind">${Object.entries(kinds).map(([v, n]) => `<option value="${v}">${n}</option>`).join("")}</select></label>
+ <label>Tre\u015B\u0107<textarea name="body" placeholder="Co s\u0142ycha\u0107 na Twoim kanale?" maxlength="800" required></textarea></label>
+ <label>Gra lub temat<input name="tag" maxlength="36" placeholder="np. Just Chatting"></label>
+ <label data-kind="shot">Link klipu Twitch<input name="url" placeholder="https://clips.twitch.tv/\u2026" maxlength="250"></label>
+ <div data-kind="poll">${[1, 2, 3, 4].map((i) => `<label>Odpowied\u017A ${i}${i > 2 ? " (opcjonalna)" : ""}<input name="answer" maxlength="80"></label>`).join("")}</div>
+ <div data-kind="crew"><label>Termin w Twojej strefie<input type="datetime-local" name="start"></label><label>Wolne miejsca<input type="number" min="1" max="12" value="3" name="slots"></label></div>
+ <small>${demo ? "Symulacja. Widoczne tylko w tej sesji." : "Wpis, komentarze i reakcje widz\u0105 cz\u0142onkowie Connect. Zg\u0142oszenie do ekipy widzi organizator. Nie wpisuj prywatnych danych."}</small><div class="dcRow"><button class="dcMain">Dodaj do tablicy</button><button type="button" data-new>Schowaj</button></div></form>
+ <div class="dcRow"><form id="boardSearch"><input name="query" type="search" aria-label="Szukaj na tablicy" placeholder="Szukaj tw\xF3rc\xF3w, gier i wpis\xF3w" maxlength="60"><button>Szukaj</button></form><button data-refresh>Od\u015Bwie\u017C</button></div>
+ <div id="boardNav" class="dcRow"></div><div role="status" id="boardMsg"></div><div class="dcColumns"><div id="boardFeed"></div><aside id="boardAside"></aside></div>`;
+  const get2 = (id) => root2.querySelector("#board" + id);
+  const compose = get2("Compose"), search = get2("Search");
+  const kind = compose.querySelector("select");
+  function adjust() {
+    for (const block of compose.querySelectorAll("[data-kind]")) {
+      block.hidden = block.dataset.kind !== kind.value;
+      block.querySelectorAll("input").forEach((el2, i) => {
+        el2.disabled = !!block.hidden;
+        el2.required = !block.hidden && i < 2;
+      });
+    }
+  }
+  adjust();
+  kind.onchange = adjust;
+  const btn = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
+  const name = (u) => `${profile ? btn("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
+  const follow = (u) => u.u === board.me ? "" : btn("follow", u.following ? "Obserwujesz" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
+  function item(e) {
+    const own = e.u === board.me, id = e.id;
+    let extra = "";
+    if (e.kind === "poll") extra = `<div class="dcPoll">${e.options?.map((t, i) => btn("vote", t + "\u3000\xB7 " + (e.votes?.[i] || 0), id, String(i + 1), e.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
+    if (e.kind === "shot" && e.slug && /^[\w-]{6,120}$/.test(e.slug)) extra = `<p>clips.twitch.tv/${e.slug}\u3000${btn("copy", "Kopiuj link", id)}</p>`;
+    if (e.kind === "crew" && e.start) {
+      const closed = Date.parse(e.start) < Date.now(), free = (e.slots || 0) - (e.confirmed || 0);
+      extra = `<div class="dcEvent"><b>${when(e.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn("calendar", "\uFF0B Kalendarz .ics", id)}
+   ${own || closed ? "" : e.team ? btn("join", (e.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
+   ${(e.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
+    }
+    return `<article class="dcItem ${e.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e)}${follow(e)}</div>
+  <small>${kinds[e.kind]}\u3000\xB7\u3000${when(e.created)}\u3000${escape(e.tag)}</small><p>${escape(e.body)}</p>${extra}
+  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn("react", t + " " + (e.counts?.[i] || 0), id, e.reaction === i + 1 ? "0" : String(i + 1), e.reaction === i + 1)).join("")}
+  ${btn("expand", "Komentarze (" + (e.total || 0) + ")", id, "", expanded.has(id))}${btn("save", e.saved ? "Zapisano" : "Zapisz", id, e.saved ? "0" : "1", !!e.saved)}${own ? btn("delete", "Usu\u0144", id) : btn("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e.comments || []).map((c) => `<p>${name(c)}\u3000${escape(c.body)} ${c.u === board.me ? btn("erase", "Usu\u0144", id, c.id) : btn("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+  <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
+  }
+  function paint() {
+    get2("Stats").textContent = board.nick + "\u3000\xB7\u3000Obserwuj\u0105cy " + board.followers + "\u3000\xB7\u3000Obserwujesz " + board.following.length;
+    get2("Nav").innerHTML = Object.entries(filters).map(([k, v]) => btn("filter", v, k, "", mode === k)).join("");
+    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e) => btn("find", e.nick + " \xB7 " + e.body + " \xB7 " + when(e.created), e.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
+    const replies = new Map(Array.from(get2("Feed").querySelectorAll("form[data-reply]"), (f) => [f.dataset.reply, f.querySelector("input").value]));
+    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn("prev", "\u2190 Nowsze") : ""}${board.more ? btn("next", "Starsze \u2192") : ""}</div>`;
+    get2("Feed").querySelectorAll("form[data-reply]").forEach((f) => f.querySelector("input").value = replies.get(f.dataset.reply) || "");
+  }
+  let focus = "";
+  const msg = (v) => {
+    get2("Msg").textContent = v;
+  };
+  async function send(action2 = "feed", data = {}) {
+    if (!alive || busy2) return;
+    busy2 = true;
+    msg("\u0141\u0105czenie\u2026");
+    root2.setAttribute("aria-busy", "true");
+    try {
+      const value = await call({ action: action2, ...data, q, mode, page: page2, focus });
+      if (!alive) return;
+      const b = value;
+      if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
+      board = b;
+      if (action2 === "reply") {
+        for (const f of get2("Feed").querySelectorAll("form[data-reply]")) if (f.dataset.reply === data.id) f.reset();
+      }
+      if (action2 === "new") {
+        compose.reset();
+        adjust();
+        compose.hidden = true;
+        nonce = crypto.randomUUID();
+      }
+      paint();
+      msg(action2 === "flag" && !demo ? "Zg\u0142oszenie przyj\u0119te." : action2 === "feed" ? "" : demo ? "Zmieniono tylko w demo." : "Zapisano w Connect.");
+    } catch (err) {
+      if (alive) msg(err instanceof Error && err.message || "Operacja niepotwierdzona. Sprawd\u017A konto Connect i spr\xF3buj ponownie.");
+    } finally {
+      busy2 = false;
+      root2.removeAttribute("aria-busy");
+    }
+  }
+  const clear = () => {
+    q = "";
+    search.reset();
+    mode = "all";
+    page2 = 0;
+    focus = "";
+  };
+  root2.onsubmit = (ev) => {
+    ev.preventDefault();
+    if (busy2) return;
+    const f = ev.target, d = new FormData(f);
+    if (f === search) {
+      q = String(d.get("query")).trim();
+      page2 = 0;
+      focus = "";
+      void send();
+      return;
+    }
+    if (f === compose) {
+      const body2 = String(d.get("body")).trim(), tag = String(d.get("tag")).trim();
+      const options = d.getAll("answer").map((v) => String(v).trim()).filter(Boolean);
+      const start = Date.parse(String(d.get("start")));
+      const slug = String(d.get("url")).trim().match(/^https:\/\/(?:clips\.twitch\.tv\/|(?:www\.)?twitch\.tv\/\w+\/clip\/)([\w-]{6,120})(?:[?#].*)?$/)?.[1];
+      if (!body2 || kind.value === "poll" && (options.length < 2 || new Set(options).size !== options.length)) return msg("Wpisz tre\u015B\u0107 i r\xF3\u017Cne warianty odpowiedzi.");
+      if (kind.value === "crew" && !(start > Date.now())) return msg("Ustaw przysz\u0142\u0105 dat\u0119 transmisji.");
+      if (kind.value === "shot" && !slug) return msg("Wklej prawid\u0142owy link do klipu Twitch.");
+      clear();
+      void send("new", { nonce, body: body2, kind: kind.value, tag, options, slug, start: start ? new Date(start).toISOString() : void 0, slots: Number(d.get("slots")) });
+      return;
+    }
+    const input = f.querySelector("input"), body = input.value.trim();
+    if (body) {
+      const key2 = f.dataset.key ||= crypto.randomUUID();
+      void send("reply", { id: f.dataset.reply, body, nonce: key2 }).then(() => {
+        if (!f.isConnected) input.value = "";
+      });
+    }
+  };
+  root2.onclick = (ev) => {
+    const b = ev.target.closest("button");
+    if (!b || busy2) return;
+    if (b.hasAttribute("data-new")) {
+      compose.hidden = !compose.hidden;
+      if (!compose.hidden) kind.focus();
+      return;
+    }
+    if (b.hasAttribute("data-refresh")) {
+      void send();
+      return;
+    }
+    const { a, id = "", v = "" } = b.dataset;
+    if (!a) return;
+    if (a === "profile") return profile?.(id);
+    if (a === "filter") {
+      clear();
+      mode = id;
+      void send();
+      return;
+    }
+    if (a === "find") {
+      clear();
+      focus = id;
+      expanded.add(id);
+      void send();
+      return;
+    }
+    if (a === "next" || a === "prev") {
+      page2 += a === "next" ? 1 : -1;
+      void send();
+      get2("Nav").scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (a === "expand") {
+      const now = !expanded.has(id);
+      if (now) expanded.add(id);
+      else expanded.delete(id);
+      b.setAttribute("aria-pressed", String(now));
+      b.closest("article").querySelector(".dcComments").hidden = !now;
+      return;
+    }
+    const e = board.entries.find((x) => x.id === id);
+    if (a === "copy" && e?.slug) {
+      if (demo) return msg("W demo schowek jest wy\u0142\u0105czony.");
+      navigator.clipboard.writeText("https://clips.twitch.tv/" + e.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
+      return;
+    }
+    if (a === "calendar" && e?.start) {
+      if (demo) return msg("Demo nie zapisuje plik\xF3w. W pe\u0142nym trybie pobierzesz termin z przypomnieniem 15 minut wcze\u015Bniej.");
+      const date = (n) => new Date(n).toISOString().replace(/[-:]|\.\d+/g, "");
+      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e.start)), "SUMMARY:DaCrew - " + e.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      const link = document.createElement("a");
+      link.download = "DaCrew.ics";
+      link.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 3e4);
+      return;
+    }
+    if (["flag", "delete", "erase", "remove"].includes(a) && !confirm(a === "flag" ? "Przekaza\u0107 t\u0119 tre\u015B\u0107 moderacji?" : "Potwierdzasz usuni\u0119cie?")) return;
+    if (a === "delete") focus = "";
+    void send(a, { id, v });
+  };
+  void send();
+  return () => {
+    alive = false;
+    root2.onclick = null;
+    root2.onsubmit = null;
+    root2.replaceChildren();
+  };
+}
+
+// dm-reports.js
+function reports(auth2, root2) {
+  const panel = document.createElement("details");
+  panel.id = "dmReports";
+  panel.innerHTML = `<summary>Zg\u0142oszone wiadomo\u015Bci prywatne</summary>
+ <p>Tylko kopie wiadomo\u015Bci przekazane przez uczestnik\xF3w Connect. Ka\u017Cde otwarcie w tym panelu wymaga uzasadnienia i zostawia wpis w historii. Nie pokazuj tego ekranu na transmisji.</p>
+ <div role="status"></div><div class="reports"></div>`;
+  root2.append(panel);
+  const list = panel.lastChild, msg = panel.querySelector("[role=status]");
+  let seq = 0, timeout;
+  const active = (id) => seq === id && panel.isConnected && panel.open && root2.closest("#administracja")?.open && !document.hidden;
+  const clear = () => {
+    seq++;
+    clearTimeout(timeout);
+    msg.textContent = "";
+    list.replaceChildren();
+  };
+  function add(parent, tag, value) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  const date = (x) => new Date(x).toLocaleString("pl-PL");
+  function back(offset) {
+    add(list, "button", "Wr\xF3\u0107 do listy").onclick = () => load(offset);
+  }
+  async function load(offset = 0) {
+    clear();
+    const id = seq;
+    msg.textContent = "Wczytywanie\u2026";
+    try {
+      const { data, error } = await auth2.rpc("dc_dm_reports", { p: { op: "list", offset } });
+      if (!active(id)) return;
+      if (error || !Array.isArray(data)) throw Error();
+      msg.textContent = data.length ? "" : "Brak zg\u0142oszonych wiadomo\u015Bci.";
+      for (const t of data.slice(0, 20)) {
+        const row = add(list, "details", "");
+        add(row, "summary", date(t.created) + " \xB7 " + t.status + " \xB7 " + t.author);
+        add(row, "p", "Zg\u0142asza " + t.reported_by);
+        const form = add(row, "form", ""), label = add(form, "label", "Pow\xF3d otwarcia");
+        const reason = add(label, "input", "");
+        reason.required = true;
+        reason.minLength = 8;
+        reason.maxLength = 180;
+        reason.autocomplete = "off";
+        const submit = add(form, "button", "Otw\xF3rz zg\u0142oszenie");
+        form.onsubmit = async (ev) => {
+          ev.preventDefault();
+          if (!active(id) || submit.disabled) return;
+          if (reason.value.trim().length < 8) {
+            msg.textContent = "Podaj co najmniej 8 znak\xF3w.";
+            return;
+          }
+          submit.disabled = true;
+          clear();
+          const attempt = seq;
+          try {
+            const answer = await auth2.rpc("dc_dm_reports", { p: { op: "open", id: t.id, reason: reason.value.trim() } });
+            if (!active(attempt)) return;
+            if (answer.error || !answer.data) throw Error();
+            const d = answer.data;
+            add(list, "h3", "Zg\u0142oszona wiadomo\u015B\u0107 \xB7 " + t.author);
+            add(list, "blockquote", d.excerpt);
+            add(list, "p", "Zg\u0142asza " + t.reported_by + " \xB7 " + d.details);
+            add(list, "h4", "Ostatnie otwarcia w panelu WWW");
+            for (const h of d.history) add(list, "p", date(h.opened) + " \xB7 " + h.actor + " \xB7 " + h.reason);
+            timeout = setTimeout(() => {
+              panel.open = false;
+              clear();
+            }, 9e4);
+          } catch {
+            if (!active(attempt)) return;
+            msg.textContent = "Brak dost\u0119pu do zg\u0142oszenia. Sprawd\u017A sesj\u0119 i Authenticator.";
+          }
+          back(offset);
+        };
+      }
+      if (offset) add(list, "button", "Nowsze").onclick = () => load(offset - 20);
+      if (data.length > 20) add(list, "button", "Starsze").onclick = () => load(offset + 20);
+    } catch {
+      if (active(id)) msg.textContent = "Nie uda\u0142o si\u0119 pobra\u0107 zg\u0142osze\u0144. Sprawd\u017A sesj\u0119 i Authenticator.";
+    }
+  }
+  const close = () => {
+    panel.open = false;
+    clear();
+  };
+  panel.ontoggle = () => panel.open ? load() : clear();
+  const hide = () => {
+    if (document.hidden) close();
+  };
+  document.addEventListener("visibilitychange", hide);
+  const container = root2.closest("#administracja");
+  container?.addEventListener("toggle", () => {
+    if (!container.open) close();
+  });
+  const observer = new MutationObserver(() => {
+    if (!panel.isConnected) {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", hide);
+      close();
+    }
+  });
+  observer.observe(document.getElementById("dc-content"), { subtree: true, childList: true });
+}
+
 // ../src/shared/support251.ts
 function supportPanel(root2, call) {
   const tag = (parent, k, text = "") => {
@@ -172,6 +485,7 @@ function webAdmin(auth2, root2) {
     }
     return data;
   });
+  reports(auth2, root2);
 }
 async function enroll(auth2, container, required = false) {
   const box = document.createElement("div");
@@ -955,7 +1269,7 @@ var portal = "dacrew-account-250";
 var chat = "dacrew-connect-session";
 var owner = "dc-connect-owner-v1";
 var page = location.pathname.split("/")[1];
-var chatViews = ["connect", "galeria", "tworcy"].includes(page);
+var chatViews = ["connect", "galeria", "tworcy", "community"].includes(page);
 function read(value) {
   try {
     return JSON.parse(value);
@@ -970,7 +1284,7 @@ function forgetTab() {
 }
 function conceal() {
   if (!chatViews) return;
-  for (const id of ["connect-session", "studio", "public"]) {
+  for (const id of ["connect-session", "studio", "public", "community260"]) {
     const view = document.getElementById(id);
     if (view) {
       view.hidden = true;
@@ -985,7 +1299,7 @@ async function endConnect() {
   for (const k of [chat, chat + "-code-verifier", chat + "-user", owner]) localStorage.removeItem(k);
   if (!token) return;
   try {
-    const { apiOrigin, publishable } = await import("/assets/connect-client-tPBgaxlO.js?v=studio1");
+    const { apiOrigin, publishable } = await import("/assets/connect-client-tPBgaxlO.js?v=260");
     await fetch(apiOrigin + "/auth/v1/logout?scope=local", {
       method: "POST",
       redirect: "error",
@@ -1026,6 +1340,20 @@ function guardSessions() {
 }
 
 // account.js
+var boardClient;
+var disposeBoard;
+async function startBoard(node) {
+  if (!localStorage.getItem("dacrew-connect-session")) return;
+  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=260");
+  if (!node.isConnected || node.hidden) return;
+  boardClient ??= sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: false, storageKey: "dacrew-connect-session" } });
+  disposeBoard = mountBoard(node, async (p) => {
+    if (!localStorage.getItem("dacrew-connect-session") || node.hidden) throw Error("Po\u0142\u0105cz ponownie Connect.");
+    const { data, error } = await boardClient.rpc("dc_community", { p });
+    if (error) throw Error({ DENIED: "Sprawd\u017A po\u0142\u0105czenie z Connect i uprawnienia do spo\u0142eczno\u015Bci.", CHANGED: "Sk\u0142ad ekipy si\u0119 zmieni\u0142. Od\u015Bwie\u017C tablic\u0119.", SLOW: "Za du\u017Co operacji. Odczekaj minut\u0119.", INVALID: "Sprawd\u017A wprowadzone dane." }[error.message] || "Nie uda\u0142o si\u0119 od\u015Bwie\u017Cy\u0107 tablicy. Sprawd\u017A po\u0142\u0105czenie z Connect.");
+    return data;
+  });
+}
 guardSessions();
 var el = (id) => document.getElementById(id);
 var root = el("dc-content");
@@ -1360,6 +1688,10 @@ async function claim() {
 }
 function identity() {
   el("nick").textContent = email;
+  if (isAdmin()) {
+    el("who").classList.add("appFounder");
+    el("nick").insertAdjacentHTML("afterend", ownerMark);
+  }
   el("ident").textContent = "ID DaCrew \xB7 " + account.account;
   const img = photo();
   if (img) el("who").prepend(img);
@@ -1395,9 +1727,13 @@ function render() {
     root.innerHTML = `<small class="eyebrow">${k}</small><h1>${t}</h1>${body}`;
   };
   if (route === "community") {
+    disposeBoard?.();
+    root.closest("main").classList.add("social260");
     card("DaCrew Connect", "Community", `<p>Odkrywaj kana\u0142y i najlepsze momenty ze stream\xF3w.</p>
    <div class="tiles"><a href="/tworcy/">Tw\xF3rcy \u2197<small>Publiczne wizyt\xF3wki</small></a><a href="/galeria/">Galeria \u2197<small>Wyr\xF3\u017Cnione shoty</small></a>
-   <a href="/osiagniecia/">Osi\u0105gni\u0119cia \u2197<small>Odznaki tw\xF3rc\xF3w</small></a><a href="/connect/">Connect \u2197<small>Rozmowy i znajomi</small></a></div>`);
+   <a href="/osiagniecia/">Osi\u0105gni\u0119cia \u2197<small>Odznaki tw\xF3rc\xF3w</small></a><a href="/connect/">Connect \u2197<small>Rozmowy i znajomi</small></a></div>
+   <div id="community260"><h2>Tablica tw\xF3rc\xF3w</h2><p>Znajd\u017A ekip\u0119 na stream, poka\u017C shota lub zapytaj innych tw\xF3rc\xF3w o zdanie.</p><a class="hot" href="/connect/">Po\u0142\u0105cz Connect</a><p>Po po\u0142\u0105czeniu wr\xF3\u0107 do Community.</p></div>`);
+    startBoard(el("community260")).catch(() => message("Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z Connect. Od\u015Bwie\u017C stron\u0119."));
     return;
   }
   if (route === "oferta") {
@@ -1446,7 +1782,7 @@ function render() {
     return;
   }
   const active = account.state === "active", inactive = account.state === "inactive";
-  const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W wersji 2.5.0 zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p>
+  const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W wersji 2.6.0 zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p>
   <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<div id="pay" role="status"></div><p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
   <label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim">Aktywuj bezp\u0142atnie</button></div><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
@@ -1497,7 +1833,7 @@ var callback = /[?&#](code|error)=/.test(location.search + location.hash);
 async function init() {
   try {
     if (root || localStorage.getItem(key)) {
-      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=studio1");
+      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=260");
       if (route !== "odzyskaj" || callback) auth = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: false, storageKey: key } });
       if (callback && ["konto", "odzyskaj"].includes(route)) {
         const code = new URLSearchParams(location.search).get("code");

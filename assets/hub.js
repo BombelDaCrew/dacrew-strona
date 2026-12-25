@@ -1,3 +1,4 @@
+const mark260=p=>p.creator===true?'<em class="dcOwner">TWÓRCA APLIKACJI</em>':"";
 import { esc as e, userURL, shotURL, twitch, studio, explain } from "./people.js";
 const root = document.querySelector("#public"),
   page = root.dataset.page,
@@ -51,6 +52,7 @@ function catalogue() {
       " / " +
       awards.length +
       " · Do profilu możesz przypiąć w aplikacji do trzech zdobytych odznak.";
+    list.sort((a,b)=>Number(b.creator===true)-Number(a.creator===true));
     q("#results").innerHTML = list.length ? '<div class="matrix">' + list.map(award).join("") + "</div>" : none();
   }
   q(".filters").oninput = update;
@@ -90,12 +92,13 @@ function creators() {
         (!q("[type=checkbox]").checked || p.collab) &&
         (p.nick + " " + p.bio).toLowerCase().includes(q("input").value.trim().toLowerCase()),
     );
+    list.sort((a,b)=>Number(b.creator===true)-Number(a.creator===true));
     q("#results").innerHTML = list.length
       ? '<div class="matrix">' +
         list
           .map(
             (p) =>
-              `<a class="pad user" href="${userURL(p.nick)}">${avatar(p)}<h3>${e(p.nick)} ↗</h3>${p.collab ? "<b>Szukam ekipy do streamu</b>" : ""}<p>${e(p.bio)}</p>${badges(p)}</a>`,
+              `<a class="pad user${p.creator===true?" appFounder":""}" href="${userURL(p.nick)}">${avatar(p)}<h3>${e(p.nick)} ↗</h3>${mark260(p)}${p.collab ? "<b>Szukam ekipy do streamu</b>" : ""}<p>${e(p.bio)}</p>${badges(p)}</a>`,
           )
           .join("") +
         "</div>"
@@ -115,7 +118,7 @@ function ranking(offset) {
   root.innerHTML =
     `<div class="filters"><select aria-label="Miesiąc">${options.join("")}</select>${connect}</div><details class="score-info"><summary>Jak liczymy punkty?</summary><p>Próg wejścia to 15 minut transmisji w miesiącu według czasu polskiego. Liczą się transmisje zarejestrowane przez DaCrew z włączonym udostępnianiem. Średnia widownia jest ważona czasem.</p><p>100 × (1 + średnia widownia)⁰·⁶ × liczba godzin⁰·⁴. Wynik zaokrąglamy do pełnych punktów. Remisy dają tę samą pozycję.</p></details>` +
     (list.length
-      ? `<div class="board">${list.map((p) => `<a class="rank" href="${userURL(p.nick)}"><strong>#${p.place}</strong>${avatar(p)}<b>${e(p.nick)}</b><span>${pl(p.avg)} widz. śr.</span><span>${hours(p.seconds)}</span><strong>${pl(p.score)} pkt</strong></a>`).join("")}</div>`
+      ? `<div class="board">${list.map((p) => `<a class="rank" href="${userURL(p.nick)}"><strong>#${p.place}</strong>${avatar(p)}<b>${e(p.nick)}${mark260(p)}</b><span>${pl(p.avg)} widz. śr.</span><span>${hours(p.seconds)}</span><strong>${pl(p.score)} pkt</strong></a>`).join("")}</div>`
       : empty(
           "Brak sklasyfikowanych kanałów",
           "W tym miesiącu nie ma jeszcze publicznych wyników. Dołącz w Connect, włącz udostępnianie statystyk w aplikacji i nadaj minimum 15 minut.",
@@ -126,7 +129,7 @@ function ranking(offset) {
 function clip(c) {
   const mine = member?.nick === c.nick,
     liked = member?.likes?.includes(c.slug);
-  return `<article class="pad clip"><div class="stage"><button class="d-btn fire" data-play="${e(c.slug)}">▶ Odtwórz klip</button></div><h3>${e(c.title)}</h3><a href="${userURL(c.nick)}">${e(c.nick)}</a> · ${new Date(c.date).toLocaleDateString("pl-PL")}<div class="actions"><button aria-label="Serce" data-like="${e(c.slug)}" aria-pressed="${!!liked}" ${mine ? 'disabled title="To Twój klip"' : ""}>${liked ? "♥" : "♡"} ${c.hearts}</button><button data-copy="${shotURL(c.slug)}">Kopiuj link</button><a href="${twitch(c.slug)}" rel="noopener noreferrer" target="_blank">Twitch ↗</a><a href="/dane/#publiczne">Zgłoś</a></div><p role="status"></p></article>`;
+  return `<article class="pad clip"><div class="stage"><button class="d-btn fire" data-play="${e(c.slug)}">▶ Odtwórz klip</button></div><h3>${e(c.title)}</h3><a href="${userURL(c.nick)}">${e(c.nick)}</a>${mark260(c)} · ${new Date(c.date).toLocaleDateString("pl-PL")}<div class="actions"><button aria-label="Serce" data-like="${e(c.slug)}" aria-pressed="${!!liked}" ${mine ? 'disabled title="To Twój klip"' : ""}>${liked ? "♥" : "♡"} ${c.hearts}</button><button data-copy="${shotURL(c.slug)}">Kopiuj link</button><a href="${twitch(c.slug)}" rel="noopener noreferrer" target="_blank">Twitch ↗</a><a href="/dane/#publiczne">Zgłoś</a></div><p role="status"></p></article>`;
 }
 function gallery() {
   const list = focus ? feed.clips.filter((c) => c.slug === focus) : feed.clips;
@@ -170,7 +173,7 @@ function profile() {
   document.querySelector(".webintro").hidden = true;
   const clips = feed.clips.filter((c) => c.nick === p.nick);
   root.innerHTML =
-    `<article class="pad profile">${avatar(p)}<div><div class="brow">${p.collab ? "Chętnie zagram razem" : "Kanał Twitch"}</div><h1 class="display">${e(p.nick)}</h1><p>${e(p.bio)}</p>${badges(p)}
+    `<article class="pad profile${p.creator===true?" appFounder":""}">${avatar(p)}<div><div class="brow">${p.collab ? "Chętnie zagram razem" : "Kanał Twitch"}</div><h1 class="display">${e(p.nick)}</h1>${mark260(p)}<p>${e(p.bio)}</p>${badges(p)}
  ${p.place ? `<p>Ten miesiąc · #${p.place} · ${pl(p.score)} pkt · ${hours(p.seconds)} · śr. ${pl(p.avg)} widzów</p>` : ""}
  <div class="actions"><a class="d-btn purple" href="https://www.twitch.tv/${encodeURIComponent(p.nick)}" rel="noreferrer">Twitch ↗</a><button data-copy="${userURL(p.nick)}">Kopiuj link</button><button id="png">Pobierz kartę PNG</button><a href="/connect/?do=${encodeURIComponent(p.nick)}">Szukaj w Connect</a><a href="/dane/#publiczne">Zgłoś</a></div><p role="status"></p></div></article>` +
     (clips.length ? '<h2>Shoty</h2><div class="reel">' + clips.map(clip).join("") + "</div>" : "") +
@@ -277,7 +280,7 @@ async function load(offset = 0) {
   try {
     awards ??= await fetch("/assets/awards.json").then((r) => r.json());
     if (page === "osiagniecia") return catalogue();
-    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=studio1");
+    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=260");
     const r = await fetch(apiOrigin + "/rest/v1/rpc/dacrew_showcase", {
       method: "POST",
       headers: { apikey: publishable, "content-type": "application/json" },
