@@ -654,6 +654,56 @@ async function scryptAsync(password, salt, opts) {
   return scryptOutput(password, dkLen, B, V, tmp);
 }
 
+// payment.js
+async function payment(auth2, action2, message2) {
+  const box = document.getElementById("pay");
+  if (!box) return;
+  const invoke = async (op) => {
+    const { data, error } = await auth2.functions.invoke("dc-checkout", { body: { op } });
+    if (error || !data?.state) throw Error();
+    return data;
+  };
+  function show(state) {
+    if (!box.isConnected) return;
+    const returning = new URLSearchParams(location.search).has("platnosc");
+    if (state === "disabled") {
+      box.textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
+      return;
+    }
+    if (["pending", "creating", "licensed", "paid"].includes(state) || state === "open" && returning) {
+      box.innerHTML = '<p>Czekamy na potwierdzenie. Je\u015Bli p\u0142atno\u015B\u0107 zosta\u0142a zlecona, nie p\u0142a\u0107 ponownie.</p><button id="refresh-pay" class="quiet">Sprawd\u017A dost\u0119p</button>';
+      action2("refresh-pay", () => location.reload());
+      return;
+    }
+    if (!["none", "open", "canceled"].includes(state)) {
+      box.textContent = state === "wait" ? "Zbyt wiele pr\xF3b. Spr\xF3buj ponownie za godzin\u0119." : "Zam\xF3wienie wymaga sprawdzenia. Napisz do support@dacrew.pl.";
+      return;
+    }
+    box.innerHTML = '<h3>Pe\u0142ny dost\u0119p na sta\u0142e</h3><p>49,99 z\u0142 brutto jednorazowo. Bez abonamentu po becie. W HotPay wybierz BLIK i potwierd\u017A p\u0142atno\u015B\u0107 w banku.</p><p><a href="/regulamin/">Regulamin sprzeda\u017Cy i zwroty</a> \xB7 <a href="/dane/">Prywatno\u015B\u0107</a></p><button id="purchase"></button><p>Je\u015Bli pieni\u0105dze ju\u017C pobrano, od\u015Bwie\u017C stron\u0119 zamiast p\u0142aci\u0107 ponownie.</p>';
+    box.querySelector("#purchase").textContent = state === "open" ? "Wr\xF3\u0107 do p\u0142atno\u015Bci za 49,99 z\u0142" : "Przejd\u017A do HotPay \xB7 49,99 z\u0142";
+    action2("purchase", async () => {
+      try {
+        const result = await invoke("begin");
+        if (!box.isConnected) return;
+        if (result.state !== "open") {
+          message2("");
+          return show(result.state);
+        }
+        const url = new URL(result.url);
+        if (url.origin !== "https://platnosc.hotpay.pl" || url.username || url.password) throw Error();
+        location.assign(url.href);
+      } catch {
+        message2("Nie uda\u0142o si\u0119 otworzy\u0107 p\u0142atno\u015Bci. Od\u015Bwie\u017C stron\u0119 i sprawd\u017A stan zam\xF3wienia.");
+      }
+    });
+  }
+  try {
+    show((await invoke("status")).state);
+  } catch {
+    box.textContent = "Nie mo\u017Cna sprawdzi\u0107 p\u0142atno\u015Bci. Spr\xF3buj ponownie p\xF3\u017Aniej. Kody dzia\u0142aj\u0105 niezale\u017Cnie.";
+  }
+}
+
 // sessions.js
 var portal = "dacrew-account-250";
 var chat = "dacrew-connect-session";
@@ -1115,7 +1165,7 @@ function render() {
   }
   const active = account.state === "active", inactive = account.state === "inactive";
   const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W wersji 2.5.0 zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p>
-  <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
+  <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<div id="pay" role="status"></div><p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
   <label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim">Aktywuj bezp\u0142atnie</button></div><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
   card("Studio tw\xF3rcy", "Moje konto", who + `<section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
   <h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
@@ -1139,6 +1189,7 @@ function render() {
     devices();
   }
   if (inactive) {
+    void payment(auth, action, message);
     action("claim", claim);
     el("code").onkeydown = (ev) => {
       if (ev.key === "Enter") el("claim").click();
