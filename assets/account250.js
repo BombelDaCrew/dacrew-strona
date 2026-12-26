@@ -75,8 +75,8 @@ function mountBoard(root2, call, profile, demo = false, social) {
     return `<article class="dcItem ${e2.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e2)}${follow(e2)}</div>
   <small>${e2.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e2.kind]}\u3000\xB7\u3000${when(e2.created)}\u3000${escape(e2.tag)}</small><p>${escape(e2.body)}</p>${extra}
   <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn2("react", t + " " + (e2.counts?.[i] || 0), id, e2.reaction === i + 1 ? "0" : String(i + 1), e2.reaction === i + 1)).join("")}
-  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own && social?.wall && !demo ? btn2("pinPost", e2.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e2.pinned ? "0" : "1") : ""}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
-  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn2("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn2("respond", "Odpowiedz", id, c.id)} ${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own && social?.wall && !demo ? btn2("pinPost", e2.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e2.pinned ? "0" : "1") : ""}${own && !demo ? btn2("editPost", "Edytuj", id) : ""}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn2("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn2("respond", "Odpowiedz", id, c.id)} ${c.u === board.me && !demo ? btn2("editNote", "Edytuj", id, c.id) : ""}${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
   <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
   }
   function paint() {
@@ -93,7 +93,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
       mode = type.value;
       void send();
     };
-    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e2) => btn2("find", e2.nick + " \xB7 " + e2.body + " \xB7 " + when(e2.created), e2.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
+    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e2) => !e2.id ? `<p>${escape(e2.nick)} \xB7 ${escape(e2.body)} \xB7 ${when(e2.created)}</p>` : btn2("find", e2.nick + " \xB7 " + e2.body + " \xB7 " + when(e2.created), e2.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
     const replies = new Map(Array.from(get2("Feed").querySelectorAll("form[data-reply]"), (f) => [f.dataset.reply, f.querySelector("input").value]));
     get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn2("prev", "\u2190 Nowsze") : ""}${board.more ? btn2("next", "Starsze \u2192") : ""}</div>`;
     get2("Feed").querySelectorAll("form[data-reply]").forEach((f) => f.querySelector("input").value = replies.get(f.dataset.reply) || "");
@@ -102,16 +102,20 @@ function mountBoard(root2, call, profile, demo = false, social) {
   const msg = (v) => {
     get2("Msg").textContent = v;
   };
-  async function send(action2 = "feed", data = {}) {
+  const drafting = () => !!root2.querySelector("[data-editing]") || document.hidden || !root2.getClientRects().length || !compose.hidden || root2.contains(document.activeElement) && document.activeElement?.matches("input,textarea,select") || Array.from(root2.querySelectorAll("form[data-reply] input")).some((x) => x.value);
+  async function send(action2 = "feed", data = {}, silent = false) {
     if (!alive || busy2) return;
     busy2 = true;
-    msg("\u0141\u0105czenie\u2026");
+    if (!silent) msg("\u0141\u0105czenie\u2026");
     root2.setAttribute("aria-busy", "true");
     try {
       const value = await call({ action: action2, ...data, q, mode, page: page2, focus, ...social?.wall ? { wall: social.wall } : {}, ...directory.open ? { directory: true, search: lookup } : {} });
       if (!alive) return;
       const b = value;
       if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
+      if (silent && (drafting() || JSON.stringify(board) === JSON.stringify(b))) return;
+      const anchor = silent ? Array.from(get2("Feed").querySelectorAll("article")).find((el2) => el2.getBoundingClientRect().bottom > 70) : null;
+      const ref = anchor?.dataset.key, y = anchor?.getBoundingClientRect().top;
       if (social?.wall) social.onWall?.(b.wall264);
       board = b;
       if (action2 === "follow" && !demo) window.dispatchEvent(new CustomEvent("dc-watch-list", { detail: b }));
@@ -125,6 +129,19 @@ function mountBoard(root2, call, profile, demo = false, social) {
         nonce = crypto.randomUUID();
       }
       paint();
+      if (silent) {
+        if (ref && y != null) {
+          const next = Array.from(get2("Feed").querySelectorAll("article")).find((el2) => el2.dataset.key === ref);
+          if (next) {
+            let parent = root2.parentElement;
+            while (parent && !(parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY))) parent = parent.parentElement;
+            const delta = next.getBoundingClientRect().top - y;
+            if (parent) parent.scrollTop += delta;
+            else window.scrollBy(0, delta);
+          }
+        }
+        return;
+      }
       msg(action2 === "flag" && !demo ? "Zg\u0142oszenie przyj\u0119te." : action2 === "feed" ? "" : demo ? "Zmieniono tylko w demo." : "Zapisano w Connect.");
     } catch (err) {
       if (alive) msg(err instanceof Error && err.message || "Operacja niepotwierdzona. Sprawd\u017A konto Connect i spr\xF3buj ponownie.");
@@ -229,6 +246,29 @@ function mountBoard(root2, call, profile, demo = false, social) {
       return;
     }
     const e2 = board.entries.find((x) => x.id === id);
+    if ((a === "editNote" || a === "editPost") && e2) {
+      const prior = a === "editNote" ? e2.comments?.find((c) => c.id === v)?.body : e2.body;
+      if (!prior) return;
+      if (root2.querySelector("[data-editing]")) return msg("Najpierw zako\u0144cz otwart\u0105 edycj\u0119.");
+      const box2 = document.createElement("div"), input = document.createElement("textarea"), save = document.createElement("button"), cancel = document.createElement("button");
+      box2.dataset.editing = "1";
+      input.maxLength = v ? 320 : 800;
+      input.value = prior;
+      input.setAttribute("aria-label", "Zmie\u0144 tre\u015B\u0107");
+      save.type = cancel.type = "button";
+      save.textContent = "Zapisz zmian\u0119";
+      cancel.textContent = "Anuluj";
+      save.onclick = () => {
+        const body = input.value.trim();
+        if (body && body !== prior) void send(a, { id, v, body, prior });
+        else if (body) box2.remove();
+      };
+      cancel.onclick = () => box2.remove();
+      box2.append(input, save, cancel);
+      b.closest("article").prepend(box2);
+      input.focus();
+      return;
+    }
     if (a === "respond") {
       const f = b.closest(".dcComments").querySelector("form"), input = f.querySelector("input");
       const target = e2?.comments?.find((c) => c.id === v);
@@ -296,8 +336,33 @@ function mountBoard(root2, call, profile, demo = false, social) {
   };
   window.addEventListener("dc-follow", sync);
   void send();
+  if (social?.library && !demo) {
+    const input = compose.querySelector("input[name=url]");
+    const pick = document.createElement("select");
+    pick.setAttribute("aria-label", "Biblioteka klip\xF3w Twitch");
+    pick.add(new Option("Wybierz z biblioteki", ""));
+    input.after(pick);
+    let shots = [];
+    pick.onchange = () => {
+      const shot = shots[Number(pick.value) - 1];
+      if (shot) {
+        input.value = shot.url;
+        const text = compose.querySelector("textarea");
+        if (!text.value) text.value = shot.title.slice(0, 800);
+      }
+    };
+    social.library().then((rows) => {
+      if (!alive) return;
+      shots = rows;
+      rows.forEach((s, i) => pick.add(new Option(s.title, String(i + 1))));
+    }).catch(() => pick.disabled = true);
+  }
+  const timer = demo ? void 0 : setInterval(() => {
+    if (!busy2 && !page2 && !focus && !drafting()) void send("feed", {}, true);
+  }, 45e3);
   return () => {
     alive = false;
+    clearInterval(timer);
     window.removeEventListener("dc-follow", sync);
     root2.removeEventListener("feed-mode", switchEvent);
     root2.onclick = null;
@@ -343,6 +408,7 @@ var switches = { deck: "Edytor Deck 2.0", board: "Tablica", maintenance: "Komuni
 var excluded = ["owner", "finance", "flags", "roles", "site"];
 var labels = Object.fromEntries(Object.entries(sections).filter(([k]) => !excluded.includes(k)));
 for (const k of Object.keys(labels)) if (k !== "overview") labels[k + ".write"] = labels[k] + " \xB7 zapis";
+labels.mail = "Poczta support@dacrew.pl \xB7 wymaga te\u017C Zg\u0142osze\u0144";
 labels.moderate = "Nak\u0142adanie kar";
 var esc = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 var time = (x) => x ? new Date(x).toLocaleString("pl-PL") : "\u2014";
@@ -352,7 +418,7 @@ var checks = (rights) => Object.entries(labels).map(([k, t]) => `<label><input t
 var phases = ["Nowe", "Pilne", "W toku", "Do akceptacji", "Gotowe", "Archiwum"];
 function mountControl(root2, call, mine) {
   if (!mine?.staff || !mine.mfa) return;
-  let area = "", seq = 0, page2 = 0, q = "", latest = {}, preview, active = true;
+  let activity = "", batch = 0, area = "", seq = 0, page2 = 0, q = "", latest = {}, preview, active = true;
   const allowed = (key2) => preview ? preview.rights.includes(key2) : mine.owner || mine.rights.includes(key2);
   root2.classList.add("cc262");
   root2.innerHTML = '<header><div><small>DACREW\u3000 /\u3000 ZESP\xD3\u0141</small><h2>Control Center</h2></div><b></b><button data-reload>Od\u015Bwie\u017C</button></header><nav></nav><output role="status"></output><div class="ccBody"></div>';
@@ -367,7 +433,7 @@ function mountControl(root2, call, mine) {
   }
   function paint(d) {
     const canWrite = allowed(area + ".write") && !preview;
-    const search = ["users", "roles"].includes(area) ? `<form data-op="find"><input name="q" placeholder="Nick lub identyfikator" value="${esc(q)}"><button>Szukaj</button></form>` : "";
+    const search = ["users", "roles", "support"].includes(area) ? `<form data-op="find"><input name="q" placeholder="${area === "support" ? "E-mail, temat lub numer" : "Nick, ID, ranga, wersja"}" value="${esc(q)}">${area === "users" ? `<label>Aktywno\u015B\u0107 <select name="active">${[["", "Wszystkie"], ["1", "Doba"], ["7", "7 dni"], ["30", "30 dni"]].map(([v, n]) => `<option value="${v}" ${v === activity ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button>Szukaj</button></form>` : "";
     let html = `<h3>${sections[area]}</h3><p>${purposes[area] || ""}</p>${search}`;
     if (area === "overview") html += `<div class="ccStats">${cards(d.metrics)}</div><h4>Rejestracje \xB7 ostatnie 30 dni</h4><div class="ccPlot">${d.days.map((n, i) => `<i title="${29 - i} dni temu \xB7 ${n}" style="height:${Math.max(3, 100 * n / Math.max(1, ...d.days))}%"></i>`).join("")}</div><h4>Wersje zg\u0142oszone przez Connect</h4><div class="ccStats">${cards(d.versions) || "Brak danych"}</div>`;
     if (area === "roles") {
@@ -380,8 +446,25 @@ function mountControl(root2, call, mine) {
       html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title2}</label><label>Ranga lub *<input name="tag" value="${esc(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
     }
     if (area === "security" && allowed("moderate")) html += '<form data-op="moderate"><input required name="id" placeholder="ID Twitch" pattern="[0-9]+"><select name="state">' + options(["Ostrze\u017Cenie", "Wyciszenie", "Blokada"]) + '</select><label>Godziny<input type="number" name="hours" value="1" min="1" max="720" required></label><input name="body" minlength="6" placeholder="Uzasadnienie" required><button>Na\u0142\xF3\u017C kar\u0119</button></form>';
-    for (const u of d.users || []) html += `<details><summary>${esc(u.nick || u.uid)} \xB7 ${esc(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc(u.uid)} \xB7 Twitch ${esc(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)}</details>`;
+    for (const u of d.users || []) html += `<details><summary>${esc(u.nick || u.uid)} \xB7 ${esc(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc(u.uid)} \xB7 Twitch ${esc(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)} \xB7 ${esc(u.role)} \xB7 ${esc(u.version)}
+ ${mine.owner ? `<h4>Sesje i urz\u0105dzenia</h4>${(u.devices || []).map((dev) => `<form data-op="logout266" data-id="${esc(u.uid)}"><input type="hidden" name="device" value="${esc(dev.key)}">${esc(dev.agent || "Sesja")} \xB7 ${time(dev.updated)}<button>Wyloguj t\u0119 sesj\u0119</button></form>`).join("")}
+ <form data-op="limit266" data-id="${esc(u.uid)}"><select name="title"><option value="posts">Wpisy</option><option value="comments">Komentarze</option><option value="follows">Obserwowanie</option></select><label>Godziny (0 cofa)<input required type="number" name="hours" min="0" max="720" value="1"></label><button>Ogranicz</button></form>${Object.entries(u.limits || {}).map(([k, v]) => esc(k) + " do " + time(v)).join(" \xB7 ")}
+ <h4>Operacje na koncie</h4>${(u.events || []).map((x) => `<p>${time(x.at_time)} \xB7 ${esc(x.op)} \xB7 ${esc(x.actor)}</p>`).join("")}` : ""}</details>`;
     for (const x of d.restrictions || []) html += `<details><summary>${esc(x.nick)} \xB7 ${esc(x.kind)} \xB7 ${time(x.ends)}</summary>${esc(x.reason)} ${mine.owner ? button2("lift", x.id, "Uchyl") : ""}</details>`;
+    if (d.mail) {
+      html += "<h3>Support Center \xB7 support@dacrew.pl</h3><p>Ostatni odbi\xF3r IMAP \xB7 " + (d.inbox ? time(d.inbox) : "brak po\u0142\u0105czenia") + ". Odpowiedzi czekaj\u0105 w kolejce do synchronizacji.</p>";
+      for (const t of d.mail) html += `<details><summary>#DC-${t.id} \xB7 ${esc(t.priority)} \xB7 ${esc(t.phase)} \xB7 ${esc(t.title)}</summary><p>${esc(t.email)} \xB7 ${time(t.changed)} ${t.related ? " \xB7 zg\u0142oszenie nadrz\u0119dne #DC-" + t.related : ""}</p>
+   ${(t.letters || []).map((l) => `<article><b>${time(l.stamp)} \xB7 ${esc(l.state)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(l.body)}</p></article>`).join("")}
+   ${canWrite ? `<form data-op="mail266" data-id="${t.id}"><input type="hidden" name="revision" value="${esc(t.changed)}">
+   <select name="priority">${options(["Niski", "Normalny", "Pilny"], t.priority)}</select><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], t.phase)}</select>
+   <select name="agent"><option value="">Bez opiekuna</option>${d.agents.map((r) => `<option value="${esc(r.uid)}" ${r.uid === t.agent ? "selected" : ""}>${esc(r.nick)}</option>`).join("")}</select>
+   <input type="number" min="1" max="${t.id - 1}" name="related" value="${esc(t.related)}" placeholder="Nr starszej sprawy wsp\xF3lnego b\u0142\u0119du">
+   <select data-template><option value="">Szablon odpowiedzi</option>${options(["Dzi\u0119kujemy za zg\u0142oszenie. Podaj wersj\u0119 DaCrew i kroki prowadz\u0105ce do problemu.", "Zesp\xF3\u0142 analizuje b\u0142\u0105d. Wr\xF3cimy z informacj\u0105 po sprawdzeniu.", "Poprawka jest ju\u017C dost\u0119pna. Daj zna\u0107, czy problem nadal wyst\u0119puje."])}</select>
+   <textarea name="body" maxlength="3000" placeholder="Odpowied\u017A do nadawcy \xB7 pozostaw puste, aby tylko zapisa\u0107"></textarea><button>Zapisz i zle\u0107 wysy\u0142k\u0119 wpisanej odpowiedzi</button></form>` : ""}</details>`;
+      if (batch) html += button2("recent", "", "Nowsza korespondencja");
+      if (d.mail.some((t) => t.letters?.length === 25)) html += button2("older", "", "Starsza korespondencja");
+    }
+    if (d.usage) html += '<h4>Popularno\u015B\u0107 funkcji \xB7 30 dni</h4><p>Unikalne konta, kt\xF3re dobrowolnie udost\u0119pni\u0142y informacj\u0119 o odwiedzeniu sekcji.</p><div class="ccStats">' + (cards(d.usage) || "Brak danych") + "</div>";
     if (d.cases?.length) {
       const counts = {};
       for (const c of d.cases) counts[c.category] = (counts[c.category] || 0) + 1;
@@ -392,9 +475,9 @@ function mountControl(root2, call, mine) {
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area === "communications" ? "og\u0142oszenie" : area === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}"><input name="assignee" placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area === "communications" ? "og\u0142oszenie" : area === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.6.6 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
-      for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
+      for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
     }
     if (d.history) html += "<h4>Historia operacji</h4>" + d.history.map((x) => `<details><summary>${time(x.at_time)} \xB7 ${esc(sections[x.area])} \xB7 ${esc(x.op)}</summary>${esc(x.actor)}<p>${esc(x.details)}</p></details>`).join("");
@@ -415,7 +498,7 @@ function mountControl(root2, call, mine) {
     status("Pobieranie\u2026");
     const t = performance.now();
     try {
-      const d = await call({ op: "read", area, page: page2, q });
+      const d = await call({ op: "read", area, page: page2, q, active: activity, batch });
       if (!active || seq !== n) return;
       latest = d;
       paint(d);
@@ -425,7 +508,7 @@ function mountControl(root2, call, mine) {
     }
   }
   async function save(p) {
-    if (preview || !active || !confirm("Potwierdzasz zmian\u0119 w sekcji \u201E" + sections[area] + "\u201D?" + (p.state === "Opublikowane" ? " Tre\u015B\u0107 zostanie udost\u0119pniona odbiorcom." : ""))) return;
+    if (preview || !active || !confirm("Potwierdzasz zmian\u0119 w sekcji \u201E" + sections[area] + "\u201D?" + (p.op === "mail266" && p.body ? " Odpowied\u017A zostanie wys\u0142ana na adres nadawcy." : "") + (p.state === "Opublikowane" ? " Tre\u015B\u0107 zostanie udost\u0119pniona odbiorcom." : ""))) return;
     const n = ++seq;
     status("Zapisywanie\u2026");
     body.inert = true;
@@ -444,6 +527,8 @@ function mountControl(root2, call, mine) {
     const form = e2.target, f = new FormData(form), op = form.dataset.op;
     if (op === "find") {
       q = String(f.get("q"));
+      activity = String(f.get("active") || "");
+      batch = 0;
       page2 = 0;
       void load();
       return;
@@ -454,6 +539,10 @@ function mountControl(root2, call, mine) {
   };
   root2.oninput = (e2) => {
     const el2 = e2.target;
+    if (el2.hasAttribute("data-template") && el2.value) {
+      const field3 = el2.closest("form").querySelector("textarea");
+      if (!field3.value || confirm("Zast\u0105pi\u0107 tekst odpowiedzi?")) field3.value = el2.value;
+    }
     if (el2.hasAttribute("data-filter")) body.querySelectorAll("[data-item]").forEach((x) => x.hidden = !x.textContent?.toLowerCase().includes(el2.value.toLowerCase()));
   };
   root2.onclick = (e2) => {
@@ -464,11 +553,15 @@ function mountControl(root2, call, mine) {
       area = key2;
       q = "";
       page2 = 0;
+      activity = "";
+      batch = 0;
     } else if (op === "preview") preview = latest.roles.find((r) => r.name === id);
     else if (op === "exit") {
       preview = null;
       area = "roles";
-    } else if (op === "next") page2++;
+    } else if (op === "older") batch++;
+    else if (op === "recent") batch--;
+    else if (op === "next") page2++;
     else if (op === "prev") page2--;
     else if (op === "lift") return void save({ op, id });
     else if (op === "export") {
@@ -495,7 +588,8 @@ var levels264 = [[1, "Rookie"], [10, "Streamer"], [25, "Rising Star"], [50, "Pro
 function progress264(n) {
   const xp = Number.isSafeInteger(n) && n >= 0 ? n : 0;
   const level = Math.min(100, 1 + Math.floor(xp / 100));
-  return { level, xp, rest: level === 100 ? 0 : 100 - xp % 100, percent: level === 100 ? 100 : xp % 100, title: levels264.filter((t) => t[0] <= level).at(-1)[1] };
+  const prestige = Math.max(0, Math.floor((xp - 9900) / 1e3));
+  return { level, xp, prestige, rest: level === 100 ? 0 : 100 - xp % 100, percent: level === 100 ? 100 : xp % 100, title: prestige ? "DaCrew Legend \xB7 Presti\u017C " + prestige : levels264.filter((t) => t[0] <= level).at(-1)[1] };
 }
 
 // ../src/shared/social264.ts
@@ -536,6 +630,8 @@ function mountSocial264(host, call, admin) {
     let body = "";
     if (current2 === "Poziom i misje") {
       body = box(`<small>POZIOM ${x.level}\u3000 /\u3000 ${x.xp} XP</small><strong>${x.title}</strong><progress max="100" value="${x.percent}"></progress>${x.rest ? x.rest + " XP do kolejnego poziomu" : "Najwy\u017Cszy poziom"}<p>Za zatwierdzone aktywno\u015Bci i odebrane premie zdobywasz tyle samo XP co CP. Wydanie CP zachowuje poziom.</p><details><summary>\u015Acie\u017Cka rozwoju</summary>${levels264.map((t2) => "<p>" + t2[0] + " \xB7 " + t2[1] + "</p>").join("")}</details>`);
+      const marks = Object.entries(data.calendar || {}).sort().reverse().map(([date, n]) => `<span style="display:inline-block;padding:6px;margin:3px;background:#30224b;border-radius:8px">${e(date)} \xB7 ${Number(n) * 15} min</span>`);
+      body += "<details><summary>Kalendarz aktywno\u015Bci \xB7 ostatnie 9 tygodni</summary>" + (marks.join("") || "Brak zatwierdzonych transmisji") + "</details><small>Seria tygodniowa toleruje jeden dzie\u0144 przerwy mi\u0119dzy transmisjami. Przerwa nie nalicza czasu live.</small>";
       const ready = data.missions?.filter((m) => !m.collected && m.done >= m.goal) || [];
       const left = (data.missions || []).filter((m) => !m.collected && m.done < m.goal).reduce((n, m) => n + m.prize, 0);
       body += "<p>Do zdobycia w nieuko\u0144czonych celach \xB7 " + left + " CP. Odznaka sezonu w Passport po odebraniu misji 5 godzin.</p>";
@@ -709,6 +805,7 @@ function mountCrew(host, call, admin = false) {
   function render2(message2 = "") {
     const w = data.wallet, all = data.items || [], orders = data.orders || [], summary = all.find((i) => i.id === w.goal), recipients = data.accounts || [];
     const user = recipients.find((u) => u.uid === w.uid);
+    let status266 = "";
     const pending = (data.claims || []).filter((x) => x.phase === "wait");
     const history2 = tab === "Logi" ? data.logs : data.history;
     const reason = field2("reason", "Pow\xF3d operacji \xB7 widoczny przy korekcie lub realizacji", "", "text", 220);
@@ -745,7 +842,12 @@ function mountCrew(host, call, admin = false) {
       const i = all.find((x) => x.id === o.item);
       return tile((i ? title(i) : esc2(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time3(o.stamp) + " \xB7 " + esc2(o.id) + "</small>" + esc2(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
     }).join("");
-    if (tab === "Wnioski") body = (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time3(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
+    if (tab === "Wnioski" && admin) {
+      const flags = (data.claims || []).filter((x) => x.phase === "wait" && x.code.startsWith("live/"));
+      const surge = flags.some((x) => flags.filter((y) => Math.abs(Date.parse(y.stamp) - Date.parse(x.stamp)) < 18e5).length > 4);
+      if (surge) status266 = "Du\u017Co wniosk\xF3w live w kr\xF3tkim czasie. Zweryfikuj sesje i ewentualn\u0105 synchronizacj\u0119 po przerwie. To sygna\u0142 do kontroli, bez automatycznej kary.";
+    }
+    if (tab === "Wnioski") body = status266 + (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time3(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
     if (tab === "Wnioski" && admin) body = tile("Odczyty z aplikacji \xB7 przed akceptacj\u0105 por\xF3wnaj z histori\u0105 kana\u0142u." + (data.sessions || []).map((s) => "<small>" + esc2(s.last_day) + " \xB7 Twitch " + esc2(s.stream) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + " \xB7 " + esc2(s.categories) + "</small>").join("")) + body;
     if (tab === "Wnioski" && admin && pending.length) body = button("all", "Zaznacz widoczne") + button("approve", "Zatwierd\u017A wybrane") + button("reject", "Odrzu\u0107 wybrane") + body;
     if (tab === "Historia" || tab === "Logi") body = field2("filter", "Szukaj na tej stronie \xB7 np. data, ID lub opis") + (tab === "Logi" ? button("csv", "CSV \xB7 widoczne wpisy") : "") + button("prev", "\u2190", "", page2 === 0) + " " + (page2 + 1) + " " + button("next", "\u2192", "", (history2 || []).length < 50) + (history2 || []).map((x) => tile(
