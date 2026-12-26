@@ -54,7 +54,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
   adjust();
   kind.onchange = adjust;
   const btn = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
-  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0))}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
+  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
   const follow = (u) => u.u === board.me ? "" : btn("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
   function item(e) {
     const own = e.u === board.me, id = e.id;
@@ -326,7 +326,7 @@ function mountControl(root2, call, mine) {
   const status = (s) => {
     out.textContent = s;
   };
-  const button = (a, id, t) => `<button type="button" data-do="${a}" data-id="${esc(id)}">${esc(t)}</button>`;
+  const button2 = (a, id, t) => `<button type="button" data-do="${a}" data-id="${esc(id)}">${esc(t)}</button>`;
   const rights = (r) => `<div class="ccChecks">${checks(r.rights || [])}</div>`;
   function editRole(r = {}) {
     return `<form data-op="role"><label>Nazwa<input name="title" value="${esc(r.name)}" required minlength="2" maxlength="36" ${r.name ? "readonly" : ""}></label><label>Symbol<input name="emblem" maxlength="6" value="${esc(r.emblem || "\u25C6")}"></label><label>Kolor<input name="color" type="color" value="${esc(r.color || "#ad8afa")}"></label><label>Pozycja<input name="priority" type="number" min="1" max="999" value="${r.priority || 100}" required></label>${rights(r)}<button>Zapisz rang\u0119</button></form>`;
@@ -338,16 +338,16 @@ function mountControl(root2, call, mine) {
     if (area === "overview") html += `<div class="ccStats">${cards(d.metrics)}</div><h4>Rejestracje \xB7 ostatnie 30 dni</h4><div class="ccPlot">${d.days.map((n, i) => `<i title="${29 - i} dni temu \xB7 ${n}" style="height:${Math.max(3, 100 * n / Math.max(1, ...d.days))}%"></i>`).join("")}</div><h4>Wersje zg\u0142oszone przez Connect</h4><div class="ccStats">${cards(d.versions) || "Brak danych"}</div>`;
     if (area === "roles") {
       html += "<p>Zaznacz widoczne sekcje. Zapis wymaga r\xF3wnie\u017C dost\u0119pu do danej sekcji. Ka\u017Cdy cz\u0142onek administracji potrzebuje Authenticatora. Ranga bez uprawnie\u0144 jest wy\u0142\u0105cznie odznak\u0105.</p>";
-      html += d.roles.map((r) => `<details><summary><b style="color:${esc(r.color)}">${esc(r.emblem)} ${esc(r.name)}</b> \xB7 ${r.rights.length} uprawnie\u0144</summary>${button("preview", r.name, "Podgl\u0105d menu")}${editRole(r)}</details>`).join("") + "<details><summary>\uFF0B Utw\xF3rz rang\u0119</summary>" + editRole() + "</details><h4>Przydziel dost\u0119p do konta</h4>";
+      html += d.roles.map((r) => `<details><summary><b style="color:${esc(r.color)}">${esc(r.emblem)} ${esc(r.name)}</b> \xB7 ${r.rights.length} uprawnie\u0144</summary>${button2("preview", r.name, "Podgl\u0105d menu")}${editRole(r)}</details>`).join("") + "<details><summary>\uFF0B Utw\xF3rz rang\u0119</summary>" + editRole() + "</details><h4>Przydziel dost\u0119p do konta</h4>";
       html += (d.members || []).map((u) => `<details><summary>${esc(u.nick || u.subject)} \xB7 ${esc(u.role || "Bez rangi")} ${u.until_at ? "do " + time(u.until_at) : ""}</summary><small>${esc(u.uid)}</small><form data-op="assign" data-id="${u.uid}"><label>Ranga<select name="title"><option value="">Odbierz dost\u0119p</option>${options(d.roles.map((r) => r.name), u.role)}</select></label><label>Do kiedy (puste = bezterminowo)<input name="expires" type="datetime-local" value="${u.until_at ? new Date(Date.parse(u.until_at) - new Date(u.until_at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""}"></label><label><input type="checkbox" name="custom" ${u.custom_access ? "checked" : ""}> Indywidualne uprawnienia zamiast rangi</label>${rights({ rights: u.custom_access || d.roles.find((r) => r.name === u.role)?.rights })}<button>Zastosuj</button></form></details>`).join("");
     }
-    if (area === "flags") for (const [name, title] of Object.entries(switches)) {
+    if (area === "flags") for (const [name, title2] of Object.entries(switches)) {
       const f = d.flags.find((v) => v.name === name);
-      html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title}</label><label>Ranga lub *<input name="tag" value="${esc(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
+      html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title2}</label><label>Ranga lub *<input name="tag" value="${esc(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
     }
     if (area === "security" && allowed("moderate")) html += '<form data-op="moderate"><input required name="id" placeholder="ID Twitch" pattern="[0-9]+"><select name="state">' + options(["Ostrze\u017Cenie", "Wyciszenie", "Blokada"]) + '</select><label>Godziny<input type="number" name="hours" value="1" min="1" max="720" required></label><input name="body" minlength="6" placeholder="Uzasadnienie" required><button>Na\u0142\xF3\u017C kar\u0119</button></form>';
     for (const u of d.users || []) html += `<details><summary>${esc(u.nick || u.uid)} \xB7 ${esc(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc(u.uid)} \xB7 Twitch ${esc(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)}</details>`;
-    for (const x of d.restrictions || []) html += `<details><summary>${esc(x.nick)} \xB7 ${esc(x.kind)} \xB7 ${time(x.ends)}</summary>${esc(x.reason)} ${mine.owner ? button("lift", x.id, "Uchyl") : ""}</details>`;
+    for (const x of d.restrictions || []) html += `<details><summary>${esc(x.nick)} \xB7 ${esc(x.kind)} \xB7 ${time(x.ends)}</summary>${esc(x.reason)} ${mine.owner ? button2("lift", x.id, "Uchyl") : ""}</details>`;
     if (d.cases?.length) {
       const counts = {};
       for (const c of d.cases) counts[c.category] = (counts[c.category] || 0) + 1;
@@ -359,12 +359,12 @@ function mountControl(root2, call, mine) {
     if (d.items) {
       const states2 = ["site", "communications"].includes(area) ? [...phases, "Opublikowane"] : phases;
       if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area === "communications" ? "og\u0142oszenie" : area === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}"><input name="assignee" placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
-      html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button("export", "", "Eksport JSON");
+      html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
       for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
     }
     if (d.history) html += "<h4>Historia operacji</h4>" + d.history.map((x) => `<details><summary>${time(x.at_time)} \xB7 ${esc(sections[x.area])} \xB7 ${esc(x.op)}</summary>${esc(x.actor)}<p>${esc(x.details)}</p></details>`).join("");
-    if (page2 || Object.values(d).some((v) => Array.isArray(v) && v.length === 40)) html += (page2 ? button("prev", "", "\u2190 Wstecz") : "") + button("next", "", "Dalej \u2192");
+    if (page2 || Object.values(d).some((v) => Array.isArray(v) && v.length === 40)) html += (page2 ? button2("prev", "", "\u2190 Wstecz") : "") + button2("next", "", "Dalej \u2192");
     body.innerHTML = html;
   }
   async function load() {
@@ -372,7 +372,7 @@ function mountControl(root2, call, mine) {
     const keys = Object.keys(sections).filter(allowed);
     if (!keys.includes(area)) area = keys[0];
     root2.querySelector("header b").textContent = preview ? "Podgl\u0105d \xB7 " + preview.name : mine.role;
-    nav.innerHTML = (preview ? button("exit", "", "Zako\u0144cz podgl\u0105d") : "") + keys.map((k) => `<button data-area="${k}" aria-pressed="${area === k}">${sections[k]}</button>`).join("");
+    nav.innerHTML = (preview ? button2("exit", "", "Zako\u0144cz podgl\u0105d") : "") + keys.map((k) => `<button data-area="${k}" aria-pressed="${area === k}">${sections[k]}</button>`).join("");
     body.replaceChildren();
     if (preview) {
       status("Podgl\u0105d menu bez danych. " + (keys.length ? keys.map((k) => sections[k]).join(" \xB7 ") : "Brak dost\u0119pu do panelu"));
@@ -453,6 +453,206 @@ function mountControl(root2, call, mine) {
     seq++;
     root2.replaceChildren();
     root2.onclick = root2.oninput = root2.onsubmit = null;
+  };
+}
+
+// ../src/shared/crew263.ts
+var esc2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var labels2 = { special: "Odznaka specjalna", frame: "Ramka", badge: "Odznaka", manual: "Realizacja r\u0119czna", done: "Przyznano", pending: "Zarezerwowano", refund: "Zwr\xF3cono", revoked: "Odebrano", active: "Aktywna", hold: "Wstrzymana", archive: "Archiwum", wait: "Weryfikacja", approve: "Zatwierdzono", reject: "Odrzucono", grant: "Przyznaj", revoke: "Odbierz", adjust: "Korekta", undo: "Cofnij", freeze: "Blokada wymian", save: "Zapis", pin: "Przypi\u0119cie", goal: "Cel", buy: "Wymiana", issue: "Wydaj", cancel: "Anuluj", tracking: "Pomiar", rate: "Stawka" };
+var time2 = (x) => new Date(x).toLocaleString("pl-PL");
+var button = (op, name, id = "", disabled = false) => `<button type="button" data-do="${op}" data-id="${esc2(id)}" ${disabled ? "disabled" : ""}>${esc2(name)}</button>`;
+var field = (key2, name, val = "", kind = "text", limit = 100) => `<label>${name}<input name="${key2}" type="${kind}" maxlength="${limit}" value="${esc2(val)}"></label>`;
+var select = (key2, name, opts, val) => `<label>${name}<select name="${key2}">${opts.map((v) => `<option value="${esc2(v)}" ${v === val ? "selected" : ""}>${esc2(labels2[v] || v)}</option>`).join("")}</select></label>`;
+var tile = (s) => "<article>" + s + "</article>";
+var title = (i) => `<b style="color:${/^#[a-f0-9]{6}$/i.test(i.color) ? i.color : "#ffbd7c"}">${esc2(i.icon)}\u3000${esc2(i.title)}</b>`;
+function mountCrew(host, call, admin = false) {
+  let tab = admin ? "Konta" : "Portfel", uid2 = "", search = "", page2 = 0, busy2 = false, closed = false, data = {}, edit;
+  const tabs = admin ? ["Konta", "Odznaki", "Nagrody", "Wnioski", "Realizacja", "Historia", "Progi", "Logi"] : ["Portfel", "Nagrody", "Kolekcja", "Wnioski", "Historia", "Progi"];
+  const root2 = document.createElement("div");
+  root2.className = "crew263";
+  host.replaceChildren(root2);
+  const value = (k) => root2.querySelector('[name="' + k + '"]')?.value.trim() || "";
+  const status = (msg) => {
+    const s = root2.querySelector("[role=status]");
+    if (s) {
+      s.textContent = msg;
+      if (msg) root2.scrollTop = 0;
+    }
+  };
+  function render2(message2 = "") {
+    const w = data.wallet, all = data.items || [], orders = data.orders || [], summary = all.find((i) => i.id === w.goal), recipients = data.accounts || [];
+    const user = recipients.find((u) => u.uid === w.uid);
+    const pending = (data.claims || []).filter((x) => x.phase === "wait");
+    const history2 = tab === "Logi" ? data.logs : data.history;
+    const reason = field("reason", "Pow\xF3d operacji \xB7 widoczny przy korekcie lub realizacji", "", "text", 220);
+    let body = "";
+    if (tab === "Portfel") {
+      body = tile(`<strong>${Math.floor(data.seconds / 60)} min dzi\u015B</strong> \xB7 ${Math.min(24, Math.floor(data.seconds / 900))} / 24 kwadranse<progress max="21600" value="${Math.min(21600, data.seconds)}"></progress>
+    5 CP za kwadrans, do 120 CP dziennie. Pierwsze 30 minut \u0142\u0105cznie +50 CP. Doba wed\u0142ug czasu polskiego.
+    <p>Misja dnia \xB7 ${esc2(data.mission)} +10 CP</p>
+    Misje tygodnia \xB7 godzina w weekend +15 CP, dwie kategorie po 45 min +25 CP. Za 3 i 5 dni po godzinie po 40 CP. Seria dw\xF3ch i czterech tygodni po dwa takie dni +20 i +40 CP.
+    <p>Tw\xF3j kana\u0142, ID transmisji, czas, kategoria i liczba widz\xF3w pochodz\u0105 z odczyt\xF3w Twitcha w programie. Przerwy ponad 125 s pomijamy. Nie przesy\u0142amy nagrania ani czatu. Pomiar jest niezale\u017Cny od rankingu. Punkty czekaj\u0105 na zatwierdzenie przez w\u0142a\u015Bciciela.</p>
+    ${button("tracking", w.paused ? "W\u0142\u0105cz pomiar CP" : "Wstrzymaj pomiar CP")}`);
+      body += tile("<b>Ostatnie transmisje \xB7 pomiar CP</b>" + (data.sessions || []).slice(0, 5).map((s) => "<p>" + esc2(s.last_day) + " \xB7 " + esc2(s.categories) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + "<small>Twitch " + esc2(s.stream) + "</small></p>").join(""));
+      if (summary) body = tile("Tw\xF3j cel \xB7 " + title(summary) + "<p>Brakuje " + Math.max(0, summary.price - w.cp) + " CP \xB7 pozosta\u0142o " + summary.stock + " szt.</p>") + body;
+      body += tile("CP nie maj\u0105 warto\u015Bci pieni\u0119\u017Cnej. Aby zg\u0142osi\u0107 problem, podaj dat\u0119 i numer operacji na support@dacrew.pl. Nie przesy\u0142aj danych logowania.");
+    }
+    if (tab === "Konta") body = `<p>\u0141\u0105cznie dost\u0119pne ${data.balances} CP \xB7 rezerwacje ${data.reserved} CP</p>
+    ${field("search", "Nick, e-mail, ID Twitch lub DaCrew", search)}${button("find", "Szukaj")}
+    <div class="cp-list">${recipients.map((x) => button("select", (w.uid === x.uid ? "\u2713 " : "") + (x.nick || x.email) + " \xB7 " + x.cp + " CP \xB7 " + x.waiting + " do weryfikacji \xB7 " + x.orders + " zam.", x.uid)).join("")}</div>
+    ${tile(field("amount", "Korekta CP ze znakiem, np. 50 lub \u221220", "", "number") + button("adjust", "Sprawd\u017A i zatwierd\u017A") + button("freeze", w.frozen ? "Odblokuj wymiany" : "Wstrzymaj wymiany"))}`;
+    if (tab === "Nagrody" || tab === "Odznaki") {
+      const special = tab === "Odznaki";
+      if (admin) body += button("new", special ? "\uFF0B Odznaka specjalna" : "\uFF0B Nagroda");
+      if (admin && edit) {
+        const v = edit;
+        body += tile((special ? "Tylko w\u0142a\u015Bciciel mo\u017Ce przyznawa\u0107 t\u0119 odznak\u0119." : select("kind", "Typ", v.id ? [v.kind] : ["badge", "frame", "manual"], v.kind)) + field("title", "Nazwa", v.title, "text", 50) + field("description", "Opis", v.description, "text", 280) + field("icon", "Symbol", v.icon, "text", 8) + field("color", "Kolor", v.color, "color") + (special ? "" : field("price", "Koszt CP", v.price, "number") + field("stock", "Dost\u0119pne sztuki", v.stock, "number") + field("cap", "Limit na konto \xB7 ozdoby zawsze 1", v.cap, "number")) + select("state", "Widoczno\u015B\u0107", ["active", "hold", "archive"], v.state) + field("until", "Wa\u017Cna do ko\u0144ca dnia UTC", v.until_at?.slice(0, 10), "date") + button("save", "Zapisz") + button("close", "Anuluj"));
+      }
+      body += '<div class="cp-grid">' + all.filter((i) => i.kind === "special" === special && (admin || i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now()))).map((i) => {
+        const owned = orders.filter((o) => o.item === i.id && ["pending", "done"].includes(o.phase));
+        const active = i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now());
+        return tile(title(i) + `<small>${labels2[i.kind]} \xB7 ${labels2[i.state]}</small><p>${esc2(i.description)}</p>` + (special ? "" : `<strong>${i.price} CP</strong> \xB7 ${i.stock} szt. ${i.stock < 4 ? " \xB7 niski stan" : ""} \xB7 limit ${i.cap}${i.until_at ? " \xB7 do " + time2(i.until_at) : ""}<br>`) + (admin ? button("edit", "Edytuj", i.id) + (special ? owned.length ? button("revoke", "Odbierz", owned[0].id) : button("grant", "Przyznaj", i.id, !active) : "") : button("goal", "Ustaw cel", i.id) + button("buy", owned.length >= i.cap ? "Limit osi\u0105gni\u0119ty" : "Wymie\u0144", i.id, !!w.frozen || owned.length >= i.cap || i.stock < 1 || w.cp < i.price)));
+      }).join("") + "</div>";
+    }
+    if (tab === "Kolekcja" || tab === "Realizacja") body = orders.map((o) => {
+      const i = all.find((x) => x.id === o.item);
+      return tile((i ? title(i) : esc2(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time2(o.stamp) + " \xB7 " + esc2(o.id) + "</small>" + esc2(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
+    }).join("");
+    if (tab === "Wnioski") body = (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time2(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
+    if (tab === "Wnioski" && admin) body = tile("Odczyty z aplikacji \xB7 przed akceptacj\u0105 por\xF3wnaj z histori\u0105 kana\u0142u." + (data.sessions || []).map((s) => "<small>" + esc2(s.last_day) + " \xB7 Twitch " + esc2(s.stream) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + " \xB7 " + esc2(s.categories) + "</small>").join("")) + body;
+    if (tab === "Wnioski" && admin && pending.length) body = button("all", "Zaznacz widoczne") + button("approve", "Zatwierd\u017A wybrane") + button("reject", "Odrzu\u0107 wybrane") + body;
+    if (tab === "Historia" || tab === "Logi") body = field("filter", "Szukaj na tej stronie \xB7 np. data, ID lub opis") + (tab === "Logi" ? button("csv", "CSV \xB7 widoczne wpisy") : "") + button("prev", "\u2190", "", page2 === 0) + " " + (page2 + 1) + " " + button("next", "\u2192", "", (history2 || []).length < 50) + (history2 || []).map((x) => tile(
+      `<small>${time2(x.stamp)} \xB7 ${esc2(x.id)}</small>` + (tab === "Logi" ? `${esc2(labels2[x.op] || x.op)} \xB7 ${esc2(x.actor)} \u2192 ${esc2(x.recipient)}<small>${esc2(JSON.stringify(x.data))}</small>` : `${esc2(x.title)} \xB7 <b>${x.delta > 0 ? "+" : ""}${x.delta} CP</b> \xB7 ${x.balance - x.delta} \u2192 ${x.balance} CP<small>${esc2(x.source)}</small>` + (admin && x.source.startsWith("adjust/") ? button("undo", "Cofnij", x.id) : ""))
+    )).join("");
+    if (tab === "Progi") body = field("filter", "Szukaj osi\u0105gni\u0119cia") + "<p>Jednorazowo za ka\u017Cdy pr\xF3g. Post\u0119p CP od uruchomienia programu punktowego. Czas i widzogodziny w sekundach.</p>" + data.awards.map((x) => tile(esc2(x.title) + " \xB7 " + (data.stats[x.metric] || 0) + " / " + x.goal + " \xB7 " + x.points + " CP" + (admin ? field(x.code, "Nowa stawka", x.points, "number") + button("rate", "Zmie\u0144", x.code) : ""))).join("");
+    if (tab === "Nagrody" && !all.some((i) => i.kind !== "special" && i.state === "active")) body += "<p>Brak aktywnych nagr\xF3d.</p>";
+    root2.scrollTop = 0;
+    root2.innerHTML = `<header><div><small>${admin ? "CONTROL CENTER\u3000/\u3000W\u0141A\u015ACICIEL" : "DACREW\u3000/\u3000CREW POINT"}</small><strong>${w.cp} CP</strong> \xB7 ${data.pending} CP czeka</div>${button("reload", "Od\u015Bwie\u017C")}</header>
+   ${admin ? "<small>Wybrane konto \xB7 " + esc2(user?.email) + " \xB7 Twitch " + esc2(user?.external_id || "\u2014") + " \xB7 " + esc2(w.uid) + "</small>" : ""}
+   ${w.frozen ? "<p>Wstrzymano wymiany \xB7 " + esc2(w.frozen) + "</p>" : ""}
+   <nav>${tabs.map((t) => button("tab", t, t, t === tab)).join("")}</nav>
+   <div role="status">${esc2(message2)}</div>
+   ${admin && ["Konta", "Wnioski", "Odznaki", "Realizacja", "Historia"].includes(tab) ? reason : ""}
+   ${body || "<p>Brak wpis\xF3w.</p>"}`;
+  }
+  async function refresh(msg = "") {
+    const x = await call({ op: admin ? "manage" : "view", uid: uid2 || void 0, search, page: page2 });
+    if (closed) return;
+    if (!x?.wallet) throw Error();
+    data = x;
+    uid2 = x.wallet.uid;
+    render2(msg);
+  }
+  async function click(e) {
+    const el2 = e.target.closest("[data-do]");
+    if (!el2 || busy2 || el2.disabled || closed) return;
+    const op = el2.dataset.do, id = el2.dataset.id, i = data.items?.find((x) => x.id === id);
+    const amount = Number(value("amount")), before = data.wallet?.cp;
+    busy2 = true;
+    try {
+      if (op === "csv" && tab === "Logi" && admin) {
+        const rows = [["ID", "Kiedy", "Operacja", "Kto", "Dla kogo", "Dane"], ...data.logs.filter((_, index) => !root2.querySelectorAll("article")[index]?.hidden).map((x) => [x.id, x.stamp, x.op, x.actor, x.recipient, JSON.stringify(x.data)])];
+        const csv = rows.map((row) => row.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(";")).join("\r\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+        link.download = "DaCrew-CP-logi-" + data.today + ".csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 4e3);
+        return;
+      }
+      if (op === "tab") {
+        tab = id;
+        edit = void 0;
+        page2 = 0;
+        return await refresh();
+      }
+      if (op === "find") {
+        search = value("search");
+        return await refresh();
+      }
+      if (op === "select") {
+        uid2 = id;
+        page2 = 0;
+        return await refresh("Wybrano konto");
+      }
+      if (op === "next" || op === "prev" || op === "reload") {
+        page2 = Math.max(0, page2 + (op === "next" ? 1 : op === "prev" ? -1 : 0));
+        return await refresh();
+      }
+      if (op === "edit" || op === "close" || op === "new") {
+        edit = op === "new" ? { kind: tab === "Odznaki" ? "special" : "badge", icon: "\u2726", color: "#bc92ff", state: "active", cap: 1, stock: 1, price: 150 } : i;
+        return render2();
+      }
+      if (op === "all") {
+        root2.querySelectorAll("[name=check]").forEach((x) => x.checked = true);
+        return;
+      }
+      const p = { op, id: id || void 0, nonce: crypto.randomUUID(), uid: data.wallet.uid };
+      let question = el2.textContent + "?";
+      if (["adjust", "undo", "grant", "revoke", "freeze", "reject", "refund", "issue", "approve"].includes(op)) {
+        p.reason = value("reason");
+        if (p.reason.length < 3) return status("Podaj pow\xF3d operacji, minimum 3 znaki.");
+        question += "\nKonto " + p.uid + "\n" + p.reason;
+      }
+      if (op === "adjust") {
+        if (!Number.isInteger(amount) || !amount || before + amount < 0 || Math.abs(amount) > 1e5) return status("Sprawd\u017A kwot\u0119. Saldo nie mo\u017Ce by\u0107 ujemne.");
+        Object.assign(p, { amount, before });
+        question += "\n" + before + " \u2192 " + (before + amount) + " CP";
+      }
+      if (op === "save") {
+        const kind = value("kind") || "special", until = value("until");
+        Object.assign(p, { kind, title: value("title"), description: value("description"), icon: value("icon"), color: value("color"), price: Number(value("price")), stock: Number(value("stock")), cap: kind === "manual" ? Number(value("cap")) : 1, state: value("state"), id: edit?.id, ver: edit?.ver, until_at: until ? until + "T23:59:59Z" : null });
+        question += "\n" + p.title + " \xB7 " + p.stock + " szt. \xD7 " + p.price + " CP";
+      }
+      if (op === "approve" || op === "reject") {
+        p.codes = Array.from(root2.querySelectorAll("[name=check]:checked"), (x) => x.value);
+        if (!p.codes.length) return status("Zaznacz wpisy do rozliczenia.");
+        question += "\n" + p.codes.length + " wpis\xF3w \xB7 " + data.claims.filter((x) => p.codes.includes(x.code)).reduce((n, x) => n + x.points, 0) + " CP";
+      }
+      if (op === "rate") {
+        p.code = id;
+        p.id = void 0;
+        p.amount = Number(value(id));
+        question += " " + p.amount + " CP dla nowych wniosk\xF3w";
+      }
+      if (op === "buy") {
+        p.amount = i.price;
+        p.ver = i.ver;
+        question = i.title + " za " + i.price + " CP? Pozostanie " + (before - i.price) + " CP.";
+      }
+      if (op === "grant") question += "\n" + i.title;
+      if (op === "revoke" || op === "issue" || op === "refund" || op === "cancel") question += "\n" + data.orders.find((x) => x.id === id)?.title;
+      if (op === "undo") {
+        const x = data.history.find((x2) => x2.id === id);
+        question += "\n" + x.title + " \xB7 " + before + " \u2192 " + (before - x.delta) + " CP";
+      }
+      if (op === "tracking" && data.wallet.paused) question += "\nAplikacja b\u0119dzie przekazywa\u0107 na serwer DaCrew ID kana\u0142u i transmisji, czas, kategori\u0119 i liczb\u0119 widz\xF3w w celu rozliczenia punkt\xF3w.";
+      if (!confirm(question) || closed) return;
+      status("Zapisywanie\u2026");
+      const result = await call(p);
+      if (!result?.ok && !result?.repeat) throw Error();
+      edit = void 0;
+      await refresh("Zapisano.");
+    } catch {
+      status("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Od\u015Bwie\u017C dane, sprawd\u017A saldo, uprawnienia i stan nagrody przed ponowieniem.");
+    } finally {
+      busy2 = false;
+    }
+  }
+  root2.addEventListener("input", (e) => {
+    if (e.target.name === "filter") {
+      const q = value("filter").toLocaleLowerCase("pl");
+      root2.querySelectorAll("article").forEach((x) => x.hidden = !x.textContent?.toLocaleLowerCase("pl").includes(q));
+    }
+  });
+  root2.addEventListener("click", click);
+  root2.innerHTML = '<div role="status">\u0141adowanie portfela\u2026</div>' + button("reload", "Od\u015Bwie\u017C");
+  busy2 = true;
+  void refresh().catch(() => status("Crew Point wymaga aktywnego konta i po\u0142\u0105czenia z serwerem.")).finally(() => busy2 = false);
+  return () => {
+    closed = true;
+    root2.removeEventListener("click", click);
+    root2.remove();
   };
 }
 
@@ -581,7 +781,7 @@ function supportPanel(root2, call) {
   msg.setAttribute("role", "status");
   const list = tag(root2, "div"), pages = tag(root2, "div");
   let offset = 0, q = "", busy2 = false;
-  function button(parent, label, work) {
+  function button2(parent, label, work) {
     const b = tag(parent, "button", label);
     b.type = "button";
     b.onclick = () => {
@@ -603,8 +803,8 @@ function supportPanel(root2, call) {
       if (!Array.isArray(result.rows)) throw Error();
       offset = start;
       for (const row of result.rows) render2(row);
-      if (start) button(pages, "\u2190 Poprzednie", () => void load(start - 12));
-      if (result.more) button(pages, "Nast\u0119pne \u2192", () => void load(start + 12));
+      if (start) button2(pages, "\u2190 Poprzednie", () => void load(start - 12));
+      if (result.more) button2(pages, "Nast\u0119pne \u2192", () => void load(start + 12));
       msg.textContent = note || (result.rows.length ? "Konta " + (start + 1) + "\u2013" + (start + result.rows.length) : "Brak wynik\xF3w.");
     } catch {
       msg.textContent = "Nie mo\u017Cna pobra\u0107 kont. Sprawd\u017A logowanie w\u0142a\u015Bciciela, Authenticator i po\u0142\u0105czenie.";
@@ -647,41 +847,41 @@ function supportPanel(root2, call) {
     email2.type = "email";
     email2.maxLength = 254;
     email2.autocomplete = "off";
-    button(card, "Zaproponuj zmian\u0119 e-maila", () => {
+    button2(card, "Zaproponuj zmian\u0119 e-maila", () => {
       if (!email2.value.trim() || !email2.checkValidity()) {
         alert.textContent = "Wpisz poprawny adres e-mail.";
         return;
       }
       void save("email", "Zaproponowa\u0107 " + email2.value, { email: email2.value.trim(), previous: r.email }, "Propozycja czeka w sekcji Moje konto. U\u017Cytkownik potwierdzi nowy adres.");
     });
-    if (r.pending) button(card, "Anuluj propozycj\u0119", () => void save("cancel", "Wycofa\u0107 propozycj\u0119", { previous: r.pending }));
-    button(card, "Wy\u015Blij kod odzyskiwania has\u0142a", () => void save("recover", "Wys\u0142a\u0107 kod na obecny e-mail", { previous: r.email }, "Zlecono wys\u0142anie kodu. U\u017Cytkownik ustawi has\u0142o na dacrew.pl/odzyskaj/#kod."));
-    button(card, r.required ? "Cofnij wym\xF3g 2FA" : "Wymagaj Authenticatora", () => void save("policy", r.required ? "Cofn\u0105\u0107 wym\xF3g bez usuwania urz\u0105dze\u0144" : "Wymaga\u0107 konfiguracji i kodu przy logowaniu", { required: !r.required }));
+    if (r.pending) button2(card, "Anuluj propozycj\u0119", () => void save("cancel", "Wycofa\u0107 propozycj\u0119", { previous: r.pending }));
+    button2(card, "Wy\u015Blij kod odzyskiwania has\u0142a", () => void save("recover", "Wys\u0142a\u0107 kod na obecny e-mail", { previous: r.email }, "Zlecono wys\u0142anie kodu. U\u017Cytkownik ustawi has\u0142o na dacrew.pl/odzyskaj/#kod."));
+    button2(card, r.required ? "Cofnij wym\xF3g 2FA" : "Wymagaj Authenticatora", () => void save("policy", r.required ? "Cofn\u0105\u0107 wym\xF3g bez usuwania urz\u0105dze\u0144" : "Wymaga\u0107 konfiguracji i kodu przy logowaniu", { required: !r.required }));
     tag(card, "p", "Cofni\u0119cie wymogu pozostawia skonfigurowany Authenticator. Sesja offline mo\u017Ce dzia\u0142a\u0107 do 48 godzin.");
     if (!r.license) return;
     const label = tag(tag(card, "label", "Nazwa licencji"), "input");
     label.value = r.label;
     label.maxLength = 40;
-    button(card, "Zapisz nazw\u0119", () => void save("label", "Zmieni\u0107 nazw\u0119 licencji", { value: label.value.trim() }));
+    button2(card, "Zapisz nazw\u0119", () => void save("label", "Zmieni\u0107 nazw\u0119 licencji", { value: label.value.trim() }));
     tag(card, "h3", "Platformy");
     for (const [platform, external] of Object.entries(r.links || {})) {
       tag(card, "p", platform + " \xB7 " + external);
-      if (platform !== "twitch") button(card, "Od\u0142\u0105cz " + platform, () => void save("detach", "Od\u0142\u0105czy\u0107 " + platform, { platform, external }));
+      if (platform !== "twitch") button2(card, "Od\u0142\u0105cz " + platform, () => void save("detach", "Od\u0142\u0105czy\u0107 " + platform, { platform, external }));
     }
     const id = tag(tag(card, "label", "Nowe numeryczne ID Twitch (opcjonalne)"), "input");
     id.inputMode = "numeric";
     id.maxLength = 20;
     id.value = r.expected || "";
     tag(card, "p", "Korekta zwolni dotychczasowe powi\u0105zanie i wyloguje studio. Nowy kana\u0142 u\u017Cytkownik potwierdzi przez Twitch. Puste ID pozwoli wybra\u0107 kana\u0142 przy po\u0142\u0105czeniu.");
-    button(card, "Skoryguj Twitch", () => {
+    button2(card, "Skoryguj Twitch", () => {
       if (id.value && !/^[0-9]{1,20}$/.test(id.value)) {
         alert.textContent = "Podaj numeryczne ID Twitch.";
         return;
       }
       void save("twitch", "Zwolni\u0107 Twitch i " + (id.value ? "wymaga\u0107 ID " + id.value : "pozwoli\u0107 na ponowne po\u0142\u0105czenie"), { external: r.links?.twitch || "", value: id.value });
     });
-    button(card, "Wyloguj studio", () => void save("kick", "Wylogowa\u0107 urz\u0105dzenia"));
-    button(card, r.blocked ? "Odblokuj dost\u0119p" : "Zablokuj dost\u0119p", () => void save("block", "Zmieni\u0107 dost\u0119p", { blocked: !r.blocked }));
+    button2(card, "Wyloguj studio", () => void save("kick", "Wylogowa\u0107 urz\u0105dzenia"));
+    button2(card, r.blocked ? "Odblokuj dost\u0119p" : "Zablokuj dost\u0119p", () => void save("block", "Zmieni\u0107 dost\u0119p", { blocked: !r.blocked }));
   }
   form.onsubmit = (e) => {
     e.preventDefault();
@@ -767,7 +967,7 @@ async function enroll(auth2, container, required = false) {
     form.querySelector("code").textContent = data.totp.secret;
     box.append(form);
     notice2.textContent = "";
-    const field = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
+    const field2 = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
     cancel.onclick = async () => {
       if (submit.disabled) return;
       box.replaceChildren();
@@ -778,9 +978,9 @@ async function enroll(auth2, container, required = false) {
     };
     form.onsubmit = async (ev) => {
       ev.preventDefault();
-      if (submit.disabled || !/^\d{6}$/.test(field.value)) return;
-      const code = field.value;
-      field.value = "";
+      if (submit.disabled || !/^\d{6}$/.test(field2.value)) return;
+      const code = field2.value;
+      field2.value = "";
       submit.disabled = cancel.disabled = true;
       try {
         const reply = await auth2.auth.mfa.challengeAndVerify({ factorId: data.id, code });
@@ -865,18 +1065,18 @@ function security(auth2, account2, action2, message2) {
 function isBytes(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
 }
-function anumber(n, title = "") {
+function anumber(n, title2 = "") {
   if (!Number.isSafeInteger(n) || n < 0) {
-    const prefix = title && `"${title}" `;
+    const prefix = title2 && `"${title2}" `;
     throw new Error(`${prefix}expected integer >= 0, got ${n}`);
   }
 }
-function abytes(value, length, title = "") {
+function abytes(value, length, title2 = "") {
   const bytes = isBytes(value);
   const len = value?.length;
   const needsLen = length !== void 0;
   if (!bytes || needsLen && len !== length) {
-    const prefix = title && `"${title}" `;
+    const prefix = title2 && `"${title2}" `;
     const ofLen = needsLen ? ` of length ${length}` : "";
     const got = bytes ? `length=${len}` : `type=${typeof value}`;
     throw new Error(prefix + "expected Uint8Array" + ofLen + ", got " + got);
@@ -1592,7 +1792,23 @@ function guardSessions() {
 }
 
 // account.js
+function addCrew(node, admin = false) {
+  const details = document.createElement("details");
+  details.innerHTML = '<summary class="cp263">\u2726 ' + (admin ? "Control Center \xB7 Crew Point i odznaki" : "Crew Point i nagrody") + "</summary><div></div>";
+  node.before(details);
+  let stop;
+  details.ontoggle = () => {
+    stop?.();
+    if (details.open) stop = mountCrew(details.lastElementChild, async (p) => {
+      if (!details.isConnected) throw Error();
+      const { data, error } = await auth.rpc("dc_crew", { p });
+      if (error) throw Error();
+      return data;
+    }, admin);
+  };
+}
 async function openCenter(node) {
+  addCrew(node);
   const call = async (p) => {
     const { data, error } = await auth.rpc("dc_center262", { p });
     if (error) throw Error();
@@ -1605,6 +1821,7 @@ async function openCenter(node) {
     node.textContent = "Control Center wymaga aktywnego Authenticatora i zalogowania z kodem.";
     return;
   }
+  if (mine.owner) addCrew(node, true);
   mountControl(node, call, mine);
 }
 if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(async () => {
@@ -1781,12 +1998,12 @@ function secondFactor(card) {
   el("confirm-mfa").onsubmit = async (ev) => {
     ev.preventDefault();
     if (busy) return;
-    const factorId = challenge[picker.selectedIndex]?.id, field = el("totp"), code = field.value;
+    const factorId = challenge[picker.selectedIndex]?.id, field2 = el("totp"), code = field2.value;
     if (!factorId || !/^\d{6}$/.test(code)) return;
-    const button = el("verify");
+    const button2 = el("verify");
     busy = true;
-    button.disabled = true;
-    field.value = "";
+    button2.disabled = true;
+    field2.value = "";
     message("Sprawdzam kod\u2026");
     try {
       const { error } = await auth.auth.mfa.challengeAndVerify({ factorId, code });
@@ -1799,7 +2016,7 @@ function secondFactor(card) {
       message(hint);
     } finally {
       busy = false;
-      button.disabled = false;
+      button2.disabled = false;
     }
   };
 }
@@ -1849,9 +2066,9 @@ function recoveryForm(card, codeStep = false, address = "", info = "") {
   el("credentials").onsubmit = async (ev) => {
     ev.preventDefault();
     if (busy) return;
-    const email2 = el("email").value.trim(), button = el("submit"), other = el("switch-step");
+    const email2 = el("email").value.trim(), button2 = el("submit"), other = el("switch-step");
     busy = true;
-    button.disabled = true;
+    button2.disabled = true;
     other.disabled = true;
     message("Prosz\u0119 czeka\u0107\u2026");
     try {
@@ -1862,8 +2079,8 @@ function recoveryForm(card, codeStep = false, address = "", info = "") {
         recoveryForm(card, true, email2, res.error ? "Limit wysy\u0142ki. U\u017Cyj ostatniego kodu lub odczekaj co najmniej minut\u0119 przed kolejn\u0105 pr\xF3b\u0105." : "Sprawd\u017A poczt\u0119 i folder spam. Je\u015Bli konto istnieje, otrzymasz kod.");
         return;
       }
-      const field = el("mail-code"), token = field.value.trim();
-      field.value = "";
+      const field2 = el("mail-code"), token = field2.value.trim();
+      field2.value = "";
       if (!/^[0-9]{6,10}$/.test(token)) return message("Wpisz cyfry z e-maila.");
       const { data, error } = await auth.auth.verifyOtp({ email: email2, token, type: "recovery" });
       if (error || !data?.session) return message(error?.status === 429 ? "Za du\u017Co pr\xF3b. Odczekaj chwil\u0119." : "Kod jest b\u0142\u0119dny, wykorzystany lub wygas\u0142. Sprawd\u017A adres i ostatni\u0105 wiadomo\u015B\u0107.");
@@ -1879,7 +2096,7 @@ function recoveryForm(card, codeStep = false, address = "", info = "") {
       message(hint);
     } finally {
       busy = false;
-      button.disabled = false;
+      button2.disabled = false;
       other.disabled = false;
     }
   };
@@ -1888,11 +2105,11 @@ function authForm(card) {
   const join = route === "rejestracja", forgot = route === "odzyskaj";
   const change = forgot && resetSession;
   if (forgot && !change) return recoveryForm(card, location.hash === "#kod", "", notice);
-  const title = join ? "Za\u0142\xF3\u017C konto" : change ? "Wybierz nowe has\u0142o" : "Witaj ponownie";
+  const title2 = join ? "Za\u0142\xF3\u017C konto" : change ? "Wybierz nowe has\u0142o" : "Witaj ponownie";
   const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? "Wpisz dwukrotnie nowe has\u0142o. U\u017Cyj co najmniej 12 znak\xF3w." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
   const username = '<label>Login \xB7 e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres e-mail"></label>';
   const password = `<label>Has\u0142o DaCrew<input id="password" type="password" autocomplete="${join || change ? "new-password" : "current-password"}" minlength="${join || change ? 12 : 1}" maxlength="512" required placeholder="${join || change ? "Minimum 12 znak\xF3w" : "Has\u0142o"}"></label>`;
-  card("DaCrew ID", title, `<p>${info}</p><form id="credentials">
+  card("DaCrew ID", title2, `<p>${info}</p><form id="credentials">
   ${change ? "" : username}${password}
   ${join || change ? '<label>Powt\xF3rz has\u0142o<input type="password" autocomplete="new-password" maxlength="512" required id="repeat"></label>' : ""}
   <button type="submit" id="submit">${join ? "Za\u0142\xF3\u017C konto" : change ? "Zapisz nowe has\u0142o" : "Zaloguj si\u0119"}</button>
@@ -1907,7 +2124,7 @@ function authForm(card) {
     const b = el("submit"), password2 = el("password")?.value;
     if (el("repeat") && el("repeat").value !== password2) return message("Has\u0142a musz\u0105 by\u0107 jednakowe.");
     const address = el("email")?.value.trim();
-    for (const field of root.querySelectorAll("input[type=password]")) field.value = "";
+    for (const field2 of root.querySelectorAll("input[type=password]")) field2.value = "";
     busy = true;
     b.disabled = true;
     message("Prosz\u0119 czeka\u0107\u2026");
@@ -1954,8 +2171,8 @@ async function update(op, options2) {
   }
 }
 async function claim() {
-  const field = el("code"), code = field.value.trim();
-  field.value = "";
+  const field2 = el("code"), code = field2.value.trim();
+  field2.value = "";
   let kind, proof;
   if (/^\d{4}$/.test(code)) {
     kind = "legacy";
