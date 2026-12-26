@@ -121,6 +121,20 @@ body.dc-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18%
  .webhub .board .rank em.dcOwner{display:flex!important;font-size:9px;letter-spacing:.3px;margin:4px 0 0;padding:4px 8px;white-space:normal}
  .webhub .board .rank em.dcOwner:before{display:none}
 }
+.roles271{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.roles271 a{padding:14px 16px;border:1px solid #554364;border-radius:14px;color:#f1e8ff;font-size:18px;font-weight:730;background:#181423}
+.roles271 a[aria-current=true]{border-color:#ffac6e;background:linear-gradient(125deg,#4d3144,#2c1f37);color:#ffc396}
+.roles271 a small{font-size:13px;font-weight:400;margin:4px 0 0}
+.dc-page main.business271{width:min(96%,1190px);margin-top:24px}
+.dc-page .business271 #dc-content{padding:0;border:none;background:none;box-shadow:none}
+.business271 #account271{margin-top:20px;padding:20px;border:1px solid #483854;border-radius:14px;background:#1f182b}
+.business271 #account271 summary{cursor:pointer;color:#d9c6ff}
+.business271 .dc270 button:not(.hot270){background:#30273d;color:#eee8fa}
+.business271 .dc270 button.hot270{background:#ffad67;color:#281629}
+@media(max-width:540px){.roles271 a{font-size:16px;padding:12px}.roles271 a small{font-size:12px}.business271 .dc270 [data-bar] .row270{display:grid;grid-template-columns:1fr 1fr}.business271 .dc270 [data-bar] button{justify-content:center;height:100%;padding:8px;font-size:13px}}
+.practice271{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:650;color:#ffbc83}
+.practice271 span{flex:1 1 270px}.practice271 button{font-size:14px}
+.roles271 + p + #credentials{max-width:none}
 
 body em.dcOwner,body .appFounder em.dcOwner,body .cnMeta em.dcOwner,body .crCard em.dcOwner{display:inline-flex!important;vertical-align:middle;align-items:center;width:fit-content;max-width:100%;margin:3px 4px;padding:4px 11px 4px 8px;line-height:1.28;font-family:Impact,"Arial Narrow","Segoe UI",sans-serif;font-weight:900;font-size:11px;font-style:italic;letter-spacing:1px;color:#fff4f4!important;background:linear-gradient(115deg,#c40a2d,#990823);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);white-space:normal;overflow-wrap:normal}
 body em.dcOwner:before{content:"";width:3px;min-width:3px;height:12px;transform:skew(-16deg);margin:0 10px 0 1px;background:white;box-shadow:5px 0 #ff99a8}
@@ -243,3 +257,10 @@ body .crew263 label input:not([type=checkbox]){width:98%;min-width:0}
 .dc270 .ad270{font-weight:750;border-left:3px solid #ffac63;background:#141320}
 .dc270 [role=status]:not(:empty){position:sticky;bottom:6px;box-shadow:0 3px 14px #0005;background:#583d72;z-index:2}
 .dc270[aria-busy=true] button{opacity:.65;cursor:progress}
+.dc270 .stats271{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));gap:10px;margin:17px 0}
+.dc270 .stats271>div{background:linear-gradient(125deg,#332546,#24202f);border:1px solid #493957;border-radius:14px;padding:14px}
+.dc270 .stats271 strong{font-size:clamp(18px,2vw,24px);color:#ffc285;display:block;font-variant-numeric:tabular-nums}
+.dc270 .bid270 code,.dc270 code{overflow-wrap:anywhere;white-space:normal}
+.dc270 input[type=file]{padding:10px;width:100%}
+.dc270 [data-bar]{margin-bottom:18px}
+.dc270 .stats271 small{margin:0;display:block}

@@ -475,7 +475,7 @@ function mountControl(root2, call, mine) {
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area2) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.0 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.1 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
       for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
@@ -992,8 +992,8 @@ var e2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
 var money = (n) => n ? (n / 100).toLocaleString("pl-PL", { style: "currency", currency: "PLN" }) : "Barter";
 var time4 = (x) => new Date(x).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
 var types = ["Overlay", "Produkt", "Lokowanie", "Ambasador"];
-var phases2 = { review: "Weryfikacja", verified: "Zweryfikowana", rejected: "Odrzucona", suspended: "Zawieszona", open: "Nab\xF3r", paused: "Wstrzymana", closed: "Zamkni\u0119ta", pending: "Zg\u0142oszenie", shortlisted: "Wyb\xF3r marki", accepted: "Do realizacji", withdrawn: "Wycofano", declined: "Odmowa", proof: "Do sprawdzenia", done: "Do rozliczenia", settled: "Rozliczono" };
-var labels3 = { brand: "Wy\u015Blij firm\u0119 do weryfikacji", verify: "Zatwierd\u017A firm\u0119", rejectBrand: "Odrzu\u0107 firm\u0119", suspend: "Zawie\u015B firm\u0119", restore: "Przywr\xF3\u0107 firm\u0119", offer: "Prze\u015Blij do DaCrew", publish: "Otw\xF3rz nab\xF3r", rejectOffer: "Odrzu\u0107 ofert\u0119", pause: "Wstrzymaj", resume: "Wzn\xF3w", close: "Zamknij nab\xF3r i kampani\u0119", apply: "Zg\u0142o\u015B si\u0119", report: "Zg\u0142o\u015B problem", withdraw: "Wycofaj zg\u0142oszenie", shortlist: "Zarekomenduj tw\xF3rc\u0119", accept: "Przydziel miejsce", decline: "Odrzu\u0107 zg\u0142oszenie", proof: "Wy\u015Blij dow\xF3d", revise: "Popro\u015B o popraw\u0119", complete: "Potwierd\u017A wykonanie", settle: "Oznacz jako rozliczone" };
+var phases2 = { approved: "Udost\u0119pniono", review: "Weryfikacja", verified: "Zweryfikowana", rejected: "Odrzucona", suspended: "Zawieszona", open: "Nab\xF3r", paused: "Wstrzymana", closed: "Zamkni\u0119ta", pending: "Zg\u0142oszenie", shortlisted: "Wyb\xF3r marki", accepted: "Do realizacji", withdrawn: "Wycofano", declined: "Odmowa", proof: "Do sprawdzenia", done: "Do rozliczenia", settled: "Rozliczono" };
+var labels3 = { reserveFile: "Wys\u0142anie materia\u0142u", finishFile: "Przekazanie do oceny", approveFile: "Przeka\u017C tw\xF3rcom", rejectFile: "Odrzu\u0107 materia\u0142", withdrawFile: "Cofnij dost\u0119p", brand: "Wy\u015Blij firm\u0119 do weryfikacji", verify: "Zatwierd\u017A firm\u0119", rejectBrand: "Odrzu\u0107 firm\u0119", suspend: "Zawie\u015B firm\u0119", restore: "Przywr\xF3\u0107 firm\u0119", offer: "Prze\u015Blij do DaCrew", publish: "Otw\xF3rz nab\xF3r", rejectOffer: "Odrzu\u0107 ofert\u0119", pause: "Wstrzymaj", resume: "Wzn\xF3w", close: "Zamknij nab\xF3r i kampani\u0119", apply: "Zg\u0142o\u015B si\u0119", report: "Zg\u0142o\u015B problem", withdraw: "Wycofaj zg\u0142oszenie", shortlist: "Zarekomenduj tw\xF3rc\u0119", accept: "Przydziel miejsce", decline: "Odrzu\u0107 zg\u0142oszenie", proof: "Wy\u015Blij dow\xF3d", revise: "Popro\u015B o popraw\u0119", complete: "Potwierd\u017A wykonanie", settle: "Oznacz jako rozliczone" };
 var note = (s) => s ? '<p class="brief270">' + e2(s) + "</p>" : "";
 var status = (s) => '<b class="tag270">' + e2(phases2[s] || s) + "</b>";
 var btn2 = (op, name, id = "", hot = false) => '<button type="button" class="' + (hot ? "hot270" : "") + '" data-op="' + op + '" data-id="' + e2(id) + '">' + e2(name) + "</button>";
@@ -1033,7 +1033,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
   const message2 = (s) => {
     find("[role=status]").textContent = s;
   };
-  const adminTabs = { review: "Moderacja", brands: "Firmy", ledger: "Rozliczenia", log: "Historia" };
+  const adminTabs = { files: "Materia\u0142y reklamowe", review: "Moderacja", brands: "Firmy", ledger: "Rozliczenia", log: "Historia" };
   async function progress() {
     if (!desktop || admin || !alive) return;
     try {
@@ -1052,8 +1052,14 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     const open = (o) => o.phase === "open" && o.enabled && o.ends >= data.today;
     const own = bids.filter((a) => a.mine);
     const market = offers.filter((o) => open(o) && !o.mine && !own.some((a) => a.offer === o.id) && o.filled < o.seats);
-    const nav = admin ? adminTabs : { ...data.creator ? { market: "Oferty \xB7 " + market.length, mine: "Moje zg\u0142oszenia \xB7 " + own.length } : {}, brand: "Strefa firmy" };
-    if (!Object.hasOwn(nav, tab)) tab = "brand";
+    const business = data.business === true && !admin;
+    const files = data.files || [];
+    const nav = admin ? adminTabs : business ? { brand: "Moje kampanie", applicants: "Zg\u0142oszenia", results: "Wyniki kampanii", budget: "Bud\u017Cet", files: "Materia\u0142y reklamowe", company: "Profil firmy" } : { market: "Oferty \xB7 " + market.length, mine: "Moje zg\u0142oszenia \xB7 " + own.length, files: "Materia\u0142y reklamowe" };
+    if (!Object.hasOwn(nav, tab)) tab = business ? "brand" : "market";
+    if (business) {
+      find("header small").textContent = "DACREW\u3000 /\u3000 BUSINESS";
+      find("h2").textContent = mine?.company || "Panel firmy";
+    }
     find("[data-bar]").innerHTML = '<div class="row270">' + Object.entries(nav).map(([k, name]) => btn2("tab", name, k, k === tab)).join("") + "</div>";
     const actions = (s, id) => s.map((op) => action(op, id)).join("");
     function brand(b) {
@@ -1067,7 +1073,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
         if (pending) choices = open(o) && o.filled < o.seats ? ["accept", "decline"] : ["decline"];
         if (a.phase === "proof") choices = ["complete", "revise"];
         if (a.phase === "done" && data.owner) choices = ["settle"];
-      } else if (tab === "brand" && o.mine && a.phase === "pending" && open(o)) choices = ["shortlist"];
+      } else if ((tab === "brand" || tab === "applicants") && o.mine && a.phase === "pending" && open(o)) choices = ["shortlist"];
       else if (tab === "mine" && a.mine) {
         if (pending || a.phase === "accepted") choices = ["withdraw"];
         if (a.phase === "accepted" && o.enabled && o.phase === "open" && o.starts <= data.today) choices.unshift("proof");
@@ -1078,20 +1084,57 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     function offer(o) {
       const list = bids.filter((a) => a.offer === o.id && (tab !== "mine" || a.mine) && (tab !== "ledger" || ["done", "settled"].includes(a.phase)));
       const ops = admin && !o.mine && !list.some((a) => a.mine) ? o.phase === "review" ? ["publish", "rejectOffer"] : o.phase === "open" ? ["pause", "close"] : o.phase === "paused" ? ["resume", "close"] : [] : tab === "market" ? ["apply", "report"] : [];
-      return '<div class="card270" data-kind="' + e2(o.kind) + '"><div class="row270">' + status(!o.enabled ? "suspended" : o.ends < data.today && o.phase === "open" ? "Po terminie" : o.phase) + "<small>" + e2(o.company) + "</small></div><h3>" + e2(o.title) + '</h3><strong class="price270">' + money(o.amount) + "</strong> / osoba<p>" + e2(o.kind) + " \xB7 " + e2(o.category) + " \xB7 " + (o.seats - o.filled) + " z " + o.seats + " miejsc wolnych</p><small>" + e2(o.starts) + " \u2014 " + e2(o.ends) + " \xB7 Warszawa</small>" + note(o.brief) + (o.kind === "Overlay" ? '<div class="ad270">REKLAMA \xB7 ' + e2(o.company.slice(0, 30)) + " \xB7 " + e2(o.caption) + "</div><small>" + o.seconds + " s co " + o.spacing + " min lub na przycisk</small>" : "") + (admin || o.mine ? note(o.feedback) + "<small>Kampania " + o.id + "</small>" : "") + (o.mine ? "<p>Planowany bud\u017Cet za komplet miejsc \xB7 " + money(o.amount * o.seats) + "</p>" : "") + (tab !== "ledger" ? actions(ops, o.id) : "") + list.map((a) => bid(a, o)).join("") + "</div>";
+      return '<div class="card270" data-kind="' + e2(o.kind) + '"><div class="row270">' + status(!o.enabled ? "suspended" : o.ends < data.today && o.phase === "open" ? "Po terminie" : o.phase) + "<small>" + e2(o.company) + "</small></div><h3>" + e2(o.title) + '</h3><strong class="price270">' + money(o.amount) + "</strong> / osoba<p>" + e2(o.kind) + " \xB7 " + e2(o.category) + " \xB7 " + (o.seats - o.filled) + " z " + o.seats + " miejsc wolnych</p><small>" + e2(o.starts) + " \u2014 " + e2(o.ends) + " \xB7 Warszawa</small>" + note(o.brief) + (o.kind === "Overlay" ? '<div class="ad270">REKLAMA \xB7 ' + e2(o.company.slice(0, 30)) + " \xB7 " + e2(o.caption) + "</div><small>" + o.seconds + " s co " + o.spacing + " min lub na przycisk</small>" : "") + (admin || o.mine ? note(o.feedback) + "<small>Kampania " + o.id + "</small>" : "") + (o.mine ? "<p>Planowany bud\u017Cet za komplet miejsc \xB7 " + money(o.amount * o.seats) + "</p>" : "") + (tab !== "ledger" ? actions(ops, o.id) : "") + (tab === "brand" ? "" : list.map((a) => bid(a, o)).join("")) + "</div>";
     }
-    let html = "<p>Warunki uzgadnia DaCrew. Nie wysy\u0142aj zaliczek, danych logowania ani adres\xF3w w formularzach. Rozliczenia odbywaj\u0105 si\u0119 poza aplikacj\u0105.</p>";
-    if (tab === "log") {
+    const metrics = (entries) => '<div class="stats271">' + entries.map(([key2, n]) => "<div><small>" + e2(key2) + "</small><strong>" + e2(n) + "</strong></div>").join("") + "</div>";
+    const value = (n) => (n / 100).toLocaleString("pl-PL", { style: "currency", currency: "PLN" });
+    const resultRows = (o) => bids.filter((a) => a.offer === o.id);
+    const finished = (o) => resultRows(o).filter((a) => ["done", "settled"].includes(a.phase)).length;
+    const paid = (o) => resultRows(o).filter((a) => a.phase === "settled").length * o.amount;
+    const totals = (list) => metrics([["Plan", value(list.reduce((n, o) => n + o.amount * o.seats, 0))], ["Przydzielone", value(list.reduce((n, o) => n + o.amount * o.filled, 0))], ["Do rozliczenia", value(list.reduce((n, o) => n + o.amount * finished(o) - paid(o), 0))], ["Rozliczone", value(list.reduce((n, o) => n + paid(o), 0))]]);
+    const outcomes = (o) => metrics([["Zg\u0142oszenia", resultRows(o).length], ["Przydzia\u0142", o.filled + " / " + o.seats], ["Dowody", resultRows(o).filter((a) => a.proof).length], ["Wykonano", finished(o)]]);
+    let html = "";
+    if (tab === "files") {
+      html += "<h3>Materia\u0142y reklamowe</h3><p>" + (admin ? "Sprawd\u017A tre\u015B\u0107 i prawa przed udost\u0119pnieniem. Cofni\u0119cie zatrzyma kolejne pobrania." : business ? "Wy\u015Blij materia\u0142 do DaCrew. Po sprawdzeniu plik trafi do tw\xF3rc\xF3w przyj\u0119tych do kampanii." : "Tutaj pobierzesz materia\u0142y zatwierdzone przez DaCrew do swoich aktywnych wsp\xF3\u0142prac.") + "</p>";
+      const targets = offers.filter((o) => admin || business || files.some((f) => f.offer === o.id));
+      if (!targets.length) html += '<div class="empty270">Brak materia\u0142\xF3w lub kampanii.</div>';
+      for (const o of targets) {
+        const assets = files.filter((f) => f.offer === o.id);
+        html += '<div class="card270"><small>' + e2(o.company) + "</small><h3>" + e2(o.title) + "</h3>";
+        if ((admin || business) && o.enabled && ["review", "paused", "open"].includes(o.phase)) {
+          html += "<p>PNG, JPG, WebP lub MP4 do 25 MB. Wy\u015Blij tylko pliki z prawem do wykorzystania.</p>";
+          if (desktop) html += btn2("upload", "Dodaj plik do sprawdzenia", o.id, true);
+          else html += '<form data-op="upload" data-id="' + e2(o.id) + '"><label class="wide270">Wybierz materia\u0142<input required type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.mp4"></label><button class="hot270">Wy\u015Blij do DaCrew</button></form>';
+        }
+        for (const f of assets) html += '<div class="bid270">' + status(f.phase) + " <strong>" + e2(f.title) + "</strong><p>" + e2((f.bytes / 1048576).toFixed(2)) + " MB \xB7 " + time4(f.created) + "</p>" + btn2("download", "Pobierz", f.id) + note(f.note) + (admin ? actions(f.phase === "review" ? ["approveFile", "rejectFile"] : f.phase === "approved" ? ["withdrawFile"] : [], f.id) : "") + "</div>";
+        html += (assets.length ? "" : "<p>Brak przes\u0142anych plik\xF3w.</p>") + "</div>";
+      }
+    } else if (tab === "company") {
+      html += mine ? brand(mine) : "";
+      if (!mine || mine.phase === "rejected") html += registration(mine);
+    } else if (tab === "budget" || tab === "results") {
+      const budget = tab === "budget";
+      html += "<h3>" + (budget ? "Bud\u017Cet kampanii" : "Wyniki kampanii") + "</h3><p>" + (budget ? "Kwoty obejmuj\u0105 kampanie poza odrzuconymi. Rozliczenia s\u0105 rejestrowane przez DaCrew. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone." : "Dane pochodz\u0105 ze zg\u0142osze\u0144 i potwierdzonych realizacji. Nie mierzymy liczby wy\u015Bwietle\u0144 u widz\xF3w.") + "</p>";
+      const list = offers.filter((o) => o.phase !== "rejected");
+      if (budget) html += totals(list);
+      else html += metrics([["Kampanie", list.length], ["Nab\xF3r", list.filter(open).length], ["Zg\u0142oszenia", list.reduce((n, o) => n + resultRows(o).length, 0)], ["Wykonano", list.reduce((n, o) => n + finished(o), 0)]]);
+      for (const o of list) html += '<div class="card270">' + status(o.phase) + "<h3>" + e2(o.title) + "</h3><small>" + e2(o.starts) + " \u2014 " + e2(o.ends) + "</small>" + (budget ? totals([o]) : outcomes(o) + resultRows(o).filter((a) => a.proof).map((a) => "<p>" + e2(a.nick) + " \xB7 " + status(a.phase) + "</p><code>" + e2(a.proof) + "</code>").join("")) + "</div>";
+      if (!list.length) html += "<p>Po dodaniu kampanii zobaczysz tu jej podsumowanie.</p>";
+    } else if (tab === "log") {
       html += "<h3>Ostatnie 120 dzia\u0142a\u0144 i zg\u0142osze\u0144</h3>" + (data.log || []).map((l) => '<div class="bid270"><small>' + time4(l.stamp) + "</small>\u3000<strong>" + e2(labels3[l.action]) + "</strong>" + note(l.note) + "<small>Obiekt " + e2(l.item) + " \xB7 Konto " + e2(l.actor) + "</small></div>").join("");
     } else if (tab === "brands") html += brands.map(brand).join("") || "<p>Nie ma jeszcze wniosk\xF3w firm.</p>";
     else {
       let items = offers;
       if (tab === "brand") {
-        html += mine ? brand(mine) : "";
+        html += mine ? status(mine.phase) : "";
         if (!mine || mine.phase === "rejected") html += registration(mine);
-        if (mine?.phase === "verified") html += offerForm(data.today);
+        if (mine?.phase === "verified") html += metrics([["Kampanie", offers.length], ["W naborze", offers.filter(open).length], ["Zg\u0142oszenia", bids.length]]) + offerForm(data.today);
+        else if (mine) html += brand(mine);
+        if (!offers.length && mine?.phase === "verified") html += "<p>Dodaj pierwsz\u0105 kampani\u0119, a nast\u0119pnie prze\u015Blij pliki w zak\u0142adce Materia\u0142y reklamowe.</p>";
         items = offers.filter((o) => o.mine);
       }
+      if (tab === "applicants") items = offers.filter((o) => resultRows(o).length);
+      if (tab === "market") html += data.creator ? "<p>Nie wysy\u0142aj zaliczek ani danych logowania. Warunki uzgadnia DaCrew.</p>" : "<p>Aktywuj konto tw\xF3rcy i po\u0142\u0105cz Twitch, aby zobaczy\u0107 oferty.</p>";
       if (tab === "review") html += "<p>Do sprawdzenia \xB7 " + brands.filter((b) => b.phase === "review").length + " firm, " + offers.filter((o) => o.phase === "review").length + " ofert, " + bids.filter((a) => a.phase === "proof").length + " dowod\xF3w. Tylko w\u0142a\u015Bciciel weryfikuje firmy i zatwierdza rozliczenia.</p>";
       if (tab === "ledger") {
         items = offers.filter((o) => bids.some((a) => a.offer === o.id && ["done", "settled"].includes(a.phase)));
@@ -1126,14 +1169,31 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     let saved = false;
     try {
       if (p) {
-        const r = await call(p);
-        if (!alive) return;
-        if (p.op === "play270" || p.op === "stop270") {
-          message2(p.op === "stop270" ? "Emisja zatrzymana." : "Wys\u0142ano reklam\u0119 do warstwy.");
-          await progress();
-          return;
+        if (p.op === "upload" || p.op === "download") {
+          const f = (data.files || []).find((x) => x.id === p.id);
+          if (p.op === "download" && !f) throw Error("Od\u015Bwie\u017C list\u0119 materia\u0142\xF3w.");
+          message2(p.op === "upload" ? "Przesy\u0142anie materia\u0142u\u2026" : "Pobieranie\u2026");
+          const r = await call({ ...p, path: f?.path, title: f?.title });
+          if (!alive) return;
+          if (r?.cancel) {
+            message2("Anulowano.");
+            return;
+          }
+          if (!r?.ok) throw Error("Sprawd\u017A uprawnienia do materia\u0142u.");
+          if (p.op === "download") {
+            message2("Pobrano materia\u0142.");
+            return;
+          }
+        } else {
+          const r = await call(p);
+          if (!alive) return;
+          if (p.op === "play270" || p.op === "stop270") {
+            message2(p.op === "stop270" ? "Emisja zatrzymana." : "Wys\u0142ano reklam\u0119 do warstwy.");
+            await progress();
+            return;
+          }
+          if (!r?.ok) throw Error();
         }
-        if (!r?.ok) throw Error();
         saved = true;
         if (p.op === "apply") tab = "mine";
       }
@@ -1194,6 +1254,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       message2("");
       void progress();
     }
+    if (op === "upload" || op === "download") void run({ op, id });
     if (op === "refresh") void run();
     if (op === "stop270") void run({ op });
     if (op === "auto" || op === "once") {
@@ -1208,6 +1269,89 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     clearInterval(timer);
     root2.onclick = root2.oninput = root2.onsubmit = null;
     root2.replaceChildren();
+  };
+}
+
+// ../src/shared/material271.ts
+var types2 = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", mp4: "video/mp4" };
+var limit271 = 25 * 1024 * 1024;
+function materialType(name, bytes) {
+  const ext = name.split(".").pop()?.toLowerCase() || "";
+  const ascii = (start, n) => String.fromCharCode(...bytes.slice(start, start + n));
+  if (!bytes.length || bytes.length > limit271 || !types2[ext] || !(ext === "png" && ascii(0, 8) === "\x89PNG\r\n\n" || (ext === "jpg" || ext === "jpeg") && ascii(0, 3) === "\xFF\xD8\xFF" || ext === "webp" && ascii(0, 4) === "RIFF" && ascii(8, 4) === "WEBP" || ext === "mp4" && ascii(4, 4) === "ftyp")) throw Error("Sprawd\u017A format pliku. U\u017Cyj PNG, JPG, WebP lub MP4 do 25 MB.");
+  return types2[ext];
+}
+var materialPath = (s) => /^[a-f0-9-]{36}\/[a-f0-9-]{36}\.(png|jpe?g|webp|mp4)$/.test(s);
+var safeTitle = (s) => s.replace(/[^\p{L}\p{N} _().-]/gu, "_").replace(/^[ .-]+/, "_").slice(-88);
+
+// business.js
+async function exchange(auth2, p) {
+  const rpc2 = async (request) => {
+    const { data: data2, error: error2 } = await auth2.rpc("dc_campaign270", { p: request });
+    if (error2 || !data2) throw Error(error2?.message === "INVALID" ? "Sprawd\u017A dane, daty i wymagane pola." : error2?.message === "RATE" ? "Odczekaj minut\u0119 przed ponowieniem." : "Sprawd\u017A uprawnienia, stan kampanii i po\u0142\u0105czenie.");
+    return data2;
+  };
+  if (!["upload", "download"].includes(p.op)) return rpc2(p);
+  const storage = auth2.storage.from("campaigns271");
+  if (p.op === "upload") {
+    if (!p.file?.size || p.file.size > limit271) throw Error("Plik powinien mie\u0107 do 25 MB.");
+    const title2 = safeTitle(p.file.name);
+    const bytes = new Uint8Array(await p.file.arrayBuffer());
+    const contentType = materialType(title2, bytes);
+    const ticket = await rpc2({ op: "reserveFile", id: p.id, title: title2, bytes: bytes.length });
+    if (!materialPath(ticket.path)) throw Error("Niepoprawna \u015Bcie\u017Cka.");
+    const { error: error2 } = await storage.upload(ticket.path, bytes, { contentType, cacheControl: "0", upsert: false });
+    if (error2) throw Error("Nie przes\u0142ano pliku. Od\u015Bwie\u017C i spr\xF3buj ponownie.");
+    return rpc2({ op: "finishFile", id: ticket.id });
+  }
+  if (!materialPath(p.path)) throw Error("Niepoprawna \u015Bcie\u017Cka.");
+  const { data, error } = await storage.download(p.path);
+  if (error || !data || data.size > limit271) throw Error("Pobranie niedost\u0119pne. Od\u015Bwie\u017C kampani\u0119.");
+  materialType(p.path, new Uint8Array(await data.arrayBuffer()));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(data);
+  a.download = safeTitle(p.title);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+  return { ok: true };
+}
+function exampleCampaigns() {
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const company = "Studio Demo";
+  const offers = [{ id: "przyklad", company, mine: true, enabled: true, kind: "Overlay", title: "Premiera \u2022 Nocny Szlak", caption: "Odkryj Nocny Szlak", brief: "Poka\u017C plansz\u0119 podczas przerwy i prze\u015Blij link do nagrania z transmisji.", category: "Gry niezale\u017Cne", seats: 4, amount: 45e3, seconds: 20, spacing: 30, starts: today, ends: new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10), filled: 2, phase: "open" }];
+  const bids = [["MiraNaLive", "pending", "Poka\u017C\u0119 plansz\u0119 podczas premiery."], ["PilotKaktus", "accepted", "Planuj\u0119 transmisj\u0119 z rozgrywki."], ["NovaDemo", "done", "Zako\u0144czono testow\u0105 realizacj\u0119."]].map(([nick, phase, pitch]) => ({ id: nick, offer: "przyklad", nick, phase, pitch }));
+  const files = [];
+  return async (p) => {
+    switch (p.op) {
+      case "view":
+        return { business: true, today, brands: [{ mine: true, id: "demo", company, phase: "verified", domain: "studio.example", nip: "DEMO", focus: "Gry niezale\u017Cne" }], offers, bids, files };
+      case "shortlist":
+        bids.find((b) => b.id === p.id).phase = "shortlisted";
+        break;
+      case "offer":
+        if (p.starts < today || p.ends < p.starts) throw Error("Sprawd\u017A daty kampanii.");
+        offers.unshift({ ...p, id: crypto.randomUUID(), company, mine: true, enabled: true, phase: "review", filled: 0 });
+        break;
+      case "upload":
+        if (p.file.size > limit271) throw Error("Wybierz plik do 25 MB.");
+        materialType(p.file.name, new Uint8Array(await p.file.arrayBuffer()));
+        files.unshift({ id: crypto.randomUUID(), offer: p.id, title: safeTitle(p.file.name), bytes: p.file.size, local: p.file, created: Date.now(), phase: "review" });
+        break;
+      case "download": {
+        const f = files.find((x) => x.id === p.id);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(f.local);
+        a.download = f.title;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+        break;
+      }
+      default:
+        throw Error("Ta czynno\u015B\u0107 nie jest dost\u0119pna w podgl\u0105dzie.");
+    }
+    return { ok: true };
   };
 }
 
@@ -2348,20 +2492,18 @@ function guardSessions() {
 
 // account.js
 if (/^#polecenie=[a-f0-9]{32}$/.test(location.hash)) sessionStorage.setItem("invite264", location.hash.slice(11));
+var standalone = navigator.userAgent.includes("DaCrewBusiness/271");
+var businessLogin = standalone || new URLSearchParams(location.search).get("typ") === "firma" || location.hash === "#firmy";
+var loginURL = (biz) => "/logowanie/" + (biz ? "?typ=firma" : "");
 function addCampaign(node, admin = false) {
   const details = document.createElement("details");
   details.id = admin ? "kampanie-admin" : "firmy";
-  details.innerHTML = "<summary>" + (admin ? "Control Center \xB7 Firmy i kampanie" : "Wsp\xF3\u0142prace \xB7 Strefa firmy i oferty dla tw\xF3rc\xF3w") + "</summary><div></div>";
+  details.innerHTML = "<summary>" + (admin ? "Control Center \xB7 Firmy i kampanie" : "Wsp\xF3\u0142prace \xB7 Oferty i materia\u0142y reklamowe") + "</summary><div></div>";
   node.before(details);
   let stop;
   details.ontoggle = () => {
     stop?.();
-    if (details.open) stop = mountCampaign(details.lastElementChild, async (p) => {
-      if (!details.isConnected) throw Error();
-      const { data, error } = await auth.rpc("dc_campaign270", { p });
-      if (error) throw Error(error.message === "INVALID" ? "Sprawd\u017A NIP, daty i wymagane pola." : "Sprawd\u017A uprawnienia, stan oferty i dane formularza.");
-      return data;
-    }, false, admin, location.hash === "#firmy" ? "brand" : "market");
+    if (details.open) stop = mountCampaign(details.lastElementChild, (p) => exchange(auth, p), false, admin);
   };
   if (location.hash === "#" + details.id) {
     details.open = true;
@@ -2446,7 +2588,7 @@ var route = location.pathname.split("/")[1];
 var key = "dacrew-account-250";
 var email = "";
 var resetSession = false;
-var notice = "";
+var notice = location.search.includes("potwierdzono=1") ? "Zaloguj si\u0119, aby doko\u0144czy\u0107 rejestracj\u0119." : "";
 var forceEnroll = false;
 var isAdmin = () => account?.tier === "owner" && account.state === "active" && Array.isArray(account.devices) && !challenge && !failed;
 var auth;
@@ -2509,6 +2651,14 @@ function header() {
       nav.lastElementChild.textContent = "Moja licencja";
     }
   }
+  if (account?.business || !account && businessLogin) {
+    nav.innerHTML = account ? '<a href="/konto/">Panel firmy</a><a href="/konto/#bezpieczenstwo">Bezpiecze\u0144stwo</a>' : '<a href="/logowanie/?typ=firma">DaCrew Business</a>';
+    if (!account) el("dc-user").innerHTML = '<a href="/logowanie/?typ=firma">Logowanie</a><a class="dc-accent" href="/rejestracja/?typ=firma">Za\u0142\xF3\u017C konto</a>';
+    else el("dc-user").querySelector("summary").textContent = "Konto firmy";
+    document.querySelector(".dc-logo").href = account ? "/konto/" : "/logowanie/?typ=firma";
+    const footer = document.querySelector(".dc-page footer");
+    if (footer) footer.innerHTML = '<a href="/dane/">Prywatno\u015B\u0107</a><a href="/pomoc/">Pomoc</a>';
+  }
   const path = ["tworcy", "galeria", "osiagniecia", "connect"].includes(route) ? "/community/" : location.pathname + location.hash;
   for (const a of nav.children) if (a.getAttribute("href") === path) a.setAttribute("aria-current", "page");
 }
@@ -2559,7 +2709,7 @@ async function logout() {
   if (out.error) for (const k of [key, key + "-user", key + "-code-verifier"]) localStorage.removeItem(k);
   await cleanup;
   sessionStorage.removeItem("dc-return");
-  location.replace("/logowanie/");
+  location.replace(loginURL(account?.business || businessLogin));
 }
 async function checkSecondFactor(user, required = false) {
   const factors = user?.factors?.filter((f) => f.status === "verified" && f.factor_type === "totp") || [];
@@ -2697,13 +2847,21 @@ function authForm(card) {
   const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? "Wpisz dwukrotnie nowe has\u0142o. U\u017Cyj co najmniej 12 znak\xF3w." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
   const username = '<label>Login \xB7 e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres e-mail"></label>';
   const password = `<label>Has\u0142o DaCrew<input id="password" type="password" autocomplete="${join || change ? "new-password" : "current-password"}" minlength="${join || change ? 12 : 1}" maxlength="512" required placeholder="${join || change ? "Minimum 12 znak\xF3w" : "Has\u0142o"}"></label>`;
-  card("DaCrew ID", title2, `<p>${info}</p><form id="credentials">
+  const biz = !change && businessLogin;
+  const url = biz ? "?typ=firma" : "";
+  const switcher = change || standalone ? "" : '<div class="roles271" aria-label="Typ konta"><a href="' + location.pathname + '?typ=tworca" aria-current="' + !biz + '">Tw\xF3rca<small>Creator Studio</small></a><a href="' + location.pathname + '?typ=firma" aria-current="' + biz + '">Firma<small>DaCrew Business</small></a></div>';
+  card(change ? "DaCrew ID" : biz ? "DaCrew Business" : "Creator Studio", biz ? join ? "Za\u0142\xF3\u017C konto firmy" : "Panel firmy" : title2, `${switcher}<p>${biz ? join ? "U\u017Cyj osobnego adresu firmowego. Po potwierdzeniu e-maila zg\u0142o\u015B firm\u0119 do weryfikacji." : "Zarz\u0105dzaj kampaniami i materia\u0142ami. Konto firmy nie daje dost\u0119pu do studia tw\xF3rcy ani Connect." : info}</p><form id="credentials">
   ${change ? "" : username}${password}
   ${join || change ? '<label>Powt\xF3rz has\u0142o<input type="password" autocomplete="new-password" maxlength="512" required id="repeat"></label>' : ""}
   <button type="submit" id="submit">${join ? "Za\u0142\xF3\u017C konto" : change ? "Zapisz nowe has\u0142o" : "Zaloguj si\u0119"}</button>
   </form><p>${change ? signout : join ? '<a href="/logowanie/">Wr\xF3\u0107 do logowania</a>' : '<a href="/odzyskaj/">Ustaw lub odzyskaj has\u0142o</a> \xB7 <a href="/rejestracja/">Za\u0142\xF3\u017C konto</a>'}</p>
   ${join ? '<p><a href="/odzyskaj/">Ustaw has\u0142o do dotychczasowego konta</a></p>' : ""}
   <small>${change ? "Po zapisaniu has\u0142a zaloguj si\u0119 ponownie." : "Sesja zostaje w przegl\u0105darce do wylogowania lub wyga\u015Bni\u0119cia. Connect ma osobn\u0105 sesj\u0119."} <a href="/dane/">Dane i prywatno\u015B\u0107</a></small>`);
+  if (biz) {
+    for (const a of root.querySelectorAll('a[href="/rejestracja/"],a[href="/logowanie/"],a[href="/odzyskaj/"]')) a.href += url;
+    if (join) root.querySelector("form + p + p")?.remove();
+    root.querySelector(":scope > small:last-child").textContent = "Sesja pozostaje w tym urz\u0105dzeniu do wylogowania lub wyga\u015Bni\u0119cia.";
+  }
   if (change) action2("logout", logout);
   message(notice);
   el("credentials").onsubmit = async (ev) => {
@@ -2733,16 +2891,23 @@ function authForm(card) {
         return message("");
       }
       if (join) {
-        const res = await a.signUp({ email: address, password: password2, options: { emailRedirectTo: location.origin + "/konto/" } });
+        const res = await a.signUp({ email: address, password: password2, options: { emailRedirectTo: location.origin + "/konto/", data: { signup_portal: biz ? "business" : "creator" } } });
         if (res.error) return message(res.error.status === 429 ? "Osi\u0105gni\u0119to limit wysy\u0142ki. Spr\xF3buj p\xF3\u017Aniej." : "Wysy\u0142ka nie powiod\u0142a si\u0119. Sprawd\u017A adres i dost\u0119pno\u015B\u0107 poczty DaCrew.");
         if (res.data?.session) await a.signOut({ scope: "local" });
+        sessionStorage.setItem("signup271", biz ? "business" : "creator");
         card("DaCrew ID", "Sprawd\u017A poczt\u0119", '<p>Je\u015Bli adres kwalifikuje si\u0119 do tej operacji, otrzymasz link. Otw\xF3rz go w tej samej przegl\u0105darce. Sprawd\u017A te\u017C spam.</p><a href="/logowanie/">Wr\xF3\u0107 do logowania</a> \xB7 <a href="/odzyskaj/">Mam ju\u017C konto</a>');
+        if (biz) root.querySelector("a").href = loginURL(true);
         return message("");
       }
       const { data, error } = await a.signInWithPassword({ email: address, password: password2 });
       if (error || !data?.user?.email_confirmed_at) return message(error?.code === "email_not_confirmed" ? "Najpierw potwierd\u017A adres e-mail." : "Sprawd\u017A e-mail i has\u0142o. Starsze konto? U\u017Cyj opcji \u201EUstaw lub odzyskaj has\u0142o\u201D.");
       await endConnect();
-      location.replace(location.hash === "#firmy" ? "/konto/#firmy" : "/konto/");
+      const check = await auth.rpc("dc_account", { p: { op: "status" } });
+      if (check.error || !check.data || Boolean(check.data.business) !== biz) {
+        await a.signOut({ scope: "local" });
+        return message(check.error || !check.data ? hint : biz ? "Ten adres nale\u017Cy do tw\xF3rcy. Wybierz Tw\xF3rca lub u\u017Cyj osobnego adresu firmy." : "To konto firmy. Wybierz Firma.");
+      }
+      location.replace("/konto/");
     } catch {
       message(hint);
     } finally {
@@ -2805,6 +2970,10 @@ function devices() {
 }
 function render() {
   header();
+  if (account?.business && ["community", "ranking", "tworcy", "galeria", "osiagniecia", "connect", "oferta", "start", "funkcje", ""].includes(route)) {
+    location.replace("/konto/");
+    return;
+  }
   if (!root) return;
   message("");
   const who = '<div id="who"><div><strong id="nick"></strong><small id="ident"></small></div></div>';
@@ -2830,7 +2999,7 @@ function render() {
   <button id="buy-beta" disabled>Kup dost\u0119p \xB7 49,99 z\u0142</button>
   <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
   <a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></section>
-  <section><h2>Reprezentujesz mark\u0119?</h2><p>Za\u0142\xF3\u017C bezp\u0142atne konto DaCrew i zg\u0142o\u015B firm\u0119 do weryfikacji. Zaplanuj reklam\u0119 na \u017Cywo, lokowanie produktu lub wsp\xF3\u0142prac\u0119 ambasadorsk\u0105. W panelu zobaczysz zg\u0142oszenia i dowody realizacji.</p><a class="hot" href="/konto/#firmy">Przejd\u017A do Strefy firmy \u2192</a></section>
+  <section><h2>Reprezentujesz mark\u0119?</h2><p>Za\u0142\xF3\u017C bezp\u0142atne konto DaCrew i zg\u0142o\u015B firm\u0119 do weryfikacji. Zaplanuj reklam\u0119 na \u017Cywo, lokowanie produktu lub wsp\xF3\u0142prac\u0119 ambasadorsk\u0105. W panelu zobaczysz zg\u0142oszenia i dowody realizacji.</p><a class="hot" href="/rejestracja/?typ=firma">Przejd\u017A do Strefy firmy \u2192</a></section>
   <div class="tiles"><article><h2>Bezp\u0142atne demo</h2><p>Przetestuj studio bez zak\u0142adania konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
   <article><h2>Po becie</h2><p>Planowane 29,99 z\u0142 miesi\u0119cznie tylko dla nowych klient\xF3w. Dotychczasowe licencje i bezterminowe kody zachowuj\u0105 wa\u017Cno\u015B\u0107.</p></article></div>`);
     return;
@@ -2857,11 +3026,43 @@ function render() {
   }
   if (!account || route === "odzyskaj") {
     authForm(card);
-    if (location.hash === "#firmy" && route === "konto") {
-      const header2 = document.createElement("p");
-      header2.textContent = "Strefa firmy \xB7 Zaloguj si\u0119 na konto DaCrew lub wybierz \u201EZa\u0142\xF3\u017C konto\u201D. Do zg\u0142oszenia polskiej firmy wystarczy potwierdzony adres e-mail i rejestracja. Licencja streamera jest opcjonalna.";
-      root.prepend(header2);
+    return;
+  }
+  if (standalone && !account.business) {
+    card("DaCrew Business", "Wymagane konto firmy", signout);
+    action2("logout", logout);
+    return;
+  }
+  if (account.business) {
+    if (account.state === "register") {
+      card("DaCrew Business", "Potwierd\u017A konto firmy", who + '<p>Adres e-mail potwierdzony. Po rejestracji uzupe\u0142nij profil firmy. Tw\xF3j adres b\u0119dzie przeznaczony tylko dla DaCrew Business.</p><button id="register">Utw\xF3rz konto firmy</button> ' + signout);
+      identity();
+      action2("register", () => update("register", { confirm: true }));
+      return;
     }
+    root.closest("main").classList.add("business271");
+    root.innerHTML = '<div class="practice271"><span id="practice-info">DaCrew Business</span><button class="quiet" id="practice-toggle">Wypr\xF3buj na przyk\u0142adzie</button></div><div id="business-panel"></div><details id="account271"><summary>Dane konta i bezpiecze\u0144stwo</summary>' + who + '<section id="bezpieczenstwo"></section>' + signout + "</details>";
+    identity();
+    security(auth, account, action2, message);
+    const showSecurity = () => {
+      if (location.hash === "#bezpieczenstwo") {
+        el("account271").open = true;
+        el("account271").scrollIntoView();
+      }
+    };
+    window.addEventListener("hashchange", showSecurity);
+    showSecurity();
+    let demo = false;
+    const mount = () => mountCampaign(el("business-panel"), demo ? exampleCampaigns() : (p) => exchange(auth, p), false, false, "brand");
+    let stop = mount();
+    el("practice-toggle").onclick = () => {
+      if (el("business-panel").hasAttribute("aria-busy")) return;
+      demo = !demo;
+      el("practice-info").textContent = demo ? "DEMO \xB7 Fikcyjne dane. Zmiany i pliki pozostan\u0105 wy\u0142\u0105cznie w tym podgl\u0105dzie i znikn\u0105 po jego zamkni\u0119ciu." : "DaCrew Business";
+      el("practice-toggle").textContent = demo ? "Wr\xF3\u0107 do mojej firmy" : "Wypr\xF3buj na przyk\u0142adzie";
+      stop();
+      stop = mount();
+    };
     return;
   }
   if (account.state === "register") {
@@ -2879,7 +3080,7 @@ function render() {
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="cc262" hidden></div><div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
   <section id="bezpieczenstwo"></section><h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
   identity();
-  if (active || inactive) addCampaign(el("cc262"));
+  if (active) addCampaign(el("cc262"));
   if (active) openCenter(el("cc262")).catch(() => {
   });
   security(auth, account, action2, message);
@@ -2932,12 +3133,22 @@ async function init() {
       if (callback && ["konto", "odzyskaj"].includes(route)) {
         const code = new URLSearchParams(location.search).get("code");
         history.replaceState(null, "", location.pathname);
+        if (route === "konto" && code && !localStorage.getItem(key + "-code-verifier")) {
+          location.replace("/logowanie/?potwierdzono=1");
+          return;
+        }
         const res = code ? await auth.auth.exchangeCodeForSession(code) : { error: true };
         if (res.error) notice = route === "odzyskaj" ? "Poprzedni link nie dzia\u0142a. Popro\u015B o nowy kod z e-maila." : "Link wygas\u0142 lub zosta\u0142 otwarty w innej przegl\u0105darce. Spr\xF3buj si\u0119 zalogowa\u0107 lub popro\u015B o nowy link.";
         else if (route === "odzyskaj") resetSession = true;
         else {
           await endConnect();
           await auth.auth.signOut({ scope: "local" });
+          const wasBusiness = sessionStorage.getItem("signup271") === "business" || res.data?.user?.user_metadata?.signup_portal === "business";
+          sessionStorage.removeItem("signup271");
+          if (wasBusiness) {
+            location.replace(loginURL(true) + "&potwierdzono=1");
+            return;
+          }
           notice = "Adres potwierdzony. Zaloguj si\u0119 has\u0142em, aby doko\u0144czy\u0107 rejestracj\u0119.";
         }
       }
@@ -2962,6 +3173,7 @@ async function init() {
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
         if (!await rpc("status")) failed = true;
+        else if (account?.business && localStorage.getItem("dacrew-connect-session")) await endConnect();
         else if (route === "konto" && account?.tier === "owner" && account.state === "active" && !account.devices) {
           const fresh = await auth.auth.getUser();
           if (fresh.error || fresh.data.user?.id !== data.session.user.id) throw Error();
