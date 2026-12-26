@@ -73,10 +73,10 @@ function mountBoard(root2, call, profile, demo = false, social) {
    ${(e2.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn2("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn2("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
     }
     return `<article class="dcItem ${e2.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e2)}${follow(e2)}</div>
-  <small>${kinds[e2.kind]}\u3000\xB7\u3000${when(e2.created)}\u3000${escape(e2.tag)}</small><p>${escape(e2.body)}</p>${extra}
+  <small>${e2.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e2.kind]}\u3000\xB7\u3000${when(e2.created)}\u3000${escape(e2.tag)}</small><p>${escape(e2.body)}</p>${extra}
   <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn2("react", t + " " + (e2.counts?.[i] || 0), id, e2.reaction === i + 1 ? "0" : String(i + 1), e2.reaction === i + 1)).join("")}
-  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
-  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${name(c)}\u3000${escape(c.body)} ${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own && social?.wall && !demo ? btn2("pinPost", e2.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e2.pinned ? "0" : "1") : ""}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn2("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn2("respond", "Odpowiedz", id, c.id)} ${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
   <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
   }
   function paint() {
@@ -114,6 +114,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
       if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
       if (social?.wall) social.onWall?.(b.wall264);
       board = b;
+      if (action2 === "follow" && !demo) window.dispatchEvent(new CustomEvent("dc-watch-list", { detail: b }));
       if (action2 === "reply") {
         for (const f of get2("Feed").querySelectorAll("form[data-reply]")) if (f.dataset.reply === data.id) f.reset();
       }
@@ -173,7 +174,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
     const input = f.querySelector("input"), body = input.value.trim();
     if (body) {
       const key2 = f.dataset.key ||= crypto.randomUUID();
-      void send("reply", { id: f.dataset.reply, body, nonce: key2 }).then(() => {
+      void send("reply", { id: f.dataset.reply, body, parent: f.dataset.parent, nonce: key2 }).then(() => {
         if (!f.isConnected) input.value = "";
       });
     }
@@ -228,6 +229,33 @@ function mountBoard(root2, call, profile, demo = false, social) {
       return;
     }
     const e2 = board.entries.find((x) => x.id === id);
+    if (a === "respond") {
+      const f = b.closest(".dcComments").querySelector("form"), input = f.querySelector("input");
+      const target = e2?.comments?.find((c) => c.id === v);
+      if (!target) return;
+      f.dataset.parent = v;
+      delete f.dataset.key;
+      input.value = ("@" + target.nick + " " + input.value).slice(0, 320);
+      input.focus();
+      if (!f.querySelector("[data-cancel]")) {
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.dataset.cancel = "1";
+        cancel.textContent = "Anuluj odpowied\u017A";
+        cancel.onclick = () => {
+          delete f.dataset.parent;
+          delete f.dataset.key;
+          input.value = input.value.replace(/^@\S+ /, "");
+          cancel.remove();
+        };
+        f.append(cancel);
+      }
+      return;
+    }
+    if (a === "heart") {
+      void send("heart", { id, v, liked: !e2?.comments?.find((c) => c.id === v)?.liked });
+      return;
+    }
     if (a === "copy" && e2?.slug) {
       if (demo) return msg("W demo schowek jest wy\u0142\u0105czony.");
       navigator.clipboard.writeText("https://clips.twitch.tv/" + e2.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
@@ -360,7 +388,7 @@ function mountControl(root2, call, mine) {
       html += '<div class="ccStats">' + cards(counts) + "</div>";
       for (const c of d.cases) html += `<details><summary>${esc(c.status)} \xB7 ${esc(c.category)} \xB7 ${esc(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc(c.details)}</p>${area === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc(c.reply)}</details>`;
     }
-    if (d.bytes != null) html += '<div class="ccStats">' + cards({ "Baza danych": (d.bytes / 1048576).toFixed(1) + " MB", "Czas serwera": time(d.serverTime) }) + "</div>";
+    if (d.bytes != null) html += '<div class="ccStats">' + cards({ ...d.health, "Baza danych": (d.bytes / 1048576).toFixed(1) + " MB", "Czas serwera": time(d.serverTime) }) + "</div>";
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area) ? [...phases, "Opublikowane"] : phases;
@@ -509,8 +537,11 @@ function mountSocial264(host, call, admin) {
     if (current2 === "Poziom i misje") {
       body = box(`<small>POZIOM ${x.level}\u3000 /\u3000 ${x.xp} XP</small><strong>${x.title}</strong><progress max="100" value="${x.percent}"></progress>${x.rest ? x.rest + " XP do kolejnego poziomu" : "Najwy\u017Cszy poziom"}<p>Za zatwierdzone aktywno\u015Bci i odebrane premie zdobywasz tyle samo XP co CP. Wydanie CP zachowuje poziom.</p><details><summary>\u015Acie\u017Cka rozwoju</summary>${levels264.map((t2) => "<p>" + t2[0] + " \xB7 " + t2[1] + "</p>").join("")}</details>`);
       const ready = data.missions?.filter((m) => !m.collected && m.done >= m.goal) || [];
+      const left = (data.missions || []).filter((m) => !m.collected && m.done < m.goal).reduce((n, m) => n + m.prize, 0);
+      body += "<p>Do zdobycia w nieuko\u0144czonych celach \xB7 " + left + " CP. Odznaka sezonu w Passport po odebraniu misji 5 godzin.</p>";
+      body += (data.boosts || []).map((b) => "<p>Weekend od " + e(b.date) + " \xB7 \xD7" + b.factor + " za zatwierdzone kwadranse</p>").join("");
       body += "<p>Misje licz\u0105 zatwierdzone kwadranse w czasie polskim. Odbierz bonus przed zako\u0144czeniem okresu.</p>" + (ready.length ? btn("collect", "Odbierz " + ready.reduce((n, m) => n + m.prize, 0) + " CP") : "");
-      body += '<div class="cp-grid">' + (data.missions || []).map((m) => box(`<b>${e(m.name)}</b><small>${m.done} / ${m.goal} ${m.key.includes("/team/") ? "os\xF3b" : m.key.includes("/ambassador/") ? "dni" : "kwadrans\xF3w"}</small><progress value="${Math.min(m.done, m.goal)}" max="${m.goal}"></progress>${m.collected ? "\u2713 Odebrano" : "+" + m.prize + " CP"}`)).join("") + "</div>";
+      body += '<div class="cp-grid">' + (data.missions || []).map((m) => box(`<b>${e(m.name)}</b><small>${m.done} / ${m.goal} ${m.key.includes("/boost/") ? "premia" : m.key.includes("/streak/") ? "dni" : m.key.includes("/community/") || m.key.includes("/team/") ? "os\xF3b" : m.key.includes("/ambassador/") ? "dni" : "kwadrans\xF3w"}</small><progress value="${Math.min(m.done, m.goal)}" max="${m.goal}"></progress>${m.collected ? "\u2713 Odebrano" : "+" + m.prize + " CP"}`)).join("") + "</div>";
     }
     if (current2 === "Wizyt\xF3wka") {
       const pins = (data.badges || []).filter((t2) => p.showcase.includes(t2.id));
@@ -533,6 +564,7 @@ function mountSocial264(host, call, admin) {
     }
     if (current2 === "Sezony i misje" && data.owner) {
       body = box(field("title", "Nazwa misji lub sezonu", "", "text", 55) + field("from", "Pierwszy dzie\u0144", data.today, "date") + btn("season", "Utw\xF3rz sezon 90 dni") + field("to", "Ostatni dzie\u0144 misji", data.today, "date") + field("blocks", "Kwadranse 1\u20132160", "4", "number") + field("bonus", "Premia na osob\u0119 1\u20131000 CP", "20", "number") + "<p>Misja obejmuje wszystkie konta. Odbi\xF3r do 7 dni po ko\u0144cu. Okresy sezon\xF3w nie mog\u0105 si\u0119 nak\u0142ada\u0107.</p>" + btn("challenge", "Dodaj misj\u0119"));
+      body += box(field("sat", "Sobota \xB7 kolejnych 180 dni", "", "date") + '<label>Mno\u017Cnik za czas antenowy<select name="factor"><option>2</option><option>3</option></select></label><p>Dotyczy soboty i niedzieli. Premi\u0119 trzeba odebra\u0107 w misjach. Jeden mno\u017Cnik na weekend, bez zmiany po zapisaniu.</p>' + btn("boost", "Zaplanuj weekend"));
       body += seasonList() + (data.custom || []).map((m) => box(e(m.title) + " \xB7 " + m.since + " \u2013 " + m.until_date + " \xB7 " + m.bonus + " CP " + btn("toggle", m.enabled ? "Wstrzymaj" : "Wzn\xF3w", m.id))).join("");
     }
     if (current2 === "Pomys\u0142y") {
@@ -595,6 +627,7 @@ function mountSocial264(host, call, admin) {
         p.pins = Array.from(root2.querySelectorAll("[name=pin]:checked"), (x) => x.value);
         if (p.pins.length > 5 || p.public && p.alias.length < 2 || p.featured && !/^[a-zA-Z0-9_-]{4,150}$/.test(p.featured)) return status("Sprawd\u017A pseudonim, klip i liczb\u0119 odznak.");
       }
+      if (a === "boost") Object.assign(p, { from: val("sat"), factor: Number(val("factor")) });
       if (a === "challenge" || a === "season") Object.assign(p, { body: val("title"), from: val("from"), to: val("to"), bonus: Number(val("bonus")), blocks: Number(val("blocks")) });
       if (a === "create") Object.assign(p, { body: val("name"), icon: val("icon") });
       if (a === "join") p.object = val("invite");
