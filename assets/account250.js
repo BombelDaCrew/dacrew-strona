@@ -58,25 +58,25 @@ function mountBoard(root2, call, profile, demo = false, social) {
   }
   adjust();
   kind.onchange = adjust;
-  const btn2 = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
-  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn2("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
-  const follow = (u) => u.u === board.me ? "" : btn2("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
-  function item(e2) {
-    const own = e2.u === board.me, id = e2.id;
+  const btn3 = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
+  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn3("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
+  const follow = (u) => u.u === board.me ? "" : btn3("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
+  function item(e3) {
+    const own = e3.u === board.me, id = e3.id;
     let extra = "";
-    if (e2.kind === "poll") extra = `<div class="dcPoll">${e2.options?.map((t, i) => btn2("vote", t + "\u3000\xB7 " + (e2.votes?.[i] || 0), id, String(i + 1), e2.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
-    if (e2.kind === "shot" && e2.slug && /^[\w-]{6,120}$/.test(e2.slug)) extra = `<p>clips.twitch.tv/${e2.slug}\u3000${btn2("copy", "Kopiuj link", id)}</p>`;
-    if (e2.kind === "crew" && e2.start) {
-      const closed = Date.parse(e2.start) < Date.now(), free = (e2.slots || 0) - (e2.confirmed || 0);
-      extra = `<div class="dcEvent"><b>${when(e2.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn2("calendar", "\uFF0B Kalendarz .ics", id)}
-   ${own || closed ? "" : e2.team ? btn2("join", (e2.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn2("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
-   ${(e2.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn2("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn2("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
+    if (e3.kind === "poll") extra = `<div class="dcPoll">${e3.options?.map((t, i) => btn3("vote", t + "\u3000\xB7 " + (e3.votes?.[i] || 0), id, String(i + 1), e3.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
+    if (e3.kind === "shot" && e3.slug && /^[\w-]{6,120}$/.test(e3.slug)) extra = `<p>clips.twitch.tv/${e3.slug}\u3000${btn3("copy", "Kopiuj link", id)}</p>`;
+    if (e3.kind === "crew" && e3.start) {
+      const closed = Date.parse(e3.start) < Date.now(), free = (e3.slots || 0) - (e3.confirmed || 0);
+      extra = `<div class="dcEvent"><b>${when(e3.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn3("calendar", "\uFF0B Kalendarz .ics", id)}
+   ${own || closed ? "" : e3.team ? btn3("join", (e3.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn3("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
+   ${(e3.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn3("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn3("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
     }
-    return `<article class="dcItem ${e2.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e2)}${follow(e2)}</div>
-  <small>${e2.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e2.kind]}\u3000\xB7\u3000${when(e2.created)}\u3000${escape(e2.tag)}</small><p>${escape(e2.body)}</p>${extra}
-  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn2("react", t + " " + (e2.counts?.[i] || 0), id, e2.reaction === i + 1 ? "0" : String(i + 1), e2.reaction === i + 1)).join("")}
-  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own && social?.wall && !demo ? btn2("pinPost", e2.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e2.pinned ? "0" : "1") : ""}${own && !demo ? btn2("editPost", "Edytuj", id) : ""}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
-  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn2("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn2("respond", "Odpowiedz", id, c.id)} ${c.u === board.me && !demo ? btn2("editNote", "Edytuj", id, c.id) : ""}${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+    return `<article class="dcItem ${e3.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e3)}${follow(e3)}</div>
+  <small>${e3.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e3.kind]}\u3000\xB7\u3000${when(e3.created)}\u3000${escape(e3.tag)}</small><p>${escape(e3.body)}</p>${extra}
+  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn3("react", t + " " + (e3.counts?.[i] || 0), id, e3.reaction === i + 1 ? "0" : String(i + 1), e3.reaction === i + 1)).join("")}
+  ${btn3("expand", "Komentarze (" + (e3.total || 0) + ")", id, "", expanded.has(id))}${btn3("save", e3.saved ? "Zapisano" : "Zapisz", id, e3.saved ? "0" : "1", !!e3.saved)}${own && social?.wall && !demo ? btn3("pinPost", e3.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e3.pinned ? "0" : "1") : ""}${own && !demo ? btn3("editPost", "Edytuj", id) : ""}${own ? btn3("delete", "Usu\u0144", id) : btn3("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e3.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn3("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn3("respond", "Odpowiedz", id, c.id)} ${c.u === board.me && !demo ? btn3("editNote", "Edytuj", id, c.id) : ""}${c.u === board.me ? btn3("erase", "Usu\u0144", id, c.id) : btn3("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
   <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
   }
   function paint() {
@@ -84,7 +84,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
     const img = root2.querySelector(".socStart .socInitial");
     if (img) img.outerHTML = face(board.nick, board.photo || social?.photo);
     if (!social?.wall) get2("Stats").textContent = board.nick + "\u3000\xB7\u3000Obserwuj\u0105cy " + board.followers + "\u3000\xB7\u3000Obserwujesz " + board.following.length;
-    const show = ([k, v]) => btn2("filter", v, k, "", mode === k);
+    const show = ([k, v]) => btn3("filter", v, k, "", mode === k);
     const keys = social?.wall ? ["all"] : teamView ? ["crew", "plan", "mine"] : ["all", "friends", "saved", "mine"];
     get2("Nav").innerHTML = social ? keys.map((k) => show([k, filters[k]])).join("") + (teamView ? "" : '<select aria-label="Rodzaj wpisu" id="boardType"><option value="all">Wszystkie typy</option>' + ["shot", "poll", "question"].map((k) => '<option value="' + k + '" ' + (mode === k ? "selected" : "") + ">" + filters[k] + "</option>").join("") + "</select>") : Object.entries(filters).map(show).join("");
     const type = root2.querySelector("#boardType");
@@ -93,9 +93,9 @@ function mountBoard(root2, call, profile, demo = false, social) {
       mode = type.value;
       void send();
     };
-    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e2) => !e2.id ? `<p>${escape(e2.nick)} \xB7 ${escape(e2.body)} \xB7 ${when(e2.created)}</p>` : btn2("find", e2.nick + " \xB7 " + e2.body + " \xB7 " + when(e2.created), e2.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
+    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e3) => !e3.id ? `<p>${escape(e3.nick)} \xB7 ${escape(e3.body)} \xB7 ${when(e3.created)}</p>` : btn3("find", e3.nick + " \xB7 " + e3.body + " \xB7 " + when(e3.created), e3.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
     const replies = new Map(Array.from(get2("Feed").querySelectorAll("form[data-reply]"), (f) => [f.dataset.reply, f.querySelector("input").value]));
-    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn2("prev", "\u2190 Nowsze") : ""}${board.more ? btn2("next", "Starsze \u2192") : ""}</div>`;
+    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn3("prev", "\u2190 Nowsze") : ""}${board.more ? btn3("next", "Starsze \u2192") : ""}</div>`;
     get2("Feed").querySelectorAll("form[data-reply]").forEach((f) => f.querySelector("input").value = replies.get(f.dataset.reply) || "");
   }
   let focus = "";
@@ -103,13 +103,13 @@ function mountBoard(root2, call, profile, demo = false, social) {
     get2("Msg").textContent = v;
   };
   const drafting = () => !!root2.querySelector("[data-editing]") || document.hidden || !root2.getClientRects().length || !compose.hidden || root2.contains(document.activeElement) && document.activeElement?.matches("input,textarea,select") || Array.from(root2.querySelectorAll("form[data-reply] input")).some((x) => x.value);
-  async function send(action2 = "feed", data = {}, silent = false) {
+  async function send(action3 = "feed", data = {}, silent = false) {
     if (!alive || busy2) return;
     busy2 = true;
     if (!silent) msg("\u0141\u0105czenie\u2026");
     root2.setAttribute("aria-busy", "true");
     try {
-      const value = await call({ action: action2, ...data, q, mode, page: page2, focus, ...social?.wall ? { wall: social.wall } : {}, ...directory.open ? { directory: true, search: lookup } : {} });
+      const value = await call({ action: action3, ...data, q, mode, page: page2, focus, ...social?.wall ? { wall: social.wall } : {}, ...directory.open ? { directory: true, search: lookup } : {} });
       if (!alive) return;
       const b = value;
       if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
@@ -118,11 +118,11 @@ function mountBoard(root2, call, profile, demo = false, social) {
       const ref = anchor?.dataset.key, y = anchor?.getBoundingClientRect().top;
       if (social?.wall) social.onWall?.(b.wall264);
       board = b;
-      if (action2 === "follow" && !demo) window.dispatchEvent(new CustomEvent("dc-watch-list", { detail: b }));
-      if (action2 === "reply") {
+      if (action3 === "follow" && !demo) window.dispatchEvent(new CustomEvent("dc-watch-list", { detail: b }));
+      if (action3 === "reply") {
         for (const f of get2("Feed").querySelectorAll("form[data-reply]")) if (f.dataset.reply === data.id) f.reset();
       }
-      if (action2 === "new") {
+      if (action3 === "new") {
         compose.reset();
         adjust();
         compose.hidden = true;
@@ -142,7 +142,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
         }
         return;
       }
-      msg(action2 === "flag" && !demo ? "Zg\u0142oszenie przyj\u0119te." : action2 === "feed" ? "" : demo ? "Zmieniono tylko w demo." : "Zapisano w Connect.");
+      msg(action3 === "flag" && !demo ? "Zg\u0142oszenie przyj\u0119te." : action3 === "feed" ? "" : demo ? "Zmieniono tylko w demo." : "Zapisano w Connect.");
     } catch (err) {
       if (alive) msg(err instanceof Error && err.message || "Operacja niepotwierdzona. Sprawd\u017A konto Connect i spr\xF3buj ponownie.");
     } finally {
@@ -177,22 +177,22 @@ function mountBoard(root2, call, profile, demo = false, social) {
     }
     if (f === compose) {
       const body2 = String(d.get("body")).trim(), tag = String(d.get("tag")).trim();
-      const options2 = d.getAll("answer").map((v) => String(v).trim()).filter(Boolean);
+      const options3 = d.getAll("answer").map((v) => String(v).trim()).filter(Boolean);
       const start = Date.parse(String(d.get("start")));
       const slug = String(d.get("url")).trim().match(/^https:\/\/(?:clips\.twitch\.tv\/|(?:www\.)?twitch\.tv\/\w+\/clip\/)([\w-]{6,120})(?:[?#].*)?$/)?.[1];
-      if (!body2 || kind.value === "poll" && (options2.length < 2 || new Set(options2).size !== options2.length)) return msg("Wpisz tre\u015B\u0107 i r\xF3\u017Cne warianty odpowiedzi.");
+      if (!body2 || kind.value === "poll" && (options3.length < 2 || new Set(options3).size !== options3.length)) return msg("Wpisz tre\u015B\u0107 i r\xF3\u017Cne warianty odpowiedzi.");
       if (kind.value === "crew" && !(start > Date.now())) return msg("Ustaw przysz\u0142\u0105 dat\u0119 transmisji.");
       if (kind.value === "shot" && !slug) return msg("Wklej prawid\u0142owy link do klipu Twitch.");
       clear();
       if (teamView && kind.value === "crew") mode = "crew";
-      void send("new", { nonce, body: body2, kind: kind.value, tag, options: options2, slug, start: start ? new Date(start).toISOString() : void 0, slots: Number(d.get("slots")) });
+      void send("new", { nonce, body: body2, kind: kind.value, tag, options: options3, slug, start: start ? new Date(start).toISOString() : void 0, slots: Number(d.get("slots")) });
       return;
     }
-    const input = f.querySelector("input"), body = input.value.trim();
+    const input2 = f.querySelector("input"), body = input2.value.trim();
     if (body) {
       const key2 = f.dataset.key ||= crypto.randomUUID();
       void send("reply", { id: f.dataset.reply, body, parent: f.dataset.parent, nonce: key2 }).then(() => {
-        if (!f.isConnected) input.value = "";
+        if (!f.isConnected) input2.value = "";
       });
     }
   };
@@ -245,38 +245,38 @@ function mountBoard(root2, call, profile, demo = false, social) {
       b.closest("article").querySelector(".dcComments").hidden = !now;
       return;
     }
-    const e2 = board.entries.find((x) => x.id === id);
-    if ((a === "editNote" || a === "editPost") && e2) {
-      const prior = a === "editNote" ? e2.comments?.find((c) => c.id === v)?.body : e2.body;
+    const e3 = board.entries.find((x) => x.id === id);
+    if ((a === "editNote" || a === "editPost") && e3) {
+      const prior = a === "editNote" ? e3.comments?.find((c) => c.id === v)?.body : e3.body;
       if (!prior) return;
       if (root2.querySelector("[data-editing]")) return msg("Najpierw zako\u0144cz otwart\u0105 edycj\u0119.");
-      const box2 = document.createElement("div"), input = document.createElement("textarea"), save = document.createElement("button"), cancel = document.createElement("button");
+      const box2 = document.createElement("div"), input2 = document.createElement("textarea"), save = document.createElement("button"), cancel = document.createElement("button");
       box2.dataset.editing = "1";
-      input.maxLength = v ? 320 : 800;
-      input.value = prior;
-      input.setAttribute("aria-label", "Zmie\u0144 tre\u015B\u0107");
+      input2.maxLength = v ? 320 : 800;
+      input2.value = prior;
+      input2.setAttribute("aria-label", "Zmie\u0144 tre\u015B\u0107");
       save.type = cancel.type = "button";
       save.textContent = "Zapisz zmian\u0119";
       cancel.textContent = "Anuluj";
       save.onclick = () => {
-        const body = input.value.trim();
+        const body = input2.value.trim();
         if (body && body !== prior) void send(a, { id, v, body, prior });
         else if (body) box2.remove();
       };
       cancel.onclick = () => box2.remove();
-      box2.append(input, save, cancel);
+      box2.append(input2, save, cancel);
       b.closest("article").prepend(box2);
-      input.focus();
+      input2.focus();
       return;
     }
     if (a === "respond") {
-      const f = b.closest(".dcComments").querySelector("form"), input = f.querySelector("input");
-      const target = e2?.comments?.find((c) => c.id === v);
+      const f = b.closest(".dcComments").querySelector("form"), input2 = f.querySelector("input");
+      const target = e3?.comments?.find((c) => c.id === v);
       if (!target) return;
       f.dataset.parent = v;
       delete f.dataset.key;
-      input.value = ("@" + target.nick + " " + input.value).slice(0, 320);
-      input.focus();
+      input2.value = ("@" + target.nick + " " + input2.value).slice(0, 320);
+      input2.focus();
       if (!f.querySelector("[data-cancel]")) {
         const cancel = document.createElement("button");
         cancel.type = "button";
@@ -285,7 +285,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
         cancel.onclick = () => {
           delete f.dataset.parent;
           delete f.dataset.key;
-          input.value = input.value.replace(/^@\S+ /, "");
+          input2.value = input2.value.replace(/^@\S+ /, "");
           cancel.remove();
         };
         f.append(cancel);
@@ -293,18 +293,18 @@ function mountBoard(root2, call, profile, demo = false, social) {
       return;
     }
     if (a === "heart") {
-      void send("heart", { id, v, liked: !e2?.comments?.find((c) => c.id === v)?.liked });
+      void send("heart", { id, v, liked: !e3?.comments?.find((c) => c.id === v)?.liked });
       return;
     }
-    if (a === "copy" && e2?.slug) {
+    if (a === "copy" && e3?.slug) {
       if (demo) return msg("W demo schowek jest wy\u0142\u0105czony.");
-      navigator.clipboard.writeText("https://clips.twitch.tv/" + e2.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
+      navigator.clipboard.writeText("https://clips.twitch.tv/" + e3.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
       return;
     }
-    if (a === "calendar" && e2?.start) {
+    if (a === "calendar" && e3?.start) {
       if (demo) return msg("Demo nie zapisuje plik\xF3w. W pe\u0142nym trybie pobierzesz termin z przypomnieniem 15 minut wcze\u015Bniej.");
       const date = (n) => new Date(n).toISOString().replace(/[-:]|\.\d+/g, "");
-      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e2.start)), "SUMMARY:DaCrew - " + e2.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e3.start)), "SUMMARY:DaCrew - " + e3.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
       const link = document.createElement("a");
       link.download = "DaCrew.ics";
       link.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
@@ -329,7 +329,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
     if (team) mode = "crew";
     void send();
   }
-  const switchEvent = (e2) => switchTo(e2.detail);
+  const switchEvent = (e3) => switchTo(e3.detail);
   root2.addEventListener("feed-mode", switchEvent);
   const sync = () => {
     if (!busy2) void send();
@@ -337,16 +337,16 @@ function mountBoard(root2, call, profile, demo = false, social) {
   window.addEventListener("dc-follow", sync);
   void send();
   if (social?.library && !demo) {
-    const input = compose.querySelector("input[name=url]");
+    const input2 = compose.querySelector("input[name=url]");
     const pick = document.createElement("select");
     pick.setAttribute("aria-label", "Biblioteka klip\xF3w Twitch");
     pick.add(new Option("Wybierz z biblioteki", ""));
-    input.after(pick);
+    input2.after(pick);
     let shots = [];
     pick.onchange = () => {
       const shot = shots[Number(pick.value) - 1];
       if (shot) {
-        input.value = shot.url;
+        input2.value = shot.url;
         const text = compose.querySelector("textarea");
         if (!text.value) text.value = shot.title.slice(0, 800);
       }
@@ -418,12 +418,12 @@ var checks = (rights) => Object.entries(labels).map(([k, t]) => `<label><input t
 var phases = ["Nowe", "Pilne", "W toku", "Do akceptacji", "Gotowe", "Archiwum"];
 function mountControl(root2, call, mine) {
   if (!mine?.staff || !mine.mfa) return;
-  let activity = "", batch = 0, area = "", seq = 0, page2 = 0, q = "", latest = {}, preview, active = true;
+  let activity = "", batch = 0, area2 = "", seq = 0, page2 = 0, q = "", latest = {}, preview, active = true;
   const allowed = (key2) => preview ? preview.rights.includes(key2) : mine.owner || mine.rights.includes(key2);
   root2.classList.add("cc262");
   root2.innerHTML = '<header><div><small>DACREW\u3000 /\u3000 ZESP\xD3\u0141</small><h2>Control Center</h2></div><b></b><button data-reload>Od\u015Bwie\u017C</button></header><nav></nav><output role="status"></output><div class="ccBody"></div>';
   const body = root2.querySelector(".ccBody"), out = root2.querySelector("output"), nav = root2.querySelector("nav");
-  const status = (s) => {
+  const status2 = (s) => {
     out.textContent = s;
   };
   const button2 = (a, id, t) => `<button type="button" data-do="${a}" data-id="${esc(id)}">${esc(t)}</button>`;
@@ -432,20 +432,20 @@ function mountControl(root2, call, mine) {
     return `<form data-op="role"><label>Nazwa<input name="title" value="${esc(r.name)}" required minlength="2" maxlength="36" ${r.name ? "readonly" : ""}></label><label>Symbol<input name="emblem" maxlength="6" value="${esc(r.emblem || "\u25C6")}"></label><label>Kolor<input name="color" type="color" value="${esc(r.color || "#ad8afa")}"></label><label>Pozycja<input name="priority" type="number" min="1" max="999" value="${r.priority || 100}" required></label>${rights(r)}<button>Zapisz rang\u0119</button></form>`;
   }
   function paint(d) {
-    const canWrite = allowed(area + ".write") && !preview;
-    const search = ["users", "roles", "support"].includes(area) ? `<form data-op="find"><input name="q" placeholder="${area === "support" ? "E-mail, temat lub numer" : "Nick, ID, ranga, wersja"}" value="${esc(q)}">${area === "users" ? `<label>Aktywno\u015B\u0107 <select name="active">${[["", "Wszystkie"], ["1", "Doba"], ["7", "7 dni"], ["30", "30 dni"]].map(([v, n]) => `<option value="${v}" ${v === activity ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button>Szukaj</button></form>` : "";
-    let html = `<h3>${sections[area]}</h3><p>${purposes[area] || ""}</p>${search}`;
-    if (area === "overview") html += `<div class="ccStats">${cards(d.metrics)}</div><h4>Rejestracje \xB7 ostatnie 30 dni</h4><div class="ccPlot">${d.days.map((n, i) => `<i title="${29 - i} dni temu \xB7 ${n}" style="height:${Math.max(3, 100 * n / Math.max(1, ...d.days))}%"></i>`).join("")}</div><h4>Wersje zg\u0142oszone przez Connect</h4><div class="ccStats">${cards(d.versions) || "Brak danych"}</div>`;
-    if (area === "roles") {
+    const canWrite = allowed(area2 + ".write") && !preview;
+    const search = ["users", "roles", "support"].includes(area2) ? `<form data-op="find"><input name="q" placeholder="${area2 === "support" ? "E-mail, temat lub numer" : "Nick, ID, ranga, wersja"}" value="${esc(q)}">${area2 === "users" ? `<label>Aktywno\u015B\u0107 <select name="active">${[["", "Wszystkie"], ["1", "Doba"], ["7", "7 dni"], ["30", "30 dni"]].map(([v, n]) => `<option value="${v}" ${v === activity ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button>Szukaj</button></form>` : "";
+    let html = `<h3>${sections[area2]}</h3><p>${purposes[area2] || ""}</p>${search}`;
+    if (area2 === "overview") html += `<div class="ccStats">${cards(d.metrics)}</div><h4>Rejestracje \xB7 ostatnie 30 dni</h4><div class="ccPlot">${d.days.map((n, i) => `<i title="${29 - i} dni temu \xB7 ${n}" style="height:${Math.max(3, 100 * n / Math.max(1, ...d.days))}%"></i>`).join("")}</div><h4>Wersje zg\u0142oszone przez Connect</h4><div class="ccStats">${cards(d.versions) || "Brak danych"}</div>`;
+    if (area2 === "roles") {
       html += "<p>Zaznacz widoczne sekcje. Zapis wymaga r\xF3wnie\u017C dost\u0119pu do danej sekcji. Ka\u017Cdy cz\u0142onek administracji potrzebuje Authenticatora. Ranga bez uprawnie\u0144 jest wy\u0142\u0105cznie odznak\u0105.</p>";
       html += d.roles.map((r) => `<details><summary><b style="color:${esc(r.color)}">${esc(r.emblem)} ${esc(r.name)}</b> \xB7 ${r.rights.length} uprawnie\u0144</summary>${button2("preview", r.name, "Podgl\u0105d menu")}${editRole(r)}</details>`).join("") + "<details><summary>\uFF0B Utw\xF3rz rang\u0119</summary>" + editRole() + "</details><h4>Przydziel dost\u0119p do konta</h4>";
       html += (d.members || []).map((u) => `<details><summary>${esc(u.nick || u.subject)} \xB7 ${esc(u.role || "Bez rangi")} ${u.until_at ? "do " + time(u.until_at) : ""}</summary><small>${esc(u.uid)}</small><form data-op="assign" data-id="${u.uid}"><label>Ranga<select name="title"><option value="">Odbierz dost\u0119p</option>${options(d.roles.map((r) => r.name), u.role)}</select></label><label>Do kiedy (puste = bezterminowo)<input name="expires" type="datetime-local" value="${u.until_at ? new Date(Date.parse(u.until_at) - new Date(u.until_at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""}"></label><label><input type="checkbox" name="custom" ${u.custom_access ? "checked" : ""}> Indywidualne uprawnienia zamiast rangi</label>${rights({ rights: u.custom_access || d.roles.find((r) => r.name === u.role)?.rights })}<button>Zastosuj</button></form></details>`).join("");
     }
-    if (area === "flags") for (const [name, title2] of Object.entries(switches)) {
+    if (area2 === "flags") for (const [name, title2] of Object.entries(switches)) {
       const f = d.flags.find((v) => v.name === name);
       html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title2}</label><label>Ranga lub *<input name="tag" value="${esc(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
     }
-    if (area === "security" && allowed("moderate")) html += '<form data-op="moderate"><input required name="id" placeholder="ID Twitch" pattern="[0-9]+"><select name="state">' + options(["Ostrze\u017Cenie", "Wyciszenie", "Blokada"]) + '</select><label>Godziny<input type="number" name="hours" value="1" min="1" max="720" required></label><input name="body" minlength="6" placeholder="Uzasadnienie" required><button>Na\u0142\xF3\u017C kar\u0119</button></form>';
+    if (area2 === "security" && allowed("moderate")) html += '<form data-op="moderate"><input required name="id" placeholder="ID Twitch" pattern="[0-9]+"><select name="state">' + options(["Ostrze\u017Cenie", "Wyciszenie", "Blokada"]) + '</select><label>Godziny<input type="number" name="hours" value="1" min="1" max="720" required></label><input name="body" minlength="6" placeholder="Uzasadnienie" required><button>Na\u0142\xF3\u017C kar\u0119</button></form>';
     for (const u of d.users || []) html += `<details><summary>${esc(u.nick || u.uid)} \xB7 ${esc(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc(u.uid)} \xB7 Twitch ${esc(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)} \xB7 ${esc(u.role)} \xB7 ${esc(u.version)}
  ${mine.owner ? `<h4>Sesje i urz\u0105dzenia</h4>${(u.devices || []).map((dev) => `<form data-op="logout266" data-id="${esc(u.uid)}"><input type="hidden" name="device" value="${esc(dev.key)}">${esc(dev.agent || "Sesja")} \xB7 ${time(dev.updated)}<button>Wyloguj t\u0119 sesj\u0119</button></form>`).join("")}
  <form data-op="limit266" data-id="${esc(u.uid)}"><select name="title"><option value="posts">Wpisy</option><option value="comments">Komentarze</option><option value="follows">Obserwowanie</option></select><label>Godziny (0 cofa)<input required type="number" name="hours" min="0" max="720" value="1"></label><button>Ogranicz</button></form>${Object.entries(u.limits || {}).map(([k, v]) => esc(k) + " do " + time(v)).join(" \xB7 ")}
@@ -469,13 +469,13 @@ function mountControl(root2, call, mine) {
       const counts = {};
       for (const c of d.cases) counts[c.category] = (counts[c.category] || 0) + 1;
       html += '<div class="ccStats">' + cards(counts) + "</div>";
-      for (const c of d.cases) html += `<details><summary>${esc(c.status)} \xB7 ${esc(c.category)} \xB7 ${esc(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc(c.details)}</p>${area === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc(c.reply)}</details>`;
+      for (const c of d.cases) html += `<details><summary>${esc(c.status)} \xB7 ${esc(c.category)} \xB7 ${esc(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc(c.details)}</p>${area2 === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc(c.reply)}</details>`;
     }
     if (d.bytes != null) html += '<div class="ccStats">' + cards({ ...d.health, "Baza danych": (d.bytes / 1048576).toFixed(1) + " MB", "Czas serwera": time(d.serverTime) }) + "</div>";
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
-      const states2 = ["site", "communications"].includes(area) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area === "communications" ? "og\u0142oszenie" : area === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.6.6 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      const states2 = ["site", "communications"].includes(area2) ? [...phases, "Opublikowane"] : phases;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.0 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
       for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
@@ -487,44 +487,44 @@ function mountControl(root2, call, mine) {
   async function load() {
     const n = ++seq;
     const keys = Object.keys(sections).filter(allowed);
-    if (!keys.includes(area)) area = keys[0];
+    if (!keys.includes(area2)) area2 = keys[0];
     root2.querySelector("header b").textContent = preview ? "Podgl\u0105d \xB7 " + preview.name : mine.role;
-    nav.innerHTML = (preview ? button2("exit", "", "Zako\u0144cz podgl\u0105d") : "") + keys.map((k) => `<button data-area="${k}" aria-pressed="${area === k}">${sections[k]}</button>`).join("");
+    nav.innerHTML = (preview ? button2("exit", "", "Zako\u0144cz podgl\u0105d") : "") + keys.map((k) => `<button data-area="${k}" aria-pressed="${area2 === k}">${sections[k]}</button>`).join("");
     body.replaceChildren();
     if (preview) {
-      status("Podgl\u0105d menu bez danych. " + (keys.length ? keys.map((k) => sections[k]).join(" \xB7 ") : "Brak dost\u0119pu do panelu"));
+      status2("Podgl\u0105d menu bez danych. " + (keys.length ? keys.map((k) => sections[k]).join(" \xB7 ") : "Brak dost\u0119pu do panelu"));
       return;
     }
-    status("Pobieranie\u2026");
+    status2("Pobieranie\u2026");
     const t = performance.now();
     try {
-      const d = await call({ op: "read", area, page: page2, q, active: activity, batch });
+      const d = await call({ op: "read", area: area2, page: page2, q, active: activity, batch });
       if (!active || seq !== n) return;
       latest = d;
       paint(d);
-      status("Aktualne \xB7 " + Math.round(performance.now() - t) + " ms");
+      status2("Aktualne \xB7 " + Math.round(performance.now() - t) + " ms");
     } catch {
-      if (n === seq) status("Brak dost\u0119pu lub po\u0142\u0105czenia. Od\u015Bwie\u017C sesj\u0119 i sprawd\u017A Authenticator.");
+      if (n === seq) status2("Brak dost\u0119pu lub po\u0142\u0105czenia. Od\u015Bwie\u017C sesj\u0119 i sprawd\u017A Authenticator.");
     }
   }
   async function save(p) {
-    if (preview || !active || !confirm("Potwierdzasz zmian\u0119 w sekcji \u201E" + sections[area] + "\u201D?" + (p.op === "mail266" && p.body ? " Odpowied\u017A zostanie wys\u0142ana na adres nadawcy." : "") + (p.state === "Opublikowane" ? " Tre\u015B\u0107 zostanie udost\u0119pniona odbiorcom." : ""))) return;
+    if (preview || !active || !confirm("Potwierdzasz zmian\u0119 w sekcji \u201E" + sections[area2] + "\u201D?" + (p.op === "mail266" && p.body ? " Odpowied\u017A zostanie wys\u0142ana na adres nadawcy." : "") + (p.state === "Opublikowane" ? " Tre\u015B\u0107 zostanie udost\u0119pniona odbiorcom." : ""))) return;
     const n = ++seq;
-    status("Zapisywanie\u2026");
+    status2("Zapisywanie\u2026");
     body.inert = true;
     try {
-      const r = await call({ ...p, area });
+      const r = await call({ ...p, area: area2 });
       if (!r?.saved) throw Error();
       if (n === seq) await load();
     } catch {
-      if (n === seq) status("Nie potwierdzono zmiany. Sprawd\u017A dane i uprawnienia.");
+      if (n === seq) status2("Nie potwierdzono zmiany. Sprawd\u017A dane i uprawnienia.");
     } finally {
       body.inert = false;
     }
   }
-  root2.onsubmit = (e2) => {
-    e2.preventDefault();
-    const form = e2.target, f = new FormData(form), op = form.dataset.op;
+  root2.onsubmit = (e3) => {
+    e3.preventDefault();
+    const form2 = e3.target, f = new FormData(form2), op = form2.dataset.op;
     if (op === "find") {
       q = String(f.get("q"));
       activity = String(f.get("active") || "");
@@ -533,24 +533,24 @@ function mountControl(root2, call, mine) {
       void load();
       return;
     }
-    const p = { id: form.dataset.id, ...Object.fromEntries(f), op, rights: f.getAll("rights"), custom: f.has("custom"), enabled: f.has("enabled") };
+    const p = { id: form2.dataset.id, ...Object.fromEntries(f), op, rights: f.getAll("rights"), custom: f.has("custom"), enabled: f.has("enabled") };
     for (const k of ["expires", "start"]) if (p[k]) p[k] = new Date(p[k]).toISOString();
     void save(p);
   };
-  root2.oninput = (e2) => {
-    const el2 = e2.target;
+  root2.oninput = (e3) => {
+    const el2 = e3.target;
     if (el2.hasAttribute("data-template") && el2.value) {
       const field3 = el2.closest("form").querySelector("textarea");
       if (!field3.value || confirm("Zast\u0105pi\u0107 tekst odpowiedzi?")) field3.value = el2.value;
     }
     if (el2.hasAttribute("data-filter")) body.querySelectorAll("[data-item]").forEach((x) => x.hidden = !x.textContent?.toLowerCase().includes(el2.value.toLowerCase()));
   };
-  root2.onclick = (e2) => {
-    const b = e2.target.closest("button");
+  root2.onclick = (e3) => {
+    const b = e3.target.closest("button");
     if (!b || b.type === "submit" && b.closest("form")) return;
     const { area: key2, do: op, id } = b.dataset;
     if (key2) {
-      area = key2;
+      area2 = key2;
       q = "";
       page2 = 0;
       activity = "";
@@ -558,7 +558,7 @@ function mountControl(root2, call, mine) {
     } else if (op === "preview") preview = latest.roles.find((r) => r.name === id);
     else if (op === "exit") {
       preview = null;
-      area = "roles";
+      area2 = "roles";
     } else if (op === "older") batch++;
     else if (op === "recent") batch--;
     else if (op === "next") page2++;
@@ -566,7 +566,7 @@ function mountControl(root2, call, mine) {
     else if (op === "lift") return void save({ op, id });
     else if (op === "export") {
       const a = document.createElement("a");
-      a.download = "DaCrew-" + area + ".json";
+      a.download = "DaCrew-" + area2 + ".json";
       a.href = URL.createObjectURL(new Blob([JSON.stringify(latest.items, null, 2)], { type: "application/json" }));
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 3e3);
@@ -615,7 +615,7 @@ function mountSocial264(host, call, admin) {
   root2.hidden = true;
   host.replaceChildren(menu, holder, root2);
   menu.querySelector("button").setAttribute("aria-pressed", "true");
-  const status = (s) => {
+  const status2 = (s) => {
     const a = root2.querySelector("[role=status]");
     if (a) a.textContent = s;
   };
@@ -721,7 +721,7 @@ function mountSocial264(host, call, admin) {
         p.featured = val("featured").replace(/^https:\/\/clips\.twitch\.tv\//, "").split("?")[0];
         p.public = checked("public");
         p.pins = Array.from(root2.querySelectorAll("[name=pin]:checked"), (x) => x.value);
-        if (p.pins.length > 5 || p.public && p.alias.length < 2 || p.featured && !/^[a-zA-Z0-9_-]{4,150}$/.test(p.featured)) return status("Sprawd\u017A pseudonim, klip i liczb\u0119 odznak.");
+        if (p.pins.length > 5 || p.public && p.alias.length < 2 || p.featured && !/^[a-zA-Z0-9_-]{4,150}$/.test(p.featured)) return status2("Sprawd\u017A pseudonim, klip i liczb\u0119 odznak.");
       }
       if (a === "boost") Object.assign(p, { from: val("sat"), factor: Number(val("factor")) });
       if (a === "challenge" || a === "season") Object.assign(p, { body: val("title"), from: val("from"), to: val("to"), bonus: Number(val("bonus")), blocks: Number(val("blocks")) });
@@ -738,9 +738,9 @@ function mountSocial264(host, call, admin) {
       if (!res?.ok && !res?.repeat) throw Error();
       window.dispatchEvent(new Event("dc-cp"));
       await reload();
-      status("Zapisano.");
+      status2("Zapisano.");
     } catch {
-      status("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Sprawd\u017A dane, uprawnienia i po\u0142\u0105czenie. Przed ponowieniem od\u015Bwie\u017C widok.");
+      status2("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Sprawd\u017A dane, uprawnienia i po\u0142\u0105czenie. Przed ponowieniem od\u015Bwie\u017C widok.");
     } finally {
       busy2 = false;
     }
@@ -762,7 +762,7 @@ function mountSocial264(host, call, admin) {
         else paint();
       }
     } catch {
-      status("Brak po\u0142\u0105czenia.");
+      status2("Brak po\u0142\u0105czenia.");
     } finally {
       busy2 = false;
     }
@@ -792,10 +792,10 @@ function mountCrew(host, call, admin = false) {
   const social = mountSocial264(host, call, admin);
   social.holder.replaceChildren(root2);
   social.holder.addEventListener("return", () => {
-    if (!closed && !busy2) void refresh().catch(() => status("Od\u015Bwie\u017C portfel."));
+    if (!closed && !busy2) void refresh().catch(() => status2("Od\u015Bwie\u017C portfel."));
   });
   const value = (k) => root2.querySelector('[name="' + k + '"]')?.value.trim() || "";
-  const status = (msg) => {
+  const status2 = (msg) => {
     const s = root2.querySelector("[role=status]");
     if (s) {
       s.textContent = msg;
@@ -872,8 +872,8 @@ function mountCrew(host, call, admin = false) {
     uid2 = x.wallet.uid;
     render2(msg);
   }
-  async function click(e2) {
-    const el2 = e2.target.closest("[data-do]");
+  async function click(e3) {
+    const el2 = e3.target.closest("[data-do]");
     if (!el2 || busy2 || el2.disabled || closed) return;
     const op = el2.dataset.do, id = el2.dataset.id, i = data.items?.find((x) => x.id === id);
     const amount = Number(value("amount")), before = data.wallet?.cp;
@@ -920,11 +920,11 @@ function mountCrew(host, call, admin = false) {
       let question = el2.textContent + "?";
       if (["adjust", "undo", "grant", "revoke", "freeze", "reject", "refund", "issue", "approve"].includes(op)) {
         p.reason = value("reason");
-        if (p.reason.length < 3) return status("Podaj pow\xF3d operacji, minimum 3 znaki.");
+        if (p.reason.length < 3) return status2("Podaj pow\xF3d operacji, minimum 3 znaki.");
         question += "\nKonto " + p.uid + "\n" + p.reason;
       }
       if (op === "adjust") {
-        if (!Number.isInteger(amount) || !amount || before + amount < 0 || Math.abs(amount) > 1e5) return status("Sprawd\u017A kwot\u0119. Saldo nie mo\u017Ce by\u0107 ujemne.");
+        if (!Number.isInteger(amount) || !amount || before + amount < 0 || Math.abs(amount) > 1e5) return status2("Sprawd\u017A kwot\u0119. Saldo nie mo\u017Ce by\u0107 ujemne.");
         Object.assign(p, { amount, before });
         question += "\n" + before + " \u2192 " + (before + amount) + " CP";
       }
@@ -935,7 +935,7 @@ function mountCrew(host, call, admin = false) {
       }
       if (op === "approve" || op === "reject") {
         p.codes = Array.from(root2.querySelectorAll("[name=check]:checked"), (x) => x.value);
-        if (!p.codes.length) return status("Zaznacz wpisy do rozliczenia.");
+        if (!p.codes.length) return status2("Zaznacz wpisy do rozliczenia.");
         question += "\n" + p.codes.length + " wpis\xF3w \xB7 " + data.claims.filter((x) => p.codes.includes(x.code)).reduce((n, x) => n + x.points, 0) + " CP";
       }
       if (op === "rate") {
@@ -957,20 +957,20 @@ function mountCrew(host, call, admin = false) {
       }
       if (op === "tracking" && data.wallet.paused) question += "\nAplikacja b\u0119dzie przekazywa\u0107 na serwer DaCrew ID kana\u0142u i transmisji, czas, kategori\u0119 i liczb\u0119 widz\xF3w w celu rozliczenia punkt\xF3w.";
       if (!confirm(question) || closed) return;
-      status("Zapisywanie\u2026");
+      status2("Zapisywanie\u2026");
       const result = await call(p);
       if (!result?.ok && !result?.repeat) throw Error();
       edit = void 0;
       window.dispatchEvent(new Event("dc-cp"));
       await refresh("Zapisano.");
     } catch {
-      status("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Od\u015Bwie\u017C dane, sprawd\u017A saldo, uprawnienia i stan nagrody przed ponowieniem.");
+      status2("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Od\u015Bwie\u017C dane, sprawd\u017A saldo, uprawnienia i stan nagrody przed ponowieniem.");
     } finally {
       busy2 = false;
     }
   }
-  root2.addEventListener("input", (e2) => {
-    if (e2.target.name === "filter") {
+  root2.addEventListener("input", (e3) => {
+    if (e3.target.name === "filter") {
       const q = value("filter").toLocaleLowerCase("pl");
       root2.querySelectorAll("article").forEach((x) => x.hidden = !x.textContent?.toLocaleLowerCase("pl").includes(q));
     }
@@ -978,12 +978,236 @@ function mountCrew(host, call, admin = false) {
   root2.addEventListener("click", click);
   root2.innerHTML = '<div role="status">\u0141adowanie portfela\u2026</div>' + button("reload", "Od\u015Bwie\u017C");
   busy2 = true;
-  void refresh().catch(() => status("Crew Point wymaga aktywnego konta i po\u0142\u0105czenia z serwerem.")).finally(() => busy2 = false);
+  void refresh().catch(() => status2("Crew Point wymaga aktywnego konta i po\u0142\u0105czenia z serwerem.")).finally(() => busy2 = false);
   return () => {
     closed = true;
     social.stop();
     root2.removeEventListener("click", click);
     root2.remove();
+  };
+}
+
+// ../src/shared/campaign270.ts
+var e2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var money = (n) => n ? (n / 100).toLocaleString("pl-PL", { style: "currency", currency: "PLN" }) : "Barter";
+var time4 = (x) => new Date(x).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
+var types = ["Overlay", "Produkt", "Lokowanie", "Ambasador"];
+var phases2 = { review: "Weryfikacja", verified: "Zweryfikowana", rejected: "Odrzucona", suspended: "Zawieszona", open: "Nab\xF3r", paused: "Wstrzymana", closed: "Zamkni\u0119ta", pending: "Zg\u0142oszenie", shortlisted: "Wyb\xF3r marki", accepted: "Do realizacji", withdrawn: "Wycofano", declined: "Odmowa", proof: "Do sprawdzenia", done: "Do rozliczenia", settled: "Rozliczono" };
+var labels3 = { brand: "Wy\u015Blij firm\u0119 do weryfikacji", verify: "Zatwierd\u017A firm\u0119", rejectBrand: "Odrzu\u0107 firm\u0119", suspend: "Zawie\u015B firm\u0119", restore: "Przywr\xF3\u0107 firm\u0119", offer: "Prze\u015Blij do DaCrew", publish: "Otw\xF3rz nab\xF3r", rejectOffer: "Odrzu\u0107 ofert\u0119", pause: "Wstrzymaj", resume: "Wzn\xF3w", close: "Zamknij nab\xF3r i kampani\u0119", apply: "Zg\u0142o\u015B si\u0119", report: "Zg\u0142o\u015B problem", withdraw: "Wycofaj zg\u0142oszenie", shortlist: "Zarekomenduj tw\xF3rc\u0119", accept: "Przydziel miejsce", decline: "Odrzu\u0107 zg\u0142oszenie", proof: "Wy\u015Blij dow\xF3d", revise: "Popro\u015B o popraw\u0119", complete: "Potwierd\u017A wykonanie", settle: "Oznacz jako rozliczone" };
+var note = (s) => s ? '<p class="brief270">' + e2(s) + "</p>" : "";
+var status = (s) => '<b class="tag270">' + e2(phases2[s] || s) + "</b>";
+var btn2 = (op, name, id = "", hot = false) => '<button type="button" class="' + (hot ? "hot270" : "") + '" data-op="' + op + '" data-id="' + e2(id) + '">' + e2(name) + "</button>";
+var input = (name, label, attrs, value = "") => "<label>" + label + '<input name="' + name + '" required ' + attrs + ' value="' + e2(value) + '"></label>';
+var area = (name, label, min = 10, max = 600, value = "") => '<label class="wide270">' + label + '<textarea name="' + name + '" required rows="3" minlength="' + min + '" maxlength="' + max + '">' + e2(value) + "</textarea></label>";
+var options2 = (names) => names.map((x) => "<option>" + e2(x) + "</option>").join("");
+function form(op, id, fields, disclosure = "") {
+  return '<form data-op="' + op + '" data-id="' + e2(id) + '">' + fields + (disclosure ? '<label class="wide270 confirm270"><input type="checkbox" required>' + disclosure + "</label>" : "") + '<button class="hot270">' + labels3[op] + "</button></form>";
+}
+function action(op, id) {
+  const label = op === "report" ? "Opisz problem dla zespo\u0142u DaCrew" : op === "apply" ? "Co proponujesz marce?" : op === "proof" ? "Publiczny link do klipu Twitch lub VOD, bez parametr\xF3w \u015Bledz\u0105cych" : "Uzasadnienie widoczne dla uczestnik\xF3w";
+  const check = { verify: "Sprawdzi\u0142em wpis w rejestrze, NIP, domen\u0119 i umocowanie osoby zg\u0142aszaj\u0105cej.", restore: "Ponownie zweryfikowa\u0142em firm\u0119 i jej oferty.", publish: "Sprawdzi\u0142em warunki, oznaczenie reklamy i tre\u015B\u0107. Nie ma pr\xF3\u015Bb o wp\u0142at\u0119, has\u0142a ani poufne dane.", apply: "Udost\u0119pniam marce i DaCrew nick Twitch i tre\u015B\u0107 zg\u0142oszenia. Znam warunki i obowi\u0105zek oznaczenia reklamy.", settle: "Potwierdzam rozliczenie poza aplikacj\u0105. Ta operacja nie zleca przelewu.", proof: "Udost\u0119pniam ten link DaCrew i firmie.", withdraw: "Ko\u0144cz\u0119 udzia\u0142. Nie b\u0119d\u0119 m\xF3g\u0142 ponownie zg\u0142osi\u0107 si\u0119 do tej kampanii." };
+  const simple = ["shortlist", "withdraw"].includes(op);
+  return "<details><summary>" + labels3[op] + "</summary>" + form(op, id, simple ? "" : op === "proof" ? input("note", label, 'type="url" maxlength="600" placeholder="https://clips.twitch.tv/\u2026"') : area("note", label, ["apply", "report"].includes(op) ? 10 : 6), check[op] || (simple ? "Potwierdzam wyb\xF3r." : "")) + "</details>";
+}
+function registration(b) {
+  return "<h3>Profil reklamodawcy</h3><p>Polskie firmy \u2022 bez zakupu licencji. DaCrew r\u0119cznie sprawdzi dane. Sam poprawny NIP nie potwierdza to\u017Csamo\u015Bci.</p>" + form(
+    "brand",
+    "",
+    input("company", "Nazwa rejestrowa", 'minlength="2" maxlength="80"', b?.company) + input("nip", "NIP \xB7 10 cyfr", 'inputmode="numeric" pattern="[0-9]{10}"', b?.nip) + input("domain", "Domena bez https://", 'maxlength="140" placeholder="firma.pl"', b?.domain) + area("focus", "Jakich tw\xF3rc\xF3w szukasz? Gry, tematyka, grupa odbiorc\xF3w", 3, 320, b?.focus),
+    "Reprezentuj\u0119 firm\u0119. Dane trafi\u0105 do zespo\u0142u DaCrew. Nazwa firmy pojawi si\u0119 przy zatwierdzonych ofertach."
+  ) + "<p>Po zg\u0142oszeniu napisz z firmowej domeny na support@dacrew.pl i podaj numer wniosku. Nie przesy\u0142aj dokument\xF3w to\u017Csamo\u015Bci.</p>";
+}
+function offerForm(today) {
+  return "<details><summary>\uFF0B Utw\xF3rz kampani\u0119</summary>" + form(
+    "offer",
+    "",
+    input("title", "Tytu\u0142", 'minlength="4" maxlength="84"') + input("category", "Gra lub tematyka", 'minlength="2" maxlength="60"') + '<label>Format<select name="kind">' + options2(types) + "</select></label>" + input("amount", "PLN za osob\u0119 \xB7 0 tylko dla produktu", 'type="number" step="0.01" min="0" max="1000000"') + input("seats", "Liczba miejsc", 'type="number" min="1" max="200"', "1") + input("starts", "Pocz\u0105tek \xB7 czas polski", 'type="date" min="' + today + '"', today) + input("ends", "Ostatni dzie\u0144 \xB7 maks. rok od dzi\u015B", 'type="date" min="' + today + '"') + area("brief", "Warunki, liczba emisji, grupa odbiorc\xF3w i wymagany dow\xF3d. Przy produkcie opisz wysy\u0142k\u0119 bez adres\xF3w.", 20, 1200) + '<div class="wide270 grid270" data-slot>' + input("caption", "Tekst obok oznaczenia REKLAMA", 'minlength="3" maxlength="62"') + input("seconds", "Czas emisji \xB7 5\u201390 s", 'type="number" min="5" max="90"', "20") + input("spacing", "Odst\u0119p w automacie \xB7 5\u2013180 min", 'type="number" min="5" max="180"', "30") + "</div>",
+    "Akceptuj\u0119 r\u0119czn\u0105 kontrol\u0119 kampanii. Warunki b\u0119d\u0105 widoczne dla tw\xF3rc\xF3w. P\u0142atno\u015Bci w aplikacji s\u0105 wy\u0142\u0105czone."
+  ) + "</details>";
+}
+function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "market") {
+  let alive = true, busy2 = false, data = {}, tab = admin ? "review" : initial2, query = "", kind = "", timer = 0;
+  root2.classList.add("dc270");
+  root2.innerHTML = "<header><div><small>DACREW\u3000 /\u3000 PARTNERZY</small><h2>Centrum wsp\xF3\u0142prac</h2></div>" + btn2("refresh", "Od\u015Bwie\u017C") + '</header><div data-live></div><div data-bar></div><div data-content></div><div role="status" aria-live="polite"></div>';
+  const find = (s) => root2.querySelector(s);
+  const message2 = (s) => {
+    find("[role=status]").textContent = s;
+  };
+  const adminTabs = { review: "Moderacja", brands: "Firmy", ledger: "Rozliczenia", log: "Historia" };
+  async function progress() {
+    if (!desktop || admin || !alive) return;
+    try {
+      const r = await call({ op: "status270" });
+      if (!alive) return;
+      const on = r && (r.next || r.until > Date.now());
+      const live = find("[data-live]");
+      live.innerHTML = on ? '<div class="strip270"><b>' + (r.until > Date.now() ? "Trwa emisja" : "Automat w\u0142\u0105czony") + "</b> \xB7 " + r.count + " start\xF3w" + (r.next ? " \xB7 kolejna " + time4(r.next) : "") + btn2("stop270", "Zatrzymaj") + "</div>" : e2(r?.reason);
+      root2.querySelectorAll("[data-count]").forEach((x) => x.textContent = x.dataset.count === r?.id ? "Starty ostatniej kampanii w sesji: " + r.count : "");
+    } catch {
+      if (alive) find("[data-live]").innerHTML = "Brak potwierdzenia stanu emisji. " + btn2("stop270", "Zatrzymaj");
+    }
+  }
+  function render2() {
+    const offers = data.offers || [], bids = data.bids || [], brands = data.brands || [], mine = brands.find((b) => b.mine);
+    const open = (o) => o.phase === "open" && o.enabled && o.ends >= data.today;
+    const own = bids.filter((a) => a.mine);
+    const market = offers.filter((o) => open(o) && !o.mine && !own.some((a) => a.offer === o.id) && o.filled < o.seats);
+    const nav = admin ? adminTabs : { ...data.creator ? { market: "Oferty \xB7 " + market.length, mine: "Moje zg\u0142oszenia \xB7 " + own.length } : {}, brand: "Strefa firmy" };
+    if (!Object.hasOwn(nav, tab)) tab = "brand";
+    find("[data-bar]").innerHTML = '<div class="row270">' + Object.entries(nav).map(([k, name]) => btn2("tab", name, k, k === tab)).join("") + "</div>";
+    const actions = (s, id) => s.map((op) => action(op, id)).join("");
+    function brand(b) {
+      const review = admin && data.owner && !b.mine;
+      return '<div class="card270">' + status(b.phase) + "<h3>" + e2(b.company) + "</h3><p>NIP " + e2(b.nip) + " \xB7 " + e2(b.domain) + "</p>" + note(b.focus) + note(b.feedback) + "<small>Wniosek " + e2(b.id) + "</small>" + (review ? actions(b.phase === "review" ? ["verify", "rejectBrand"] : b.phase === "verified" ? ["suspend"] : b.phase === "suspended" ? ["restore"] : [], b.id) : "") + (b.mine && b.phase === "review" ? "<p>Napisz z firmowej domeny na support@dacrew.pl, podaj\u0105c numer wniosku. Poczekaj na weryfikacj\u0119.</p>" : "") + "</div>";
+    }
+    function bid(a, o) {
+      const pending = ["pending", "shortlisted"].includes(a.phase);
+      let choices = [];
+      if (admin && !o.mine && !a.mine) {
+        if (pending) choices = open(o) && o.filled < o.seats ? ["accept", "decline"] : ["decline"];
+        if (a.phase === "proof") choices = ["complete", "revise"];
+        if (a.phase === "done" && data.owner) choices = ["settle"];
+      } else if (tab === "brand" && o.mine && a.phase === "pending" && open(o)) choices = ["shortlist"];
+      else if (tab === "mine" && a.mine) {
+        if (pending || a.phase === "accepted") choices = ["withdraw"];
+        if (a.phase === "accepted" && o.enabled && o.phase === "open" && o.starts <= data.today) choices.unshift("proof");
+      }
+      const play = tab === "mine" && a.mine && o.kind === "Overlay" && open(o) && o.starts <= data.today && a.phase === "accepted";
+      return '<div class="bid270">' + status(a.phase) + "<strong>" + e2(a.nick) + "</strong>" + note(a.pitch) + note(a.feedback) + (a.proof ? "<p>Dow\xF3d Twitch</p><code>" + e2(a.proof) + "</code>" : "") + (play ? desktop ? '<p>W Overlay Studio dodaj \u201EKampania partnera\u201D. Pod\u0142\u0105cz nak\u0142adk\u0119 do OBS. W\u0142\u0105cz oznaczenie tre\u015Bci sponsorowanej na Twitchu.</p><div class="row270">' + btn2("once", "Poka\u017C raz", a.id, true) + btn2("auto", "Powtarzaj co " + o.spacing + " min", a.id) + '</div><small data-count="' + a.id + '"></small><p>Starty oznaczaj\u0105 wys\u0142anie tekstu do nak\u0142adki. Ogl\u0105dalno\u015B\u0107 i widoczno\u015B\u0107 na transmisji wymagaj\u0105 osobnego sprawdzenia.</p>' : "<p>Uruchom emisj\u0119 w aplikacji Windows.</p>" : "") + actions(choices, a.id) + "</div>";
+    }
+    function offer(o) {
+      const list = bids.filter((a) => a.offer === o.id && (tab !== "mine" || a.mine) && (tab !== "ledger" || ["done", "settled"].includes(a.phase)));
+      const ops = admin && !o.mine && !list.some((a) => a.mine) ? o.phase === "review" ? ["publish", "rejectOffer"] : o.phase === "open" ? ["pause", "close"] : o.phase === "paused" ? ["resume", "close"] : [] : tab === "market" ? ["apply", "report"] : [];
+      return '<div class="card270" data-kind="' + e2(o.kind) + '"><div class="row270">' + status(!o.enabled ? "suspended" : o.ends < data.today && o.phase === "open" ? "Po terminie" : o.phase) + "<small>" + e2(o.company) + "</small></div><h3>" + e2(o.title) + '</h3><strong class="price270">' + money(o.amount) + "</strong> / osoba<p>" + e2(o.kind) + " \xB7 " + e2(o.category) + " \xB7 " + (o.seats - o.filled) + " z " + o.seats + " miejsc wolnych</p><small>" + e2(o.starts) + " \u2014 " + e2(o.ends) + " \xB7 Warszawa</small>" + note(o.brief) + (o.kind === "Overlay" ? '<div class="ad270">REKLAMA \xB7 ' + e2(o.company.slice(0, 30)) + " \xB7 " + e2(o.caption) + "</div><small>" + o.seconds + " s co " + o.spacing + " min lub na przycisk</small>" : "") + (admin || o.mine ? note(o.feedback) + "<small>Kampania " + o.id + "</small>" : "") + (o.mine ? "<p>Planowany bud\u017Cet za komplet miejsc \xB7 " + money(o.amount * o.seats) + "</p>" : "") + (tab !== "ledger" ? actions(ops, o.id) : "") + list.map((a) => bid(a, o)).join("") + "</div>";
+    }
+    let html = "<p>Warunki uzgadnia DaCrew. Nie wysy\u0142aj zaliczek, danych logowania ani adres\xF3w w formularzach. Rozliczenia odbywaj\u0105 si\u0119 poza aplikacj\u0105.</p>";
+    if (tab === "log") {
+      html += "<h3>Ostatnie 120 dzia\u0142a\u0144 i zg\u0142osze\u0144</h3>" + (data.log || []).map((l) => '<div class="bid270"><small>' + time4(l.stamp) + "</small>\u3000<strong>" + e2(labels3[l.action]) + "</strong>" + note(l.note) + "<small>Obiekt " + e2(l.item) + " \xB7 Konto " + e2(l.actor) + "</small></div>").join("");
+    } else if (tab === "brands") html += brands.map(brand).join("") || "<p>Nie ma jeszcze wniosk\xF3w firm.</p>";
+    else {
+      let items = offers;
+      if (tab === "brand") {
+        html += mine ? brand(mine) : "";
+        if (!mine || mine.phase === "rejected") html += registration(mine);
+        if (mine?.phase === "verified") html += offerForm(data.today);
+        items = offers.filter((o) => o.mine);
+      }
+      if (tab === "review") html += "<p>Do sprawdzenia \xB7 " + brands.filter((b) => b.phase === "review").length + " firm, " + offers.filter((o) => o.phase === "review").length + " ofert, " + bids.filter((a) => a.phase === "proof").length + " dowod\xF3w. Tylko w\u0142a\u015Bciciel weryfikuje firmy i zatwierdza rozliczenia.</p>";
+      if (tab === "ledger") {
+        items = offers.filter((o) => bids.some((a) => a.offer === o.id && ["done", "settled"].includes(a.phase)));
+        const total = (s) => items.reduce((sum, o) => sum + o.amount * bids.filter((a) => a.offer === o.id && a.phase === s).length, 0);
+        html += '<div class="strip270">Do rozliczenia ' + (total("done") / 100).toFixed(2) + " z\u0142\u3000 \xB7\u3000 Rozliczono " + (total("settled") / 100).toFixed(2) + " z\u0142</div>";
+      }
+      if (tab === "mine") items = offers.filter((o) => own.some((a) => a.offer === o.id));
+      if (tab === "market") items = market;
+      if (items.length) html += '<div class="row270"><input type="search" aria-label="Szukaj kampanii" placeholder="Marka, gra, tytu\u0142\u2026" value="' + e2(query) + '"><select aria-label="Filtr formatu" data-filter><option value="">Wszystkie formaty</option>' + options2(types) + '</select></div><div class="grid270">' + items.map(offer).join("") + "</div><p data-empty hidden>Brak dopasowa\u0144. Zmie\u0144 filtr.</p>";
+      else if (tab !== "brand") html += '<div class="empty270"><h3>' + (tab === "market" ? "Czekamy na pierwsze dost\u0119pne oferty" : "Tu jeszcze nic nie ma") + "</h3><p>" + (tab === "market" ? "Pojawi\u0105 si\u0119 tu kampanie po weryfikacji firmy i akceptacji przez DaCrew." : "Wybierz inn\u0105 sekcj\u0119 lub od\u015Bwie\u017C list\u0119.") + "</p></div>";
+    }
+    find("[data-content]").innerHTML = html;
+    const select2 = root2.querySelector("[data-filter]");
+    if (select2) {
+      select2.value = kind;
+      filter();
+    }
+  }
+  function filter() {
+    let count = 0;
+    root2.querySelectorAll("[data-kind]").forEach((x) => {
+      x.hidden = !!(kind && kind !== x.dataset.kind) || !x.textContent?.toLowerCase().includes(query.toLowerCase().trim());
+      if (!x.hidden) count++;
+    });
+    find("[data-empty]").hidden = !!count;
+  }
+  async function run(p) {
+    if (busy2 || !alive) return;
+    busy2 = true;
+    message2("Sprawdzam\u2026");
+    root2.setAttribute("aria-busy", "true");
+    let saved = false;
+    try {
+      if (p) {
+        const r = await call(p);
+        if (!alive) return;
+        if (p.op === "play270" || p.op === "stop270") {
+          message2(p.op === "stop270" ? "Emisja zatrzymana." : "Wys\u0142ano reklam\u0119 do warstwy.");
+          await progress();
+          return;
+        }
+        if (!r?.ok) throw Error();
+        saved = true;
+        if (p.op === "apply") tab = "mine";
+      }
+      data = await call({ op: "view", admin });
+      if (!alive) return;
+      if (admin && !data?.admin) throw Error("Sprawd\u017A uprawnienia Marketing i zaloguj si\u0119 z Authenticatora.");
+      render2();
+      message2(saved ? "Zapisano zmian\u0119." : "");
+      await progress();
+    } catch (err) {
+      if (!alive) return;
+      if (saved || !p) find("[data-content]").textContent = "";
+      message2(saved ? "Zapisano. Od\u015Bwie\u017C, aby pobra\u0107 stan." : String(err?.message || "Nie potwierdzono operacji. Od\u015Bwie\u017C i sprawd\u017A stan.").replace(/^Error invoking remote method '[^']+': Error: /, ""));
+    } finally {
+      busy2 = false;
+      root2.removeAttribute("aria-busy");
+    }
+  }
+  root2.oninput = (ev) => {
+    const t = ev.target;
+    if (t.matches("[type=search]")) {
+      query = t.value;
+      filter();
+    }
+    if (t.matches("[data-filter]")) {
+      kind = t.value;
+      filter();
+    }
+    if (t.name === "kind") {
+      const slot = find("[data-slot]");
+      slot.hidden = t.value !== "Overlay";
+      slot.querySelectorAll("input").forEach((x) => x.disabled = !!slot.hidden);
+    }
+  };
+  root2.onsubmit = (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const p = { op: f.dataset.op, id: f.dataset.id, ...Object.fromEntries(new FormData(f)) };
+    if (p.op === "offer") {
+      if (p.kind !== "Produkt" && Number(p.amount) <= 0) {
+        message2("Podaj wynagrodzenie. Barter jest dost\u0119pny dla produktu.");
+        return;
+      }
+      p.amount = Math.round(Number(p.amount) * 100);
+      p.seconds = Number(p.seconds || 20);
+      p.spacing = Number(p.spacing || 30);
+    }
+    void run(p);
+  };
+  root2.onclick = (ev) => {
+    const b = ev.target.closest("button[data-op]");
+    if (!b || busy2) return;
+    const { op, id } = b.dataset;
+    if (op === "tab") {
+      tab = id;
+      query = kind = "";
+      render2();
+      message2("");
+      void progress();
+    }
+    if (op === "refresh") void run();
+    if (op === "stop270") void run({ op });
+    if (op === "auto" || op === "once") {
+      if (op === "auto" && !confirm("Rozpocz\u0105\u0107 teraz i powtarza\u0107 reklam\u0119 podczas tej transmisji? Zatrzymasz j\u0105 przyciskiem Zatrzymaj.")) return;
+      void run({ op: "play270", id, auto: op === "auto" });
+    }
+  };
+  void run();
+  if (desktop && !admin) timer = window.setInterval(progress, 3500);
+  return () => {
+    alive = false;
+    clearInterval(timer);
+    root2.onclick = root2.oninput = root2.onsubmit = null;
+    root2.replaceChildren();
   };
 }
 
@@ -1027,14 +1251,14 @@ function reports(auth2, root2) {
         const row = add(list, "details", "");
         add(row, "summary", date(t.created) + " \xB7 " + t.status + " \xB7 " + t.author);
         add(row, "p", "Zg\u0142asza " + t.reported_by);
-        const form = add(row, "form", ""), label = add(form, "label", "Pow\xF3d otwarcia");
+        const form2 = add(row, "form", ""), label = add(form2, "label", "Pow\xF3d otwarcia");
         const reason = add(label, "input", "");
         reason.required = true;
         reason.minLength = 8;
         reason.maxLength = 180;
         reason.autocomplete = "off";
-        const submit = add(form, "button", "Otw\xF3rz zg\u0142oszenie");
-        form.onsubmit = async (ev) => {
+        const submit = add(form2, "button", "Otw\xF3rz zg\u0142oszenie");
+        form2.onsubmit = async (ev) => {
           ev.preventDefault();
           if (!active(id) || submit.disabled) return;
           if (reason.value.trim().length < 8) {
@@ -1097,17 +1321,17 @@ function reports(auth2, root2) {
 // ../src/shared/support251.ts
 function supportPanel(root2, call) {
   const tag = (parent, k, text = "") => {
-    const e2 = document.createElement(k);
-    e2.textContent = text;
-    parent.append(e2);
-    return e2;
+    const e3 = document.createElement(k);
+    e3.textContent = text;
+    parent.append(e3);
+    return e3;
   };
   root2.replaceChildren();
-  const form = tag(root2, "form"), term = tag(form, "input");
+  const form2 = tag(root2, "form"), term = tag(form2, "input");
   term.placeholder = "E-mail, nazwa, ID DaCrew lub Twitch";
   term.maxLength = 100;
   term.setAttribute("aria-label", "Szukaj u\u017Cytkownika");
-  tag(form, "button", "Szukaj").type = "submit";
+  tag(form2, "button", "Szukaj").type = "submit";
   const msg = tag(root2, "p");
   msg.setAttribute("role", "status");
   const list = tag(root2, "div"), pages = tag(root2, "div");
@@ -1124,7 +1348,7 @@ function supportPanel(root2, call) {
     busy2 = on;
     for (const el2 of root2.querySelectorAll("button,input")) el2.disabled = on;
   }
-  async function load(start = 0, note = "") {
+  async function load(start = 0, note2 = "") {
     lock(true);
     msg.textContent = "Wczytuj\u0119 konta\u2026";
     list.replaceChildren();
@@ -1136,7 +1360,7 @@ function supportPanel(root2, call) {
       for (const row of result.rows) render2(row);
       if (start) button2(pages, "\u2190 Poprzednie", () => void load(start - 12));
       if (result.more) button2(pages, "Nast\u0119pne \u2192", () => void load(start + 12));
-      msg.textContent = note || (result.rows.length ? "Konta " + (start + 1) + "\u2013" + (start + result.rows.length) : "Brak wynik\xF3w.");
+      msg.textContent = note2 || (result.rows.length ? "Konta " + (start + 1) + "\u2013" + (start + result.rows.length) : "Brak wynik\xF3w.");
     } catch {
       msg.textContent = "Nie mo\u017Cna pobra\u0107 kont. Sprawd\u017A logowanie w\u0142a\u015Bciciela, Authenticator i po\u0142\u0105czenie.";
     } finally {
@@ -1214,8 +1438,8 @@ function supportPanel(root2, call) {
     button2(card, "Wyloguj studio", () => void save("kick", "Wylogowa\u0107 urz\u0105dzenia"));
     button2(card, r.blocked ? "Odblokuj dost\u0119p" : "Zablokuj dost\u0119p", () => void save("block", "Zmieni\u0107 dost\u0119p", { blocked: !r.blocked }));
   }
-  form.onsubmit = (e2) => {
-    e2.preventDefault();
+  form2.onsubmit = (e3) => {
+    e3.preventDefault();
     if (!busy2) {
       q = term.value.trim();
       void load();
@@ -1242,11 +1466,11 @@ function webAdmin(auth2, root2) {
       const reply = await auth2.rpc("dc_support", { p: { op: "gift", uid: target.value, proof, reason: "Zaproszenie z panelu WWW" } });
       if (!reply.data?.ok || reply.error) throw Error();
       result.textContent = "Skopiuj i przeka\u017C prywatnie. Kod zniknie za 90 s.";
-      const input = document.createElement("input");
-      input.readOnly = true;
-      input.value = code;
-      input.onfocus = () => input.select();
-      result.append(input);
+      const input2 = document.createElement("input");
+      input2.readOnly = true;
+      input2.value = code;
+      input2.onfocus = () => input2.select();
+      result.append(input2);
       timer = setTimeout(() => result.replaceChildren(), 9e4);
     } catch {
       result.textContent = "Nie potwierdzono operacji. Sprawd\u017A konto przed ponowieniem.";
@@ -1291,14 +1515,14 @@ async function enroll(auth2, container, required = false) {
     const body = qr.slice(qr.indexOf(",") + 1);
     img.src = body.includes("<svg") ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(body) : qr;
     box2.insertBefore(img, notice2);
-    const form = document.createElement("form");
-    form.innerHTML = `<details><summary>Nie mog\u0119 zeskanowa\u0107 kodu</summary><p>Wpisz ten klucz r\u0119cznie w aplikacji na telefonie. Zachowaj go w tajemnicy.</p><code></code></details>
+    const form2 = document.createElement("form");
+    form2.innerHTML = `<details><summary>Nie mog\u0119 zeskanowa\u0107 kodu</summary><p>Wpisz ten klucz r\u0119cznie w aplikacji na telefonie. Zachowaj go w tajemnicy.</p><code></code></details>
     <label>Kod z telefonu<input class="otp251" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
     <button type="submit">Potwierd\u017A i w\u0142\u0105cz</button><button type="button" class="quiet">Anuluj</button>`;
-    form.querySelector("code").textContent = data.totp.secret;
-    box2.append(form);
+    form2.querySelector("code").textContent = data.totp.secret;
+    box2.append(form2);
     notice2.textContent = "";
-    const field3 = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
+    const field3 = form2.querySelector("input"), submit = form2.querySelector("button"), cancel = form2.querySelector("button.quiet");
     cancel.onclick = async () => {
       if (submit.disabled) return;
       box2.replaceChildren();
@@ -1307,7 +1531,7 @@ async function enroll(auth2, container, required = false) {
       if (required) location.replace("/konto/");
       else container.replaceChildren();
     };
-    form.onsubmit = async (ev) => {
+    form2.onsubmit = async (ev) => {
       ev.preventDefault();
       if (submit.disabled || !/^\d{6}$/.test(field3.value)) return;
       const code = field3.value;
@@ -1328,13 +1552,13 @@ async function enroll(auth2, container, required = false) {
     notice2.textContent = "Nie uda\u0142o si\u0119 doda\u0107 urz\u0105dzenia. Sprawd\u017A sesj\u0119 i od\u015Bwie\u017C stron\u0119.";
   }
 }
-function security(auth2, account2, action2, message2) {
+function security(auth2, account2, action3, message2) {
   const box2 = get("bezpieczenstwo");
   box2.innerHTML = `<h2>Bezpiecze\u0144stwo</h2><p>Authenticator \xB7 ${account2.verified ? "w\u0142\u0105czony" : "wy\u0142\u0105czony"}${account2.required ? " \xB7 wymagany" : ""}</p>
  <p>Kod z telefonu chroni dost\u0119p do konta i studia. Przed zmian\u0105 telefonu dodaj drugie urz\u0105dzenie.</p>
  <button id="enroll" class="quiet">${account2.verified ? "Dodaj urz\u0105dzenie" : "W\u0142\u0105cz Authenticator"}</button>
  <div id="enrollment"></div><div id="factors"></div><p><a href="/odzyskaj/">Ustaw nowe has\u0142o \u2192</a></p>`;
-  action2("enroll", async () => {
+  action3("enroll", async () => {
     message2("");
     if (get("enrollment").childElementCount) return;
     await enroll(auth2, get("enrollment"));
@@ -1373,12 +1597,12 @@ function security(auth2, account2, action2, message2) {
     proposal.innerHTML = '<h2>Propozycja zmiany e-maila</h2><p>Administrator zaproponowa\u0142 adres <strong></strong>. Potwierd\u017A tylko wtedy, gdy adres nale\u017Cy do Ciebie. Sprawd\u017A obie skrzynki.</p><button id="accept-email">Wy\u015Blij potwierdzenie</button> <button class="quiet" id="reject-email">Odrzu\u0107</button><p role="status"></p>';
     proposal.querySelector("strong").textContent = account2.pending;
     box2.before(proposal);
-    action2("accept-email", async () => {
+    action3("accept-email", async () => {
       const r = await auth2.auth.updateUser({ email: account2.pending }, { emailRedirectTo: location.origin + "/konto/" });
       message2("");
       proposal.querySelector("[role=status]").textContent = r.error ? "Nie uda\u0142o si\u0119 rozpocz\u0105\u0107 zmiany. Sprawd\u017A sesj\u0119 i spr\xF3buj ponownie." : "Sprawd\u017A poczt\u0119 i potwierd\u017A zmian\u0119 zgodnie z instrukcjami w wiadomo\u015Bciach. Zaloguj si\u0119 ponownie po zatwierdzeniu.";
     });
-    action2("reject-email", async () => {
+    action3("reject-email", async () => {
       const r = await auth2.rpc("dc_account", { p: { op: "decline_email", email: account2.pending } });
       if (r.error || r.data?.error) throw Error();
       location.reload();
@@ -1898,15 +2122,15 @@ var sha256 = /* @__PURE__ */ createHasher(
 );
 
 // node_modules/@noble/hashes/scrypt.js
-function XorAndSalsa(prev, pi, input, ii, out, oi) {
-  let y00 = prev[pi++] ^ input[ii++], y01 = prev[pi++] ^ input[ii++];
-  let y02 = prev[pi++] ^ input[ii++], y03 = prev[pi++] ^ input[ii++];
-  let y04 = prev[pi++] ^ input[ii++], y05 = prev[pi++] ^ input[ii++];
-  let y06 = prev[pi++] ^ input[ii++], y07 = prev[pi++] ^ input[ii++];
-  let y08 = prev[pi++] ^ input[ii++], y09 = prev[pi++] ^ input[ii++];
-  let y10 = prev[pi++] ^ input[ii++], y11 = prev[pi++] ^ input[ii++];
-  let y12 = prev[pi++] ^ input[ii++], y13 = prev[pi++] ^ input[ii++];
-  let y14 = prev[pi++] ^ input[ii++], y15 = prev[pi++] ^ input[ii++];
+function XorAndSalsa(prev, pi, input2, ii, out, oi) {
+  let y00 = prev[pi++] ^ input2[ii++], y01 = prev[pi++] ^ input2[ii++];
+  let y02 = prev[pi++] ^ input2[ii++], y03 = prev[pi++] ^ input2[ii++];
+  let y04 = prev[pi++] ^ input2[ii++], y05 = prev[pi++] ^ input2[ii++];
+  let y06 = prev[pi++] ^ input2[ii++], y07 = prev[pi++] ^ input2[ii++];
+  let y08 = prev[pi++] ^ input2[ii++], y09 = prev[pi++] ^ input2[ii++];
+  let y10 = prev[pi++] ^ input2[ii++], y11 = prev[pi++] ^ input2[ii++];
+  let y12 = prev[pi++] ^ input2[ii++], y13 = prev[pi++] ^ input2[ii++];
+  let y14 = prev[pi++] ^ input2[ii++], y15 = prev[pi++] ^ input2[ii++];
   let x00 = y00, x01 = y01, x02 = y02, x03 = y03, x04 = y04, x05 = y05, x06 = y06, x07 = y07, x08 = y08, x09 = y09, x10 = y10, x11 = y11, x12 = y12, x13 = y13, x14 = y14, x15 = y15;
   for (let i = 0; i < 8; i += 2) {
     x04 ^= rotl(x00 + x12 | 0, 7);
@@ -1959,16 +2183,16 @@ function XorAndSalsa(prev, pi, input, ii, out, oi) {
   out[oi++] = y14 + x14 | 0;
   out[oi++] = y15 + x15 | 0;
 }
-function BlockMix(input, ii, out, oi, r) {
+function BlockMix(input2, ii, out, oi, r) {
   let head = oi + 0;
   let tail = oi + 16 * r;
   for (let i = 0; i < 16; i++)
-    out[tail + i] = input[ii + (2 * r - 1) * 16 + i];
+    out[tail + i] = input2[ii + (2 * r - 1) * 16 + i];
   for (let i = 0; i < r; i++, head += 16, ii += 16) {
-    XorAndSalsa(out, tail, input, ii, out, head);
+    XorAndSalsa(out, tail, input2, ii, out, head);
     if (i > 0)
       tail += 16;
-    XorAndSalsa(out, head, input, ii += 16, out, tail);
+    XorAndSalsa(out, head, input2, ii += 16, out, tail);
   }
 }
 function scryptInit(password, salt, _opts) {
@@ -2103,19 +2327,19 @@ function guardSessions() {
   document.getElementById("connect-signin")?.addEventListener("click", () => {
     localStorage.setItem(owner, current());
   }, true);
-  window.addEventListener("storage", (e2) => {
-    if (e2.storageArea !== localStorage) return;
-    const siteChange = e2.key === portal && (!e2.newValue || uid(e2.newValue) !== uid(e2.oldValue));
-    const chatChange = e2.key === chat && (!e2.newValue || uid(e2.newValue) !== uid(e2.oldValue));
-    if (!siteChange && !chatChange && e2.key !== null) return;
+  window.addEventListener("storage", (e3) => {
+    if (e3.storageArea !== localStorage) return;
+    const siteChange = e3.key === portal && (!e3.newValue || uid(e3.newValue) !== uid(e3.oldValue));
+    const chatChange = e3.key === chat && (!e3.newValue || uid(e3.newValue) !== uid(e3.oldValue));
+    if (!siteChange && !chatChange && e3.key !== null) return;
     forgetTab();
     conceal();
     if (page === "odzyskaj" && !location.search) return;
     if (chatViews) location.replace(location.pathname);
-    else if (siteChange || e2.key === null) location.reload();
+    else if (siteChange || e3.key === null) location.reload();
   });
-  window.addEventListener("pageshow", (e2) => {
-    if (e2.persisted) {
+  window.addEventListener("pageshow", (e3) => {
+    if (e3.persisted) {
       conceal();
       location.reload();
     }
@@ -2124,6 +2348,26 @@ function guardSessions() {
 
 // account.js
 if (/^#polecenie=[a-f0-9]{32}$/.test(location.hash)) sessionStorage.setItem("invite264", location.hash.slice(11));
+function addCampaign(node, admin = false) {
+  const details = document.createElement("details");
+  details.id = admin ? "kampanie-admin" : "firmy";
+  details.innerHTML = "<summary>" + (admin ? "Control Center \xB7 Firmy i kampanie" : "Wsp\xF3\u0142prace \xB7 Strefa firmy i oferty dla tw\xF3rc\xF3w") + "</summary><div></div>";
+  node.before(details);
+  let stop;
+  details.ontoggle = () => {
+    stop?.();
+    if (details.open) stop = mountCampaign(details.lastElementChild, async (p) => {
+      if (!details.isConnected) throw Error();
+      const { data, error } = await auth.rpc("dc_campaign270", { p });
+      if (error) throw Error(error.message === "INVALID" ? "Sprawd\u017A NIP, daty i wymagane pola." : "Sprawd\u017A uprawnienia, stan oferty i dane formularza.");
+      return data;
+    }, false, admin, location.hash === "#firmy" ? "brand" : "market");
+  };
+  if (location.hash === "#" + details.id) {
+    details.open = true;
+    details.scrollIntoView();
+  }
+}
 function addCrew(node, admin = false) {
   const details = document.createElement("details");
   details.innerHTML = '<summary class="cp263">\u2726 ' + (admin ? "Control Center \xB7 Crew Point i odznaki" : "Crew Point i nagrody") + "</summary><div></div>";
@@ -2153,6 +2397,7 @@ async function openCenter(node) {
     node.textContent = "Control Center wymaga aktywnego Authenticatora i zalogowania z kodem.";
     return;
   }
+  if (mine.owner || mine.rights?.includes("marketing") && mine.rights?.includes("marketing.write")) addCampaign(node, true);
   if (mine.owner) addCrew(node, true);
   const group = document.createElement("details");
   group.innerHTML = "<summary>Control Center \xB7 role i uprawnienia</summary>";
@@ -2270,7 +2515,7 @@ function header() {
 function message(text) {
   if (el("dc-msg")) el("dc-msg").textContent = text;
 }
-function action(id, fn) {
+function action2(id, fn) {
   const b = el(id);
   if (!b) return;
   b.onclick = async () => {
@@ -2334,10 +2579,10 @@ function secondFactor(card) {
   const picker = el("factor");
   el("factor-label").hidden = challenge.length === 1;
   for (const [i, f] of challenge.entries()) picker.add(new Option(f.friendly_name || "Authenticator " + (i + 1), String(i)));
-  el("totp").oninput = (e2) => {
-    e2.target.value = e2.target.value.replace(/[^0-9]/g, "").slice(0, 6);
+  el("totp").oninput = (e3) => {
+    e3.target.value = e3.target.value.replace(/[^0-9]/g, "").slice(0, 6);
   };
-  action("logout", logout);
+  action2("logout", logout);
   el("confirm-mfa").onsubmit = async (ev) => {
     ev.preventDefault();
     if (busy) return;
@@ -2354,7 +2599,7 @@ function secondFactor(card) {
       if (resetSession) {
         challenge = null;
         render();
-      } else location.replace("/konto/");
+      } else location.replace(location.hash === "#firmy" ? "/konto/#firmy" : "/konto/");
     } catch {
       message(hint);
     } finally {
@@ -2459,7 +2704,7 @@ function authForm(card) {
   </form><p>${change ? signout : join ? '<a href="/logowanie/">Wr\xF3\u0107 do logowania</a>' : '<a href="/odzyskaj/">Ustaw lub odzyskaj has\u0142o</a> \xB7 <a href="/rejestracja/">Za\u0142\xF3\u017C konto</a>'}</p>
   ${join ? '<p><a href="/odzyskaj/">Ustaw has\u0142o do dotychczasowego konta</a></p>' : ""}
   <small>${change ? "Po zapisaniu has\u0142a zaloguj si\u0119 ponownie." : "Sesja zostaje w przegl\u0105darce do wylogowania lub wyga\u015Bni\u0119cia. Connect ma osobn\u0105 sesj\u0119."} <a href="/dane/">Dane i prywatno\u015B\u0107</a></small>`);
-  if (change) action("logout", logout);
+  if (change) action2("logout", logout);
   message(notice);
   el("credentials").onsubmit = async (ev) => {
     ev.preventDefault();
@@ -2497,7 +2742,7 @@ function authForm(card) {
       const { data, error } = await a.signInWithPassword({ email: address, password: password2 });
       if (error || !data?.user?.email_confirmed_at) return message(error?.code === "email_not_confirmed" ? "Najpierw potwierd\u017A adres e-mail." : "Sprawd\u017A e-mail i has\u0142o. Starsze konto? U\u017Cyj opcji \u201EUstaw lub odzyskaj has\u0142o\u201D.");
       await endConnect();
-      location.replace("/konto/");
+      location.replace(location.hash === "#firmy" ? "/konto/#firmy" : "/konto/");
     } catch {
       message(hint);
     } finally {
@@ -2506,8 +2751,8 @@ function authForm(card) {
     }
   };
 }
-async function update(op, options2) {
-  if (await rpc(op, options2)) {
+async function update(op, options3) {
+  if (await rpc(op, options3)) {
     history.replaceState(null, "", "/konto/");
     render();
     if (op === "claim" && account.state === "active") message("Dost\u0119p aktywny dla " + (account.name || account.account) + ". W aplikacji kliknij \u201ESprawd\u017A ponownie\u201D.");
@@ -2535,7 +2780,7 @@ function identity() {
   el("ident").textContent = "ID DaCrew \xB7 " + account.account;
   const img = photo();
   if (img) el("who").prepend(img);
-  action("logout", logout);
+  action2("logout", logout);
 }
 function devices() {
   if (!account.devices) {
@@ -2552,7 +2797,7 @@ function devices() {
     b.textContent = "Od\u0142\u0105cz";
     row.append(b);
     el("machines").append(row);
-    action(b.id, async () => {
+    action2(b.id, async () => {
       if (!confirm("Zwolni\u0107 miejsce tej instalacji? Dotychczasowy dost\u0119p offline mo\u017Ce dzia\u0142a\u0107 do 48 godzin.")) return message("");
       await update("disconnect", { device: d.device });
     });
@@ -2585,14 +2830,15 @@ function render() {
   <button id="buy-beta" disabled>Kup dost\u0119p \xB7 49,99 z\u0142</button>
   <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
   <a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></section>
+  <section><h2>Reprezentujesz mark\u0119?</h2><p>Za\u0142\xF3\u017C bezp\u0142atne konto DaCrew i zg\u0142o\u015B firm\u0119 do weryfikacji. Zaplanuj reklam\u0119 na \u017Cywo, lokowanie produktu lub wsp\xF3\u0142prac\u0119 ambasadorsk\u0105. W panelu zobaczysz zg\u0142oszenia i dowody realizacji.</p><a class="hot" href="/konto/#firmy">Przejd\u017A do Strefy firmy \u2192</a></section>
   <div class="tiles"><article><h2>Bezp\u0142atne demo</h2><p>Przetestuj studio bez zak\u0142adania konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
   <article><h2>Po becie</h2><p>Planowane 29,99 z\u0142 miesi\u0119cznie tylko dla nowych klient\xF3w. Dotychczasowe licencje i bezterminowe kody zachowuj\u0105 wa\u017Cno\u015B\u0107.</p></article></div>`);
     return;
   }
   if (failed) {
     card("Moje konto", "Sprawd\u017A po\u0142\u0105czenie", "<p>" + hint + '</p><button id="retry">Spr\xF3buj ponownie</button> ' + (auth ? signout : ""));
-    action("retry", () => location.reload());
-    action("logout", logout);
+    action2("retry", () => location.reload());
+    action2("logout", logout);
     return;
   }
   if (challenge) {
@@ -2601,8 +2847,8 @@ function render() {
   }
   if (forceEnroll) {
     card("Bezpiecze\u0144stwo", "Wymagany Authenticator", '<p>Administrator w\u0142\u0105czy\u0142 weryfikacj\u0119 dwuetapow\u0105. Przygotuj telefon i ukryj ekran przed widzami.</p><button id="setup">Skonfiguruj Authenticator</button><div id="setup-area"></div>' + signout);
-    action("logout", logout);
-    action("setup", async () => {
+    action2("logout", logout);
+    action2("setup", async () => {
       message("");
       el("setup").hidden = true;
       await enroll(auth, el("setup-area"), true);
@@ -2611,6 +2857,11 @@ function render() {
   }
   if (!account || route === "odzyskaj") {
     authForm(card);
+    if (location.hash === "#firmy" && route === "konto") {
+      const header2 = document.createElement("p");
+      header2.textContent = "Strefa firmy \xB7 Zaloguj si\u0119 na konto DaCrew lub wybierz \u201EZa\u0142\xF3\u017C konto\u201D. Do zg\u0142oszenia polskiej firmy wystarczy potwierdzony adres e-mail i rejestracja. Licencja streamera jest opcjonalna.";
+      root.prepend(header2);
+    }
     return;
   }
   if (account.state === "register") {
@@ -2618,7 +2869,7 @@ function render() {
    <p><a href="/dane/">Dane i prywatno\u015B\u0107</a> \xB7 <a href="/oferta/">Zasady dost\u0119pu</a></p>
    <button id="register">Utw\xF3rz konto DaCrew</button> <button id="logout" class="quiet">Anuluj lub zmie\u0144 konto</button>`);
     identity();
-    action("register", () => update("register", { confirm: true }));
+    action2("register", () => update("register", { confirm: true }));
     return;
   }
   const active = account.state === "active", inactive = account.state === "inactive";
@@ -2628,9 +2879,10 @@ function render() {
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="cc262" hidden></div><div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
   <section id="bezpieczenstwo"></section><h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
   identity();
+  if (active || inactive) addCampaign(el("cc262"));
   if (active) openCenter(el("cc262")).catch(() => {
   });
-  security(auth, account, action, message);
+  security(auth, account, action2, message);
   if (isAdmin()) {
     el("owner-area").innerHTML = '<details id="administracja"><summary>Panel administracyjny</summary><p>Widok prywatny. Ukryj okno przed widzami. Zmiany wymagaj\u0105 podania powodu.</p><div class="support251" id="admin-people"></div></details>';
     const panel = el("administracja");
@@ -2649,7 +2901,7 @@ function render() {
   if (!el("bound").childElementCount) el("bound").textContent = "Brak po\u0142\u0105czonych platform.";
   if (active) {
     el("valid").textContent = account.expires ? "Wa\u017Cna do " + new Date(account.expires).toLocaleDateString("pl-PL") : "Licencja bezterminowa";
-    action("copy", async () => {
+    action2("copy", async () => {
       try {
         await navigator.clipboard.writeText(location.origin + "/#pobierz");
         message("Skopiowano link. W Windows u\u017Cyj tego samego konta DaCrew (" + (account.name || account.account) + ").");
@@ -2661,7 +2913,7 @@ function render() {
   }
   if (inactive) {
     el("pay").textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
-    action("claim", claim);
+    action2("claim", claim);
     el("code").onkeydown = (ev) => {
       if (ev.key === "Enter") el("claim").click();
     };
@@ -2723,13 +2975,17 @@ async function init() {
   render();
 }
 init();
-document.addEventListener("keydown", (e2) => {
-  if (e2.key === "Escape") el("dc-user").querySelector("details")?.removeAttribute("open");
+document.addEventListener("keydown", (e3) => {
+  if (e3.key === "Escape") el("dc-user").querySelector("details")?.removeAttribute("open");
 });
-document.addEventListener("click", (e2) => {
-  if (!el("dc-user").contains(e2.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
+document.addEventListener("click", (e3) => {
+  if (!el("dc-user").contains(e3.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
 });
 function openAdmin() {
+  if (location.hash === "#firmy" && el("firmy")) {
+    el("firmy").open = true;
+    el("firmy").scrollIntoView();
+  }
   if (location.hash === "#administracja" && isAdmin() && el("administracja")) {
     el("administracja").open = true;
     el("administracja").scrollIntoView();
