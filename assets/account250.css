@@ -193,3 +193,17 @@ body .crew263 nav{flex-direction:row!important;flex-wrap:wrap!important;gap:6px;
 body .crew263 article[hidden]{display:none!important}
 body .crew263 nav button[data-do]{flex:0 1 auto;width:auto;min-width:0}
 body .crew263 label input:not([type=checkbox]){width:98%;min-width:0}
+.bar264{display:flex;flex-flow:row wrap;gap:6px;padding:12px 0 2px}
+.bar264 button[data-do]{color:#e8e1ff;font:600 13px/1.3 system-ui;cursor:pointer;background:#2c2342;border:1px solid #513c69;padding:8px 10px;border-radius:11px;width:auto;min-width:0}
+.bar264 button[data-do][aria-pressed=true]{color:#23162a;background:linear-gradient(112deg,#ffbe84,#ff9a5c);border-color:#ffb77a}
+.social264 article.card264{padding:26px 20px;background:radial-gradient(ellipse at 86% 30%,#974af46b,transparent 58%),linear-gradient(133deg,#332051,#1b132e)}
+.social264 article.ember{background:linear-gradient(128deg,#4c193c,#923512)}
+.social264 article.ice{background:linear-gradient(128deg,#10213d,#174859)}
+.social264 .card264 b{display:inline-block;margin:3px;font-size:13px;border:1px solid #eedcfe55;border-radius:23px;padding:5px 10px}
+.social264 .card264 strong{font-size:23px}.social264 a{color:#ffd4a9}
+.crew263[hidden]{display:none!important}
+.wallet263 .crew263{max-height:calc(90vh - 152px)}
+.wallet263>section{max-height:94vh;overflow:auto}
+@media(max-width:600px){.bar264{gap:4px}.bar264 button[data-do]{font-size:12px;padding:7px}.crew263 header strong{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.social264 article.card264{animation:profile264 .22s ease-out}}
+@keyframes profile264{from{opacity:.74;transform:translateY(3px)}}

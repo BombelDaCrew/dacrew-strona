@@ -37,7 +37,12 @@ function mountBoard(root2, call, profile, demo = false, social) {
     activity.append(get2("Aside"));
     get2("Nav").before(activity);
   }
-  if (!demo) get2("Nav").before(directory);
+  if (social?.wall) {
+    root2.classList.add("wall264");
+    if (social.wall !== social.id) root2.querySelector(".dc260top").hidden = true;
+    root2.querySelector(".socActivity").hidden = true;
+  }
+  if (!demo && !social?.wall) get2("Nav").before(directory);
   directory.ontoggle = () => {
     if (directory.open && !busy2) void send();
   };
@@ -53,34 +58,34 @@ function mountBoard(root2, call, profile, demo = false, social) {
   }
   adjust();
   kind.onchange = adjust;
-  const btn = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
-  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
-  const follow = (u) => u.u === board.me ? "" : btn("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
-  function item(e) {
-    const own = e.u === board.me, id = e.id;
+  const btn2 = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
+  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn2("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
+  const follow = (u) => u.u === board.me ? "" : btn2("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
+  function item(e2) {
+    const own = e2.u === board.me, id = e2.id;
     let extra = "";
-    if (e.kind === "poll") extra = `<div class="dcPoll">${e.options?.map((t, i) => btn("vote", t + "\u3000\xB7 " + (e.votes?.[i] || 0), id, String(i + 1), e.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
-    if (e.kind === "shot" && e.slug && /^[\w-]{6,120}$/.test(e.slug)) extra = `<p>clips.twitch.tv/${e.slug}\u3000${btn("copy", "Kopiuj link", id)}</p>`;
-    if (e.kind === "crew" && e.start) {
-      const closed = Date.parse(e.start) < Date.now(), free = (e.slots || 0) - (e.confirmed || 0);
-      extra = `<div class="dcEvent"><b>${when(e.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn("calendar", "\uFF0B Kalendarz .ics", id)}
-   ${own || closed ? "" : e.team ? btn("join", (e.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
-   ${(e.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
+    if (e2.kind === "poll") extra = `<div class="dcPoll">${e2.options?.map((t, i) => btn2("vote", t + "\u3000\xB7 " + (e2.votes?.[i] || 0), id, String(i + 1), e2.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
+    if (e2.kind === "shot" && e2.slug && /^[\w-]{6,120}$/.test(e2.slug)) extra = `<p>clips.twitch.tv/${e2.slug}\u3000${btn2("copy", "Kopiuj link", id)}</p>`;
+    if (e2.kind === "crew" && e2.start) {
+      const closed = Date.parse(e2.start) < Date.now(), free = (e2.slots || 0) - (e2.confirmed || 0);
+      extra = `<div class="dcEvent"><b>${when(e2.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn2("calendar", "\uFF0B Kalendarz .ics", id)}
+   ${own || closed ? "" : e2.team ? btn2("join", (e2.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn2("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
+   ${(e2.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn2("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn2("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
     }
-    return `<article class="dcItem ${e.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e)}${follow(e)}</div>
-  <small>${kinds[e.kind]}\u3000\xB7\u3000${when(e.created)}\u3000${escape(e.tag)}</small><p>${escape(e.body)}</p>${extra}
-  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn("react", t + " " + (e.counts?.[i] || 0), id, e.reaction === i + 1 ? "0" : String(i + 1), e.reaction === i + 1)).join("")}
-  ${btn("expand", "Komentarze (" + (e.total || 0) + ")", id, "", expanded.has(id))}${btn("save", e.saved ? "Zapisano" : "Zapisz", id, e.saved ? "0" : "1", !!e.saved)}${own ? btn("delete", "Usu\u0144", id) : btn("flag", "Zg\u0142o\u015B", id)}</div>
-  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e.comments || []).map((c) => `<p>${name(c)}\u3000${escape(c.body)} ${c.u === board.me ? btn("erase", "Usu\u0144", id, c.id) : btn("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+    return `<article class="dcItem ${e2.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e2)}${follow(e2)}</div>
+  <small>${kinds[e2.kind]}\u3000\xB7\u3000${when(e2.created)}\u3000${escape(e2.tag)}</small><p>${escape(e2.body)}</p>${extra}
+  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn2("react", t + " " + (e2.counts?.[i] || 0), id, e2.reaction === i + 1 ? "0" : String(i + 1), e2.reaction === i + 1)).join("")}
+  ${btn2("expand", "Komentarze (" + (e2.total || 0) + ")", id, "", expanded.has(id))}${btn2("save", e2.saved ? "Zapisano" : "Zapisz", id, e2.saved ? "0" : "1", !!e2.saved)}${own ? btn2("delete", "Usu\u0144", id) : btn2("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e2.comments || []).map((c) => `<p>${name(c)}\u3000${escape(c.body)} ${c.u === board.me ? btn2("erase", "Usu\u0144", id, c.id) : btn2("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
   <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
   }
   function paint() {
     if (directory.open) directory.querySelector("div").innerHTML = (board.directory || []).map((u) => '<div class="dcRow">' + name(u) + follow(u) + "</div>").join("") || "Brak wynik\xF3w";
     const img = root2.querySelector(".socStart .socInitial");
     if (img) img.outerHTML = face(board.nick, board.photo || social?.photo);
-    get2("Stats").textContent = board.nick + "\u3000\xB7\u3000Obserwuj\u0105cy " + board.followers + "\u3000\xB7\u3000Obserwujesz " + board.following.length;
-    const show = ([k, v]) => btn("filter", v, k, "", mode === k);
-    const keys = teamView ? ["crew", "plan", "mine"] : ["all", "friends", "saved", "mine"];
+    if (!social?.wall) get2("Stats").textContent = board.nick + "\u3000\xB7\u3000Obserwuj\u0105cy " + board.followers + "\u3000\xB7\u3000Obserwujesz " + board.following.length;
+    const show = ([k, v]) => btn2("filter", v, k, "", mode === k);
+    const keys = social?.wall ? ["all"] : teamView ? ["crew", "plan", "mine"] : ["all", "friends", "saved", "mine"];
     get2("Nav").innerHTML = social ? keys.map((k) => show([k, filters[k]])).join("") + (teamView ? "" : '<select aria-label="Rodzaj wpisu" id="boardType"><option value="all">Wszystkie typy</option>' + ["shot", "poll", "question"].map((k) => '<option value="' + k + '" ' + (mode === k ? "selected" : "") + ">" + filters[k] + "</option>").join("") + "</select>") : Object.entries(filters).map(show).join("");
     const type = root2.querySelector("#boardType");
     if (type) type.onchange = () => {
@@ -88,9 +93,9 @@ function mountBoard(root2, call, profile, demo = false, social) {
       mode = type.value;
       void send();
     };
-    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e) => btn("find", e.nick + " \xB7 " + e.body + " \xB7 " + when(e.created), e.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
+    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e2) => btn2("find", e2.nick + " \xB7 " + e2.body + " \xB7 " + when(e2.created), e2.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
     const replies = new Map(Array.from(get2("Feed").querySelectorAll("form[data-reply]"), (f) => [f.dataset.reply, f.querySelector("input").value]));
-    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn("prev", "\u2190 Nowsze") : ""}${board.more ? btn("next", "Starsze \u2192") : ""}</div>`;
+    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn2("prev", "\u2190 Nowsze") : ""}${board.more ? btn2("next", "Starsze \u2192") : ""}</div>`;
     get2("Feed").querySelectorAll("form[data-reply]").forEach((f) => f.querySelector("input").value = replies.get(f.dataset.reply) || "");
   }
   let focus = "";
@@ -103,10 +108,11 @@ function mountBoard(root2, call, profile, demo = false, social) {
     msg("\u0141\u0105czenie\u2026");
     root2.setAttribute("aria-busy", "true");
     try {
-      const value = await call({ action: action2, ...data, q, mode, page: page2, focus, ...directory.open ? { directory: true, search: lookup } : {} });
+      const value = await call({ action: action2, ...data, q, mode, page: page2, focus, ...social?.wall ? { wall: social.wall } : {}, ...directory.open ? { directory: true, search: lookup } : {} });
       if (!alive) return;
       const b = value;
       if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
+      if (social?.wall) social.onWall?.(b.wall264);
       board = b;
       if (action2 === "reply") {
         for (const f of get2("Feed").querySelectorAll("form[data-reply]")) if (f.dataset.reply === data.id) f.reset();
@@ -221,16 +227,16 @@ function mountBoard(root2, call, profile, demo = false, social) {
       b.closest("article").querySelector(".dcComments").hidden = !now;
       return;
     }
-    const e = board.entries.find((x) => x.id === id);
-    if (a === "copy" && e?.slug) {
+    const e2 = board.entries.find((x) => x.id === id);
+    if (a === "copy" && e2?.slug) {
       if (demo) return msg("W demo schowek jest wy\u0142\u0105czony.");
-      navigator.clipboard.writeText("https://clips.twitch.tv/" + e.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
+      navigator.clipboard.writeText("https://clips.twitch.tv/" + e2.slug).then(() => msg("Skopiowano."), () => msg("Skopiuj widoczny adres."));
       return;
     }
-    if (a === "calendar" && e?.start) {
+    if (a === "calendar" && e2?.start) {
       if (demo) return msg("Demo nie zapisuje plik\xF3w. W pe\u0142nym trybie pobierzesz termin z przypomnieniem 15 minut wcze\u015Bniej.");
       const date = (n) => new Date(n).toISOString().replace(/[-:]|\.\d+/g, "");
-      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e.start)), "SUMMARY:DaCrew - " + e.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e2.start)), "SUMMARY:DaCrew - " + e2.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
       const link = document.createElement("a");
       link.download = "DaCrew.ics";
       link.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
@@ -255,7 +261,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
     if (team) mode = "crew";
     void send();
   }
-  const switchEvent = (e) => switchTo(e.detail);
+  const switchEvent = (e2) => switchTo(e2.detail);
   root2.addEventListener("feed-mode", switchEvent);
   const sync = () => {
     if (!busy2) void send();
@@ -405,9 +411,9 @@ function mountControl(root2, call, mine) {
       body.inert = false;
     }
   }
-  root2.onsubmit = (e) => {
-    e.preventDefault();
-    const form = e.target, f = new FormData(form), op = form.dataset.op;
+  root2.onsubmit = (e2) => {
+    e2.preventDefault();
+    const form = e2.target, f = new FormData(form), op = form.dataset.op;
     if (op === "find") {
       q = String(f.get("q"));
       page2 = 0;
@@ -418,12 +424,12 @@ function mountControl(root2, call, mine) {
     for (const k of ["expires", "start"]) if (p[k]) p[k] = new Date(p[k]).toISOString();
     void save(p);
   };
-  root2.oninput = (e) => {
-    const el2 = e.target;
+  root2.oninput = (e2) => {
+    const el2 = e2.target;
     if (el2.hasAttribute("data-filter")) body.querySelectorAll("[data-item]").forEach((x) => x.hidden = !x.textContent?.toLowerCase().includes(el2.value.toLowerCase()));
   };
-  root2.onclick = (e) => {
-    const b = e.target.closest("button");
+  root2.onclick = (e2) => {
+    const b = e2.target.closest("button");
     if (!b || b.type === "submit" && b.closest("form")) return;
     const { area: key2, do: op, id } = b.dataset;
     if (key2) {
@@ -456,12 +462,196 @@ function mountControl(root2, call, mine) {
   };
 }
 
+// ../src/shared/level264.ts
+var levels264 = [[1, "Rookie"], [10, "Streamer"], [25, "Rising Star"], [50, "Professional"], [75, "Elite"], [100, "DaCrew Legend"]];
+function progress264(n) {
+  const xp = Number.isSafeInteger(n) && n >= 0 ? n : 0;
+  const level = Math.min(100, 1 + Math.floor(xp / 100));
+  return { level, xp, rest: level === 100 ? 0 : 100 - xp % 100, percent: level === 100 ? 100 : xp % 100, title: levels264.filter((t) => t[0] <= level).at(-1)[1] };
+}
+
+// ../src/shared/social264.ts
+var e = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var btn = (a, t, id = "") => `<button type="button" data-do="${a}" data-id="${e(id)}">${e(t)}</button>`;
+var box = (v) => "<article>" + v + "</article>";
+var field = (key2, title2, v = "", type = "text", limit = 500) => `<label>${title2}<input type="${type}" name="${key2}" maxlength="${limit}" value="${e(v)}"></label>`;
+var time2 = (x) => new Date(x).toLocaleString("pl-PL");
+var themes = { violet: "Fiolet", ember: "Zach\xF3d", ice: "L\xF3d" };
+function mountSocial264(host, call, admin) {
+  const root2 = document.createElement("div");
+  root2.className = "crew263 social264";
+  const holder = document.createElement("div");
+  const menu = document.createElement("div");
+  menu.className = "bar264";
+  const tabs = admin ? ["Sezony i misje", "Pomys\u0142y"] : ["Poziom i misje", "Wizyt\xF3wka", "Ekipa", "Sezon", "Pomys\u0142y", "Polecenia"];
+  const base = admin ? "Zarz\u0105dzaj CP" : "Portfel i nagrody";
+  const val = (name) => root2.querySelector('[name="' + name + '"]')?.value.trim() || "";
+  const checked = (name) => !!root2.querySelector('[name="' + name + '"]')?.checked;
+  let current2 = base, busy2 = false, closed = false, data = {}, card;
+  const request = (act, p = {}) => call({ op: "pulse264", act, ...p });
+  menu.innerHTML = [base, ...tabs].map((x) => btn("section", x, x)).join("");
+  root2.hidden = true;
+  host.replaceChildren(menu, holder, root2);
+  menu.querySelector("button").setAttribute("aria-pressed", "true");
+  const status = (s) => {
+    const a = root2.querySelector("[role=status]");
+    if (a) a.textContent = s;
+  };
+  const profile = (b) => {
+    const x = progress264(b.xp);
+    return `<article class="card264 ${e(b.theme)}"><small>DACREW\u3000 /\u3000 LV ${x.level}</small><strong>${e(b.alias || "Moja wizyt\xF3wka")}</strong> \xB7 ${x.title}
+   <p>${(b.pins || []).map((t2) => "<b>" + e(t2.icon + " " + t2.title) + "</b>").join(" ")}</p>
+   ${b.featured ? '<a rel="noopener noreferrer" target="_blank" href="https://clips.twitch.tv/' + e(b.featured) + '">Wyr\xF3\u017Cniony shot \u2197</a>' : ""}</article>`;
+  };
+  function paint() {
+    const p = data.profile, x = progress264(data.progress.xp), s = data.season, team = data.team;
+    let body = "";
+    if (current2 === "Poziom i misje") {
+      body = box(`<small>POZIOM ${x.level}\u3000 /\u3000 ${x.xp} XP</small><strong>${x.title}</strong><progress max="100" value="${x.percent}"></progress>${x.rest ? x.rest + " XP do kolejnego poziomu" : "Najwy\u017Cszy poziom"}<p>Za zatwierdzone aktywno\u015Bci i odebrane premie zdobywasz tyle samo XP co CP. Wydanie CP zachowuje poziom.</p><details><summary>\u015Acie\u017Cka rozwoju</summary>${levels264.map((t2) => "<p>" + t2[0] + " \xB7 " + t2[1] + "</p>").join("")}</details>`);
+      const ready = data.missions?.filter((m) => !m.collected && m.done >= m.goal) || [];
+      body += "<p>Misje licz\u0105 zatwierdzone kwadranse w czasie polskim. Odbierz bonus przed zako\u0144czeniem okresu.</p>" + (ready.length ? btn("collect", "Odbierz " + ready.reduce((n, m) => n + m.prize, 0) + " CP") : "");
+      body += '<div class="cp-grid">' + (data.missions || []).map((m) => box(`<b>${e(m.name)}</b><small>${m.done} / ${m.goal} ${m.key.includes("/team/") ? "os\xF3b" : m.key.includes("/ambassador/") ? "dni" : "kwadrans\xF3w"}</small><progress value="${Math.min(m.done, m.goal)}" max="${m.goal}"></progress>${m.collected ? "\u2713 Odebrano" : "+" + m.prize + " CP"}`)).join("") + "</div>";
+    }
+    if (current2 === "Wizyt\xF3wka") {
+      const pins = (data.badges || []).filter((t2) => p.showcase.includes(t2.id));
+      body = profile({ ...p, pins, xp: x.xp }) + field("alias", "Pseudonim widoczny w ekipie i przy pomys\u0142ach", p.alias, "text", 32) + '<label>Baner<select name="theme">' + Object.entries(themes).map(([v, t2]) => '<option value="' + v + '" ' + (v === p.theme ? "selected" : "") + ">" + t2 + "</option>").join("") + "</select></label>" + field("featured", "W\u0142asny klip Twitch \xB7 link clips.twitch.tv lub ID", p.featured || "", "text", 250) + "<p>Gablota \xB7 do pi\u0119ciu odznak z kolekcji</p>" + (data.badges || []).map((t2) => `<label><input type="checkbox" name="pin" value="${e(t2.id)}" ${p.showcase.includes(t2.id) ? "checked" : ""}> ${e(t2.icon + " " + t2.title)}</label>`).join("") + `<label><input name="public" type="checkbox" ${p.public_rank ? "checked" : ""}> Poka\u017C moj\u0105 wizyt\xF3wk\u0119 i wynik innym u\u017Cytkownikom w rankingu sezonu</label>` + btn("profile", "Zapisz wizyt\xF3wk\u0119");
+    }
+    if (current2 === "Ekipa") {
+      if (!team) body = box("<strong>Stw\xF3rz ekip\u0119</strong>" + field("name", "Nazwa", "", "text", 40) + field("icon", "Symbol", "\u2726", "text", 5) + btn("create", "Utw\xF3rz ekip\u0119")) + box(field("invite", "Kod zaproszenia") + btn("join", "Do\u0142\u0105cz do ekipy"));
+      else {
+        body = box("<strong>" + e(team.icon + " " + team.title) + "</strong><p>Do 40 os\xF3b. Wiadomo\u015Bci i plany s\u0105 widoczne dla wszystkich cz\u0142onk\xF3w, r\xF3wnie\u017C nowych.</p>" + (team.staff ? "<details><summary>Poka\u017C kod zaproszenia</summary>" + e(team.invite) + (team.lead ? btn("rotate", "Zmie\u0144 kod") : "") + "</details>" : "") + "<details><summary>Cz\u0142onkowie \xB7 " + team.roster.length + "</summary>" + team.roster.map((u) => "<p>" + e(u.nick) + (u.lead ? " \xB7 lider" : u.officer ? " \xB7 organizator" : "") + (team.lead && !u.mine ? btn("officer", u.officer ? "Odbierz organizatora" : "Organizator", u.ref) + btn("transfer", "Przeka\u017C ekip\u0119", u.ref) + btn("remove", "Usu\u0144", u.ref) : "") + "</p>").join("") + btn("leave", team.lead ? "Opu\u015B\u0107 pust\u0105 ekip\u0119" : "Opu\u015B\u0107 ekip\u0119") + "</details>");
+        body += field("body", "Wiadomo\u015B\u0107 lub temat streamu \xB7 min. 3 znaki") + btn("message", "Wy\u015Blij do ekipy");
+        if (team.staff) body += "<details><summary>Wsp\xF3lny stream</summary>" + field("when", "Data i godzina", "", "datetime-local") + btn("event", "Zaplanuj stream") + "</details>";
+        body += '<div class="posts264"></div>';
+      }
+    }
+    if (current2 === "Sezon") {
+      body = s ? box("<strong>" + e(s.title) + "</strong><small>" + s.since + " \u2014 " + s.until_date + " \xB7 90 dni</small>Ranking XP dla os\xF3b z w\u0142\u0105czon\u0105 widoczno\u015Bci\u0105. Kolejne progi nagr\xF3d s\u0105 w zak\u0142adce Poziom i misje.") : "Przerwa mi\u0119dzy sezonami.";
+      if (card) body += profile(card);
+      body += (data.rank || []).map((v, i) => box("#" + (i + 1) + " " + btn("card", v.alias, v.handle) + " \xB7 " + v.xp + " XP")).join("") || "<p>Do\u0142\u0105cz do rankingu w zak\u0142adce Wizyt\xF3wka.</p>";
+      body += seasonList();
+    }
+    if (current2 === "Sezony i misje" && data.owner) {
+      body = box(field("title", "Nazwa misji lub sezonu", "", "text", 55) + field("from", "Pierwszy dzie\u0144", data.today, "date") + btn("season", "Utw\xF3rz sezon 90 dni") + field("to", "Ostatni dzie\u0144 misji", data.today, "date") + field("blocks", "Kwadranse 1\u20132160", "4", "number") + field("bonus", "Premia na osob\u0119 1\u20131000 CP", "20", "number") + "<p>Misja obejmuje wszystkie konta. Odbi\xF3r do 7 dni po ko\u0144cu. Okresy sezon\xF3w nie mog\u0105 si\u0119 nak\u0142ada\u0107.</p>" + btn("challenge", "Dodaj misj\u0119"));
+      body += seasonList() + (data.custom || []).map((m) => box(e(m.title) + " \xB7 " + m.since + " \u2013 " + m.until_date + " \xB7 " + m.bonus + " CP " + btn("toggle", m.enabled ? "Wstrzymaj" : "Wzn\xF3w", m.id))).join("");
+    }
+    if (current2 === "Pomys\u0142y") {
+      body = "<p>Widoczne dla u\u017Cytkownik\xF3w DaCrew. Nie wpisuj danych logowania ani prywatnych informacji. Jeden pomys\u0142 co 10 minut. B\u0142\u0119dy zg\u0142aszaj w Pomocy.</p>" + field("body", "Twoja propozycja") + btn("idea", "Dodaj pomys\u0142");
+      body += (data.ideas || []).map((m) => box("<small>" + e(m.nick + " \xB7 " + time2(m.stamp) + " \xB7 " + m.phase) + "</small><p>" + e(m.body) + "</p>" + m.votes + " g\u0142os\xF3w " + (!m.mine ? btn("vote", m.voted ? "Cofnij g\u0142os" : "Popieram", m.id) : "") + (m.mine || data.owner ? btn("hide", "Ukryj", m.id) : "") + (admin && data.owner ? "<details><summary>Status</summary>" + ["Nowy", "W planie", "W trakcie", "Gotowe", "Odrzucony"].map((t2) => btn("phase", t2, m.id)).join("") + btn("reward", "Gotowe i +20 CP", m.id) + "</details>" : ""))).join("");
+    }
+    if (current2 === "Polecenia") {
+      body = box("<strong>" + data.invites + " polece\u0144</strong><p>Nowa osoba wpisuje kod w ci\u0105gu 7 dni od utworzenia konta, przed pierwszym wnioskiem. Za 3 dni po godzinie zatwierdzonego live odbierz 30 CP w misjach. Limit 20 pierwszych zaprosze\u0144.</p>" + field("link", "Tw\xF3j link", "https://dacrew.pl/konto/#polecenie=" + p.handle) + field("owncode", "Tw\xF3j kod", p.handle));
+      if (!data.linked) body += field("ref", "Kod osoby, kt\xF3ra Ci\u0119 zaprosi\u0142a", location.hash.match(/^#polecenie=([a-f0-9]{32})$/)?.[1] || sessionStorage.getItem("invite264") || "") + btn("refer", "Przypisz polecenie");
+    }
+    root2.innerHTML = `<header><strong>${e(current2)}</strong>${btn("refresh", "Od\u015Bwie\u017C")}</header><div role="status"></div>${body}`;
+    root2.scrollTop = 0;
+    messages();
+  }
+  function seasonList() {
+    return "<details><summary>Harmonogram sezon\xF3w</summary>" + (data.seasons || []).map((v) => "<p>" + e(v.title) + " \xB7 " + v.since + " \u2013 " + v.until_date + "</p>").join("") + "</details>";
+  }
+  function messages() {
+    const out = root2.querySelector(".posts264");
+    if (out) out.innerHTML = (data.team?.messages || []).map((m) => box("<small>" + e(m.nick + " \xB7 " + (m.event_at ? "LIVE " + time2(m.event_at) : time2(m.stamp))) + "</small>" + e(m.body) + (m.mine || data.team.staff ? btn("hide", "Ukryj", m.id) : ""))).join("");
+  }
+  async function reload() {
+    const res = await request("view");
+    if (!res?.profile) throw Error();
+    if (closed) return;
+    data = res;
+    paint();
+  }
+  async function click(ev) {
+    const b = ev.target.closest("[data-do]");
+    if (!b || closed || busy2) return;
+    const a = b.dataset.do, id = b.dataset.id;
+    busy2 = true;
+    try {
+      if (a === "section") {
+        current2 = id;
+        card = void 0;
+        holder.hidden = id !== base;
+        root2.hidden = !holder.hidden;
+        menu.querySelectorAll("button").forEach((t2) => t2.setAttribute("aria-pressed", String(t2 === b)));
+        if (!holder.hidden) {
+          holder.dispatchEvent(new Event("return"));
+          return;
+        }
+        root2.innerHTML = '<div role="status">\u0141adowanie\u2026</div>';
+        return await reload();
+      }
+      if (a === "refresh") return await reload();
+      if (a === "card") {
+        card = await request("card", { ref: id });
+        paint();
+        return;
+      }
+      const p = { nonce: crypto.randomUUID(), object: id || void 0 };
+      if (a === "profile") {
+        p.alias = val("alias");
+        p.theme = val("theme");
+        p.featured = val("featured").replace(/^https:\/\/clips\.twitch\.tv\//, "").split("?")[0];
+        p.public = checked("public");
+        p.pins = Array.from(root2.querySelectorAll("[name=pin]:checked"), (x) => x.value);
+        if (p.pins.length > 5 || p.public && p.alias.length < 2 || p.featured && !/^[a-zA-Z0-9_-]{4,150}$/.test(p.featured)) return status("Sprawd\u017A pseudonim, klip i liczb\u0119 odznak.");
+      }
+      if (a === "challenge" || a === "season") Object.assign(p, { body: val("title"), from: val("from"), to: val("to"), bonus: Number(val("bonus")), blocks: Number(val("blocks")) });
+      if (a === "create") Object.assign(p, { body: val("name"), icon: val("icon") });
+      if (a === "join") p.object = val("invite");
+      if (a === "refer") p.ref = val("ref");
+      if (a === "phase" || a === "reward") Object.assign(p, { phase: a === "reward" ? "Gotowe" : b.textContent, reward: a === "reward" });
+      if (["message", "idea", "event"].includes(a)) p.body = val("body");
+      if (a === "event") p.at = new Date(val("when")).toISOString();
+      if (!["vote", "message", "collect"].includes(a) && !confirm(b.textContent + "?" + (a === "challenge" ? " " + p.bonus + " CP na ka\u017Cde kwalifikuj\u0105ce si\u0119 konto." : ""))) return;
+      if (closed) return;
+      const res = await request(a === "reward" ? "phase" : a, p);
+      if (a === "refer") sessionStorage.removeItem("invite264");
+      if (!res?.ok && !res?.repeat) throw Error();
+      window.dispatchEvent(new Event("dc-cp"));
+      await reload();
+      status("Zapisano.");
+    } catch {
+      status("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Sprawd\u017A dane, uprawnienia i po\u0142\u0105czenie. Przed ponowieniem od\u015Bwie\u017C widok.");
+    } finally {
+      busy2 = false;
+    }
+  }
+  menu.addEventListener("click", click);
+  root2.addEventListener("click", click);
+  const t = setInterval(async () => {
+    if (!holder.isConnected) {
+      clearInterval(t);
+      return;
+    }
+    if (current2 !== "Ekipa" || document.hidden || busy2 || closed || !host.isConnected || !data.team) return;
+    busy2 = true;
+    try {
+      const x = await request("view");
+      if (!closed) {
+        data = x;
+        if (data.team) messages();
+        else paint();
+      }
+    } catch {
+      status("Brak po\u0142\u0105czenia.");
+    } finally {
+      busy2 = false;
+    }
+  }, 2e4);
+  return { holder, stop() {
+    closed = true;
+    clearInterval(t);
+    menu.removeEventListener("click", click);
+    root2.removeEventListener("click", click);
+  } };
+}
+
 // ../src/shared/crew263.ts
 var esc2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 var labels2 = { special: "Odznaka specjalna", frame: "Ramka", badge: "Odznaka", manual: "Realizacja r\u0119czna", done: "Przyznano", pending: "Zarezerwowano", refund: "Zwr\xF3cono", revoked: "Odebrano", active: "Aktywna", hold: "Wstrzymana", archive: "Archiwum", wait: "Weryfikacja", approve: "Zatwierdzono", reject: "Odrzucono", grant: "Przyznaj", revoke: "Odbierz", adjust: "Korekta", undo: "Cofnij", freeze: "Blokada wymian", save: "Zapis", pin: "Przypi\u0119cie", goal: "Cel", buy: "Wymiana", issue: "Wydaj", cancel: "Anuluj", tracking: "Pomiar", rate: "Stawka" };
-var time2 = (x) => new Date(x).toLocaleString("pl-PL");
+var time3 = (x) => new Date(x).toLocaleString("pl-PL");
 var button = (op, name, id = "", disabled = false) => `<button type="button" data-do="${op}" data-id="${esc2(id)}" ${disabled ? "disabled" : ""}>${esc2(name)}</button>`;
-var field = (key2, name, val = "", kind = "text", limit = 100) => `<label>${name}<input name="${key2}" type="${kind}" maxlength="${limit}" value="${esc2(val)}"></label>`;
+var field2 = (key2, name, val = "", kind = "text", limit = 100) => `<label>${name}<input name="${key2}" type="${kind}" maxlength="${limit}" value="${esc2(val)}"></label>`;
 var select = (key2, name, opts, val) => `<label>${name}<select name="${key2}">${opts.map((v) => `<option value="${esc2(v)}" ${v === val ? "selected" : ""}>${esc2(labels2[v] || v)}</option>`).join("")}</select></label>`;
 var tile = (s) => "<article>" + s + "</article>";
 var title = (i) => `<b style="color:${/^#[a-f0-9]{6}$/i.test(i.color) ? i.color : "#ffbd7c"}">${esc2(i.icon)}\u3000${esc2(i.title)}</b>`;
@@ -470,7 +660,11 @@ function mountCrew(host, call, admin = false) {
   const tabs = admin ? ["Konta", "Odznaki", "Nagrody", "Wnioski", "Realizacja", "Historia", "Progi", "Logi"] : ["Portfel", "Nagrody", "Kolekcja", "Wnioski", "Historia", "Progi"];
   const root2 = document.createElement("div");
   root2.className = "crew263";
-  host.replaceChildren(root2);
+  const social = mountSocial264(host, call, admin);
+  social.holder.replaceChildren(root2);
+  social.holder.addEventListener("return", () => {
+    if (!closed && !busy2) void refresh().catch(() => status("Od\u015Bwie\u017C portfel."));
+  });
   const value = (k) => root2.querySelector('[name="' + k + '"]')?.value.trim() || "";
   const status = (msg) => {
     const s = root2.querySelector("[role=status]");
@@ -484,7 +678,7 @@ function mountCrew(host, call, admin = false) {
     const user = recipients.find((u) => u.uid === w.uid);
     const pending = (data.claims || []).filter((x) => x.phase === "wait");
     const history2 = tab === "Logi" ? data.logs : data.history;
-    const reason = field("reason", "Pow\xF3d operacji \xB7 widoczny przy korekcie lub realizacji", "", "text", 220);
+    const reason = field2("reason", "Pow\xF3d operacji \xB7 widoczny przy korekcie lub realizacji", "", "text", 220);
     let body = "";
     if (tab === "Portfel") {
       body = tile(`<strong>${Math.floor(data.seconds / 60)} min dzi\u015B</strong> \xB7 ${Math.min(24, Math.floor(data.seconds / 900))} / 24 kwadranse<progress max="21600" value="${Math.min(21600, data.seconds)}"></progress>
@@ -498,33 +692,33 @@ function mountCrew(host, call, admin = false) {
       body += tile("CP nie maj\u0105 warto\u015Bci pieni\u0119\u017Cnej. Aby zg\u0142osi\u0107 problem, podaj dat\u0119 i numer operacji na support@dacrew.pl. Nie przesy\u0142aj danych logowania.");
     }
     if (tab === "Konta") body = `<p>\u0141\u0105cznie dost\u0119pne ${data.balances} CP \xB7 rezerwacje ${data.reserved} CP</p>
-    ${field("search", "Nick, e-mail, ID Twitch lub DaCrew", search)}${button("find", "Szukaj")}
+    ${field2("search", "Nick, e-mail, ID Twitch lub DaCrew", search)}${button("find", "Szukaj")}
     <div class="cp-list">${recipients.map((x) => button("select", (w.uid === x.uid ? "\u2713 " : "") + (x.nick || x.email) + " \xB7 " + x.cp + " CP \xB7 " + x.waiting + " do weryfikacji \xB7 " + x.orders + " zam.", x.uid)).join("")}</div>
-    ${tile(field("amount", "Korekta CP ze znakiem, np. 50 lub \u221220", "", "number") + button("adjust", "Sprawd\u017A i zatwierd\u017A") + button("freeze", w.frozen ? "Odblokuj wymiany" : "Wstrzymaj wymiany"))}`;
+    ${tile(field2("amount", "Korekta CP ze znakiem, np. 50 lub \u221220", "", "number") + button("adjust", "Sprawd\u017A i zatwierd\u017A") + button("freeze", w.frozen ? "Odblokuj wymiany" : "Wstrzymaj wymiany"))}`;
     if (tab === "Nagrody" || tab === "Odznaki") {
       const special = tab === "Odznaki";
       if (admin) body += button("new", special ? "\uFF0B Odznaka specjalna" : "\uFF0B Nagroda");
       if (admin && edit) {
         const v = edit;
-        body += tile((special ? "Tylko w\u0142a\u015Bciciel mo\u017Ce przyznawa\u0107 t\u0119 odznak\u0119." : select("kind", "Typ", v.id ? [v.kind] : ["badge", "frame", "manual"], v.kind)) + field("title", "Nazwa", v.title, "text", 50) + field("description", "Opis", v.description, "text", 280) + field("icon", "Symbol", v.icon, "text", 8) + field("color", "Kolor", v.color, "color") + (special ? "" : field("price", "Koszt CP", v.price, "number") + field("stock", "Dost\u0119pne sztuki", v.stock, "number") + field("cap", "Limit na konto \xB7 ozdoby zawsze 1", v.cap, "number")) + select("state", "Widoczno\u015B\u0107", ["active", "hold", "archive"], v.state) + field("until", "Wa\u017Cna do ko\u0144ca dnia UTC", v.until_at?.slice(0, 10), "date") + button("save", "Zapisz") + button("close", "Anuluj"));
+        body += tile((special ? "Tylko w\u0142a\u015Bciciel mo\u017Ce przyznawa\u0107 t\u0119 odznak\u0119." : select("kind", "Typ", v.id ? [v.kind] : ["badge", "frame", "manual"], v.kind)) + field2("title", "Nazwa", v.title, "text", 50) + field2("description", "Opis", v.description, "text", 280) + field2("icon", "Symbol", v.icon, "text", 8) + field2("color", "Kolor", v.color, "color") + (special ? "" : field2("price", "Koszt CP", v.price, "number") + field2("stock", "Dost\u0119pne sztuki", v.stock, "number") + field2("cap", "Limit na konto \xB7 ozdoby zawsze 1", v.cap, "number")) + select("state", "Widoczno\u015B\u0107", ["active", "hold", "archive"], v.state) + field2("until", "Wa\u017Cna do ko\u0144ca dnia UTC", v.until_at?.slice(0, 10), "date") + button("save", "Zapisz") + button("close", "Anuluj"));
       }
       body += '<div class="cp-grid">' + all.filter((i) => i.kind === "special" === special && (admin || i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now()))).map((i) => {
         const owned = orders.filter((o) => o.item === i.id && ["pending", "done"].includes(o.phase));
         const active = i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now());
-        return tile(title(i) + `<small>${labels2[i.kind]} \xB7 ${labels2[i.state]}</small><p>${esc2(i.description)}</p>` + (special ? "" : `<strong>${i.price} CP</strong> \xB7 ${i.stock} szt. ${i.stock < 4 ? " \xB7 niski stan" : ""} \xB7 limit ${i.cap}${i.until_at ? " \xB7 do " + time2(i.until_at) : ""}<br>`) + (admin ? button("edit", "Edytuj", i.id) + (special ? owned.length ? button("revoke", "Odbierz", owned[0].id) : button("grant", "Przyznaj", i.id, !active) : "") : button("goal", "Ustaw cel", i.id) + button("buy", owned.length >= i.cap ? "Limit osi\u0105gni\u0119ty" : "Wymie\u0144", i.id, !!w.frozen || owned.length >= i.cap || i.stock < 1 || w.cp < i.price)));
+        return tile(title(i) + `<small>${labels2[i.kind]} \xB7 ${labels2[i.state]}</small><p>${esc2(i.description)}</p>` + (special ? "" : `<strong>${i.price} CP</strong> \xB7 ${i.stock} szt. ${i.stock < 4 ? " \xB7 niski stan" : ""} \xB7 limit ${i.cap}${i.until_at ? " \xB7 do " + time3(i.until_at) : ""}<br>`) + (admin ? button("edit", "Edytuj", i.id) + (special ? owned.length ? button("revoke", "Odbierz", owned[0].id) : button("grant", "Przyznaj", i.id, !active) : "") : button("goal", "Ustaw cel", i.id) + button("buy", owned.length >= i.cap ? "Limit osi\u0105gni\u0119ty" : "Wymie\u0144", i.id, !!w.frozen || owned.length >= i.cap || i.stock < 1 || w.cp < i.price)));
       }).join("") + "</div>";
     }
     if (tab === "Kolekcja" || tab === "Realizacja") body = orders.map((o) => {
       const i = all.find((x) => x.id === o.item);
-      return tile((i ? title(i) : esc2(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time2(o.stamp) + " \xB7 " + esc2(o.id) + "</small>" + esc2(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
+      return tile((i ? title(i) : esc2(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time3(o.stamp) + " \xB7 " + esc2(o.id) + "</small>" + esc2(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
     }).join("");
-    if (tab === "Wnioski") body = (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time2(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
+    if (tab === "Wnioski") body = (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time3(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
     if (tab === "Wnioski" && admin) body = tile("Odczyty z aplikacji \xB7 przed akceptacj\u0105 por\xF3wnaj z histori\u0105 kana\u0142u." + (data.sessions || []).map((s) => "<small>" + esc2(s.last_day) + " \xB7 Twitch " + esc2(s.stream) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + " \xB7 " + esc2(s.categories) + "</small>").join("")) + body;
     if (tab === "Wnioski" && admin && pending.length) body = button("all", "Zaznacz widoczne") + button("approve", "Zatwierd\u017A wybrane") + button("reject", "Odrzu\u0107 wybrane") + body;
-    if (tab === "Historia" || tab === "Logi") body = field("filter", "Szukaj na tej stronie \xB7 np. data, ID lub opis") + (tab === "Logi" ? button("csv", "CSV \xB7 widoczne wpisy") : "") + button("prev", "\u2190", "", page2 === 0) + " " + (page2 + 1) + " " + button("next", "\u2192", "", (history2 || []).length < 50) + (history2 || []).map((x) => tile(
-      `<small>${time2(x.stamp)} \xB7 ${esc2(x.id)}</small>` + (tab === "Logi" ? `${esc2(labels2[x.op] || x.op)} \xB7 ${esc2(x.actor)} \u2192 ${esc2(x.recipient)}<small>${esc2(JSON.stringify(x.data))}</small>` : `${esc2(x.title)} \xB7 <b>${x.delta > 0 ? "+" : ""}${x.delta} CP</b> \xB7 ${x.balance - x.delta} \u2192 ${x.balance} CP<small>${esc2(x.source)}</small>` + (admin && x.source.startsWith("adjust/") ? button("undo", "Cofnij", x.id) : ""))
+    if (tab === "Historia" || tab === "Logi") body = field2("filter", "Szukaj na tej stronie \xB7 np. data, ID lub opis") + (tab === "Logi" ? button("csv", "CSV \xB7 widoczne wpisy") : "") + button("prev", "\u2190", "", page2 === 0) + " " + (page2 + 1) + " " + button("next", "\u2192", "", (history2 || []).length < 50) + (history2 || []).map((x) => tile(
+      `<small>${time3(x.stamp)} \xB7 ${esc2(x.id)}</small>` + (tab === "Logi" ? `${esc2(labels2[x.op] || x.op)} \xB7 ${esc2(x.actor)} \u2192 ${esc2(x.recipient)}<small>${esc2(JSON.stringify(x.data))}</small>` : `${esc2(x.title)} \xB7 <b>${x.delta > 0 ? "+" : ""}${x.delta} CP</b> \xB7 ${x.balance - x.delta} \u2192 ${x.balance} CP<small>${esc2(x.source)}</small>` + (admin && x.source.startsWith("adjust/") ? button("undo", "Cofnij", x.id) : ""))
     )).join("");
-    if (tab === "Progi") body = field("filter", "Szukaj osi\u0105gni\u0119cia") + "<p>Jednorazowo za ka\u017Cdy pr\xF3g. Post\u0119p CP od uruchomienia programu punktowego. Czas i widzogodziny w sekundach.</p>" + data.awards.map((x) => tile(esc2(x.title) + " \xB7 " + (data.stats[x.metric] || 0) + " / " + x.goal + " \xB7 " + x.points + " CP" + (admin ? field(x.code, "Nowa stawka", x.points, "number") + button("rate", "Zmie\u0144", x.code) : ""))).join("");
+    if (tab === "Progi") body = field2("filter", "Szukaj osi\u0105gni\u0119cia") + "<p>Jednorazowo za ka\u017Cdy pr\xF3g. Post\u0119p CP od uruchomienia programu punktowego. Czas i widzogodziny w sekundach.</p>" + data.awards.map((x) => tile(esc2(x.title) + " \xB7 " + (data.stats[x.metric] || 0) + " / " + x.goal + " \xB7 " + x.points + " CP" + (admin ? field2(x.code, "Nowa stawka", x.points, "number") + button("rate", "Zmie\u0144", x.code) : ""))).join("");
     if (tab === "Nagrody" && !all.some((i) => i.kind !== "special" && i.state === "active")) body += "<p>Brak aktywnych nagr\xF3d.</p>";
     root2.scrollTop = 0;
     root2.innerHTML = `<header><div><small>${admin ? "CONTROL CENTER\u3000/\u3000W\u0141A\u015ACICIEL" : "DACREW\u3000/\u3000CREW POINT"}</small><strong>${w.cp} CP</strong> \xB7 ${data.pending} CP czeka</div>${button("reload", "Od\u015Bwie\u017C")}</header>
@@ -543,8 +737,8 @@ function mountCrew(host, call, admin = false) {
     uid2 = x.wallet.uid;
     render2(msg);
   }
-  async function click(e) {
-    const el2 = e.target.closest("[data-do]");
+  async function click(e2) {
+    const el2 = e2.target.closest("[data-do]");
     if (!el2 || busy2 || el2.disabled || closed) return;
     const op = el2.dataset.do, id = el2.dataset.id, i = data.items?.find((x) => x.id === id);
     const amount = Number(value("amount")), before = data.wallet?.cp;
@@ -632,6 +826,7 @@ function mountCrew(host, call, admin = false) {
       const result = await call(p);
       if (!result?.ok && !result?.repeat) throw Error();
       edit = void 0;
+      window.dispatchEvent(new Event("dc-cp"));
       await refresh("Zapisano.");
     } catch {
       status("Nie uda\u0142o si\u0119 potwierdzi\u0107 operacji. Od\u015Bwie\u017C dane, sprawd\u017A saldo, uprawnienia i stan nagrody przed ponowieniem.");
@@ -639,8 +834,8 @@ function mountCrew(host, call, admin = false) {
       busy2 = false;
     }
   }
-  root2.addEventListener("input", (e) => {
-    if (e.target.name === "filter") {
+  root2.addEventListener("input", (e2) => {
+    if (e2.target.name === "filter") {
       const q = value("filter").toLocaleLowerCase("pl");
       root2.querySelectorAll("article").forEach((x) => x.hidden = !x.textContent?.toLocaleLowerCase("pl").includes(q));
     }
@@ -651,6 +846,7 @@ function mountCrew(host, call, admin = false) {
   void refresh().catch(() => status("Crew Point wymaga aktywnego konta i po\u0142\u0105czenia z serwerem.")).finally(() => busy2 = false);
   return () => {
     closed = true;
+    social.stop();
     root2.removeEventListener("click", click);
     root2.remove();
   };
@@ -766,10 +962,10 @@ function reports(auth2, root2) {
 // ../src/shared/support251.ts
 function supportPanel(root2, call) {
   const tag = (parent, k, text = "") => {
-    const e = document.createElement(k);
-    e.textContent = text;
-    parent.append(e);
-    return e;
+    const e2 = document.createElement(k);
+    e2.textContent = text;
+    parent.append(e2);
+    return e2;
   };
   root2.replaceChildren();
   const form = tag(root2, "form"), term = tag(form, "input");
@@ -883,8 +1079,8 @@ function supportPanel(root2, call) {
     button2(card, "Wyloguj studio", () => void save("kick", "Wylogowa\u0107 urz\u0105dzenia"));
     button2(card, r.blocked ? "Odblokuj dost\u0119p" : "Zablokuj dost\u0119p", () => void save("block", "Zmieni\u0107 dost\u0119p", { blocked: !r.blocked }));
   }
-  form.onsubmit = (e) => {
-    e.preventDefault();
+  form.onsubmit = (e2) => {
+    e2.preventDefault();
     if (!busy2) {
       q = term.value.trim();
       void load();
@@ -940,16 +1136,16 @@ function webAdmin(auth2, root2) {
   reports(auth2, root2);
 }
 async function enroll(auth2, container, required = false) {
-  const box = document.createElement("div");
-  box.className = "enroll251";
-  container.replaceChildren(box);
-  box.innerHTML = `<h2>Po\u0142\u0105cz Authenticator</h2><p>Dodaj konto w aplikacji na telefonie i zeskanuj poni\u017Cszy kod. Nie pokazuj go na transmisji.</p>
+  const box2 = document.createElement("div");
+  box2.className = "enroll251";
+  container.replaceChildren(box2);
+  box2.innerHTML = `<h2>Po\u0142\u0105cz Authenticator</h2><p>Dodaj konto w aplikacji na telefonie i zeskanuj poni\u017Cszy kod. Nie pokazuj go na transmisji.</p>
  <p role="status">Przygotowuj\u0119 kod QR\u2026</p>`;
-  const notice2 = box.querySelector("[role=status]");
+  const notice2 = box2.querySelector("[role=status]");
   try {
     const { data, error } = await auth2.auth.mfa.enroll({ factorType: "totp", issuer: "DaCrew", friendlyName: "DaCrew " + crypto.randomUUID().slice(0, 8) });
     if (error || !data?.totp?.qr_code || !data.id) throw Error();
-    if (!box.isConnected) {
+    if (!box2.isConnected) {
       await auth2.auth.mfa.unenroll({ factorId: data.id });
       return;
     }
@@ -959,18 +1155,18 @@ async function enroll(auth2, container, required = false) {
     const qr = data.totp.qr_code;
     const body = qr.slice(qr.indexOf(",") + 1);
     img.src = body.includes("<svg") ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(body) : qr;
-    box.insertBefore(img, notice2);
+    box2.insertBefore(img, notice2);
     const form = document.createElement("form");
     form.innerHTML = `<details><summary>Nie mog\u0119 zeskanowa\u0107 kodu</summary><p>Wpisz ten klucz r\u0119cznie w aplikacji na telefonie. Zachowaj go w tajemnicy.</p><code></code></details>
     <label>Kod z telefonu<input class="otp251" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
     <button type="submit">Potwierd\u017A i w\u0142\u0105cz</button><button type="button" class="quiet">Anuluj</button>`;
     form.querySelector("code").textContent = data.totp.secret;
-    box.append(form);
+    box2.append(form);
     notice2.textContent = "";
-    const field2 = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
+    const field3 = form.querySelector("input"), submit = form.querySelector("button"), cancel = form.querySelector("button.quiet");
     cancel.onclick = async () => {
       if (submit.disabled) return;
-      box.replaceChildren();
+      box2.replaceChildren();
       await auth2.auth.mfa.unenroll({ factorId: data.id }).catch(() => {
       });
       if (required) location.replace("/konto/");
@@ -978,14 +1174,14 @@ async function enroll(auth2, container, required = false) {
     };
     form.onsubmit = async (ev) => {
       ev.preventDefault();
-      if (submit.disabled || !/^\d{6}$/.test(field2.value)) return;
-      const code = field2.value;
-      field2.value = "";
+      if (submit.disabled || !/^\d{6}$/.test(field3.value)) return;
+      const code = field3.value;
+      field3.value = "";
       submit.disabled = cancel.disabled = true;
       try {
         const reply = await auth2.auth.mfa.challengeAndVerify({ factorId: data.id, code });
         if (reply.error) throw Error();
-        box.replaceChildren();
+        box2.replaceChildren();
         location.replace("/konto/#bezpieczenstwo");
       } catch {
         notice2.textContent = "Sprawd\u017A sze\u015B\u0107 cyfr i ustawienie czasu w telefonie. Spr\xF3buj ponownie.";
@@ -998,8 +1194,8 @@ async function enroll(auth2, container, required = false) {
   }
 }
 function security(auth2, account2, action2, message2) {
-  const box = get("bezpieczenstwo");
-  box.innerHTML = `<h2>Bezpiecze\u0144stwo</h2><p>Authenticator \xB7 ${account2.verified ? "w\u0142\u0105czony" : "wy\u0142\u0105czony"}${account2.required ? " \xB7 wymagany" : ""}</p>
+  const box2 = get("bezpieczenstwo");
+  box2.innerHTML = `<h2>Bezpiecze\u0144stwo</h2><p>Authenticator \xB7 ${account2.verified ? "w\u0142\u0105czony" : "wy\u0142\u0105czony"}${account2.required ? " \xB7 wymagany" : ""}</p>
  <p>Kod z telefonu chroni dost\u0119p do konta i studia. Przed zmian\u0105 telefonu dodaj drugie urz\u0105dzenie.</p>
  <button id="enroll" class="quiet">${account2.verified ? "Dodaj urz\u0105dzenie" : "W\u0142\u0105cz Authenticator"}</button>
  <div id="enrollment"></div><div id="factors"></div><p><a href="/odzyskaj/">Ustaw nowe has\u0142o \u2192</a></p>`;
@@ -1009,7 +1205,7 @@ function security(auth2, account2, action2, message2) {
     await enroll(auth2, get("enrollment"));
   });
   if (account2.verified) void auth2.auth.mfa.listFactors().then(({ data, error }) => {
-    if (error || !box.isConnected) return;
+    if (error || !box2.isConnected) return;
     const list = data?.totp || [];
     for (const f of list) {
       const item = document.createElement("p");
@@ -1041,7 +1237,7 @@ function security(auth2, account2, action2, message2) {
     const proposal = document.createElement("section");
     proposal.innerHTML = '<h2>Propozycja zmiany e-maila</h2><p>Administrator zaproponowa\u0142 adres <strong></strong>. Potwierd\u017A tylko wtedy, gdy adres nale\u017Cy do Ciebie. Sprawd\u017A obie skrzynki.</p><button id="accept-email">Wy\u015Blij potwierdzenie</button> <button class="quiet" id="reject-email">Odrzu\u0107</button><p role="status"></p>';
     proposal.querySelector("strong").textContent = account2.pending;
-    box.before(proposal);
+    box2.before(proposal);
     action2("accept-email", async () => {
       const r = await auth2.auth.updateUser({ email: account2.pending }, { emailRedirectTo: location.origin + "/konto/" });
       message2("");
@@ -1056,7 +1252,7 @@ function security(auth2, account2, action2, message2) {
   if (account2.expected) {
     const p = document.createElement("p");
     p.textContent = "Po korekcie po\u0142\u0105cz w aplikacji Twitch o ID " + account2.expected + ".";
-    box.before(p);
+    box2.before(p);
   }
 }
 
@@ -1772,19 +1968,19 @@ function guardSessions() {
   document.getElementById("connect-signin")?.addEventListener("click", () => {
     localStorage.setItem(owner, current());
   }, true);
-  window.addEventListener("storage", (e) => {
-    if (e.storageArea !== localStorage) return;
-    const siteChange = e.key === portal && (!e.newValue || uid(e.newValue) !== uid(e.oldValue));
-    const chatChange = e.key === chat && (!e.newValue || uid(e.newValue) !== uid(e.oldValue));
-    if (!siteChange && !chatChange && e.key !== null) return;
+  window.addEventListener("storage", (e2) => {
+    if (e2.storageArea !== localStorage) return;
+    const siteChange = e2.key === portal && (!e2.newValue || uid(e2.newValue) !== uid(e2.oldValue));
+    const chatChange = e2.key === chat && (!e2.newValue || uid(e2.newValue) !== uid(e2.oldValue));
+    if (!siteChange && !chatChange && e2.key !== null) return;
     forgetTab();
     conceal();
     if (page === "odzyskaj" && !location.search) return;
     if (chatViews) location.replace(location.pathname);
-    else if (siteChange || e.key === null) location.reload();
+    else if (siteChange || e2.key === null) location.reload();
   });
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) {
+  window.addEventListener("pageshow", (e2) => {
+    if (e2.persisted) {
       conceal();
       location.reload();
     }
@@ -1792,6 +1988,7 @@ function guardSessions() {
 }
 
 // account.js
+if (/^#polecenie=[a-f0-9]{32}$/.test(location.hash)) sessionStorage.setItem("invite264", location.hash.slice(11));
 function addCrew(node, admin = false) {
   const details = document.createElement("details");
   details.innerHTML = '<summary class="cp263">\u2726 ' + (admin ? "Control Center \xB7 Crew Point i odznaki" : "Crew Point i nagrody") + "</summary><div></div>";
@@ -1822,6 +2019,17 @@ async function openCenter(node) {
     return;
   }
   if (mine.owner) addCrew(node, true);
+  const group = document.createElement("details");
+  group.innerHTML = "<summary>Control Center \xB7 role i uprawnienia</summary>";
+  node.before(group);
+  group.append(node);
+  group.ontoggle = () => {
+    if (group.open && document.getElementById("administracja")) document.getElementById("administracja").open = false;
+  };
+  const main = document.getElementById("administracja");
+  main?.addEventListener("toggle", () => {
+    if (main.open) group.open = false;
+  });
   mountControl(node, call, mine);
 }
 if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(async () => {
@@ -1829,11 +2037,11 @@ if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(
   const r = await fetch(sdk.apiOrigin + "/rest/v1/rpc/dc_news262", { headers: { apikey: sdk.publishable } });
   if (!r.ok) return;
   for (const x of (await r.json()).reverse()) {
-    const box = document.createElement("details"), head = document.createElement("summary");
-    box.className = "frame";
+    const box2 = document.createElement("details"), head = document.createElement("summary");
+    box2.className = "frame";
     head.textContent = x.title;
-    box.append(head, document.createTextNode(x.body));
-    document.querySelector("main")?.prepend(box);
+    box2.append(head, document.createTextNode(x.body));
+    document.querySelector("main")?.prepend(box2);
   }
 }).catch(() => {
 });
@@ -1991,19 +2199,19 @@ function secondFactor(card) {
   const picker = el("factor");
   el("factor-label").hidden = challenge.length === 1;
   for (const [i, f] of challenge.entries()) picker.add(new Option(f.friendly_name || "Authenticator " + (i + 1), String(i)));
-  el("totp").oninput = (e) => {
-    e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 6);
+  el("totp").oninput = (e2) => {
+    e2.target.value = e2.target.value.replace(/[^0-9]/g, "").slice(0, 6);
   };
   action("logout", logout);
   el("confirm-mfa").onsubmit = async (ev) => {
     ev.preventDefault();
     if (busy) return;
-    const factorId = challenge[picker.selectedIndex]?.id, field2 = el("totp"), code = field2.value;
+    const factorId = challenge[picker.selectedIndex]?.id, field3 = el("totp"), code = field3.value;
     if (!factorId || !/^\d{6}$/.test(code)) return;
     const button2 = el("verify");
     busy = true;
     button2.disabled = true;
-    field2.value = "";
+    field3.value = "";
     message("Sprawdzam kod\u2026");
     try {
       const { error } = await auth.auth.mfa.challengeAndVerify({ factorId, code });
@@ -2079,8 +2287,8 @@ function recoveryForm(card, codeStep = false, address = "", info = "") {
         recoveryForm(card, true, email2, res.error ? "Limit wysy\u0142ki. U\u017Cyj ostatniego kodu lub odczekaj co najmniej minut\u0119 przed kolejn\u0105 pr\xF3b\u0105." : "Sprawd\u017A poczt\u0119 i folder spam. Je\u015Bli konto istnieje, otrzymasz kod.");
         return;
       }
-      const field2 = el("mail-code"), token = field2.value.trim();
-      field2.value = "";
+      const field3 = el("mail-code"), token = field3.value.trim();
+      field3.value = "";
       if (!/^[0-9]{6,10}$/.test(token)) return message("Wpisz cyfry z e-maila.");
       const { data, error } = await auth.auth.verifyOtp({ email: email2, token, type: "recovery" });
       if (error || !data?.session) return message(error?.status === 429 ? "Za du\u017Co pr\xF3b. Odczekaj chwil\u0119." : "Kod jest b\u0142\u0119dny, wykorzystany lub wygas\u0142. Sprawd\u017A adres i ostatni\u0105 wiadomo\u015B\u0107.");
@@ -2124,7 +2332,7 @@ function authForm(card) {
     const b = el("submit"), password2 = el("password")?.value;
     if (el("repeat") && el("repeat").value !== password2) return message("Has\u0142a musz\u0105 by\u0107 jednakowe.");
     const address = el("email")?.value.trim();
-    for (const field2 of root.querySelectorAll("input[type=password]")) field2.value = "";
+    for (const field3 of root.querySelectorAll("input[type=password]")) field3.value = "";
     busy = true;
     b.disabled = true;
     message("Prosz\u0119 czeka\u0107\u2026");
@@ -2171,8 +2379,8 @@ async function update(op, options2) {
   }
 }
 async function claim() {
-  const field2 = el("code"), code = field2.value.trim();
-  field2.value = "";
+  const field3 = el("code"), code = field3.value.trim();
+  field3.value = "";
   let kind, proof;
   if (/^\d{4}$/.test(code)) {
     kind = "legacy";
@@ -2380,11 +2588,11 @@ async function init() {
   render();
 }
 init();
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") el("dc-user").querySelector("details")?.removeAttribute("open");
+document.addEventListener("keydown", (e2) => {
+  if (e2.key === "Escape") el("dc-user").querySelector("details")?.removeAttribute("open");
 });
-document.addEventListener("click", (e) => {
-  if (!el("dc-user").contains(e.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
+document.addEventListener("click", (e2) => {
+  if (!el("dc-user").contains(e2.target)) el("dc-user").querySelector("details")?.removeAttribute("open");
 });
 function openAdmin() {
   if (location.hash === "#administracja" && isAdmin() && el("administracja")) {
