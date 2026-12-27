@@ -40,8 +40,18 @@ async function poster(file) {
     URL.revokeObjectURL(url);
   }
 }
-function attachMedia(root2, call, admin = false) {
-  let tab = admin ? "admin" : "goals", busy2 = false, data = {}, search = "", urls = [], destroyed = false;
+var CloudFault = class extends Error {
+};
+function grantFault(error) {
+  const code = error instanceof Error ? error.message : "";
+  if (code === "RATE") return new CloudFault("Limit pr\xF3\u015Bb o dost\u0119p. Odczekaj minut\u0119 i kliknij \u201EOd\u015Bwie\u017C\u201D. [CP12]");
+  if (code === "IDENTITY") return new CloudFault("Sprawd\u017A po\u0142\u0105czenie z Twitch w Kontach DaCrew oraz potwierdzenie Authenticatora na koncie w\u0142a\u015Bciciela. [CP13]");
+  if (code === "FRESH_MFA") return new CloudFault("Potwierd\u017A ponownie kod z Authenticatora. Operacja wymaga potwierdzenia z ostatnich 5 minut. [CP14]");
+  if (code === "DENIED") return new CloudFault("Konto lub sesja nie uprawnia do tej operacji. Zaloguj si\u0119 ponownie i potwierd\u017A Authenticator. [CP15]");
+  return new CloudFault("Nie uda\u0142o si\u0119 potwierdzi\u0107 sesji DaCrew. Od\u015Bwie\u017C stron\u0119 i sprawd\u017A logowanie. [CP11]");
+}
+function attachMedia(root2, call, admin = false, filesFirst = false) {
+  let tab = admin ? "admin" : filesFirst ? "list" : "goals", busy2 = false, data = {}, search = "", urls = [], destroyed = false;
   const stop = new AbortController();
   root2.classList.add("cloud275");
   root2.innerHTML = "<header><b>" + (admin ? "Serwer i magazyn" : "DaCrew Cloud") + "</b><span></span></header><nav>" + (admin ? btn("admin", "Stan serwera") + btn("users", "Limity i blokady") + btn("moderation", "Zg\u0142oszenia") : btn("list", "Moje pliki") + btn("explore", "Galeria Connect") + btn("saved", "Zapisane") + btn("trash", "Kosz")) + btn("goals", "Misje CP") + btn("refresh", "Od\u015Bwie\u017C") + '</nav><output role="status"></output><progress hidden></progress><div class="mediaBody"></div>';
@@ -62,16 +72,41 @@ function attachMedia(root2, call, admin = false) {
   };
   const isLink = !!link && !admin;
   async function request(op, p = {}, blob, binary = false) {
-    const { ticket } = isLink ? { ticket: "" } : await call("transfer275", { op, peer: p.peer });
+    let ticket = "";
+    if (!isLink) {
+      try {
+        const answer = await call("transfer275", { op, peer: p.peer });
+        if (typeof answer?.ticket !== "string" || answer.ticket.length !== 72) throw Error();
+        ticket = answer.ticket;
+      } catch (error) {
+        throw grantFault(error);
+      }
+    }
+    if (destroyed || stop.signal.aborted) throw new CloudFault("Operacj\u0119 anulowano.");
     const headers = { "X-Params": btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(isLink ? { ...p, id: link[1], secret: link[2] } : p)))) };
     if (ticket) headers["X-Ticket"] = ticket;
-    const response = await fetch(storagePath, { method: "POST", headers, body: blob, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(6e4)]), credentials: "omit", cache: "no-store", redirect: "error" });
-    if (!response.ok) throw Error("Magazyn odm\xF3wi\u0142 operacji. Sprawd\u017A dost\u0119p pilota\u017Cowy, limit i wa\u017Cno\u015B\u0107 linku.");
-    return binary ? response.blob() : response.json();
-  }
-  async function online() {
-    const r = await fetch(host + "/health", { credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.any([stop.signal, AbortSignal.timeout(5e3)]) });
-    if (!r.ok || await r.text() !== "DaCrew-275") throw Error("Us\u0142uga nie potwierdzi\u0142a gotowo\u015Bci.");
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    stop.signal.addEventListener("abort", abort, { once: true });
+    const timer = setTimeout(abort, op === "list" || op === "admin" ? 15e3 : 6e4);
+    try {
+      const response = await fetch(storagePath, { method: "POST", headers, body: blob, signal: controller.signal, credentials: "omit", cache: "no-store", redirect: "error" });
+      if (!response.ok) {
+        if (response.status === 403) throw new CloudFault(isLink ? "Ten link jest niedost\u0119pny lub wygas\u0142. [CP23]" : op === "list" || op === "admin" ? "Magazyn odm\xF3wi\u0142 dost\u0119pu. Pilota\u017C wymaga konta w\u0142a\u015Bciciela z potwierdzonym kodem z Authenticatora. [CP23]" : "Magazyn odrzuci\u0142 operacj\u0119. Sprawd\u017A uprawnienia, rozmiar i dost\u0119pne miejsce. [CP23]");
+        if (response.status === 429) throw new CloudFault("Za du\u017Co zapyta\u0144 do magazynu. Odczekaj minut\u0119 i pon\xF3w pr\xF3b\u0119. [CP29]");
+        throw new CloudFault("Magazyn nie wykona\u0142 operacji (HTTP " + response.status + "). Spr\xF3buj ponownie za chwil\u0119. [CP22]");
+      }
+      if (!binary && !response.headers.get("content-type")?.includes("application/json")) throw new CloudFault("Nieprawid\u0142owa odpowied\u017A magazynu. [CP24]");
+      return await (binary ? response.blob() : response.json());
+    } catch (error) {
+      if (error instanceof CloudFault) throw error;
+      if (error instanceof SyntaxError) throw new CloudFault("Nie uda\u0142o si\u0119 odczyta\u0107 odpowiedzi magazynu. [CP24]");
+      if (controller.signal.aborted) throw new DOMException("Przekroczono czas oczekiwania", "TimeoutError");
+      throw error;
+    } finally {
+      clearTimeout(timer);
+      stop.signal.removeEventListener("abort", abort);
+    }
   }
   function progress(n, total) {
     bar.hidden = false;
@@ -80,7 +115,6 @@ function attachMedia(root2, call, admin = false) {
   }
   async function upload(f, days) {
     if (!mime.includes(f.type) || !f.size || f.size > 128 * 1024 ** 2) throw Error("Wybierz JPG, PNG, GIF, WebP, MP4 lub WebM do 128 MiB.");
-    await online();
     say("Sprawdzam plik\u2026");
     const sha = hex(await crypto.subtle.digest("SHA-256", await f.arrayBuffer()));
     const start = await request("begin", { type: f.type, size: f.size, title: f.name, sha, days });
@@ -150,7 +184,6 @@ function attachMedia(root2, call, admin = false) {
       if (!destroyed) goals();
       return;
     }
-    await online();
     data = isLink ? { items: [await request("link", { info: true })] } : await request(admin ? "admin" : "list");
     if (destroyed) return;
     if (admin) stats();
@@ -226,7 +259,21 @@ function attachMedia(root2, call, admin = false) {
       await load();
       say(result);
     } catch (e4) {
-      say(e4 instanceof Error && /^(Magazyn|Wybierz|Niepełny|Nie potwierdzono)/.test(e4.message) ? e4.message : tab === "goals" ? "Sprawd\u017A po\u0142\u0105czenie z Twitch i sesj\u0119. Administracja wymaga \u015Bwie\u017Cego kodu MFA." : "Magazyn niedost\u0119pny lub brak dost\u0119pu. Sprawd\u017A po\u0142\u0105czenie, uprawnienia i limit. Pliki na komputerze s\u0105 bezpieczne.");
+      if (destroyed) return;
+      if (e4 instanceof CloudFault || e4 instanceof Error && /^(Wybierz|Niepełny|Nie potwierdzono|Nieprawidłowy plik)/.test(e4.message)) say(e4.message);
+      else if (tab === "goals") say("Sprawd\u017A po\u0142\u0105czenie z Twitch i sesj\u0119. Administracja wymaga \u015Bwie\u017Cego kodu MFA.");
+      else if (e4 instanceof TypeError || e4 instanceof DOMException) {
+        const timeout = e4 instanceof DOMException && e4.name === "TimeoutError";
+        say(timeout ? "Magazyn nie odpowiedzia\u0142 na czas. Kliknij \u201EOd\u015Bwie\u017C\u201D. [CP21]" : "Magazyn niedost\u0119pny. Sprawd\u017A po\u0142\u0105czenie z media.dacrew.pl, a potem kliknij \u201EOd\u015Bwie\u017C\u201D. [CP20]");
+        if (location.protocol === "https:") {
+          const test = document.createElement("a");
+          test.href = host + "/health";
+          test.target = "_blank";
+          test.rel = "noopener noreferrer";
+          test.textContent = "Sprawd\u017A po\u0142\u0105czenie z magazynem";
+          out.append(" ", test);
+        }
+      } else say("Nie uda\u0142o si\u0119 wy\u015Bwietli\u0107 danych. Kliknij \u201EOd\u015Bwie\u017C\u201D. [CP25]");
     } finally {
       busy2 = false;
       bar.hidden = true;
@@ -2470,7 +2517,7 @@ function sessions272(auth2, box2) {
   };
 }
 
-// ../../web274/portal/node_modules/@noble/hashes/utils.js
+// node_modules/@noble/hashes/utils.js
 /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 function isBytes(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
@@ -2597,7 +2644,7 @@ var oidNist = (suffix) => ({
   oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
 });
 
-// ../../web274/portal/node_modules/@noble/hashes/hmac.js
+// node_modules/@noble/hashes/hmac.js
 var _HMAC = class {
   oHash;
   iHash;
@@ -2668,7 +2715,7 @@ var _HMAC = class {
 var hmac = (hash, key2, message2) => new _HMAC(hash, key2).update(message2).digest();
 hmac.create = (hash, key2) => new _HMAC(hash, key2);
 
-// ../../web274/portal/node_modules/@noble/hashes/pbkdf2.js
+// node_modules/@noble/hashes/pbkdf2.js
 function pbkdf2Init(hash, _password, _salt, _opts) {
   ahash(hash);
   const opts = checkOpts({ dkLen: 32, asyncTick: 10 }, _opts);
@@ -2713,7 +2760,7 @@ function pbkdf2(hash, password, salt, opts) {
   return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
 }
 
-// ../../web274/portal/node_modules/@noble/hashes/_md.js
+// node_modules/@noble/hashes/_md.js
 function Chi(a, b, c) {
   return a & b ^ ~a & c;
 }
@@ -2826,7 +2873,7 @@ var SHA256_IV = /* @__PURE__ */ Uint32Array.from([
   1541459225
 ]);
 
-// ../../web274/portal/node_modules/@noble/hashes/sha2.js
+// node_modules/@noble/hashes/sha2.js
 var SHA256_K = /* @__PURE__ */ Uint32Array.from([
   1116352408,
   1899447441,
@@ -2976,7 +3023,7 @@ var sha256 = /* @__PURE__ */ createHasher(
   /* @__PURE__ */ oidNist(1)
 );
 
-// ../../web274/portal/node_modules/@noble/hashes/scrypt.js
+// node_modules/@noble/hashes/scrypt.js
 function XorAndSalsa(prev, pi, input3, ii, out, oi) {
   let y00 = prev[pi++] ^ input3[ii++], y01 = prev[pi++] ^ input3[ii++];
   let y02 = prev[pi++] ^ input3[ii++], y03 = prev[pi++] ^ input3[ii++];
@@ -3586,7 +3633,7 @@ function authForm(card) {
         await a.signOut({ scope: "local" });
         return message(check.error || !check.data ? hint : biz ? "Ten adres nale\u017Cy do tw\xF3rcy. Wybierz Tw\xF3rca lub u\u017Cyj osobnego adresu firmy." : "To konto firmy. Wybierz Firma.");
       }
-      location.replace("/konto/");
+      location.replace(!biz && location.hash === "#pliki" ? "/konto/#pliki" : "/konto/");
     } catch {
       message(hint);
     } finally {
@@ -3763,6 +3810,7 @@ function render() {
     const addMedia275 = (admin) => {
       const panel = document.createElement("details");
       panel.className = "media275";
+      if (!admin) panel.id = "pliki";
       panel.innerHTML = "<summary>" + (admin ? "Serwer \u2022 limity, moderacja i wydarzenia" : "DaCrew Cloud \u2022 pliki, galeria i misje CP") + "</summary><div></div>";
       el("dostep").before(panel);
       let clear;
@@ -3770,10 +3818,14 @@ function render() {
         clear?.();
         if (panel.open) clear = attachMedia(panel.lastElementChild, async (feature, p) => {
           const { data, error } = await auth.rpc(feature === "transfer275" ? "dc_transfer275" : "dc_goals275", { p });
-          if (error) throw Error();
+          if (error) throw Error(["RATE", "DENIED", "IDENTITY", "FRESH_MFA"].includes(error.message) ? error.message : "CLOUD");
           return data;
-        }, admin);
+        }, admin, !admin && location.hash === "#pliki");
       };
+      if (!admin && location.hash === "#pliki") {
+        panel.open = true;
+        requestAnimationFrame(() => panel.scrollIntoView({ block: "start" }));
+      }
     };
     addMedia275(false);
     if (isAdmin()) addMedia275(true);
@@ -3922,6 +3974,11 @@ function openAdmin() {
 window.addEventListener("hashchange", () => {
   header();
   openAdmin();
+  const files = el("pliki");
+  if (location.hash !== "#pliki" || !files) return;
+  if (files.open) files.querySelector('[data-do="list"][aria-pressed="false"]')?.click();
+  else files.open = true;
+  files.scrollIntoView({ block: "start" });
 });
 var fold = () => {
   const d = document.querySelector(".dc-fold");
