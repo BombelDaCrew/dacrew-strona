@@ -451,6 +451,23 @@ function mountBoard(root2, call, profile, demo = false, social) {
   };
 }
 
+// ../src/shared/storage274.ts
+function storageSummary(x) {
+  const label = "Magazyn DaCrew";
+  const wait = "Brak potwierdzonego pomiaru";
+  if (!x || !Number.isFinite(x.age) || x.age < 0 || !Number.isFinite(Date.parse(x.at)) || !Number.isSafeInteger(x.total) || !Number.isSafeInteger(x.free) || x.free < 0 || x.free > x.total || !["ok", "low", "error"].includes(x.state)) return { [label]: wait };
+  const stamp2 = new Date(x.at).toLocaleString("pl-PL");
+  const old = x.age > 720;
+  const title2 = old ? "Utracono kontakt" : x.state === "ok" ? "Zapis i odczyt potwierdzone" : x.state === "low" ? "Ma\u0142o miejsca \xB7 zapis wstrzymany" : "B\u0142\u0105d kontroli no\u015Bnika";
+  const stats = { [label]: title2, "Ostatni raport": stamp2 };
+  if (!old && x.state !== "error" && x.total > 0) {
+    const gib = (n) => (n / 2 ** 30).toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " GiB";
+    stats["Pojemno\u015B\u0107 systemu plik\xF3w"] = gib(x.total);
+    stats["Dost\u0119pne dla us\u0142ugi"] = gib(x.free);
+  }
+  return stats;
+}
+
 // ../src/shared/control262.ts
 var sections = {
   overview: "Przegl\u0105d",
@@ -551,11 +568,14 @@ function mountControl(root2, call, mine) {
       html += '<div class="ccStats">' + cards(counts) + "</div>";
       for (const c of d.cases) html += `<details><summary>${esc(c.status)} \xB7 ${esc(c.category)} \xB7 ${esc(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc(c.details)}</p>${area2 === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc(c.reply)}</details>`;
     }
+    if (area2 === "system" && mine.owner && mine.mfa) {
+      html += '<h4>Magazyn DaCrew</h4><div class="ccStats">' + cards(storageSummary(d.card274)) + "</div><p>Raport co 5 minut. Wybierz Od\u015Bwie\u017C, aby pobra\u0107 ostatni wynik. Po 12 minutach bez raportu stan jest nieznany. Us\u0142uga nie prze\u0142\u0105cza zapisu na inny dysk.</p>";
+    }
     if (d.bytes != null) html += '<div class="ccStats">' + cards({ ...d.health, "Baza danych": (d.bytes / 1048576).toFixed(1) + " MB", "Czas serwera": time(d.serverTime) }) + "</div>";
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area2) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.3 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.4 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
       for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
@@ -578,7 +598,11 @@ function mountControl(root2, call, mine) {
     status2("Pobieranie\u2026");
     const t = performance.now();
     try {
-      const d = await call({ op: "read", area: area2, page: page2, q, active: activity, batch });
+      const [data, card274] = await Promise.all([
+        call({ op: "read", area: area2, page: page2, q, active: activity, batch }),
+        area2 === "system" && mine.owner && mine.mfa ? call({ op: "storage274" }).catch(() => null) : null
+      ]);
+      const d = { ...data, card274 };
       if (!active || seq !== n) return;
       latest = d;
       paint(d);
@@ -2877,7 +2901,7 @@ function addCrew(node, admin = false) {
 async function openCenter(node) {
   addCrew(node);
   const call = async (p) => {
-    const { data, error } = await auth.rpc("dc_center262", { p });
+    const { data, error } = await (p.op === "storage274" ? auth.rpc("dc_card274", {}) : auth.rpc("dc_center262", { p }));
     if (error) throw Error();
     return data;
   };
