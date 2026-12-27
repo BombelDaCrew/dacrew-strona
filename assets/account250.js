@@ -372,7 +372,7 @@ var escape = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&l
 var when = (t) => new Date(t).toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 var ownerMark = '<em class="dcOwner">TW\xD3RCA APLIKACJI</em>';
 function mountBoard(root2, call, profile, demo = false, social) {
-  let alive = true, busy2 = false, mode = social?.initial || "all", q = "", page2 = 0, nonce = crypto.randomUUID(), board;
+  let alive2 = true, busy2 = false, mode = social?.initial || "all", q = "", page2 = 0, nonce = crypto.randomUUID(), board;
   const expanded = /* @__PURE__ */ new Set();
   const face = (nick, src) => /^https:\/\/static-cdn\.jtvnw\.net\/jtv_user_pictures\/[a-z\d_-]+\.(?:png|jpeg|jpg|webp)$/i.test(src || "") ? '<img loading="lazy" referrerpolicy="no-referrer" class="socInitial" src="' + escape(src) + '" alt="' + escape(nick[0]?.toUpperCase()) + '">' : '<span class="socInitial">' + escape(nick[0]?.toUpperCase()) + "</span>";
   let lookup = "";
@@ -435,10 +435,10 @@ function mountBoard(root2, call, profile, demo = false, social) {
     if (e4.kind === "poll") extra = `<div class="dcPoll">${e4.options?.map((t, i) => btn4("vote", t + "\u3000\xB7 " + (e4.votes?.[i] || 0), id, String(i + 1), e4.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
     if (e4.kind === "shot" && e4.slug && /^[\w-]{6,120}$/.test(e4.slug)) extra = `<p>clips.twitch.tv/${e4.slug}\u3000${btn4("copy", "Kopiuj link", id)}</p>`;
     if (e4.kind === "crew" && e4.start) {
-      const closed = Date.parse(e4.start) < Date.now(), free = (e4.slots || 0) - (e4.confirmed || 0);
-      extra = `<div class="dcEvent"><b>${when(e4.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn4("calendar", "\uFF0B Kalendarz .ics", id)}
-   ${own || closed ? "" : e4.team ? btn4("join", (e4.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn4("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
-   ${(e4.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn4("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn4("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
+      const closed2 = Date.parse(e4.start) < Date.now(), free = (e4.slots || 0) - (e4.confirmed || 0);
+      extra = `<div class="dcEvent"><b>${when(e4.start)}</b>\u3000${closed2 ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn4("calendar", "\uFF0B Kalendarz .ics", id)}
+   ${own || closed2 ? "" : e4.team ? btn4("join", (e4.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn4("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
+   ${(e4.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed2 && free > 0 ? btn4("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn4("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
     }
     return `<article class="dcItem ${e4.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e4)}${follow(e4)}</div>
   <small>${e4.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e4.kind]}\u3000\xB7\u3000${when(e4.created)}\u3000${escape(e4.tag)}</small><p>${escape(e4.body)}</p>${extra}
@@ -481,13 +481,13 @@ function mountBoard(root2, call, profile, demo = false, social) {
   };
   const drafting = () => !!root2.querySelector("[data-editing]") || document.hidden || !root2.getClientRects().length || !compose.hidden || root2.contains(document.activeElement) && document.activeElement?.matches("input,textarea,select") || Array.from(root2.querySelectorAll("form[data-reply] input")).some((x) => x.value);
   async function send(action3 = "feed", data = {}, silent = false) {
-    if (!alive || busy2) return;
+    if (!alive2 || busy2) return;
     busy2 = true;
     if (!silent) msg("\u0141\u0105czenie\u2026");
     root2.setAttribute("aria-busy", "true");
     try {
       const value = await call({ action: action3, ...data, q, mode, page: page2, focus, ...social?.wall ? { wall: social.wall } : {}, ...directory.open ? { directory: true, search: lookup } : {} });
-      if (!alive) return;
+      if (!alive2) return;
       const b = value;
       if (!Array.isArray(b?.entries) || !Array.isArray(b.following) || !Array.isArray(b.activity)) throw Error();
       if (silent && (drafting() || JSON.stringify(board) === JSON.stringify(b))) return;
@@ -521,11 +521,11 @@ function mountBoard(root2, call, profile, demo = false, social) {
       }
       msg(action3 === "flag" && !demo ? "Zg\u0142oszenie przyj\u0119te." : action3 === "feed" ? "" : demo ? "Zmieniono tylko w demo." : "Zapisano w Connect.");
     } catch (err) {
-      if (alive) msg(err instanceof Error && err.message || "Operacja niepotwierdzona. Sprawd\u017A konto Connect i spr\xF3buj ponownie.");
+      if (alive2) msg(err instanceof Error && err.message || "Operacja niepotwierdzona. Sprawd\u017A konto Connect i spr\xF3buj ponownie.");
     } finally {
       busy2 = false;
       root2.removeAttribute("aria-busy");
-      if (requested && alive) switchTo(requested);
+      if (requested && alive2) switchTo(requested);
     }
   }
   let teamView = mode === "crew", requested = "";
@@ -742,7 +742,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
       }
     };
     social.library().then((rows) => {
-      if (!alive) return;
+      if (!alive2) return;
       shots = rows;
       rows.forEach((s, i) => pick.add(new Option(s.title, String(i + 1))));
     }).catch(() => pick.disabled = true);
@@ -751,7 +751,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
     if (!busy2 && !page2 && !focus && !drafting()) void send("feed", {}, true);
   }, 45e3);
   return () => {
-    alive = false;
+    alive2 = false;
     clearInterval(timer);
     window.removeEventListener("dc-follow", sync);
     root2.removeEventListener("feed-mode", switchEvent);
@@ -1023,7 +1023,7 @@ function mountSocial264(host2, call, admin) {
   const base = admin ? "Zarz\u0105dzaj CP" : "Portfel i nagrody";
   const val = (name) => root2.querySelector('[name="' + name + '"]')?.value.trim() || "";
   const checked = (name) => !!root2.querySelector('[name="' + name + '"]')?.checked;
-  let current2 = base, busy2 = false, closed = false, data = {}, card;
+  let current2 = base, busy2 = false, closed2 = false, data = {}, card;
   const request = (act, p = {}) => call({ op: "pulse264", act, ...p });
   menu.innerHTML = [base, ...tabs].map((x) => btn2("section", x, x)).join("");
   root2.hidden = true;
@@ -1111,13 +1111,13 @@ function mountSocial264(host2, call, admin) {
   async function reload() {
     const res = await request("view");
     if (!res?.profile) throw Error();
-    if (closed) return;
+    if (closed2) return;
     data = res;
     paint();
   }
   async function click(ev) {
     const b = ev.target.closest("[data-do]");
-    if (!b || closed || busy2) return;
+    if (!b || closed2 || busy2) return;
     const a = b.dataset.do, id = b.dataset.id;
     busy2 = true;
     try {
@@ -1160,7 +1160,7 @@ function mountSocial264(host2, call, admin) {
       if (["message", "idea", "event"].includes(a)) p.body = val("body");
       if (a === "event") p.at = new Date(val("when")).toISOString();
       if (!["vote", "message", "collect"].includes(a) && !confirm(b.textContent + "?" + (a === "challenge" ? " " + p.bonus + " CP na ka\u017Cde kwalifikuj\u0105ce si\u0119 konto." : ""))) return;
-      if (closed) return;
+      if (closed2) return;
       const res = await request(a === "reward" ? "phase" : a, p);
       if (a === "refer") sessionStorage.removeItem("invite264");
       if (!res?.ok && !res?.repeat) throw Error();
@@ -1180,11 +1180,11 @@ function mountSocial264(host2, call, admin) {
       clearInterval(t);
       return;
     }
-    if (current2 !== "Ekipa" || document.hidden || busy2 || closed || !host2.isConnected || !data.team) return;
+    if (current2 !== "Ekipa" || document.hidden || busy2 || closed2 || !host2.isConnected || !data.team) return;
     busy2 = true;
     try {
       const x = await request("view");
-      if (!closed) {
+      if (!closed2) {
         data = x;
         if (data.team) messages();
         else paint();
@@ -1196,7 +1196,7 @@ function mountSocial264(host2, call, admin) {
     }
   }, 2e4);
   return { holder, stop() {
-    closed = true;
+    closed2 = true;
     clearInterval(t);
     menu.removeEventListener("click", click);
     root2.removeEventListener("click", click);
@@ -1213,14 +1213,14 @@ var select = (key2, name, opts, val) => `<label>${name}<select name="${key2}">${
 var tile = (s) => "<article>" + s + "</article>";
 var title = (i) => `<b style="color:${/^#[a-f0-9]{6}$/i.test(i.color) ? i.color : "#ffbd7c"}">${esc3(i.icon)}\u3000${esc3(i.title)}</b>`;
 function mountCrew(host2, call, admin = false) {
-  let tab = admin ? "Konta" : "Portfel", uid2 = "", search = "", page2 = 0, busy2 = false, closed = false, data = {}, edit;
+  let tab = admin ? "Konta" : "Portfel", uid = "", search = "", page2 = 0, busy2 = false, closed2 = false, data = {}, edit;
   const tabs = admin ? ["Konta", "Odznaki", "Nagrody", "Wnioski", "Realizacja", "Historia", "Progi", "Logi"] : ["Portfel", "Nagrody", "Kolekcja", "Wnioski", "Historia", "Progi"];
   const root2 = document.createElement("div");
   root2.className = "crew263";
   const social = mountSocial264(host2, call, admin);
   social.holder.replaceChildren(root2);
   social.holder.addEventListener("return", () => {
-    if (!closed && !busy2) void refresh().catch(() => status2("Od\u015Bwie\u017C portfel."));
+    if (!closed2 && !busy2) void refresh().catch(() => status2("Od\u015Bwie\u017C portfel."));
   });
   const value = (k) => root2.querySelector('[name="' + k + '"]')?.value.trim() || "";
   const status2 = (msg) => {
@@ -1293,16 +1293,16 @@ function mountCrew(host2, call, admin = false) {
    ${body || "<p>Brak wpis\xF3w.</p>"}`;
   }
   async function refresh(msg = "") {
-    const x = await call({ op: admin ? "manage" : "view", uid: uid2 || void 0, search, page: page2 });
-    if (closed) return;
+    const x = await call({ op: admin ? "manage" : "view", uid: uid || void 0, search, page: page2 });
+    if (closed2) return;
     if (!x?.wallet) throw Error();
     data = x;
-    uid2 = x.wallet.uid;
+    uid = x.wallet.uid;
     render2(msg);
   }
   async function click(e4) {
     const el2 = e4.target.closest("[data-do]");
-    if (!el2 || busy2 || el2.disabled || closed) return;
+    if (!el2 || busy2 || el2.disabled || closed2) return;
     const op = el2.dataset.do, id = el2.dataset.id, i = data.items?.find((x) => x.id === id);
     const amount = Number(value("amount")), before = data.wallet?.cp;
     busy2 = true;
@@ -1328,7 +1328,7 @@ function mountCrew(host2, call, admin = false) {
         return await refresh();
       }
       if (op === "select") {
-        uid2 = id;
+        uid = id;
         page2 = 0;
         return await refresh("Wybrano konto");
       }
@@ -1384,7 +1384,7 @@ function mountCrew(host2, call, admin = false) {
         question += "\n" + x.title + " \xB7 " + before + " \u2192 " + (before - x.delta) + " CP";
       }
       if (op === "tracking" && data.wallet.paused) question += "\nAplikacja b\u0119dzie przekazywa\u0107 na serwer DaCrew ID kana\u0142u i transmisji, czas, kategori\u0119 i liczb\u0119 widz\xF3w w celu rozliczenia punkt\xF3w.";
-      if (!confirm(question) || closed) return;
+      if (!confirm(question) || closed2) return;
       status2("Zapisywanie\u2026");
       const result = await call(p);
       if (!result?.ok && !result?.repeat) throw Error();
@@ -1408,7 +1408,7 @@ function mountCrew(host2, call, admin = false) {
   busy2 = true;
   void refresh().catch(() => status2("Crew Point wymaga aktywnego konta i po\u0142\u0105czenia z serwerem.")).finally(() => busy2 = false);
   return () => {
-    closed = true;
+    closed2 = true;
     social.stop();
     root2.removeEventListener("click", click);
     root2.remove();
@@ -1454,7 +1454,7 @@ function offerForm(today) {
   ) + "</details>";
 }
 function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "market") {
-  let alive = true, busy2 = false, data = {}, tab = admin ? "review" : initial2, query = "", kind = "", timer = 0;
+  let alive2 = true, busy2 = false, data = {}, tab = admin ? "review" : initial2, query = "", kind = "", timer = 0;
   root2.classList.add("dc270");
   root2.innerHTML = "<header><div><small>DACREW\u3000 /\u3000 PARTNERZY</small><h2>Centrum wsp\xF3\u0142prac</h2></div>" + btn3("refresh", "Od\u015Bwie\u017C") + '</header><div data-live></div><div data-bar></div><div data-content></div><div role="status" aria-live="polite"></div>';
   const find = (s) => root2.querySelector(s);
@@ -1463,16 +1463,16 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
   };
   const adminTabs = { files: "Materia\u0142y reklamowe", review: "Moderacja", brands: "Firmy", ledger: "Rozliczenia", log: "Historia" };
   async function progress() {
-    if (!desktop || admin || !alive) return;
+    if (!desktop || admin || !alive2) return;
     try {
       const r = await call({ op: "status270" });
-      if (!alive) return;
+      if (!alive2) return;
       const on = r && (r.next || r.until > Date.now());
       const live = find("[data-live]");
       live.innerHTML = on ? '<div class="strip270"><b>' + (r.until > Date.now() ? "Trwa emisja" : "Automat w\u0142\u0105czony") + "</b> \xB7 " + r.count + " start\xF3w" + (r.next ? " \xB7 kolejna " + time4(r.next) : "") + btn3("stop270", "Zatrzymaj") + "</div>" : e3(r?.reason);
       root2.querySelectorAll("[data-count]").forEach((x) => x.textContent = x.dataset.count === r?.id ? "Starty ostatniej kampanii w sesji: " + r.count : "");
     } catch {
-      if (alive) find("[data-live]").innerHTML = "Brak potwierdzenia stanu emisji. " + btn3("stop270", "Zatrzymaj");
+      if (alive2) find("[data-live]").innerHTML = "Brak potwierdzenia stanu emisji. " + btn3("stop270", "Zatrzymaj");
     }
   }
   function render2() {
@@ -1597,7 +1597,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     find("[data-empty]").hidden = !!count;
   }
   async function run(p) {
-    if (busy2 || !alive) return;
+    if (busy2 || !alive2) return;
     busy2 = true;
     message2("Sprawdzam\u2026");
     root2.setAttribute("aria-busy", "true");
@@ -1609,7 +1609,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
           if (p.op === "download" && !f) throw Error("Od\u015Bwie\u017C list\u0119 materia\u0142\xF3w.");
           message2(p.op === "upload" ? "Przesy\u0142anie materia\u0142u\u2026" : "Pobieranie\u2026");
           const r = await call({ ...p, path: f?.path, title: f?.title });
-          if (!alive) return;
+          if (!alive2) return;
           if (r?.cancel) {
             message2("Anulowano.");
             return;
@@ -1621,7 +1621,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
           }
         } else {
           const r = await call(p);
-          if (!alive) return;
+          if (!alive2) return;
           if (p.op === "play270" || p.op === "stop270") {
             message2(p.op === "stop270" ? "Emisja zatrzymana." : "Wys\u0142ano reklam\u0119 do warstwy.");
             await progress();
@@ -1633,13 +1633,13 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
         if (p.op === "apply") tab = "mine";
       }
       data = await call({ op: "view", admin });
-      if (!alive) return;
+      if (!alive2) return;
       if (admin && !data?.admin) throw Error("Sprawd\u017A uprawnienia Marketing i zaloguj si\u0119 z Authenticatora.");
       render2();
       message2(saved ? "Zapisano zmian\u0119." : "");
       await progress();
     } catch (err) {
-      if (!alive) return;
+      if (!alive2) return;
       if (saved || !p) find("[data-content]").textContent = "";
       message2(saved ? "Zapisano. Od\u015Bwie\u017C, aby pobra\u0107 stan." : String(err?.message || "Nie potwierdzono operacji. Od\u015Bwie\u017C i sprawd\u017A stan.").replace(/^Error invoking remote method '[^']+': Error: /, ""));
     } finally {
@@ -1740,7 +1740,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
   void run();
   if (desktop && !admin) timer = window.setInterval(progress, 3500);
   return () => {
-    alive = false;
+    alive2 = false;
     clearInterval(timer);
     root2.onclick = root2.oninput = root2.onsubmit = null;
     root2.replaceChildren();
@@ -1843,12 +1843,28 @@ function read(value) {
     return null;
   }
 }
-var uid = (value) => read(value)?.user?.id || "";
-var current = () => uid(localStorage.getItem(portal));
+var stored = () => read(localStorage.getItem(portal));
+var current = () => stored()?.user?.id || "";
+function loginId(session) {
+  try {
+    const payload = session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const claims = read(atob(payload));
+    return claims?.sub === session.user.id && typeof claims.session_id === "string" ? claims.session_id : "";
+  } catch {
+    return "";
+  }
+}
+function alive(session) {
+  return !!session?.user?.id && !!session.refresh_token && !!loginId(session) && session.expires_at > Date.now() / 1e3;
+}
 function forgetTab() {
   for (const k of ["dacrew-connect-people", "dc-lookup", "dc-open-panel"]) sessionStorage.removeItem(k);
 }
+var closed = false;
+var openMarker = "";
 function conceal() {
+  closed = true;
+  forgetTab();
   if (!chatViews) return;
   for (const id of ["connect-session", "studio", "public", "community260"]) {
     const view = document.getElementById(id);
@@ -1857,50 +1873,91 @@ function conceal() {
       view.replaceChildren();
     }
   }
+  const gate = document.getElementById("connect-gate");
+  if (gate) gate.hidden = false;
+  window.dispatchEvent(new Event("dc-connect-cleared"));
 }
-function accepted(id, channel) {
-  return !!id && id === current() && localStorage.getItem(owner) === JSON.stringify([id, channel]);
+function activeLogin() {
+  const session = stored();
+  return !closed && alive(session) ? loginId(session) : "";
 }
-function remember(id, channel) {
-  if (!id || id !== current()) throw Error("Konto DaCrew uleg\u0142o zmianie.");
-  localStorage.setItem(owner, JSON.stringify([id, channel]));
+function accepted(id, channel, sid) {
+  const marker = JSON.stringify([id, channel, sid]);
+  if (!sid || sid !== activeLogin() || id !== current() || localStorage.getItem(owner) !== marker) return false;
+  openMarker = marker;
+  return true;
+}
+function remember(id, channel, sid) {
+  if (!id || id !== current() || !sid || sid !== activeLogin()) throw Error("Konto DaCrew uleg\u0142o zmianie.");
+  localStorage.setItem(owner, JSON.stringify([id, channel, sid]));
 }
 function discardLegacy() {
   for (const k of [chat, chat + "-code-verifier", chat + "-user", "dc-connect-owner-v1"]) localStorage.removeItem(k);
   sessionStorage.removeItem("dacrew-connect-people");
 }
+function dropStale() {
+  const marker = read(localStorage.getItem(owner)), session = stored();
+  if (!marker || !session?.user?.id || marker[0] !== session.user.id || !marker[2] || marker[2] !== loginId(session))
+    localStorage.removeItem(owner);
+}
 async function endConnect() {
   conceal();
-  forgetTab();
   discardLegacy();
   localStorage.removeItem(owner);
 }
 function guardSessions() {
   discardLegacy();
-  const initial2 = current();
-  if (read(localStorage.getItem(owner))?.[0] !== initial2) localStorage.removeItem(owner);
+  dropStale();
+  const firstUser = current(), firstLogin = loginId(stored());
+  let navigating = false;
   const reload = () => {
-    forgetTab();
+    if (navigating) return;
+    navigating = true;
     conceal();
+    dropStale();
     if (page === "odzyskaj" && !location.search) return;
+    for (const id of ["dc-user", "dc-content"]) document.getElementById(id)?.replaceChildren();
     if (chatViews) location.replace(location.pathname);
     else location.reload();
   };
+  const check = () => {
+    if (closed || !chatViews) return;
+    const session = stored();
+    if (firstUser !== current() || firstLogin !== loginId(session)) return reload();
+    if (openMarker && openMarker !== localStorage.getItem(owner)) return reload();
+    if (firstUser && firstLogin && !alive(session) && localStorage.getItem(owner)) {
+      localStorage.removeItem(owner);
+      reload();
+    }
+  };
   window.addEventListener("storage", (e4) => {
-    if (e4.storageArea !== localStorage) return;
+    if (e4.storageArea !== localStorage || closed) return;
     if (e4.key === chat && e4.newValue) {
       discardLegacy();
       return;
     }
-    if (e4.key === null || e4.key === portal && (!e4.newValue || uid(e4.newValue) !== uid(e4.oldValue)) || chatViews && e4.key === owner && e4.newValue !== e4.oldValue) reload();
+    if (e4.key === null || e4.key === portal && (!e4.newValue || firstUser !== current() || firstLogin !== loginId(stored())) || chatViews && e4.key === owner && e4.newValue !== e4.oldValue) reload();
   });
   window.addEventListener("pageshow", (e4) => {
-    if (e4.persisted || chatViews && initial2 !== current()) reload();
+    if (e4.persisted) reload();
+    else check();
   });
-  if (chatViews) window.addEventListener("pagehide", () => {
-    conceal();
-    sessionStorage.removeItem("dacrew-connect-people");
-  });
+  if (chatViews) {
+    window.addEventListener("pagehide", conceal);
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    if (firstUser) window.setInterval(check, 1500);
+  }
+  return (sdk) => {
+    if (!chatViews || !firstUser) return;
+    sdk.onAuthStateChange((event, session) => {
+      if (closed) return;
+      if (event === "SIGNED_OUT" || !session) {
+        if (firstUser === current() && firstLogin === loginId(stored())) localStorage.removeItem(owner);
+        reload();
+      } else check();
+    });
+  };
 }
 
 // ../src/shared/owner272.ts
@@ -3238,7 +3295,7 @@ async function openCenter(node) {
   mountControl(node, call, mine);
 }
 if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(async () => {
-  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=273");
+  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=275.2");
   const r = await fetch(sdk.apiOrigin + "/rest/v1/rpc/dc_news262", { headers: { apikey: sdk.publishable } });
   if (!r.ok) return;
   for (const x of (await r.json()).reverse()) {
@@ -3253,7 +3310,7 @@ if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(
 var disposeBoard;
 async function connectAccount(consent = false) {
   await loaded;
-  const user = current();
+  const user = current(), sid = activeLogin();
   if (!user || !auth) {
     if (consent) {
       sessionStorage.setItem("dc-return", "connect");
@@ -3261,21 +3318,22 @@ async function connectAccount(consent = false) {
     }
     return null;
   }
-  if (failed || challenge || forceEnroll) throw Error("Doko\u0144cz logowanie do DaCrew w zak\u0142adce Moje konto.");
+  if (!sid || failed || challenge || forceEnroll) throw Error("Doko\u0144cz logowanie do DaCrew w zak\u0142adce Moje konto.");
   if (account?.business || account?.state !== "active") throw Error("Connect wymaga aktywnego konta tw\xF3rcy DaCrew.");
   const expected = account.links?.twitch;
   if (!expected) throw Error("Najpierw po\u0142\u0105cz sw\xF3j Twitch w aplikacji DaCrew w zak\u0142adce Konta.");
-  if (!consent && !accepted(user, expected)) return null;
+  if (!consent && !accepted(user, expected, sid)) return null;
   const { data: channel, error } = await auth.rpc("dc_connect_account", {});
-  if (error || current() !== user || channel !== expected || !/^\d{1,20}$/.test(channel))
+  if (error || sid !== activeLogin() || current() !== user || channel !== expected || !/^\d{1,20}$/.test(channel))
     throw Error("Nie mo\u017Cna potwierdzi\u0107 powi\u0105zania Twitch. Sprawd\u017A konto DaCrew i zaloguj si\u0119 ponownie.");
-  if (consent) remember(user, channel);
+  if (consent) remember(user, channel, sid);
   const check = () => {
-    if (!accepted(user, channel)) throw Error("Sesja Connect uleg\u0142a zmianie.");
+    if (!accepted(user, channel, sid)) throw Error("Sesja Connect uleg\u0142a zmianie.");
   };
   check();
   const client = {
     auth: auth.auth,
+    assertActive: check,
     channel: (...a) => {
       check();
       return auth.channel(...a);
@@ -3299,6 +3357,7 @@ async function connectAccount(consent = false) {
 async function startBoard(node) {
   const connection = await connectAccount();
   if (!connection || !node.isConnected || node.hidden) return;
+  connection.client.assertActive();
   disposeBoard?.();
   disposeBoard = mountBoard(node, async (p) => {
     if (node.hidden || !node.isConnected) throw Error("Po\u0142\u0105cz ponownie Connect.");
@@ -3307,7 +3366,11 @@ async function startBoard(node) {
     return data;
   });
 }
-guardSessions();
+var watchAuth = guardSessions();
+window.addEventListener("dc-connect-cleared", () => {
+  disposeBoard?.();
+  disposeBoard = void 0;
+});
 var el = (id) => document.getElementById(id);
 var root = el("dc-content");
 var route = location.pathname.split("/")[1];
@@ -3430,12 +3493,21 @@ async function rpc(op, fields = {}) {
 }
 async function logout() {
   if (route === "odzyskaj") sessionStorage.removeItem(stamp);
+  const redirect = loginURL(account?.business || businessLogin);
+  const snapshot = localStorage.getItem(key);
   const cleanup = endConnect();
-  const out = await auth.auth.signOut({ scope: "local" }).catch(() => ({ error: true }));
-  if (out.error) for (const k of [key, key + "-user", key + "-code-verifier"]) localStorage.removeItem(k);
-  await cleanup;
   sessionStorage.removeItem("dc-return");
-  location.replace(loginURL(account?.business || businessLogin));
+  el("dc-user")?.replaceChildren();
+  root?.replaceChildren();
+  const out = await Promise.race([
+    auth.auth.signOut({ scope: "local" }).catch(() => ({ error: true })),
+    new Promise((resolve) => setTimeout(() => resolve({ error: true }), 4e3))
+  ]);
+  if (out.error && snapshot === localStorage.getItem(key)) {
+    for (const k of [key, key + "-user", key + "-code-verifier"]) localStorage.removeItem(k);
+  }
+  await cleanup;
+  location.replace(redirect);
 }
 async function checkSecondFactor(user, required = false) {
   const factors = user?.factors?.filter((f) => f.status === "verified" && f.factor_type === "totp") || [];
@@ -3878,7 +3950,7 @@ var callback = /[?&#](code|error)=/.test(location.search + location.hash);
 async function init() {
   try {
     if (root || localStorage.getItem(key)) {
-      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=273");
+      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=275.2");
       const kitId = new URLSearchParams(location.search).get("media");
       if (route === "konto" && root && /^[a-f0-9-]{36}$/.test(kitId || "")) {
         const client = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
@@ -3935,6 +4007,7 @@ async function init() {
           detectSessionInUrl: false
         } });
       }
+      if (route !== "odzyskaj") watchAuth(auth.auth);
       const { data, error } = await auth.auth.getSession();
       if (error) failed = true;
       if (resetSession || route === "odzyskaj" && data.session && sessionStorage.getItem(stamp)) await beginChange(data.session);
