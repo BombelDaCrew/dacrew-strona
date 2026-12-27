@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OBS Studio – sterowanie scenami i mikrofonem | DaCrew</title>
+    <link rel="canonical" href="https://dacrew.pl/obs/">
+    <meta name="description" content="Połącz OBS Studio z DaCrew przez WebSocket. Steruj scenami z telefonu, wybierz źródło dźwięku, rozwiąż błąd 604 i skonfiguruj bufor powtórek.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:site_name" content="DaCrew">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dacrew.pl/obs/">
+    <meta property="og:title" content="OBS Studio – sterowanie scenami i mikrofonem | DaCrew">
+    <meta property="og:description" content="Połącz OBS Studio z DaCrew przez WebSocket. Steruj scenami z telefonu, wybierz źródło dźwięku, rozwiąż błąd 604 i skonfiguruj bufor powtórek.">
+    <meta property="og:image" content="https://dacrew.pl/studio-social.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DaCrew – Streamuj. Poznawaj. Zarabiaj.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OBS Studio – sterowanie scenami i mikrofonem | DaCrew">
+    <meta name="twitter:description" content="Połącz OBS Studio z DaCrew przez WebSocket. Steruj scenami z telefonu, wybierz źródło dźwięku, rozwiąż błąd 604 i skonfiguruj bufor powtórek.">
+    <meta name="twitter:image" content="https://dacrew.pl/studio-social.jpg">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dacrew.pl/obs/#page",
+          "name": "OBS Studio – sterowanie scenami i mikrofonem | DaCrew",
+          "url": "https://dacrew.pl/obs/",
+          "description": "Połącz OBS Studio z DaCrew przez WebSocket. Steruj scenami z telefonu, wybierz źródło dźwięku, rozwiąż błąd 604 i skonfiguruj bufor powtórek.",
+          "inLanguage": "pl-PL",
+          "isPartOf": {
+            "@id": "https://dacrew.pl/#site"
+          },
+          "breadcrumb": {
+            "@id": "https://dacrew.pl/obs/#navigation"
+          },
+          "mainEntity": {
+            "@id": "https://dacrew.pl/obs/#article"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "DaCrew",
+              "item": "https://dacrew.pl/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Sterowanie OBS Studio",
+              "item": "https://dacrew.pl/obs/"
+            }
+          ],
+          "@id": "https://dacrew.pl/obs/#navigation"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://dacrew.pl/obs/#article",
+          "mainEntityOfPage": {
+            "@id": "https://dacrew.pl/obs/#page"
+          },
+          "headline": "OBS Studio z DaCrew",
+          "description": "Połącz OBS Studio z DaCrew przez WebSocket. Steruj scenami z telefonu, wybierz źródło dźwięku, rozwiąż błąd 604 i skonfiguruj bufor powtórek.",
+          "image": "https://dacrew.pl/screens/05-obs.webp",
+          "inLanguage": "pl-PL",
+          "author": {
+            "@type": "Organization",
+            "name": "DaCrew",
+            "url": "https://dacrew.pl/",
+            "@id": "https://dacrew.pl/#dacrew"
+          },
+          "datePublished": "2026-12-27"
+        }
+      ]
+    }</script>
+    <meta name="theme-color" content="#100e1a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/account250.css?v=272"><script type="module" src="/assets/account250.js?v=273"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=273"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css?v=woff2" />
+    <link rel="stylesheet" href="/assets/web.css?v=kit1" />
+    <script type="module" src="/assets/web.js"></script>
+    <link rel="stylesheet" href="/assets/home-studio.css?v=1" />
+    <link rel="stylesheet" href="/assets/poradniki.css?v=1" />
+  </head>
+  <body class="studio-home">
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+
+    <header class="dc-head"><a href="/" class="dc-logo"><img src="/favicon.svg" width="36" height="32" alt="">DaCrew</a>
+<nav id="webnav" aria-label="Główne"><a href="/">Start</a><a href="/community/">Community</a><a href="/ranking/">Ranking</a><a href="/oferta/">Oferta</a></nav>
+<div id="dc-user"><a href="/logowanie/">Zaloguj się</a><a class="dc-accent" href="/rejestracja/">Załóż konto</a></div>
+<button id="burger" aria-controls="webnav" hidden>Menu</button></header>
+
+    <main id="tresc" class="frame dc-guide">
+      <nav class="dc-path" aria-label="Ścieżka"><a href="/#poradniki">Poradniki DaCrew</a> / Sterowanie OBS Studio</nav>
+      <article>
+        <header class="dc-top">
+          <div>
+            <p class="studio-label"><i></i> DaCrew Help Desk</p>
+            <h1>OBS Studio z DaCrew</h1>
+            <p>OBS nadaje obraz i dźwięk. DaCrew pozwala przełączać sceny, zmieniać głośność i zapisywać powtórki z jednego panelu. Zacznij od połączenia na tym samym komputerze.</p>
+            <div class="entry"><a class="step primary" href="/#pobierz">Pobierz na Windows</a><a href="/start/">Instalacja i demo →</a></div>
+          </div>
+          <figure><a href="/screens/05-obs.webp"><picture><source srcset="/screens/05-obs.avif" type="image/avif"><img width="1600" height="900" src="/screens/05-obs.webp" alt="Panel reżyserki OBS w DaCrew z listą scen i suwakiem miksera"></picture></a><figcaption>Widok demonstracyjny · Kliknij, aby powiększyć</figcaption></figure>
+        </header>
+        <div class="dc-reading">
+          <nav aria-label="W tym poradniku"><strong>W tym poradniku</strong>
+            <a href="#krok-1">Jak połączyć DaCrew z OBS przez WebSocket?</a>
+            <a href="#krok-2">Jak sterować OBS z telefonu?</a>
+            <a href="#krok-3">Dlaczego przy głośności pojawia się błąd 604?</a>
+            <a href="#krok-4">Jak zachować lokalną powtórkę?</a>
+          </nav>
+          <div>
+
+            <section id="krok-1"><h2>Jak połączyć DaCrew z OBS przez WebSocket?</h2><p>Od OBS Studio 28 <a href="https://obsproject.com/kb/remote-control-guide">WebSocket jest wbudowany</a>. W menu Narzędzia otwórz ustawienia serwera WebSocket, włącz go i zachowaj uwierzytelnianie. W DaCrew wybierz Ustawienia → Nasłuch i OBS. Wpisz port z OBS (domyślnie 4455) i hasło serwera. W reżyserce kliknij „Połącz OBS”. Nie wystawiaj portu w internecie.</p></section>
+            <section id="krok-2"><h2>Jak sterować OBS z telefonu?</h2><p>Przygotuj dwie sceny testowe i przełącz je z reżyserki. Gdy obie reagują, otwórz mobilny Deck kodem QR w zaufanej sieci lokalnej. Przypisz do pierwszego kafelka scenę gry, do drugiego powrót do kamery. Sprawdź na podglądzie, czy zmiana działa. Chroń kod QR przed widzami.</p></section>
+            <section id="krok-3"><h2>Dlaczego przy głośności pojawia się błąd 604?</h2><p>W mikserze OBS odszukaj wejście, którego wskaźnik rusza się podczas mówienia. W DaCrew wybierz właśnie to źródło dźwięku. Źródło samego obrazu może zwrócić błąd 604. Przyciski „Ciszej” i „Głośniej” zmieniają poziom o 3 dB. Wyciszenie sprawdzisz bezpośrednio w OBS.</p></section>
+            <section id="krok-4"><h2>Jak zachować lokalną powtórkę?</h2><p>W ustawieniach wyjścia OBS włącz bufor powtórek, zatwierdź i uruchom bufor. W DaCrew włącz kopie lokalne. Przed live wykonaj próbę i odtwórz plik. Do wyświetlania liczników użyj osobno <a href="/overlay-obs/">nakładki jako źródła przeglądarkowego</a>.</p></section>
+          </div>
+        </div>
+      </article>
+      <h2>Kolejne poradniki dla streamerów</h2>
+      <nav class="dc-library" aria-label="Poradniki dla streamerów">
+        <a href="/live/">Jak zrobić live na Twitchu<span aria-hidden="true">↗</span></a>
+        <a href="/streaming/">Streaming i kalkulator bitrate’u<span aria-hidden="true">↗</span></a>
+        <a href="/overlay-obs/">Overlay do OBS<span aria-hidden="true">↗</span></a>
+        <a href="/klipy-twitch/">Klipy z Twitcha i lokalne AI<span aria-hidden="true">↗</span></a>
+        <a href="/gry-na-czacie/">Gry i ankiety na czacie<span aria-hidden="true">↗</span></a>
+      </nav>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="dbrand" href="/" aria-label="DaCrew, strona główna"
+            ><img src="/favicon.svg" width="46" height="38" alt="" />DaCrew</a
+          >
+          <p>
+            <a href="/tworcy/">Twórcy</a> · <a href="/ranking/">Ranking</a> · <a href="/osiagniecia/">Osiągnięcia</a> ·
+            <a href="/galeria/">Galeria</a>
+          </p>
+          <p>Autor: Bombel · Twitch Bombel_DaCrew</p>
+          <p>© 2026 DaCrew. Znaki towarowe innych podmiotów należą do ich właścicieli.</p>
+        </div>
+        <div>
+          <p><a href="/start/">Pierwsze kroki</a></p>
+          <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/wspolprace/">Współprace reklamowe</a></p>
+          <p><a href="/pomoc/">Pomoc</a></p>
+          <p><a href="/connect/">DaCrew Connect</a></p>
+          <p><a href="/nowosci/">Nowości</a></p>
+          <p><a href="/dane/">Dane i klipy publiczne</a></p>
+          <p><a href="/autor/">Autor</a></p>
+        </div>
+        <div>
+          <p>
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitch Bombel_DaCrew</a>
+          </p>
+          <p>
+            <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discord DaCrew</a>
+          </p>
+          <p>
+            <a href="https://github.com/BombelDaCrew/DaCrew-Updates/releases" rel="noopener noreferrer"
+              >Wydania na GitHubie</a
+            >
+          </p>
+          <p id="legal-links" hidden></p>
+        </div>
+        <p class="disclaimer">DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-bar">
+        <p id="lightbox-title">Zrzut aplikacji</p>
+        <button class="btn btn-ghost" type="button" id="lightbox-close">Zamknij</button>
+      </div>
+      <p class="lightbox-hint">Przesuń zrzut, żeby odczytać tekst. Na telefonie obraz jest szerszy niż ekran.</p>
+      <div class="lightbox-scroll">
+        <img id="lightbox-image" alt="" />
+      </div>
+    </dialog>
+  </body>
+</html>

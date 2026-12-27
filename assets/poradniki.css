@@ -1,0 +1,45 @@
+.dc-library {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:12px;margin:28px 0 0
+}
+.dc-library a {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:20px;line-height:1.45;font-weight:700;color:#faf8ff;text-decoration:none;
+  background:linear-gradient(112deg,#231a35,#17131f);border:1px solid #3e3155;border-radius:12px
+}
+.dc-library a span {font:24px/1 system-ui;color:var(--orange)}
+.dc-library a:is(:hover,:focus-visible) {border-color:var(--violet);background:#2b2041}
+.dc-guide {padding:32px 0 80px;overflow-wrap:anywhere}
+.dc-path {font-size:14px;color:#c5bdd7;line-height:1.6}
+.dc-guide :is(.dc-path,.dc-reading) a {color:#cfbaff;text-underline-offset:4px}
+.dc-guide :is(.dc-path,.dc-reading) a:hover {color:#ffb786}
+.dc-top,.dc-reading {display:grid;align-items:center;gap:clamp(28px,5vw,70px)}
+.dc-top {grid-template-columns:1fr 1fr;padding:54px 0;border-bottom:1px solid #382d48}
+.dc-top h1 {
+  margin:16px 0 0;text-transform:uppercase;letter-spacing:-.02em;
+  font:italic 800 clamp(38px,5.25vw,78px)/1.02 Pilot,Impact,sans-serif;text-wrap:balance
+}
+.dc-top figure {margin:0;transform:rotate(1deg)}
+.dc-top img {display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 60px #7f39cd30;border:1px solid #584574}
+.dc-top figcaption {margin:12px 0 0;font-size:13px;color:#c5bdd7}
+.dc-guide p:not(.studio-label) {font-size:clamp(16px,1.35vw,18px);line-height:1.68;color:#dbd6e5;margin:16px 0 22px}
+.dc-reading {grid-template-columns:minmax(210px,1fr) minmax(0,2.7fr);align-items:start;margin:42px 0 68px}
+.dc-reading nav {display:grid;gap:16px;font-size:15px;line-height:1.4;padding-bottom:24px}
+.dc-reading nav strong {color:var(--orange);font-size:17px}
+.dc-reading section {max-width:76ch;padding:12px 0}
+.dc-guide h2 {margin:0;letter-spacing:-.035em;font:700 clamp(24px,2.3vw,34px)/1.2 Inter,sans-serif;text-wrap:balance}
+.dc-tool {border-radius:16px;background:#1a1526;border:1px solid #483360;margin:0 0 28px;padding:clamp(16px,2.5vw,32px);scroll-margin-top:24px}
+.dc-tool fieldset {border:0;padding:0;min-width:0;margin:0 0 16px}
+.dc-tool legend {font-weight:700;color:#ceb0ff;margin-bottom:12px}
+.dc-tool label {display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:16px;line-height:1.5}
+.dc-tool input[type=checkbox] {flex:0 0 18px;width:18px;height:18px;accent-color:var(--orange);align-self:flex-start;margin:3px 0}
+.dc-actions {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.dc-tool output {display:block;font-weight:700;color:#ffaf7c;line-height:1.6}
+.dc-inputs {display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:0 0 14px}
+.dc-inputs label {display:grid;min-width:0}
+.dc-inputs input {padding:12px;background:#0d0a14;color:white;font:inherit;border:1px solid #7d6699;border-radius:8px;width:100%;min-width:0}
+@media(min-width:901px){.dc-reading nav {position:sticky;top:24px}}
+@media(max-width:900px){.dc-top,.dc-reading {grid-template-columns:minmax(0,1fr)}.dc-top {padding:32px 0}.dc-top figure{transform:none}.dc-reading {margin:28px 0}.dc-reading nav {padding-bottom:0}}
+@media(max-width:500px){.dc-inputs {grid-template-columns:1fr}.dc-top h1 {font-size:clamp(32px,9vw,45px)}}
+.opening h1#headline {margin-top:0}
+#headline .studio-label {margin-bottom:clamp(13px,1.5vw,20px)}

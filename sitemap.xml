@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dacrew.pl/</loc></url>
-  <url><loc>https://dacrew.pl/wspolprace/</loc></url>
-  <url><loc>https://dacrew.pl/funkcje/</loc></url>
-  <url><loc>https://dacrew.pl/start/</loc></url>
-  <url><loc>https://dacrew.pl/connect/</loc></url>
+  <url><loc>https://dacrew.pl/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/wspolprace/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/funkcje/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/start/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/connect/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://dacrew.pl/tworcy/</loc></url>
   <url><loc>https://dacrew.pl/ranking/</loc></url>
   <url><loc>https://dacrew.pl/galeria/</loc></url>
   <url><loc>https://dacrew.pl/osiagniecia/</loc></url>
   <url><loc>https://dacrew.pl/nowosci/</loc></url>
   <url><loc>https://dacrew.pl/pomoc/</loc></url>
-  <url><loc>https://dacrew.pl/autor/</loc></url>
+  <url><loc>https://dacrew.pl/autor/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://dacrew.pl/dane/</loc></url>
   <url><loc>https://dacrew.pl/oferta/</loc></url>
+  <url><loc>https://dacrew.pl/live/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/streaming/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/obs/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/overlay-obs/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/klipy-twitch/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://dacrew.pl/gry-na-czacie/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
