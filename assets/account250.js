@@ -1,3 +1,266 @@
+// ../src/shared/media275.ts
+var host = "https://media.dacrew.pl";
+var block = 4194304;
+var esc = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var size = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : (n / 1e6).toFixed(1) + " MB";
+var date = (t) => new Date(t * 1e3).toLocaleString("pl-PL");
+var btn = (op, label, id = "") => '<button type="button" data-do="' + op + '" data-key="' + esc(id) + '">' + label + "</button>";
+var input = (name, label, attrs) => "<label>" + label + '<input required name="' + name + '" ' + attrs + "></label>";
+var hex = (bytes) => Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, "0")).join("");
+var modes = { solo: "Samodzielnie", squad: "Ekipa", duo: "Wsp\xF3lny dzie\u0144 w ekipie" };
+var storagePath = host + "/v1";
+var mime = ["image/png", "image/jpeg", "image/webp", "image/gif", "video/mp4", "video/webm"];
+async function poster(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const c = document.createElement("canvas"), v = file.type.startsWith("video/") ? document.createElement("video") : new Image();
+    if (v instanceof HTMLVideoElement) {
+      v.muted = true;
+      v.preload = "auto";
+    }
+    await new Promise((ok, fail) => {
+      const timer = setTimeout(() => fail(Error()), 8e3);
+      v.addEventListener(v instanceof HTMLVideoElement ? "loadeddata" : "load", () => {
+        clearTimeout(timer);
+        ok();
+      }, { once: true });
+      v.onerror = () => {
+        clearTimeout(timer);
+        fail(Error());
+      };
+      v.src = url;
+    });
+    const w = v instanceof HTMLVideoElement ? v.videoWidth : v.naturalWidth, h = v instanceof HTMLVideoElement ? v.videoHeight : v.naturalHeight;
+    const factor = Math.min(1, 360 / w, 240 / h);
+    c.width = Math.max(1, w * factor);
+    c.height = Math.max(1, h * factor);
+    c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+    return await new Promise((ok) => c.toBlob((b) => ok(b && b.size <= 1e5 ? b : void 0), "image/jpeg", 0.74));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+function attachMedia(root2, call, admin = false) {
+  let tab = admin ? "admin" : "goals", busy2 = false, data = {}, search = "", urls = [], destroyed = false;
+  const stop = new AbortController();
+  root2.classList.add("cloud275");
+  root2.innerHTML = "<header><b>" + (admin ? "Serwer i magazyn" : "DaCrew Cloud") + "</b><span></span></header><nav>" + (admin ? btn("admin", "Stan serwera") + btn("users", "Limity i blokady") + btn("moderation", "Zg\u0142oszenia") : btn("list", "Moje pliki") + btn("explore", "Galeria Connect") + btn("saved", "Zapisane") + btn("trash", "Kosz")) + btn("goals", "Misje CP") + btn("refresh", "Od\u015Bwie\u017C") + '</nav><output role="status"></output><progress hidden></progress><div class="mediaBody"></div>';
+  const body = root2.querySelector(".mediaBody"), out = root2.querySelector("output"), bar = root2.querySelector("progress");
+  const say = (message2) => {
+    out.textContent = message2;
+  };
+  const link = location.hash.match(/^#plik=([0-9a-f]{32})\.([\w-]{43})$/);
+  const clean2 = () => {
+    for (const u of urls) URL.revokeObjectURL(u);
+    urls = [];
+  };
+  const local = (b) => {
+    const src = URL.createObjectURL(b);
+    urls.push(src);
+    if (urls.length > 6) URL.revokeObjectURL(urls.shift());
+    return src;
+  };
+  const isLink = !!link && !admin;
+  async function request(op, p = {}, blob, binary = false) {
+    const { ticket } = isLink ? { ticket: "" } : await call("transfer275", { op, peer: p.peer });
+    const headers = { "X-Params": btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(isLink ? { ...p, id: link[1], secret: link[2] } : p)))) };
+    if (ticket) headers["X-Ticket"] = ticket;
+    const response = await fetch(storagePath, { method: "POST", headers, body: blob, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(6e4)]), credentials: "omit", cache: "no-store", redirect: "error" });
+    if (!response.ok) throw Error("Magazyn odm\xF3wi\u0142 operacji. Sprawd\u017A dost\u0119p pilota\u017Cowy, limit i wa\u017Cno\u015B\u0107 linku.");
+    return binary ? response.blob() : response.json();
+  }
+  async function online() {
+    const r = await fetch(host + "/health", { credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.any([stop.signal, AbortSignal.timeout(5e3)]) });
+    if (!r.ok || await r.text() !== "DaCrew-275") throw Error("Us\u0142uga nie potwierdzi\u0142a gotowo\u015Bci.");
+  }
+  function progress(n, total) {
+    bar.hidden = false;
+    bar.max = total;
+    bar.value = n;
+  }
+  async function upload(f, days) {
+    if (!mime.includes(f.type) || !f.size || f.size > 128 * 1024 ** 2) throw Error("Wybierz JPG, PNG, GIF, WebP, MP4 lub WebM do 128 MiB.");
+    await online();
+    say("Sprawdzam plik\u2026");
+    const sha = hex(await crypto.subtle.digest("SHA-256", await f.arrayBuffer()));
+    const start = await request("begin", { type: f.type, size: f.size, title: f.name, sha, days });
+    if (start.ready) return "Ten plik jest ju\u017C w bibliotece.";
+    for (let i = start.next; i * block < f.size; i++) {
+      const part = f.slice(i * block, (i + 1) * block);
+      say("Wysy\u0142am fragment " + (i + 1) + " z " + Math.ceil(f.size / block));
+      for (let retry = 0; ; retry++) {
+        try {
+          await request("chunk", { id: start.id, i }, part);
+          break;
+        } catch (e4) {
+          if (retry >= 2 || destroyed || !(e4 instanceof TypeError || e4 instanceof DOMException)) throw e4;
+          await new Promise((r) => setTimeout(r, 1500 * (retry + 1)));
+        }
+      }
+      progress(Math.min(f.size, (i + 1) * block), f.size);
+    }
+    const done = await request("finish", { id: start.id }, await poster(f).catch(() => void 0));
+    if (!done.ready) throw Error("Nie potwierdzono sumy pliku.");
+    return "Zapisano plik i sprawdzono SHA-256.";
+  }
+  async function loadFile(x) {
+    if (!x || !mime.includes(x.type) || !Number.isSafeInteger(x.size) || x.size < 1 || x.size > 128 * 1024 ** 2) throw Error("Nieprawid\u0142owy plik");
+    const pieces = [];
+    for (let i = 0; i * block < x.size; i++) {
+      const b = await request("get", { id: x.id, i }, void 0, true);
+      if (b.size !== Math.min(block, x.size - i * block)) throw Error("Niepe\u0142ny fragment pliku");
+      pieces.push(b);
+      progress(i + 1, Math.ceil(x.size / block));
+    }
+    return local(new Blob(pieces, { type: x.type }));
+  }
+  function row(x) {
+    const k = x.id;
+    return "<article><strong>" + esc(x.title) + "</strong><small>" + size(x.size) + " \xB7 " + date(x.time) + (x.until ? " \xB7 do " + date(x.until) : "") + "</small><p>" + esc(x.caption) + "</p>" + (x.trash ? "W koszu do " + date(x.trash + 604800) + (x.ready ? btn("restore", "Przywr\xF3\u0107", k) : "") : !x.ready ? "Niedoko\u0144czony transfer. Wybierz ponownie ten sam plik." : "<small>" + esc(x.uid) + " \xB7 " + esc({ private: "Tylko Ty", all: "Connect", friends: "Znajomi", dm: "Wiadomo\u015B\u0107 prywatna" }[x.scope] || "") + (x.pin ? " \xB7 " + (x.pin === "cover" ? "T\u0142o" : "Przypi\u0119ty") : "") + "</small>" + (x.thumb ? btn("thumb", "Miniatura", k) : "") + btn("preview", "Podgl\u0105d", k) + btn("get", "Pobierz", k) + (isLink ? "" : btn("save", x.saved ? "Usu\u0144 z zapisanych" : "Zapisz na p\xF3\u017Aniej", k)) + (x.mine ? '<details><summary>Widoczno\u015B\u0107 i udost\u0119pnianie</summary><form data-form="post" data-key="' + k + '"><textarea name="caption" maxlength="300" placeholder="Opis, @nick">' + esc(x.caption) + '</textarea><select name="scope"><option value="private">Prywatny</option><option value="friends">Znajomi</option><option value="all">Connect</option></select><button>Zapisz widoczno\u015B\u0107</button></form>' + btn("pin", x.pin ? "Odepnij" : "Przypnij w galerii", k) + (!x.pin && x.type.startsWith("image/") ? btn("cover", "T\u0142o galerii", k) : "") + (!data.pilot ? '<form data-form="share" data-key="' + k + '"><select name="hours"><option value="1">1 h</option><option value="24">24 h</option><option value="168">7 dni</option></select><button>Utw\xF3rz link</button></form>' + btn("unshare", "Uniewa\u017Cnij link", k) + '<form data-form="dm" data-key="' + k + '">' + input("peer", "ID Twitch znajomego", 'pattern="[0-9]+"') + "<button>Udost\u0119pnij prywatnie</button></form>" : "<p>Linki i przekazywanie innym wy\u0142\u0105czone w pilota\u017Cu.</p>") + "</details>" + btn("trash", "Do kosza", k) : isLink ? "" : btn("report", "Zg\u0142o\u015B", k))) + '<div class="filePreview"></div></article>';
+  }
+  function gallery() {
+    const rows = (data.items || []).filter((x) => tab === "trash" ? x.mine && x.trash : !x.trash && (tab === "saved" ? x.saved : tab === "list" ? x.mine : x.ready && x.scope !== "private"));
+    const names = rows.filter((x) => (x.title + " " + x.uid + " " + (x.caption || "")).toLowerCase().includes(search.toLowerCase()));
+    body.innerHTML = (tab === "list" && !isLink ? "<p>" + size(data.used) + " z " + size(data.limit) + (data.pilot ? " \xB7 Pilota\u017C w\u0142a\u015Bciciela" : "") + '</p><progress max="' + data.limit + '" value="' + data.used + '"></progress>' + (data.blocked ? "<p>Przesy\u0142anie zablokowane.</p>" : '<form data-form="upload"><input name="file" type="file" accept="' + mime.join(",") + '" required><select name="days"><option value="0">Bez daty usuni\u0119cia</option>' + [7, 30, 90].map((d) => '<option value="' + d + '">Do kosza po ' + d + " dniach</option>").join("") + "</select><button>Wy\u015Blij na kart\u0119</button></form><small>Do 128 MiB. Aby wznowi\u0107 w ci\u0105gu 24 h, wybierz ten sam plik.</small>") : "") + (!isLink ? '<form data-form="find"><input name="search" placeholder="Nazwa, @nick lub ID tw\xF3rcy" value="' + esc(search) + '"><button>Szukaj</button></form>' : "") + '<div class="files275">' + (names.sort((x, y) => Number(!!y.pin) - Number(!!x.pin)).map(row).join("") || "<p>Brak plik\xF3w w tym widoku.</p>") + "</div>";
+  }
+  function stats() {
+    const samples = data.samples || [], last = samples.at(-1), first = samples[0];
+    if (tab === "users") {
+      body.innerHTML = data.users.map((u) => '<form data-form="limit" data-key="' + u.id + '"><b>' + esc(u.uid) + " \xB7 " + size(u.used) + "</b>" + input("quota", "Limit GB", 'type="number" min="1" max="100" value="' + u.quota + '"') + '<label><input type="checkbox" name="blocked" ' + (u.blocked ? "checked" : "") + "> Blokada wysy\u0142ania</label><button>Zapisz</button></form>").join("") || "Brak u\u017Cytkownik\xF3w magazynu.";
+      return;
+    }
+    if (tab === "moderation") {
+      body.innerHTML = data.reports.map((r) => "<article>" + esc(r.id) + " \xB7 " + esc(r.reason) + btn("hide", "Ukryj", r.id) + btn("restoreReport", "Przywr\xF3\u0107", r.id) + "</article>").join("") || "Brak zg\u0142osze\u0144.";
+      return;
+    }
+    const days = last && first && first.free > last.free && last.at - first.at > 3600 ? Math.floor(last.free / (first.free - last.free) * (last.at - first.at) / 86400) : null;
+    body.innerHTML = "<p>Operacje administracyjne wymagaj\u0105 \u015Bwie\u017Cego potwierdzenia Authenticator w ci\u0105gu 5 minut.</p>" + (last ? "<p>" + date(last.at) + " \xB7 " + last.percent + "% \xB7 wolne " + size(last.free) + (last.alert ? " \xB7 Ostrze\u017Cenie " + last.alert + "%" : "") + "</p><p>" + (days == null ? "Za ma\u0142o danych do prognozy." : "Przy obecnym tempie pozosta\u0142o ok. " + days + " dni.") + "</p>" + ["cpu", "ram", "temp", "rx", "tx", "free"].map((k, i) => {
+      const max = Math.max(1, ...samples.map((s) => s[k] || 0));
+      return "<p>" + ["CPU (%)", "RAM (GiB)", "Temperatura (\xB0C)", "Odebrano / 5 min", "Wys\u0142ano / 5 min", "Miejsce"][i] + " \xB7 " + (last[k] == null ? "Brak pomiaru" : i >= 3 ? size(last[k]) : last[k]) + '</p><div class="chart275">' + samples.map((s) => '<i style="height:' + Math.round((s[k] || 0) * 100 / max) + '%"></i>').join("") + "</div>";
+    }).join("") : "Brak pomiar\xF3w") + btn("maintenance", data.pause ? "Zako\u0144cz konserwacj\u0119" : "Konserwacja") + btn("restart", "Zrestartuj us\u0142ug\u0119 medi\xF3w") + "<h4>Historia</h4>" + data.events.map((v) => "<small>" + date(v.at) + " \xB7 " + esc(v.actor) + " \xB7 " + esc(v.event) + "</small>").join("");
+  }
+  function goals() {
+    body.innerHTML = '<p>Liczy si\u0119 czas transmisji zarejestrowany przez Crew Point. W misji zespo\u0142owej minimum 2 osoby po 15 min. Wsp\xF3lny dzie\u0144 oznacza transmisje tego samego dnia.</p><div class="files275">' + data.items.map((g) => "<article><small>" + modes[g.mode] + " \xB7 do " + esc(g.last_day) + "</small><b>" + esc(g.title) + '</b><progress value="' + g.progress + '" max="' + g.minutes + '"></progress><p>' + g.progress + " / " + g.minutes + " min \xB7 " + g.cp + " CP</p>" + (g.earned ? "Odebrano" : g.mine >= 15 && g.progress >= g.minutes && (g.mode === "solo" || g.people >= 2) ? btn("claim", "Odbierz CP", g.id) : "W toku") + (admin && data.owner && !g.id.includes("/") ? btn("stop", "Zako\u0144cz", g.id) : "") + "</article>").join("") + "</div>" + (admin && data.owner ? '<form data-form="new">' + input("title", "Wydarzenie", 'minlength="3" maxlength="56"') + input("start", "Od", 'type="date"') + input("end", "Do", 'type="date"') + input("minutes", "Cel w minutach", 'type="number" min="15" max="5000"') + input("cp", "Premia CP", 'type="number" min="1" max="250"') + '<select name="mode">' + Object.keys(modes).map((k) => '<option value="' + k + '">' + modes[k] + "</option>").join("") + "</select><button>Dodaj misj\u0119</button></form>" : "");
+  }
+  async function load() {
+    clean2();
+    body.replaceChildren();
+    if (tab === "goals") {
+      data = await call("goals275", { op: "view" });
+      if (!destroyed) goals();
+      return;
+    }
+    await online();
+    data = isLink ? { items: [await request("link", { info: true })] } : await request(admin ? "admin" : "list");
+    if (destroyed) return;
+    if (admin) stats();
+    else gallery();
+  }
+  async function run(op, k = "", p = {}, preview) {
+    if (busy2 || destroyed) return;
+    busy2 = true;
+    say("Prosz\u0119 czeka\u0107\u2026");
+    try {
+      let result = "";
+      if (["list", "explore", "saved", "trashTab", "goals", "admin", "users", "moderation"].includes(op) || op === "trash" && !k) {
+        tab = op;
+        search = "";
+        root2.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.do === tab)));
+      } else if (op === "find") {
+        search = String(p.search).slice(0, 100);
+        gallery();
+        say("");
+        return;
+      } else if (op === "upload") {
+        result = await upload(p.file, Number(p.days));
+      } else if (["get", "thumb", "preview"].includes(op)) {
+        const x = data.items.find((i) => i.id === k);
+        const src = op === "thumb" ? local(new Blob([await request("get", { id: k, thumb: true }, void 0, true)], { type: "image/jpeg" })) : await loadFile(x);
+        if (op === "get") {
+          const a = document.createElement("a");
+          a.href = src;
+          a.download = "DaCrew-" + k + "." + x.type.split("/")[1];
+          a.click();
+        } else if (preview) {
+          const media = op === "thumb" || x.type.startsWith("image/") ? new Image() : document.createElement("video");
+          if (media instanceof HTMLVideoElement) media.controls = true;
+          media.src = src;
+          preview.replaceChildren(media);
+        }
+        say("");
+        return;
+      } else if (["new", "stop", "claim"].includes(op)) {
+        if (op !== "claim" && !confirm("Potwierdzi\u0107 zmian\u0119 wydarzenia?")) {
+          say("");
+          return;
+        }
+        const res = await call("goals275", { ...p, op, id: k });
+        result = op === "claim" ? res.paid ? "Dodano CP." : "Warunki nie zosta\u0142y spe\u0142nione lub odebrano wcze\u015Bniej." : "Zapisano.";
+      } else if (op !== "refresh") {
+        if (["trash", "restart", "maintenance", "limit", "hide", "restoreReport", "post", "dm"].includes(op) && !confirm("Potwierdzasz zmian\u0119?")) {
+          say("");
+          return;
+        }
+        if (op === "report") {
+          p.reason = prompt("Co zg\u0142aszasz?");
+          if (!p.reason) {
+            say("");
+            return;
+          }
+        }
+        if (op === "pin" || op === "cover") p.pin = op === "cover" ? "cover" : data.items.find((x) => x.id === k)?.pin ? "" : "shot";
+        if (op === "limit") p.blocked = p.blocked === "on";
+        if (op === "maintenance") p.enabled = !data.pause;
+        if (op === "hide" || op === "restoreReport") p.enabled = op === "hide";
+        const res = await request(op === "cover" ? "pin" : op === "restoreReport" ? "hide" : op, { id: k, ...p });
+        if (res.secret) {
+          say("Link do skopiowania  https://dacrew.pl/konto/#plik=" + k + "." + res.secret);
+          return;
+        }
+        if (res.restart) {
+          say("Zlecono restart. Od\u015Bwie\u017C za minut\u0119.");
+          return;
+        }
+        result = "Zapisano.";
+      }
+      await load();
+      say(result);
+    } catch (e4) {
+      say(e4 instanceof Error && /^(Magazyn|Wybierz|Niepełny|Nie potwierdzono)/.test(e4.message) ? e4.message : tab === "goals" ? "Sprawd\u017A po\u0142\u0105czenie z Twitch i sesj\u0119. Administracja wymaga \u015Bwie\u017Cego kodu MFA." : "Magazyn niedost\u0119pny lub brak dost\u0119pu. Sprawd\u017A po\u0142\u0105czenie, uprawnienia i limit. Pliki na komputerze s\u0105 bezpieczne.");
+    } finally {
+      busy2 = false;
+      bar.hidden = true;
+    }
+  }
+  const refresh = () => {
+    if (!document.hidden && !busy2 && !destroyed && !admin && !isLink && tab === "list" && !root2.querySelector("details[open],.filePreview video,input:focus,textarea:focus") && !root2.querySelector("input[type=file]")?.files?.length) void run("refresh");
+  };
+  document.addEventListener("visibilitychange", refresh);
+  root2.onclick = (e4) => {
+    const b = e4.target.closest("[data-do]");
+    if (b) void run(b.dataset.do, b.dataset.key, {}, b.closest("article")?.querySelector(".filePreview"));
+  };
+  root2.onsubmit = (e4) => {
+    e4.preventDefault();
+    const f = e4.target;
+    void run(f.dataset.form, f.dataset.key, Object.fromEntries(new FormData(f)));
+  };
+  if (isLink) {
+    root2.querySelector("nav").hidden = true;
+    tab = "list";
+  }
+  void run(tab);
+  return () => {
+    document.removeEventListener("visibilitychange", refresh);
+    destroyed = true;
+    stop.abort();
+    clean2();
+    root2.onclick = null;
+    root2.onsubmit = null;
+    root2.replaceChildren();
+  };
+}
+
 // ../src/shared/growth272.ts
 var e = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 var money = (n) => (n / 100).toLocaleString("pl-PL", { style: "currency", currency: "PLN" });
@@ -38,9 +301,9 @@ function timeline272(data, b, o, admin) {
   const events = (data.activity272 || []).filter((x) => x.bid === b.id);
   const goal = data.fees?.find((x) => x.offer === o.id)?.goal;
   const count = events.filter((x) => x.kind === "event272").length;
-  const names = { ship272: "Wysy\u0142ka produktu", dispute272: "Zg\u0142oszenie sporu", resolve272: "Rozstrzygni\u0119cie", event272: "Emisja" };
+  const names = { terms275: "Negocjacje", ship272: "Wysy\u0142ka produktu", dispute272: "Zg\u0142oszenie sporu", resolve272: "Rozstrzygni\u0119cie", event272: "Emisja" };
   const incident = events.find((x) => ["dispute272", "resolve272"].includes(x.kind));
-  return "<details><summary>Historia realizacji" + (o.kind === "Overlay" ? " \xB7 starty " + count + (goal ? " / " + goal : "") : "") + (incident?.kind === "dispute272" ? " \xB7 otwarty sp\xF3r" : "") + "</summary>" + (o.kind === "Overlay" ? "<small>Ostatnie 500 zdarze\u0144 panelu. Starty zg\u0142oszone przez aplikacj\u0119 nie s\u0105 dowodem wy\u015Bwietle\u0144. Zbyt cz\u0119ste zg\u0142oszenia s\u0105 odrzucane.</small>" : "") + events.map((x) => "<p>" + e(names[x.kind]) + " \xB7 " + e(new Date(x.stamp).toLocaleString("pl-PL")) + " \xB7 " + e(x.note) + "</p>").join("") + ["dispute272", ...o.kind === "Produkt" && ["accepted", "proof", "done"].includes(b.phase) ? ["ship272"] : [], ...admin && incident?.kind === "dispute272" ? ["resolve272"] : []].map((op) => '<form data-op="' + op + '" data-id="' + e(b.id) + '"><label>' + names[op] + ' \xB7 dla stron i DaCrew<input name="note" minlength="5" maxlength="400" required placeholder="Bez adres\xF3w i danych prywatnych"></label><button>Zapisz</button></form>').join("") + "</details>";
+  return "<details><summary>Historia realizacji" + (o.kind === "Overlay" ? " \xB7 starty " + count + (goal ? " / " + goal : "") : "") + (incident?.kind === "dispute272" ? " \xB7 otwarty sp\xF3r" : "") + "</summary>" + (o.kind === "Overlay" ? "<small>Ostatnie 500 zdarze\u0144 panelu. Starty zg\u0142oszone przez aplikacj\u0119 nie s\u0105 dowodem wy\u015Bwietle\u0144. Zbyt cz\u0119ste zg\u0142oszenia s\u0105 odrzucane.</small>" : "") + events.map((x) => "<p>" + e(names[x.kind]) + " \xB7 " + e(new Date(x.stamp).toLocaleString("pl-PL")) + " \xB7 " + e(x.note) + "</p>").join("") + (["pending", "accepted"].includes(b.phase) ? '<form data-op="terms275" data-id="' + e(b.id) + '"><label>Negocjuj warunki<input required name="note" minlength="5" maxlength="360" placeholder="Stawka, termin lub zakres \u015Bwiadcze\u0144"></label><button>Wy\u015Blij propozycj\u0119</button><small>Wiadomo\u015B\u0107 w historii wsp\xF3\u0142pracy. Zmiana bud\u017Cetu wymaga osobnego uzgodnienia z DaCrew.</small></form>' : "") + ["dispute272", ...o.kind === "Produkt" && ["accepted", "proof", "done"].includes(b.phase) ? ["ship272"] : [], ...admin && incident?.kind === "dispute272" ? ["resolve272"] : []].map((op) => '<form data-op="' + op + '" data-id="' + e(b.id) + '"><label>' + names[op] + ' \xB7 dla stron i DaCrew<input name="note" minlength="5" maxlength="400" required placeholder="Bez adres\xF3w i danych prywatnych"></label><button>Zapisz</button></form>').join("") + "</details>";
 }
 function export272(rows, bids) {
   const escape2 = (s) => '"' + String(s).replace(/^[\s]*[=@+\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
@@ -106,38 +369,38 @@ function mountBoard(root2, call, profile, demo = false, social) {
   };
   const kind = compose.querySelector("select");
   function adjust() {
-    for (const block of compose.querySelectorAll("[data-kind]")) {
-      block.hidden = block.dataset.kind !== kind.value;
-      block.querySelectorAll("input").forEach((el2, i) => {
-        el2.disabled = !!block.hidden;
-        el2.required = !block.hidden && i < 2;
+    for (const block2 of compose.querySelectorAll("[data-kind]")) {
+      block2.hidden = block2.dataset.kind !== kind.value;
+      block2.querySelectorAll("input").forEach((el2, i) => {
+        el2.disabled = !!block2.hidden;
+        el2.required = !block2.hidden && i < 2;
       });
     }
   }
   adjust();
   kind.onchange = adjust;
-  const btn3 = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
-  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn3("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
-  const follow = (u) => u.u === board.me ? "" : btn3("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
+  const btn4 = (a, n, id = "", v = "", on = false) => `<button type="button" data-a="${a}" data-id="${escape(id)}" data-v="${escape(v)}" aria-pressed="${on}">${escape(n)}</button>`;
+  const name = (u) => `${face(u.nick, u.photo || (u.u === board.me && (board.photo || social?.photo) || void 0)).replace('class="socInitial"', u.honor?.kind === "frame" && /^#[a-f0-9]{6}$/i.test(u.honor.color) ? 'class="socInitial cp-ring" style="outline-color:' + u.honor.color + '"' : 'class="socInitial"')}${u.honor && u.honor.kind !== "frame" ? '<small style="color:' + (/^#[a-f0-9]{6}$/i.test(u.honor.color) ? u.honor.color : "#ffbe77") + '">' + escape(u.honor.icon + " " + u.honor.name) + "</small>" : ""}${u.rank ? "<small>" + escape(u.rank.emblem + " " + u.rank.name) + "</small>" : ""}${profile ? btn4("profile", u.nick, u.u) : `<b>${escape(u.nick)}</b>`}${u.creator ? ownerMark : ""}`;
+  const follow = (u) => u.u === board.me ? "" : btn4("follow", u.following ? "Przesta\u0144 obserwowa\u0107" : "\uFF0B Obserwuj", u.u, u.following ? "0" : "1", !!u.following);
   function item(e4) {
     const own = e4.u === board.me, id = e4.id;
     let extra = "";
-    if (e4.kind === "poll") extra = `<div class="dcPoll">${e4.options?.map((t, i) => btn3("vote", t + "\u3000\xB7 " + (e4.votes?.[i] || 0), id, String(i + 1), e4.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
-    if (e4.kind === "shot" && e4.slug && /^[\w-]{6,120}$/.test(e4.slug)) extra = `<p>clips.twitch.tv/${e4.slug}\u3000${btn3("copy", "Kopiuj link", id)}</p>`;
+    if (e4.kind === "poll") extra = `<div class="dcPoll">${e4.options?.map((t, i) => btn4("vote", t + "\u3000\xB7 " + (e4.votes?.[i] || 0), id, String(i + 1), e4.vote === i + 1)).join("")}</div><small>Wybierz odpowied\u017A ponownie, aby zmieni\u0107 g\u0142os.</small>`;
+    if (e4.kind === "shot" && e4.slug && /^[\w-]{6,120}$/.test(e4.slug)) extra = `<p>clips.twitch.tv/${e4.slug}\u3000${btn4("copy", "Kopiuj link", id)}</p>`;
     if (e4.kind === "crew" && e4.start) {
       const closed = Date.parse(e4.start) < Date.now(), free = (e4.slots || 0) - (e4.confirmed || 0);
-      extra = `<div class="dcEvent"><b>${when(e4.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn3("calendar", "\uFF0B Kalendarz .ics", id)}
-   ${own || closed ? "" : e4.team ? btn3("join", (e4.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn3("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
-   ${(e4.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn3("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn3("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
+      extra = `<div class="dcEvent"><b>${when(e4.start)}</b>\u3000${closed ? "Termin min\u0105\u0142" : free + " wolnych miejsc"}<div class="dcRow">${btn4("calendar", "\uFF0B Kalendarz .ics", id)}
+   ${own || closed ? "" : e4.team ? btn4("join", (e4.team === "yes" ? "W ekipie" : "Zg\u0142oszono") + " \xB7 Wycofaj", id, "0", true) : free > 0 ? btn4("join", "Zg\u0142o\u015B si\u0119", id, "1") : ""}</div>
+   ${(e4.roster || []).map((u) => `<div class="dcRow">${name(u)} ${u.state === "yes" ? "\u2713 W ekipie" : !closed && free > 0 ? btn4("accept", "Przyjmij", id, u.u) : "Czeka"} ${btn4("remove", "Usu\u0144 ze sk\u0142adu", id, u.u)}</div>`).join("")}</div>`;
     }
     return `<article class="dcItem ${e4.creator ? "appFounder" : ""}" data-key="${escape(id)}"><div class="dcRow">${name(e4)}${follow(e4)}</div>
   <small>${e4.pinned ? "\u25C6 Przypi\u0119ty \xB7 " : ""}${kinds[e4.kind]}\u3000\xB7\u3000${when(e4.created)}\u3000${escape(e4.tag)}</small><p>${escape(e4.body)}</p>${extra}
-  ${e4.original ? btn3("find", "Otw\xF3rz orygina\u0142", e4.original) : ""}
-  ${board.v272 ? e4.audience === "all" ? btn3("repost272", "Udost\u0119pnij", id) : e4.audience === "me" ? "Tylko ja" : "Znajomi" : ""}
-  ${board.v272 && e4.tag ? btn3("group272", "#" + e4.tag, e4.tag) + btn3("topic272", board.topics?.includes(e4.tag.trim().toLowerCase()) ? "Nie obserwuj tematu" : "Obserwuj temat", e4.tag, board.topics?.includes(e4.tag.trim().toLowerCase()) ? "0" : "1") : ""}
-  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn3("react", t + " " + (e4.counts?.[i] || 0), id, e4.reaction === i + 1 ? "0" : String(i + 1), e4.reaction === i + 1)).join("")}
-  ${btn3("expand", "Komentarze (" + (e4.total || 0) + ")", id, "", expanded.has(id))}${btn3("save", e4.saved ? "Zapisano" : "Zapisz", id, e4.saved ? "0" : "1", !!e4.saved)}${own && social?.wall && !demo ? btn3("pinPost", e4.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e4.pinned ? "0" : "1") : ""}${own && !demo ? btn3("editPost", "Edytuj", id) : ""}${own ? btn3("delete", "Usu\u0144", id) : btn3("flag", "Zg\u0142o\u015B", id)}</div>
-  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e4.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn3("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn3("respond", "Odpowiedz", id, c.id)} ${c.u === board.me && !demo ? btn3("editNote", "Edytuj", id, c.id) : ""}${c.u === board.me ? btn3("erase", "Usu\u0144", id, c.id) : btn3("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
+  ${e4.original ? btn4("find", "Otw\xF3rz orygina\u0142", e4.original) : ""}
+  ${board.v272 ? e4.audience === "all" ? btn4("repost272", "Udost\u0119pnij", id) : e4.audience === "me" ? "Tylko ja" : "Znajomi" : ""}
+  ${board.v272 && e4.tag ? btn4("group272", "#" + e4.tag, e4.tag) + btn4("topic272", board.topics?.includes(e4.tag.trim().toLowerCase()) ? "Nie obserwuj tematu" : "Obserwuj temat", e4.tag, board.topics?.includes(e4.tag.trim().toLowerCase()) ? "0" : "1") : ""}
+  <div class="dcRow">${["\u2665", "\u{1F525}", "\u{1F44F}"].map((t, i) => btn4("react", t + " " + (e4.counts?.[i] || 0), id, e4.reaction === i + 1 ? "0" : String(i + 1), e4.reaction === i + 1)).join("")}
+  ${btn4("expand", "Komentarze (" + (e4.total || 0) + ")", id, "", expanded.has(id))}${btn4("save", e4.saved ? "Zapisano" : "Zapisz", id, e4.saved ? "0" : "1", !!e4.saved)}${own && social?.wall && !demo ? btn4("pinPost", e4.pinned ? "Odepnij" : "Przypnij na g\xF3rze", id, e4.pinned ? "0" : "1") : ""}${own && !demo ? btn4("editPost", "Edytuj", id) : ""}${own ? btn4("delete", "Usu\u0144", id) : btn4("flag", "Zg\u0142o\u015B", id)}</div>
+  <div class="dcComments" ${expanded.has(id) ? "" : "hidden"}>${(e4.comments || []).map((c) => `<p>${c.parent ? "\u21B3 " : ""}${name(c)}\u3000${escape(c.body)} ${demo ? "" : btn4("heart", "\u2665 " + (c.hearts || 0), id, c.id, c.liked) + btn4("respond", "Odpowiedz", id, c.id)} ${c.u === board.me && !demo ? btn4("editNote", "Edytuj", id, c.id) : ""}${c.u === board.me ? btn4("erase", "Usu\u0144", id, c.id) : btn4("flag", "Zg\u0142o\u015B", id, c.id)}</p>`).join("")}
   <form data-reply="${escape(id)}"><input maxlength="320" aria-label="Komentarz" placeholder="Napisz komentarz" required><button>Odpowiedz</button></form></div></article>`;
   }
   function paint() {
@@ -146,14 +409,14 @@ function mountBoard(root2, call, profile, demo = false, social) {
     if (img) img.outerHTML = face(board.nick, board.photo || social?.photo);
     if (!social?.wall) get2("Stats").textContent = board.nick + "\u3000\xB7\u3000Obserwuj\u0105cy " + board.followers + "\u3000\xB7\u3000Obserwujesz " + board.following.length;
     compose.querySelector("[data-privacy]").hidden = !board.v272;
-    const show = ([k, v]) => btn3("filter", v, k, "", mode === k);
+    const show = ([k, v]) => btn4("filter", v, k, "", mode === k);
     const keys = social?.wall ? ["all"] : teamView ? ["crew", "plan", "mine"] : ["all", "friends", ...board.v272 ? ["mutual", "topics"] : [], "saved", "mine"];
     get2("Nav").innerHTML = social ? keys.map((k) => show([k, filters[k]])).join("") + (teamView ? "" : '<select aria-label="Rodzaj wpisu" id="boardType"><option value="all">Wszystkie typy</option>' + ["shot", "poll", "question"].map((k) => '<option value="' + k + '" ' + (mode === k ? "selected" : "") + ">" + filters[k] + "</option>").join("") + "</select>") : Object.entries(filters).map(show).join("");
-    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e4) => !e4.id ? `<p>${escape(e4.nick)} \xB7 ${escape(e4.body)} \xB7 ${when(e4.created)}</p>` : btn3("find", e4.nick + " \xB7 " + e4.body + " \xB7 " + when(e4.created), e4.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
+    get2("Aside").innerHTML = `<section><h3>Aktywno\u015B\u0107</h3><small>Ostatnie reakcje, odpowiedzi i zg\u0142oszenia do Twoich wpis\xF3w</small>${board.activity.map((e4) => !e4.id ? `<p>${escape(e4.nick)} \xB7 ${escape(e4.body)} \xB7 ${when(e4.created)}</p>` : btn4("find", e4.nick + " \xB7 " + e4.body + " \xB7 " + when(e4.created), e4.id)).join("") || "<p>Jeszcze tu cicho.</p>"}</section><section><h3>Obserwujesz</h3>${board.following.map((u) => `<div class="dcRow">${name(u)}${follow({ ...u, following: true })}</div>`).join("") || "<small>Wybierz \u201EObserwuj\u201D przy wpisie tw\xF3rcy.</small>"}</section>`;
     const replies = new Map(Array.from(get2("Feed").querySelectorAll("form[data-reply]"), (f) => [f.dataset.reply, f.querySelector("input").value]));
     if (board.v272 && !social?.wall && !teamView) {
-      const topics = (board.topics || []).map((t) => btn3("group272", "#" + t, t)).join("");
-      get2("Nav").innerHTML += "<details><summary>Tematy i wsp\xF3lna gra</summary>" + topics + btn3("available272", board.playing ? "Zako\u0144cz szukanie" : "Szukam os\xF3b do gry \xB7 2 h", "", board.playing ? "0" : "1") + "<p>Szukaj\u0105 gry</p>" + (board.players || []).map(name).join(" ") + "<p>Tw\xF3rcy pisz\u0105cy o Twoich tematach</p>" + (board.discover || []).map((x) => name(x) + follow(x)).join(" ") + "</details>";
+      const topics = (board.topics || []).map((t) => btn4("group272", "#" + t, t)).join("");
+      get2("Nav").innerHTML += "<details><summary>Tematy i wsp\xF3lna gra</summary>" + topics + btn4("available272", board.playing ? "Zako\u0144cz szukanie" : "Szukam os\xF3b do gry \xB7 2 h", "", board.playing ? "0" : "1") + "<p>Szukaj\u0105 gry</p>" + (board.players || []).map(name).join(" ") + "<p>Tw\xF3rcy pisz\u0105cy o Twoich tematach</p>" + (board.discover || []).map((x) => name(x) + follow(x)).join(" ") + "</details>";
       if (mode === "group272") get2("Nav").innerHTML += "<strong>#" + escape(q) + "</strong>";
     }
     const type = root2.querySelector("#boardType");
@@ -162,7 +425,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
       mode = type.value;
       void send();
     };
-    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn3("prev", "\u2190 Nowsze") : ""}${board.more ? btn3("next", "Starsze \u2192") : ""}</div>`;
+    get2("Feed").innerHTML = (board.entries.map(item).join("") || '<div class="dcItem"><h3>Brak wpis\xF3w w tym widoku</h3><p>Zmie\u0144 filtr, wyczy\u015B\u0107 wyszukiwanie lub rozpocznij rozmow\u0119.</p></div>') + `<div class="dcRow">${page2 ? btn4("prev", "\u2190 Nowsze") : ""}${board.more ? btn4("next", "Starsze \u2192") : ""}</div>`;
     get2("Feed").querySelectorAll("form[data-reply]").forEach((f) => f.querySelector("input").value = replies.get(f.dataset.reply) || "");
   }
   let focus = "";
@@ -255,11 +518,11 @@ function mountBoard(root2, call, profile, demo = false, social) {
       void send(d.get("audience") === "all" ? "new" : "scoped272", { audience: d.get("audience"), nonce, body: body2, kind: kind.value, tag, options: options3, slug, start: start ? new Date(start).toISOString() : void 0, slots: Number(d.get("slots")) });
       return;
     }
-    const input2 = f.querySelector("input"), body = input2.value.trim();
+    const input3 = f.querySelector("input"), body = input3.value.trim();
     if (body) {
       const key2 = f.dataset.key ||= crypto.randomUUID();
       void send("reply", { id: f.dataset.reply, body, parent: f.dataset.parent, nonce: key2 }).then(() => {
-        if (!f.isConnected) input2.value = "";
+        if (!f.isConnected) input3.value = "";
       });
     }
   };
@@ -330,33 +593,33 @@ function mountBoard(root2, call, profile, demo = false, social) {
       const prior = a === "editNote" ? e4.comments?.find((c) => c.id === v)?.body : e4.body;
       if (!prior) return;
       if (root2.querySelector("[data-editing]")) return msg("Najpierw zako\u0144cz otwart\u0105 edycj\u0119.");
-      const box2 = document.createElement("div"), input2 = document.createElement("textarea"), save = document.createElement("button"), cancel = document.createElement("button");
+      const box2 = document.createElement("div"), input3 = document.createElement("textarea"), save = document.createElement("button"), cancel = document.createElement("button");
       box2.dataset.editing = "1";
-      input2.maxLength = v ? 320 : 800;
-      input2.value = prior;
-      input2.setAttribute("aria-label", "Zmie\u0144 tre\u015B\u0107");
+      input3.maxLength = v ? 320 : 800;
+      input3.value = prior;
+      input3.setAttribute("aria-label", "Zmie\u0144 tre\u015B\u0107");
       save.type = cancel.type = "button";
       save.textContent = "Zapisz zmian\u0119";
       cancel.textContent = "Anuluj";
       save.onclick = () => {
-        const body = input2.value.trim();
+        const body = input3.value.trim();
         if (body && body !== prior) void send(a, { id, v, body, prior });
         else if (body) box2.remove();
       };
       cancel.onclick = () => box2.remove();
-      box2.append(input2, save, cancel);
+      box2.append(input3, save, cancel);
       b.closest("article").prepend(box2);
-      input2.focus();
+      input3.focus();
       return;
     }
     if (a === "respond") {
-      const f = b.closest(".dcComments").querySelector("form"), input2 = f.querySelector("input");
+      const f = b.closest(".dcComments").querySelector("form"), input3 = f.querySelector("input");
       const target = e4?.comments?.find((c) => c.id === v);
       if (!target) return;
       f.dataset.parent = v;
       delete f.dataset.key;
-      input2.value = ("@" + target.nick + " " + input2.value).slice(0, 320);
-      input2.focus();
+      input3.value = ("@" + target.nick + " " + input3.value).slice(0, 320);
+      input3.focus();
       if (!f.querySelector("[data-cancel]")) {
         const cancel = document.createElement("button");
         cancel.type = "button";
@@ -365,7 +628,7 @@ function mountBoard(root2, call, profile, demo = false, social) {
         cancel.onclick = () => {
           delete f.dataset.parent;
           delete f.dataset.key;
-          input2.value = input2.value.replace(/^@\S+ /, "");
+          input3.value = input3.value.replace(/^@\S+ /, "");
           cancel.remove();
         };
         f.append(cancel);
@@ -383,8 +646,8 @@ function mountBoard(root2, call, profile, demo = false, social) {
     }
     if (a === "calendar" && e4?.start) {
       if (demo) return msg("Demo nie zapisuje plik\xF3w. W pe\u0142nym trybie pobierzesz termin z przypomnieniem 15 minut wcze\u015Bniej.");
-      const date = (n) => new Date(n).toISOString().replace(/[-:]|\.\d+/g, "");
-      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date(Date.now()), "DTSTART:" + date(Date.parse(e4.start)), "SUMMARY:DaCrew - " + e4.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      const date2 = (n) => new Date(n).toISOString().replace(/[-:]|\.\d+/g, "");
+      const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DaCrew//Community//PL", "BEGIN:VEVENT", "UID:" + id + "@dacrew.pl", "DTSTAMP:" + date2(Date.now()), "DTSTART:" + date2(Date.parse(e4.start)), "SUMMARY:DaCrew - " + e4.nick.replace(/[^\w]/g, ""), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:DaCrew", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
       const link = document.createElement("a");
       link.download = "DaCrew.ics";
       link.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
@@ -417,16 +680,16 @@ function mountBoard(root2, call, profile, demo = false, social) {
   window.addEventListener("dc-follow", sync);
   void send();
   if (social?.library && !demo) {
-    const input2 = compose.querySelector("input[name=url]");
+    const input3 = compose.querySelector("input[name=url]");
     const pick = document.createElement("select");
     pick.setAttribute("aria-label", "Biblioteka klip\xF3w Twitch");
     pick.add(new Option("Wybierz z biblioteki", ""));
-    input2.after(pick);
+    input3.after(pick);
     let shots = [];
     pick.onchange = () => {
       const shot = shots[Number(pick.value) - 1];
       if (shot) {
-        input2.value = shot.url;
+        input3.value = shot.url;
         const text = compose.querySelector("textarea");
         if (!text.value) text.value = shot.title.slice(0, 800);
       }
@@ -507,10 +770,10 @@ var labels = Object.fromEntries(Object.entries(sections).filter(([k]) => !exclud
 for (const k of Object.keys(labels)) if (k !== "overview") labels[k + ".write"] = labels[k] + " \xB7 zapis";
 labels.mail = "Poczta support@dacrew.pl \xB7 wymaga te\u017C Zg\u0142osze\u0144";
 labels.moderate = "Nak\u0142adanie kar";
-var esc = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var esc2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 var time = (x) => x ? new Date(x).toLocaleString("pl-PL") : "\u2014";
-var cards = (o) => Object.entries(o || {}).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("");
-var options = (v, selected = "") => v.map((t) => `<option ${t === selected ? "selected" : ""}>${esc(t)}</option>`).join("");
+var cards = (o) => Object.entries(o || {}).map(([k, v]) => `<div><small>${esc2(k)}</small><strong>${esc2(v)}</strong></div>`).join("");
+var options = (v, selected = "") => v.map((t) => `<option ${t === selected ? "selected" : ""}>${esc2(t)}</option>`).join("");
 var checks = (rights) => Object.entries(labels).map(([k, t]) => `<label><input type="checkbox" name="rights" value="${k}" ${rights.includes(k) ? "checked" : ""}> ${t}</label>`).join("");
 var phases = ["Nowe", "Pilne", "W toku", "Do akceptacji", "Gotowe", "Archiwum"];
 function mountControl(root2, call, mine) {
@@ -523,39 +786,39 @@ function mountControl(root2, call, mine) {
   const status2 = (s) => {
     out.textContent = s;
   };
-  const button2 = (a, id, t) => `<button type="button" data-do="${a}" data-id="${esc(id)}">${esc(t)}</button>`;
+  const button2 = (a, id, t) => `<button type="button" data-do="${a}" data-id="${esc2(id)}">${esc2(t)}</button>`;
   const rights = (r) => `<div class="ccChecks">${checks(r.rights || [])}</div>`;
   function editRole(r = {}) {
-    return `<form data-op="role"><label>Nazwa<input name="title" value="${esc(r.name)}" required minlength="2" maxlength="36" ${r.name ? "readonly" : ""}></label><label>Symbol<input name="emblem" maxlength="6" value="${esc(r.emblem || "\u25C6")}"></label><label>Kolor<input name="color" type="color" value="${esc(r.color || "#ad8afa")}"></label><label>Pozycja<input name="priority" type="number" min="1" max="999" value="${r.priority || 100}" required></label>${rights(r)}<button>Zapisz rang\u0119</button></form>`;
+    return `<form data-op="role"><label>Nazwa<input name="title" value="${esc2(r.name)}" required minlength="2" maxlength="36" ${r.name ? "readonly" : ""}></label><label>Symbol<input name="emblem" maxlength="6" value="${esc2(r.emblem || "\u25C6")}"></label><label>Kolor<input name="color" type="color" value="${esc2(r.color || "#ad8afa")}"></label><label>Pozycja<input name="priority" type="number" min="1" max="999" value="${r.priority || 100}" required></label>${rights(r)}<button>Zapisz rang\u0119</button></form>`;
   }
   function paint(d) {
     const canWrite = allowed(area2 + ".write") && !preview;
-    const search = ["users", "roles", "support"].includes(area2) ? `<form data-op="find"><input name="q" placeholder="${area2 === "support" ? "E-mail, temat lub numer" : "Nick, ID, ranga, wersja"}" value="${esc(q)}">${area2 === "users" ? `<label>Aktywno\u015B\u0107 <select name="active">${[["", "Wszystkie"], ["1", "Doba"], ["7", "7 dni"], ["30", "30 dni"]].map(([v, n]) => `<option value="${v}" ${v === activity ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button>Szukaj</button></form>` : "";
+    const search = ["users", "roles", "support"].includes(area2) ? `<form data-op="find"><input name="q" placeholder="${area2 === "support" ? "E-mail, temat lub numer" : "Nick, ID, ranga, wersja"}" value="${esc2(q)}">${area2 === "users" ? `<label>Aktywno\u015B\u0107 <select name="active">${[["", "Wszystkie"], ["1", "Doba"], ["7", "7 dni"], ["30", "30 dni"]].map(([v, n]) => `<option value="${v}" ${v === activity ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button>Szukaj</button></form>` : "";
     let html = `<h3>${sections[area2]}</h3><p>${purposes[area2] || ""}</p>${search}`;
     if (area2 === "overview") html += `<div class="ccStats">${cards(d.metrics)}</div><h4>Rejestracje \xB7 ostatnie 30 dni</h4><div class="ccPlot">${d.days.map((n, i) => `<i title="${29 - i} dni temu \xB7 ${n}" style="height:${Math.max(3, 100 * n / Math.max(1, ...d.days))}%"></i>`).join("")}</div><h4>Wersje zg\u0142oszone przez Connect</h4><div class="ccStats">${cards(d.versions) || "Brak danych"}</div>`;
     if (area2 === "roles") {
       html += "<p>Zaznacz widoczne sekcje. Zapis wymaga r\xF3wnie\u017C dost\u0119pu do danej sekcji. Ka\u017Cdy cz\u0142onek administracji potrzebuje Authenticatora. Ranga bez uprawnie\u0144 jest wy\u0142\u0105cznie odznak\u0105.</p>";
-      html += d.roles.map((r) => `<details><summary><b style="color:${esc(r.color)}">${esc(r.emblem)} ${esc(r.name)}</b> \xB7 ${r.rights.length} uprawnie\u0144</summary>${button2("preview", r.name, "Podgl\u0105d menu")}${editRole(r)}</details>`).join("") + "<details><summary>\uFF0B Utw\xF3rz rang\u0119</summary>" + editRole() + "</details><h4>Przydziel dost\u0119p do konta</h4>";
-      html += (d.members || []).map((u) => `<details><summary>${esc(u.nick || u.subject)} \xB7 ${esc(u.role || "Bez rangi")} ${u.until_at ? "do " + time(u.until_at) : ""}</summary><small>${esc(u.uid)}</small><form data-op="assign" data-id="${u.uid}"><label>Ranga<select name="title"><option value="">Odbierz dost\u0119p</option>${options(d.roles.map((r) => r.name), u.role)}</select></label><label>Do kiedy (puste = bezterminowo)<input name="expires" type="datetime-local" value="${u.until_at ? new Date(Date.parse(u.until_at) - new Date(u.until_at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""}"></label><label><input type="checkbox" name="custom" ${u.custom_access ? "checked" : ""}> Indywidualne uprawnienia zamiast rangi</label>${rights({ rights: u.custom_access || d.roles.find((r) => r.name === u.role)?.rights })}<button>Zastosuj</button></form></details>`).join("");
+      html += d.roles.map((r) => `<details><summary><b style="color:${esc2(r.color)}">${esc2(r.emblem)} ${esc2(r.name)}</b> \xB7 ${r.rights.length} uprawnie\u0144</summary>${button2("preview", r.name, "Podgl\u0105d menu")}${editRole(r)}</details>`).join("") + "<details><summary>\uFF0B Utw\xF3rz rang\u0119</summary>" + editRole() + "</details><h4>Przydziel dost\u0119p do konta</h4>";
+      html += (d.members || []).map((u) => `<details><summary>${esc2(u.nick || u.subject)} \xB7 ${esc2(u.role || "Bez rangi")} ${u.until_at ? "do " + time(u.until_at) : ""}</summary><small>${esc2(u.uid)}</small><form data-op="assign" data-id="${u.uid}"><label>Ranga<select name="title"><option value="">Odbierz dost\u0119p</option>${options(d.roles.map((r) => r.name), u.role)}</select></label><label>Do kiedy (puste = bezterminowo)<input name="expires" type="datetime-local" value="${u.until_at ? new Date(Date.parse(u.until_at) - new Date(u.until_at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""}"></label><label><input type="checkbox" name="custom" ${u.custom_access ? "checked" : ""}> Indywidualne uprawnienia zamiast rangi</label>${rights({ rights: u.custom_access || d.roles.find((r) => r.name === u.role)?.rights })}<button>Zastosuj</button></form></details>`).join("");
     }
     if (area2 === "flags") for (const [name, title2] of Object.entries(switches)) {
       const f = d.flags.find((v) => v.name === name);
-      html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title2}</label><label>Ranga lub *<input name="tag" value="${esc(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
+      html += `<form data-op="flag"><input type="hidden" name="title" value="${name}"><label><input name="enabled" type="checkbox" ${f?.enabled ?? name !== "maintenance" ? "checked" : ""}> ${title2}</label><label>Ranga lub *<input name="tag" value="${esc2(f?.audience || "*")}"></label><label>Procent<input type="number" name="portion" min="0" max="100" value="${f?.portion ?? 100}" required></label><button>Zapisz</button></form>`;
     }
     if (area2 === "security" && allowed("moderate")) html += '<form data-op="moderate"><input required name="id" placeholder="ID Twitch" pattern="[0-9]+"><select name="state">' + options(["Ostrze\u017Cenie", "Wyciszenie", "Blokada"]) + '</select><label>Godziny<input type="number" name="hours" value="1" min="1" max="720" required></label><input name="body" minlength="6" placeholder="Uzasadnienie" required><button>Na\u0142\xF3\u017C kar\u0119</button></form>';
-    for (const u of d.users || []) html += `<details><summary>${esc(u.nick || u.uid)} \xB7 ${esc(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc(u.uid)} \xB7 Twitch ${esc(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)} \xB7 ${esc(u.role)} \xB7 ${esc(u.version)}
- ${mine.owner ? `<h4>Sesje i urz\u0105dzenia</h4>${(u.devices || []).map((dev) => `<form data-op="logout266" data-id="${esc(u.uid)}"><input type="hidden" name="device" value="${esc(dev.key)}">${esc(dev.agent || "Sesja")} \xB7 ${time(dev.updated)}<button>Wyloguj t\u0119 sesj\u0119</button></form>`).join("")}
- <form data-op="limit266" data-id="${esc(u.uid)}"><select name="title"><option value="posts">Wpisy</option><option value="comments">Komentarze</option><option value="follows">Obserwowanie</option></select><label>Godziny (0 cofa)<input required type="number" name="hours" min="0" max="720" value="1"></label><button>Ogranicz</button></form>${Object.entries(u.limits || {}).map(([k, v]) => esc(k) + " do " + time(v)).join(" \xB7 ")}
- <h4>Operacje na koncie</h4>${(u.events || []).map((x) => `<p>${time(x.at_time)} \xB7 ${esc(x.op)} \xB7 ${esc(x.actor)}</p>`).join("")}` : ""}</details>`;
-    for (const x of d.restrictions || []) html += `<details><summary>${esc(x.nick)} \xB7 ${esc(x.kind)} \xB7 ${time(x.ends)}</summary>${esc(x.reason)} ${mine.owner ? button2("lift", x.id, "Uchyl") : ""}</details>`;
+    for (const u of d.users || []) html += `<details><summary>${esc2(u.nick || u.uid)} \xB7 ${esc2(u.blocked ? "Zablokowano" : u.tier || "Bez licencji")}</summary><p>Konto ${esc2(u.uid)} \xB7 Twitch ${esc2(u.twitch || "\u2014")}</p>Rejestracja ${time(u.created)} \xB7 Ostatnio w Connect ${time(u.seen)} \xB7 Koniec licencji ${time(u.expires)} \xB7 ${esc2(u.role)} \xB7 ${esc2(u.version)}
+ ${mine.owner ? `<h4>Sesje i urz\u0105dzenia</h4>${(u.devices || []).map((dev) => `<form data-op="logout266" data-id="${esc2(u.uid)}"><input type="hidden" name="device" value="${esc2(dev.key)}">${esc2(dev.agent || "Sesja")} \xB7 ${time(dev.updated)}<button>Wyloguj t\u0119 sesj\u0119</button></form>`).join("")}
+ <form data-op="limit266" data-id="${esc2(u.uid)}"><select name="title"><option value="posts">Wpisy</option><option value="comments">Komentarze</option><option value="follows">Obserwowanie</option></select><label>Godziny (0 cofa)<input required type="number" name="hours" min="0" max="720" value="1"></label><button>Ogranicz</button></form>${Object.entries(u.limits || {}).map(([k, v]) => esc2(k) + " do " + time(v)).join(" \xB7 ")}
+ <h4>Operacje na koncie</h4>${(u.events || []).map((x) => `<p>${time(x.at_time)} \xB7 ${esc2(x.op)} \xB7 ${esc2(x.actor)}</p>`).join("")}` : ""}</details>`;
+    for (const x of d.restrictions || []) html += `<details><summary>${esc2(x.nick)} \xB7 ${esc2(x.kind)} \xB7 ${time(x.ends)}</summary>${esc2(x.reason)} ${mine.owner ? button2("lift", x.id, "Uchyl") : ""}</details>`;
     if (d.mail) {
       html += "<h3>Support Center \xB7 support@dacrew.pl</h3><p>Ostatni odbi\xF3r IMAP \xB7 " + (d.inbox ? time(d.inbox) : "brak po\u0142\u0105czenia") + ". Odpowiedzi czekaj\u0105 w kolejce do synchronizacji.</p>";
-      for (const t of d.mail) html += `<details><summary>#DC-${t.id} \xB7 ${esc(t.priority)} \xB7 ${esc(t.phase)} \xB7 ${esc(t.title)}</summary><p>${esc(t.email)} \xB7 ${time(t.changed)} ${t.related ? " \xB7 zg\u0142oszenie nadrz\u0119dne #DC-" + t.related : ""}</p>
-   ${(t.letters || []).map((l) => `<article><b>${time(l.stamp)} \xB7 ${esc(l.state)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(l.body)}</p></article>`).join("")}
-   ${canWrite ? `<form data-op="mail266" data-id="${t.id}"><input type="hidden" name="revision" value="${esc(t.changed)}">
+      for (const t of d.mail) html += `<details><summary>#DC-${t.id} \xB7 ${esc2(t.priority)} \xB7 ${esc2(t.phase)} \xB7 ${esc2(t.title)}</summary><p>${esc2(t.email)} \xB7 ${time(t.changed)} ${t.related ? " \xB7 zg\u0142oszenie nadrz\u0119dne #DC-" + t.related : ""}</p>
+   ${(t.letters || []).map((l) => `<article><b>${time(l.stamp)} \xB7 ${esc2(l.state)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc2(l.body)}</p></article>`).join("")}
+   ${canWrite ? `<form data-op="mail266" data-id="${t.id}"><input type="hidden" name="revision" value="${esc2(t.changed)}">
    <select name="priority">${options(["Niski", "Normalny", "Pilny"], t.priority)}</select><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], t.phase)}</select>
-   <select name="agent"><option value="">Bez opiekuna</option>${d.agents.map((r) => `<option value="${esc(r.uid)}" ${r.uid === t.agent ? "selected" : ""}>${esc(r.nick)}</option>`).join("")}</select>
-   <input type="number" min="1" max="${t.id - 1}" name="related" value="${esc(t.related)}" placeholder="Nr starszej sprawy wsp\xF3lnego b\u0142\u0119du">
+   <select name="agent"><option value="">Bez opiekuna</option>${d.agents.map((r) => `<option value="${esc2(r.uid)}" ${r.uid === t.agent ? "selected" : ""}>${esc2(r.nick)}</option>`).join("")}</select>
+   <input type="number" min="1" max="${t.id - 1}" name="related" value="${esc2(t.related)}" placeholder="Nr starszej sprawy wsp\xF3lnego b\u0142\u0119du">
    <select data-template><option value="">Szablon odpowiedzi</option>${options(["Dzi\u0119kujemy za zg\u0142oszenie. Podaj wersj\u0119 DaCrew i kroki prowadz\u0105ce do problemu.", "Zesp\xF3\u0142 analizuje b\u0142\u0105d. Wr\xF3cimy z informacj\u0105 po sprawdzeniu.", "Poprawka jest ju\u017C dost\u0119pna. Daj zna\u0107, czy problem nadal wyst\u0119puje."])}</select>
    <textarea name="body" maxlength="3000" placeholder="Odpowied\u017A do nadawcy \xB7 pozostaw puste, aby tylko zapisa\u0107"></textarea><button>Zapisz i zle\u0107 wysy\u0142k\u0119 wpisanej odpowiedzi</button></form>` : ""}</details>`;
       if (batch) html += button2("recent", "", "Nowsza korespondencja");
@@ -566,7 +829,7 @@ function mountControl(root2, call, mine) {
       const counts = {};
       for (const c of d.cases) counts[c.category] = (counts[c.category] || 0) + 1;
       html += '<div class="ccStats">' + cards(counts) + "</div>";
-      for (const c of d.cases) html += `<details><summary>${esc(c.status)} \xB7 ${esc(c.category)} \xB7 ${esc(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc(c.details)}</p>${area2 === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc(c.reply)}</details>`;
+      for (const c of d.cases) html += `<details><summary>${esc2(c.status)} \xB7 ${esc2(c.category)} \xB7 ${esc2(c.nick)} \xB7 ${time(c.created)}</summary><p>${esc2(c.details)}</p>${area2 === "support" && canWrite ? `<form data-op="reply" data-id="${c.id}"><textarea name="body" required maxlength="1200">${esc2(c.reply)}</textarea><select name="state">${options(["Nowe", "W toku", "Zamkni\u0119te"], c.status)}</select><button>Wy\u015Blij odpowied\u017A</button></form>` : esc2(c.reply)}</details>`;
     }
     if (area2 === "system" && mine.owner && mine.mfa) {
       html += '<h4>Magazyn DaCrew</h4><div class="ccStats">' + cards(storageSummary(d.card274)) + "</div><p>Raport co 5 minut. Wybierz Od\u015Bwie\u017C, aby pobra\u0107 ostatni wynik. Po 12 minutach bez raportu stan jest nieznany. Us\u0142uga nie prze\u0142\u0105cza zapisu na inny dysk.</p>";
@@ -575,12 +838,12 @@ function mountControl(root2, call, mine) {
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area2) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.4 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.5 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
-      for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
+      for (const x of d.items) html += `<details data-item><summary>${esc2(x.state)} \xB7 ${esc2(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc2(x.version266)} ${esc2(x.tag)}\u3000${esc2(x.assignee)}</small><p>${esc2(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
     }
-    if (d.history) html += "<h4>Historia operacji</h4>" + d.history.map((x) => `<details><summary>${time(x.at_time)} \xB7 ${esc(sections[x.area])} \xB7 ${esc(x.op)}</summary>${esc(x.actor)}<p>${esc(x.details)}</p></details>`).join("");
+    if (d.history) html += "<h4>Historia operacji</h4>" + d.history.map((x) => `<details><summary>${time(x.at_time)} \xB7 ${esc2(sections[x.area])} \xB7 ${esc2(x.op)}</summary>${esc2(x.actor)}<p>${esc2(x.details)}</p></details>`).join("");
     if (page2 || Object.values(d).some((v) => Array.isArray(v) && v.length === 40)) html += (page2 ? button2("prev", "", "\u2190 Wstecz") : "") + button2("next", "", "Dalej \u2192");
     body.innerHTML = html;
   }
@@ -698,12 +961,12 @@ function progress264(n) {
 
 // ../src/shared/social264.ts
 var e2 = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-var btn = (a, t, id = "") => `<button type="button" data-do="${a}" data-id="${e2(id)}">${e2(t)}</button>`;
+var btn2 = (a, t, id = "") => `<button type="button" data-do="${a}" data-id="${e2(id)}">${e2(t)}</button>`;
 var box = (v) => "<article>" + v + "</article>";
 var field = (key2, title2, v = "", type = "text", limit = 500) => `<label>${title2}<input type="${type}" name="${key2}" maxlength="${limit}" value="${e2(v)}"></label>`;
 var time2 = (x) => new Date(x).toLocaleString("pl-PL");
 var themes = { violet: "Fiolet", ember: "Zach\xF3d", ice: "L\xF3d" };
-function mountSocial264(host, call, admin) {
+function mountSocial264(host2, call, admin) {
   const root2 = document.createElement("div");
   root2.className = "crew263 social264";
   const holder = document.createElement("div");
@@ -715,9 +978,9 @@ function mountSocial264(host, call, admin) {
   const checked = (name) => !!root2.querySelector('[name="' + name + '"]')?.checked;
   let current2 = base, busy2 = false, closed = false, data = {}, card;
   const request = (act, p = {}) => call({ op: "pulse264", act, ...p });
-  menu.innerHTML = [base, ...tabs].map((x) => btn("section", x, x)).join("");
+  menu.innerHTML = [base, ...tabs].map((x) => btn2("section", x, x)).join("");
   root2.hidden = true;
-  host.replaceChildren(menu, holder, root2);
+  host2.replaceChildren(menu, holder, root2);
   menu.querySelector("button").setAttribute("aria-pressed", "true");
   const status2 = (s) => {
     const a = root2.querySelector("[role=status]");
@@ -734,32 +997,32 @@ function mountSocial264(host, call, admin) {
     let body = "";
     if (current2 === "Poziom i misje") {
       body = box(`<small>POZIOM ${x.level}\u3000 /\u3000 ${x.xp} XP</small><strong>${x.title}</strong><progress max="100" value="${x.percent}"></progress>${x.rest ? x.rest + " XP do kolejnego poziomu" : "Najwy\u017Cszy poziom"}<p>Za zatwierdzone aktywno\u015Bci i odebrane premie zdobywasz tyle samo XP co CP. Wydanie CP zachowuje poziom.</p><details><summary>\u015Acie\u017Cka rozwoju</summary>${levels264.map((t2) => "<p>" + t2[0] + " \xB7 " + t2[1] + "</p>").join("")}</details>`);
-      const marks = Object.entries(data.calendar || {}).sort().reverse().map(([date, n]) => `<span style="display:inline-block;padding:6px;margin:3px;background:#30224b;border-radius:8px">${e2(date)} \xB7 ${Number(n) * 15} min</span>`);
+      const marks = Object.entries(data.calendar || {}).sort().reverse().map(([date2, n]) => `<span style="display:inline-block;padding:6px;margin:3px;background:#30224b;border-radius:8px">${e2(date2)} \xB7 ${Number(n) * 15} min</span>`);
       body += "<details><summary>Kalendarz aktywno\u015Bci \xB7 ostatnie 9 tygodni</summary>" + (marks.join("") || "Brak zatwierdzonych transmisji") + "</details><small>Seria tygodniowa toleruje jeden dzie\u0144 przerwy mi\u0119dzy transmisjami. Przerwa nie nalicza czasu live.</small>";
       const ready = data.missions?.filter((m) => !m.collected && m.done >= m.goal) || [];
       const left = (data.missions || []).filter((m) => !m.collected && m.done < m.goal).reduce((n, m) => n + m.prize, 0);
       body += "<p>Do zdobycia w nieuko\u0144czonych celach \xB7 " + left + " CP. Odznaka sezonu w Passport po odebraniu misji 5 godzin.</p>";
       body += (data.boosts || []).map((b) => "<p>Weekend od " + e2(b.date) + " \xB7 \xD7" + b.factor + " za zatwierdzone kwadranse</p>").join("");
-      body += "<p>Misje licz\u0105 zatwierdzone kwadranse w czasie polskim. Odbierz bonus przed zako\u0144czeniem okresu.</p>" + (ready.length ? btn("collect", "Odbierz " + ready.reduce((n, m) => n + m.prize, 0) + " CP") : "");
+      body += "<p>Misje licz\u0105 zatwierdzone kwadranse w czasie polskim. Odbierz bonus przed zako\u0144czeniem okresu.</p>" + (ready.length ? btn2("collect", "Odbierz " + ready.reduce((n, m) => n + m.prize, 0) + " CP") : "");
       body += '<div class="cp-grid">' + (data.missions || []).map((m) => box(`<b>${e2(m.name)}</b><small>${m.done} / ${m.goal} ${m.key.includes("/boost/") ? "premia" : m.key.includes("/streak/") ? "dni" : m.key.includes("/community/") || m.key.includes("/team/") ? "os\xF3b" : m.key.includes("/ambassador/") ? "dni" : "kwadrans\xF3w"}</small><progress value="${Math.min(m.done, m.goal)}" max="${m.goal}"></progress>${m.collected ? "\u2713 Odebrano" : "+" + m.prize + " CP"}`)).join("") + "</div>";
     }
     if (current2 === "Wizyt\xF3wka") {
       const pins = (data.badges || []).filter((t2) => p.showcase.includes(t2.id));
-      body = profile({ ...p, pins, xp: x.xp }) + field("alias", "Pseudonim widoczny w ekipie i przy pomys\u0142ach", p.alias, "text", 32) + '<label>Baner<select name="theme">' + Object.entries(themes).map(([v, t2]) => '<option value="' + v + '" ' + (v === p.theme ? "selected" : "") + ">" + t2 + "</option>").join("") + "</select></label>" + field("featured", "W\u0142asny klip Twitch \xB7 link clips.twitch.tv lub ID", p.featured || "", "text", 250) + "<p>Gablota \xB7 do pi\u0119ciu odznak z kolekcji</p>" + (data.badges || []).map((t2) => `<label><input type="checkbox" name="pin" value="${e2(t2.id)}" ${p.showcase.includes(t2.id) ? "checked" : ""}> ${e2(t2.icon + " " + t2.title)}</label>`).join("") + `<label><input name="public" type="checkbox" ${p.public_rank ? "checked" : ""}> Poka\u017C moj\u0105 wizyt\xF3wk\u0119 i wynik innym u\u017Cytkownikom w rankingu sezonu</label>` + btn("profile", "Zapisz wizyt\xF3wk\u0119");
+      body = profile({ ...p, pins, xp: x.xp }) + field("alias", "Pseudonim widoczny w ekipie i przy pomys\u0142ach", p.alias, "text", 32) + '<label>Baner<select name="theme">' + Object.entries(themes).map(([v, t2]) => '<option value="' + v + '" ' + (v === p.theme ? "selected" : "") + ">" + t2 + "</option>").join("") + "</select></label>" + field("featured", "W\u0142asny klip Twitch \xB7 link clips.twitch.tv lub ID", p.featured || "", "text", 250) + "<p>Gablota \xB7 do pi\u0119ciu odznak z kolekcji</p>" + (data.badges || []).map((t2) => `<label><input type="checkbox" name="pin" value="${e2(t2.id)}" ${p.showcase.includes(t2.id) ? "checked" : ""}> ${e2(t2.icon + " " + t2.title)}</label>`).join("") + `<label><input name="public" type="checkbox" ${p.public_rank ? "checked" : ""}> Poka\u017C moj\u0105 wizyt\xF3wk\u0119 i wynik innym u\u017Cytkownikom w rankingu sezonu</label>` + btn2("profile", "Zapisz wizyt\xF3wk\u0119");
     }
     if (current2 === "Ekipa") {
-      if (!team) body = box("<strong>Stw\xF3rz ekip\u0119</strong>" + field("name", "Nazwa", "", "text", 40) + field("icon", "Symbol", "\u2726", "text", 5) + btn("create", "Utw\xF3rz ekip\u0119")) + box(field("invite", "Kod zaproszenia") + btn("join", "Do\u0142\u0105cz do ekipy"));
+      if (!team) body = box("<strong>Stw\xF3rz ekip\u0119</strong>" + field("name", "Nazwa", "", "text", 40) + field("icon", "Symbol", "\u2726", "text", 5) + btn2("create", "Utw\xF3rz ekip\u0119")) + box(field("invite", "Kod zaproszenia") + btn2("join", "Do\u0142\u0105cz do ekipy"));
       else {
-        body = box("<strong>" + e2(team.icon + " " + team.title) + "</strong><p>Do 40 os\xF3b. Wiadomo\u015Bci i plany s\u0105 widoczne dla wszystkich cz\u0142onk\xF3w, r\xF3wnie\u017C nowych.</p>" + (team.staff ? "<details><summary>Poka\u017C kod zaproszenia</summary>" + e2(team.invite) + (team.lead ? btn("rotate", "Zmie\u0144 kod") : "") + "</details>" : "") + "<details><summary>Cz\u0142onkowie \xB7 " + team.roster.length + "</summary>" + team.roster.map((u) => "<p>" + e2(u.nick) + (u.lead ? " \xB7 lider" : u.officer ? " \xB7 organizator" : "") + (team.lead && !u.mine ? btn("officer", u.officer ? "Odbierz organizatora" : "Organizator", u.ref) + btn("transfer", "Przeka\u017C ekip\u0119", u.ref) + btn("remove", "Usu\u0144", u.ref) : "") + "</p>").join("") + btn("leave", team.lead ? "Opu\u015B\u0107 pust\u0105 ekip\u0119" : "Opu\u015B\u0107 ekip\u0119") + "</details>");
-        body += field("body", "Wiadomo\u015B\u0107 lub temat streamu \xB7 min. 3 znaki") + btn("message", "Wy\u015Blij do ekipy");
-        if (team.staff) body += "<details><summary>Wsp\xF3lny stream</summary>" + field("when", "Data i godzina", "", "datetime-local") + btn("event", "Zaplanuj stream") + "</details>";
+        body = box("<strong>" + e2(team.icon + " " + team.title) + "</strong><p>Do 40 os\xF3b. Wiadomo\u015Bci i plany s\u0105 widoczne dla wszystkich cz\u0142onk\xF3w, r\xF3wnie\u017C nowych.</p>" + (team.staff ? "<details><summary>Poka\u017C kod zaproszenia</summary>" + e2(team.invite) + (team.lead ? btn2("rotate", "Zmie\u0144 kod") : "") + "</details>" : "") + "<details><summary>Cz\u0142onkowie \xB7 " + team.roster.length + "</summary>" + team.roster.map((u) => "<p>" + e2(u.nick) + (u.lead ? " \xB7 lider" : u.officer ? " \xB7 organizator" : "") + (team.lead && !u.mine ? btn2("officer", u.officer ? "Odbierz organizatora" : "Organizator", u.ref) + btn2("transfer", "Przeka\u017C ekip\u0119", u.ref) + btn2("remove", "Usu\u0144", u.ref) : "") + "</p>").join("") + btn2("leave", team.lead ? "Opu\u015B\u0107 pust\u0105 ekip\u0119" : "Opu\u015B\u0107 ekip\u0119") + "</details>");
+        body += field("body", "Wiadomo\u015B\u0107 lub temat streamu \xB7 min. 3 znaki") + btn2("message", "Wy\u015Blij do ekipy");
+        if (team.staff) body += "<details><summary>Wsp\xF3lny stream</summary>" + field("when", "Data i godzina", "", "datetime-local") + btn2("event", "Zaplanuj stream") + "</details>";
         body += '<div class="posts264"></div>';
       }
     }
     if (current2 === "Sezon") {
       body = s ? box("<strong>" + e2(s.title) + "</strong><small>" + s.since + " \u2014 " + s.until_date + " \xB7 90 dni</small>Ranking XP dla os\xF3b z w\u0142\u0105czon\u0105 widoczno\u015Bci\u0105. Kolejne progi nagr\xF3d s\u0105 w zak\u0142adce Poziom i misje.") : "Przerwa mi\u0119dzy sezonami.";
       if (card) body += profile(card);
-      body += (data.rank || []).map((v, i) => box("#" + (i + 1) + " " + btn("card", v.alias, v.handle) + " \xB7 " + v.xp + " XP")).join("") || "<p>Do\u0142\u0105cz do rankingu w zak\u0142adce Wizyt\xF3wka.</p>";
+      body += (data.rank || []).map((v, i) => box("#" + (i + 1) + " " + btn2("card", v.alias, v.handle) + " \xB7 " + v.xp + " XP")).join("") || "<p>Do\u0142\u0105cz do rankingu w zak\u0142adce Wizyt\xF3wka.</p>";
       body += "<h3>Miesi\u0119czny ranking CP \xB7 TOP 10</h3><p>Zatwierdzone aktywno\u015Bci i premie. Archiwum do 12 miesi\u0119cy dla obecnie widocznych profili.</p>";
       const months = data.months272 || [];
       for (const m of new Set(months.map((v) => v.month))) body += "<details><summary>" + e2(m.slice(0, 7)) + " \xB7 1. " + e2(months.find((v) => v.month === m)?.alias) + "</summary>" + months.filter((v) => v.month === m).map((v) => "<p>#" + v.place + " \xB7 " + e2(v.alias) + " \xB7 " + v.cp + " CP</p>").join("") + "</details>";
@@ -767,17 +1030,17 @@ function mountSocial264(host, call, admin) {
       body += seasonList();
     }
     if (current2 === "Sezony i misje" && data.owner) {
-      body = box(field("title", "Nazwa misji lub sezonu", "", "text", 55) + field("from", "Pierwszy dzie\u0144", data.today, "date") + btn("season", "Utw\xF3rz sezon 90 dni") + field("to", "Ostatni dzie\u0144 misji", data.today, "date") + field("blocks", "Kwadranse 1\u20132160", "4", "number") + field("bonus", "Premia na osob\u0119 1\u20131000 CP", "20", "number") + "<p>Misja obejmuje wszystkie konta. Odbi\xF3r do 7 dni po ko\u0144cu. Okresy sezon\xF3w nie mog\u0105 si\u0119 nak\u0142ada\u0107.</p>" + btn("challenge", "Dodaj misj\u0119"));
-      body += box(field("sat", "Sobota \xB7 kolejnych 180 dni", "", "date") + '<label>Mno\u017Cnik za czas antenowy<select name="factor"><option>2</option><option>3</option></select></label><p>Dotyczy soboty i niedzieli. Premi\u0119 trzeba odebra\u0107 w misjach. Jeden mno\u017Cnik na weekend, bez zmiany po zapisaniu.</p>' + btn("boost", "Zaplanuj weekend"));
-      body += seasonList() + (data.custom || []).map((m) => box(e2(m.title) + " \xB7 " + m.since + " \u2013 " + m.until_date + " \xB7 " + m.bonus + " CP " + btn("toggle", m.enabled ? "Wstrzymaj" : "Wzn\xF3w", m.id))).join("");
+      body = box(field("title", "Nazwa misji lub sezonu", "", "text", 55) + field("from", "Pierwszy dzie\u0144", data.today, "date") + btn2("season", "Utw\xF3rz sezon 90 dni") + field("to", "Ostatni dzie\u0144 misji", data.today, "date") + field("blocks", "Kwadranse 1\u20132160", "4", "number") + field("bonus", "Premia na osob\u0119 1\u20131000 CP", "20", "number") + "<p>Misja obejmuje wszystkie konta. Odbi\xF3r do 7 dni po ko\u0144cu. Okresy sezon\xF3w nie mog\u0105 si\u0119 nak\u0142ada\u0107.</p>" + btn2("challenge", "Dodaj misj\u0119"));
+      body += box(field("sat", "Sobota \xB7 kolejnych 180 dni", "", "date") + '<label>Mno\u017Cnik za czas antenowy<select name="factor"><option>2</option><option>3</option></select></label><p>Dotyczy soboty i niedzieli. Premi\u0119 trzeba odebra\u0107 w misjach. Jeden mno\u017Cnik na weekend, bez zmiany po zapisaniu.</p>' + btn2("boost", "Zaplanuj weekend"));
+      body += seasonList() + (data.custom || []).map((m) => box(e2(m.title) + " \xB7 " + m.since + " \u2013 " + m.until_date + " \xB7 " + m.bonus + " CP " + btn2("toggle", m.enabled ? "Wstrzymaj" : "Wzn\xF3w", m.id))).join("");
     }
     if (current2 === "Pomys\u0142y") {
-      body = "<p>Widoczne dla u\u017Cytkownik\xF3w DaCrew. Nie wpisuj danych logowania ani prywatnych informacji. Jeden pomys\u0142 co 10 minut. B\u0142\u0119dy zg\u0142aszaj w Pomocy.</p>" + field("body", "Twoja propozycja") + btn("idea", "Dodaj pomys\u0142");
-      body += (data.ideas || []).map((m) => box("<small>" + e2(m.nick + " \xB7 " + time2(m.stamp) + " \xB7 " + m.phase) + "</small><p>" + e2(m.body) + "</p>" + m.votes + " g\u0142os\xF3w " + (!m.mine ? btn("vote", m.voted ? "Cofnij g\u0142os" : "Popieram", m.id) : "") + (m.mine || data.owner ? btn("hide", "Ukryj", m.id) : "") + (admin && data.owner ? "<details><summary>Status</summary>" + ["Nowy", "W planie", "W trakcie", "Gotowe", "Odrzucony"].map((t2) => btn("phase", t2, m.id)).join("") + btn("reward", "Gotowe i +20 CP", m.id) + "</details>" : ""))).join("");
+      body = "<p>Widoczne dla u\u017Cytkownik\xF3w DaCrew. Nie wpisuj danych logowania ani prywatnych informacji. Jeden pomys\u0142 co 10 minut. B\u0142\u0119dy zg\u0142aszaj w Pomocy.</p>" + field("body", "Twoja propozycja") + btn2("idea", "Dodaj pomys\u0142");
+      body += (data.ideas || []).map((m) => box("<small>" + e2(m.nick + " \xB7 " + time2(m.stamp) + " \xB7 " + m.phase) + "</small><p>" + e2(m.body) + "</p>" + m.votes + " g\u0142os\xF3w " + (!m.mine ? btn2("vote", m.voted ? "Cofnij g\u0142os" : "Popieram", m.id) : "") + (m.mine || data.owner ? btn2("hide", "Ukryj", m.id) : "") + (admin && data.owner ? "<details><summary>Status</summary>" + ["Nowy", "W planie", "W trakcie", "Gotowe", "Odrzucony"].map((t2) => btn2("phase", t2, m.id)).join("") + btn2("reward", "Gotowe i +20 CP", m.id) + "</details>" : ""))).join("");
     }
     if (current2 === "Sezony i misje" && data.owner) {
-      body += box("<strong>Okno premii \xB7 lokalny czas urz\u0105dzenia</strong>" + field("eventTitle", "Nazwa", "", "text", 55) + field("begins", "Od", "", "datetime-local") + field("ends", "Do", "", "datetime-local") + field("mult", "Mno\u017Cnik 2 lub 3", "2", "number") + field("budget", "Bud\u017Cet premii w CP", "1000", "number") + "<p>Do 31 dni. Pierwsze\u0144stwo ma mno\u017Cnik weekendowy. Obowi\u0105zuje kolejno\u015B\u0107 odbioru do wyczerpania puli.</p>" + btn("period272", "Dodaj premi\u0119"));
-      body += box("<strong>Ambasadorzy</strong>" + field("award", "Nagroda za polecenie (1\u2013500 CP)", String(data.rules272?.award || 30), "number") + field("extra", "Premia na osob\u0119 przy progach 3, 10, 20 (0\u201350 CP)", String(data.rules272?.extra || 0), "number") + "<p>Nowa stawka obejmie nieodebrane premie.</p>" + btn("program272", "Zapisz zasady"));
+      body += box("<strong>Okno premii \xB7 lokalny czas urz\u0105dzenia</strong>" + field("eventTitle", "Nazwa", "", "text", 55) + field("begins", "Od", "", "datetime-local") + field("ends", "Do", "", "datetime-local") + field("mult", "Mno\u017Cnik 2 lub 3", "2", "number") + field("budget", "Bud\u017Cet premii w CP", "1000", "number") + "<p>Do 31 dni. Pierwsze\u0144stwo ma mno\u017Cnik weekendowy. Obowi\u0105zuje kolejno\u015B\u0107 odbioru do wyczerpania puli.</p>" + btn2("period272", "Dodaj premi\u0119"));
+      body += box("<strong>Ambasadorzy</strong>" + field("award", "Nagroda za polecenie (1\u2013500 CP)", String(data.rules272?.award || 30), "number") + field("extra", "Premia na osob\u0119 przy progach 3, 10, 20 (0\u201350 CP)", String(data.rules272?.extra || 0), "number") + "<p>Nowa stawka obejmie nieodebrane premie.</p>" + btn2("program272", "Zapisz zasady"));
     }
     if (["Sezony i misje", "Poziom i misje"].includes(current2)) body += (data.periods272 || []).map((v) => box(e2(v.title) + " \xB7 \xD7" + v.factor + " \xB7 " + time2(v.begins) + " \u2013 " + time2(v.ends) + " \xB7 pozosta\u0142o " + (v.budget - v.spent) + " CP")).join("");
     if (current2 === "Polecenia") {
@@ -785,9 +1048,9 @@ function mountSocial264(host, call, admin) {
       const earned = data.referral272 || [];
       body += box("<strong>" + (earned.length >= 20 ? "\u2605 Ambasador III" : earned.length >= 10 ? "\u2605 Ambasador II" : earned.length >= 3 ? "\u2605 Ambasador I" : "Moja skuteczno\u015B\u0107") + "</strong>" + earned.length + " skutecznych / " + data.invites + " zaprosze\u0144" + earned.map((m) => "<p>" + time2(m.stamp) + " \xB7 +" + m.delta + " CP</p>").join(""));
       body += "<details><summary>Ranking ambasador\xF3w</summary>" + (data.leaders272 || []).map((m, i) => "<p>#" + (i + 1) + " \xB7 " + e2(m.alias) + " \xB7 " + m.n + "</p>").join("") + "</details>";
-      if (!data.linked) body += field("ref", "Kod osoby, kt\xF3ra Ci\u0119 zaprosi\u0142a", location.hash.match(/^#polecenie=([a-f0-9]{32})$/)?.[1] || sessionStorage.getItem("invite264") || "") + btn("refer", "Przypisz polecenie");
+      if (!data.linked) body += field("ref", "Kod osoby, kt\xF3ra Ci\u0119 zaprosi\u0142a", location.hash.match(/^#polecenie=([a-f0-9]{32})$/)?.[1] || sessionStorage.getItem("invite264") || "") + btn2("refer", "Przypisz polecenie");
     }
-    root2.innerHTML = `<header><strong>${e2(current2)}</strong>${btn("refresh", "Od\u015Bwie\u017C")}</header><div role="status"></div>${body}`;
+    root2.innerHTML = `<header><strong>${e2(current2)}</strong>${btn2("refresh", "Od\u015Bwie\u017C")}</header><div role="status"></div>${body}`;
     root2.scrollTop = 0;
     messages();
   }
@@ -796,7 +1059,7 @@ function mountSocial264(host, call, admin) {
   }
   function messages() {
     const out = root2.querySelector(".posts264");
-    if (out) out.innerHTML = (data.team?.messages || []).map((m) => box("<small>" + e2(m.nick + " \xB7 " + (m.event_at ? "LIVE " + time2(m.event_at) : time2(m.stamp))) + "</small>" + e2(m.body) + (m.mine || data.team.staff ? btn("hide", "Ukryj", m.id) : ""))).join("");
+    if (out) out.innerHTML = (data.team?.messages || []).map((m) => box("<small>" + e2(m.nick + " \xB7 " + (m.event_at ? "LIVE " + time2(m.event_at) : time2(m.stamp))) + "</small>" + e2(m.body) + (m.mine || data.team.staff ? btn2("hide", "Ukryj", m.id) : ""))).join("");
   }
   async function reload() {
     const res = await request("view");
@@ -870,7 +1133,7 @@ function mountSocial264(host, call, admin) {
       clearInterval(t);
       return;
     }
-    if (current2 !== "Ekipa" || document.hidden || busy2 || closed || !host.isConnected || !data.team) return;
+    if (current2 !== "Ekipa" || document.hidden || busy2 || closed || !host2.isConnected || !data.team) return;
     busy2 = true;
     try {
       const x = await request("view");
@@ -894,20 +1157,20 @@ function mountSocial264(host, call, admin) {
 }
 
 // ../src/shared/crew263.ts
-var esc2 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+var esc3 = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 var labels2 = { special: "Odznaka specjalna", frame: "Ramka", badge: "Odznaka", manual: "Realizacja r\u0119czna", done: "Przyznano", pending: "Zarezerwowano", refund: "Zwr\xF3cono", revoked: "Odebrano", active: "Aktywna", hold: "Wstrzymana", archive: "Archiwum", wait: "Weryfikacja", approve: "Zatwierdzono", reject: "Odrzucono", grant: "Przyznaj", revoke: "Odbierz", adjust: "Korekta", undo: "Cofnij", freeze: "Blokada wymian", save: "Zapis", pin: "Przypi\u0119cie", goal: "Cel", buy: "Wymiana", issue: "Wydaj", cancel: "Anuluj", tracking: "Pomiar", rate: "Stawka" };
 var time3 = (x) => new Date(x).toLocaleString("pl-PL");
-var button = (op, name, id = "", disabled = false) => `<button type="button" data-do="${op}" data-id="${esc2(id)}" ${disabled ? "disabled" : ""}>${esc2(name)}</button>`;
-var field2 = (key2, name, val = "", kind = "text", limit = 100) => `<label>${name}<input name="${key2}" type="${kind}" maxlength="${limit}" value="${esc2(val)}"></label>`;
-var select = (key2, name, opts, val) => `<label>${name}<select name="${key2}">${opts.map((v) => `<option value="${esc2(v)}" ${v === val ? "selected" : ""}>${esc2(labels2[v] || v)}</option>`).join("")}</select></label>`;
+var button = (op, name, id = "", disabled = false) => `<button type="button" data-do="${op}" data-id="${esc3(id)}" ${disabled ? "disabled" : ""}>${esc3(name)}</button>`;
+var field2 = (key2, name, val = "", kind = "text", limit = 100) => `<label>${name}<input name="${key2}" type="${kind}" maxlength="${limit}" value="${esc3(val)}"></label>`;
+var select = (key2, name, opts, val) => `<label>${name}<select name="${key2}">${opts.map((v) => `<option value="${esc3(v)}" ${v === val ? "selected" : ""}>${esc3(labels2[v] || v)}</option>`).join("")}</select></label>`;
 var tile = (s) => "<article>" + s + "</article>";
-var title = (i) => `<b style="color:${/^#[a-f0-9]{6}$/i.test(i.color) ? i.color : "#ffbd7c"}">${esc2(i.icon)}\u3000${esc2(i.title)}</b>`;
-function mountCrew(host, call, admin = false) {
+var title = (i) => `<b style="color:${/^#[a-f0-9]{6}$/i.test(i.color) ? i.color : "#ffbd7c"}">${esc3(i.icon)}\u3000${esc3(i.title)}</b>`;
+function mountCrew(host2, call, admin = false) {
   let tab = admin ? "Konta" : "Portfel", uid2 = "", search = "", page2 = 0, busy2 = false, closed = false, data = {}, edit;
   const tabs = admin ? ["Konta", "Odznaki", "Nagrody", "Wnioski", "Realizacja", "Historia", "Progi", "Logi"] : ["Portfel", "Nagrody", "Kolekcja", "Wnioski", "Historia", "Progi"];
   const root2 = document.createElement("div");
   root2.className = "crew263";
-  const social = mountSocial264(host, call, admin);
+  const social = mountSocial264(host2, call, admin);
   social.holder.replaceChildren(root2);
   social.holder.addEventListener("return", () => {
     if (!closed && !busy2) void refresh().catch(() => status2("Od\u015Bwie\u017C portfel."));
@@ -931,11 +1194,11 @@ function mountCrew(host, call, admin = false) {
     if (tab === "Portfel") {
       body = tile(`<strong>${Math.floor(data.seconds / 60)} min dzi\u015B</strong> \xB7 ${Math.min(24, Math.floor(data.seconds / 900))} / 24 kwadranse<progress max="21600" value="${Math.min(21600, data.seconds)}"></progress>
     5 CP za kwadrans, do 120 CP dziennie. Pierwsze 30 minut \u0142\u0105cznie +50 CP. Doba wed\u0142ug czasu polskiego.
-    <p>Misja dnia \xB7 ${esc2(data.mission)} +10 CP</p>
+    <p>Misja dnia \xB7 ${esc3(data.mission)} +10 CP</p>
     Misje tygodnia \xB7 godzina w weekend +15 CP, dwie kategorie po 45 min +25 CP. Za 3 i 5 dni po godzinie po 40 CP. Seria dw\xF3ch i czterech tygodni po dwa takie dni +20 i +40 CP.
     <p>Tw\xF3j kana\u0142, ID transmisji, czas, kategoria i liczba widz\xF3w pochodz\u0105 z odczyt\xF3w Twitcha w programie. Przerwy ponad 125 s pomijamy. Nie przesy\u0142amy nagrania ani czatu. Pomiar jest niezale\u017Cny od rankingu. Punkty czekaj\u0105 na zatwierdzenie przez w\u0142a\u015Bciciela.</p>
     ${button("tracking", w.paused ? "W\u0142\u0105cz pomiar CP" : "Wstrzymaj pomiar CP")}`);
-      body += tile("<b>Ostatnie transmisje \xB7 pomiar CP</b>" + (data.sessions || []).slice(0, 5).map((s) => "<p>" + esc2(s.last_day) + " \xB7 " + esc2(s.categories) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + "<small>Twitch " + esc2(s.stream) + "</small></p>").join(""));
+      body += tile("<b>Ostatnie transmisje \xB7 pomiar CP</b>" + (data.sessions || []).slice(0, 5).map((s) => "<p>" + esc3(s.last_day) + " \xB7 " + esc3(s.categories) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + "<small>Twitch " + esc3(s.stream) + "</small></p>").join(""));
       if (summary) body = tile("Tw\xF3j cel \xB7 " + title(summary) + "<p>Brakuje " + Math.max(0, summary.price - w.cp) + " CP \xB7 pozosta\u0142o " + summary.stock + " szt.</p>") + body;
       body += tile("CP nie maj\u0105 warto\u015Bci pieni\u0119\u017Cnej. Aby zg\u0142osi\u0107 problem, podaj dat\u0119 i numer operacji na support@dacrew.pl. Nie przesy\u0142aj danych logowania.");
     }
@@ -953,32 +1216,32 @@ function mountCrew(host, call, admin = false) {
       body += '<div class="cp-grid">' + all.filter((i) => i.kind === "special" === special && (admin || i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now()))).map((i) => {
         const owned = orders.filter((o) => o.item === i.id && ["pending", "done"].includes(o.phase));
         const active = i.state === "active" && (!i.until_at || Date.parse(i.until_at) > Date.now());
-        return tile(title(i) + `<small>${labels2[i.kind]} \xB7 ${labels2[i.state]}</small><p>${esc2(i.description)}</p>` + (special ? "" : `<strong>${i.price} CP</strong> \xB7 ${i.stock} szt. ${i.stock < 4 ? " \xB7 niski stan" : ""} \xB7 limit ${i.cap}${i.until_at ? " \xB7 do " + time3(i.until_at) : ""}<br>`) + (admin ? button("edit", "Edytuj", i.id) + (special ? owned.length ? button("revoke", "Odbierz", owned[0].id) : button("grant", "Przyznaj", i.id, !active) : "") : button("goal", "Ustaw cel", i.id) + button("buy", owned.length >= i.cap ? "Limit osi\u0105gni\u0119ty" : "Wymie\u0144", i.id, !!w.frozen || owned.length >= i.cap || i.stock < 1 || w.cp < i.price)));
+        return tile(title(i) + `<small>${labels2[i.kind]} \xB7 ${labels2[i.state]}</small><p>${esc3(i.description)}</p>` + (special ? "" : `<strong>${i.price} CP</strong> \xB7 ${i.stock} szt. ${i.stock < 4 ? " \xB7 niski stan" : ""} \xB7 limit ${i.cap}${i.until_at ? " \xB7 do " + time3(i.until_at) : ""}<br>`) + (admin ? button("edit", "Edytuj", i.id) + (special ? owned.length ? button("revoke", "Odbierz", owned[0].id) : button("grant", "Przyznaj", i.id, !active) : "") : button("goal", "Ustaw cel", i.id) + button("buy", owned.length >= i.cap ? "Limit osi\u0105gni\u0119ty" : "Wymie\u0144", i.id, !!w.frozen || owned.length >= i.cap || i.stock < 1 || w.cp < i.price)));
       }).join("") + "</div>";
     }
     if (tab === "Kolekcja" || tab === "Realizacja") body = orders.map((o) => {
       const i = all.find((x) => x.id === o.item);
-      return tile((i ? title(i) : esc2(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time3(o.stamp) + " \xB7 " + esc2(o.id) + "</small>" + esc2(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
+      return tile((i ? title(i) : esc3(o.title)) + " \xB7 " + labels2[o.phase] + " \xB7 " + o.cost + " CP<small>" + time3(o.stamp) + " \xB7 " + esc3(o.id) + "</small>" + esc3(o.reply) + (o.phase === "pending" ? admin ? button("issue", "Wydaj", o.id) + button("refund", "Odm\xF3w i zwr\xF3\u0107", o.id) : button("cancel", "Anuluj i odzyskaj CP", o.id) : !admin && o.phase === "done" && i?.kind !== "manual" ? button("pin", w.pin === o.id ? "Odepnij" : "Przypnij na tablicy", w.pin === o.id ? "" : o.id) : ""));
     }).join("");
     if (tab === "Wnioski" && admin) {
       const flags = (data.claims || []).filter((x) => x.phase === "wait" && x.code.startsWith("live/"));
       const surge = flags.some((x) => flags.filter((y) => Math.abs(Date.parse(y.stamp) - Date.parse(x.stamp)) < 18e5).length > 4);
       if (surge) status266 = "Du\u017Co wniosk\xF3w live w kr\xF3tkim czasie. Zweryfikuj sesje i ewentualn\u0105 synchronizacj\u0119 po przerwie. To sygna\u0142 do kontroli, bez automatycznej kary.";
     }
-    if (tab === "Wnioski") body = status266 + (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc2(x.code) + '">' : ""} ${esc2(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time3(x.stamp)} \xB7 Twitch ${esc2(x.session)} \xB7 ${esc2(x.code)}</small>`)).join("");
-    if (tab === "Wnioski" && admin) body = tile("Odczyty z aplikacji \xB7 przed akceptacj\u0105 por\xF3wnaj z histori\u0105 kana\u0142u." + (data.sessions || []).map((s) => "<small>" + esc2(s.last_day) + " \xB7 Twitch " + esc2(s.stream) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + " \xB7 " + esc2(s.categories) + "</small>").join("")) + body;
+    if (tab === "Wnioski") body = status266 + (data.claims || []).map((x) => tile(`${admin && x.phase === "wait" ? '<input type="checkbox" name="check" value="' + esc3(x.code) + '">' : ""} ${esc3(x.title)} \xB7 ${x.points} CP \xB7 ${labels2[x.phase]}<small>${time3(x.stamp)} \xB7 Twitch ${esc3(x.session)} \xB7 ${esc3(x.code)}</small>`)).join("");
+    if (tab === "Wnioski" && admin) body = tile("Odczyty z aplikacji \xB7 przed akceptacj\u0105 por\xF3wnaj z histori\u0105 kana\u0142u." + (data.sessions || []).map((s) => "<small>" + esc3(s.last_day) + " \xB7 Twitch " + esc3(s.stream) + " \xB7 " + Math.floor(s.seconds / 60) + " min \xB7 szczyt " + s.peak + " \xB7 " + esc3(s.categories) + "</small>").join("")) + body;
     if (tab === "Wnioski" && admin && pending.length) body = button("all", "Zaznacz widoczne") + button("approve", "Zatwierd\u017A wybrane") + button("reject", "Odrzu\u0107 wybrane") + body;
     if (tab === "Historia" || tab === "Logi") body = field2("filter", "Szukaj na tej stronie \xB7 np. data, ID lub opis") + (tab === "Logi" ? button("csv", "CSV \xB7 widoczne wpisy") : "") + button("prev", "\u2190", "", page2 === 0) + " " + (page2 + 1) + " " + button("next", "\u2192", "", (history2 || []).length < 50) + (history2 || []).map((x) => tile(
-      `<small>${time3(x.stamp)} \xB7 ${esc2(x.id)}</small>` + (tab === "Logi" ? `${esc2(labels2[x.op] || x.op)} \xB7 ${esc2(x.actor)} \u2192 ${esc2(x.recipient)}<small>${esc2(JSON.stringify(x.data))}</small>` : `${esc2(x.title)} \xB7 <b>${x.delta > 0 ? "+" : ""}${x.delta} CP</b> \xB7 ${x.balance - x.delta} \u2192 ${x.balance} CP<small>${esc2(x.source)}</small>` + (admin && x.source.startsWith("adjust/") ? button("undo", "Cofnij", x.id) : ""))
+      `<small>${time3(x.stamp)} \xB7 ${esc3(x.id)}</small>` + (tab === "Logi" ? `${esc3(labels2[x.op] || x.op)} \xB7 ${esc3(x.actor)} \u2192 ${esc3(x.recipient)}<small>${esc3(JSON.stringify(x.data))}</small>` : `${esc3(x.title)} \xB7 <b>${x.delta > 0 ? "+" : ""}${x.delta} CP</b> \xB7 ${x.balance - x.delta} \u2192 ${x.balance} CP<small>${esc3(x.source)}</small>` + (admin && x.source.startsWith("adjust/") ? button("undo", "Cofnij", x.id) : ""))
     )).join("");
-    if (tab === "Progi") body = field2("filter", "Szukaj osi\u0105gni\u0119cia") + "<p>Jednorazowo za ka\u017Cdy pr\xF3g. Post\u0119p CP od uruchomienia programu punktowego. Czas i widzogodziny w sekundach.</p>" + data.awards.map((x) => tile(esc2(x.title) + " \xB7 " + (data.stats[x.metric] || 0) + " / " + x.goal + " \xB7 " + x.points + " CP" + (admin ? field2(x.code, "Nowa stawka", x.points, "number") + button("rate", "Zmie\u0144", x.code) : ""))).join("");
+    if (tab === "Progi") body = field2("filter", "Szukaj osi\u0105gni\u0119cia") + "<p>Jednorazowo za ka\u017Cdy pr\xF3g. Post\u0119p CP od uruchomienia programu punktowego. Czas i widzogodziny w sekundach.</p>" + data.awards.map((x) => tile(esc3(x.title) + " \xB7 " + (data.stats[x.metric] || 0) + " / " + x.goal + " \xB7 " + x.points + " CP" + (admin ? field2(x.code, "Nowa stawka", x.points, "number") + button("rate", "Zmie\u0144", x.code) : ""))).join("");
     if (tab === "Nagrody" && !all.some((i) => i.kind !== "special" && i.state === "active")) body += "<p>Brak aktywnych nagr\xF3d.</p>";
     root2.scrollTop = 0;
     root2.innerHTML = `<header><div><small>${admin ? "CONTROL CENTER\u3000/\u3000W\u0141A\u015ACICIEL" : "DACREW\u3000/\u3000CREW POINT"}</small><strong>${w.cp} CP</strong> \xB7 ${data.pending} CP czeka</div>${button("reload", "Od\u015Bwie\u017C")}</header>
-   ${admin ? "<small>Wybrane konto \xB7 " + esc2(user?.email) + " \xB7 Twitch " + esc2(user?.external_id || "\u2014") + " \xB7 " + esc2(w.uid) + "</small>" : ""}
-   ${w.frozen ? "<p>Wstrzymano wymiany \xB7 " + esc2(w.frozen) + "</p>" : ""}
+   ${admin ? "<small>Wybrane konto \xB7 " + esc3(user?.email) + " \xB7 Twitch " + esc3(user?.external_id || "\u2014") + " \xB7 " + esc3(w.uid) + "</small>" : ""}
+   ${w.frozen ? "<p>Wstrzymano wymiany \xB7 " + esc3(w.frozen) + "</p>" : ""}
    <nav>${tabs.map((t) => button("tab", t, t, t === tab)).join("")}</nav>
-   <div role="status">${esc2(message2)}</div>
+   <div role="status">${esc3(message2)}</div>
    ${admin && ["Konta", "Wnioski", "Odznaki", "Realizacja", "Historia"].includes(tab) ? reason : ""}
    ${body || "<p>Brak wpis\xF3w.</p>"}`;
   }
@@ -1114,8 +1377,8 @@ var phases2 = { approved: "Udost\u0119pniono", review: "Weryfikacja", verified: 
 var labels3 = { reserveFile: "Wys\u0142anie materia\u0142u", finishFile: "Przekazanie do oceny", approveFile: "Przeka\u017C tw\xF3rcom", rejectFile: "Odrzu\u0107 materia\u0142", withdrawFile: "Cofnij dost\u0119p", brand: "Wy\u015Blij firm\u0119 do weryfikacji", verify: "Zatwierd\u017A firm\u0119", rejectBrand: "Odrzu\u0107 firm\u0119", suspend: "Zawie\u015B firm\u0119", restore: "Przywr\xF3\u0107 firm\u0119", offer: "Prze\u015Blij do DaCrew", publish: "Otw\xF3rz nab\xF3r", rejectOffer: "Odrzu\u0107 ofert\u0119", pause: "Wstrzymaj", resume: "Wzn\xF3w", close: "Zamknij nab\xF3r i kampani\u0119", apply: "Zg\u0142o\u015B si\u0119", report: "Zg\u0142o\u015B problem", withdraw: "Wycofaj zg\u0142oszenie", shortlist: "Zarekomenduj tw\xF3rc\u0119", accept: "Przydziel miejsce", decline: "Odrzu\u0107 zg\u0142oszenie", proof: "Wy\u015Blij dow\xF3d", revise: "Popro\u015B o popraw\u0119", complete: "Potwierd\u017A wykonanie", settle: "Oznacz jako rozliczone" };
 var note = (s) => s ? '<p class="brief270">' + e3(s) + "</p>" : "";
 var status = (s) => '<b class="tag270">' + e3(phases2[s] || s) + "</b>";
-var btn2 = (op, name, id = "", hot = false) => '<button type="button" class="' + (hot ? "hot270" : "") + '" data-op="' + op + '" data-id="' + e3(id) + '">' + e3(name) + "</button>";
-var input = (name, label, attrs, value = "") => "<label>" + label + '<input name="' + name + '" required ' + attrs + ' value="' + e3(value) + '"></label>';
+var btn3 = (op, name, id = "", hot = false) => '<button type="button" class="' + (hot ? "hot270" : "") + '" data-op="' + op + '" data-id="' + e3(id) + '">' + e3(name) + "</button>";
+var input2 = (name, label, attrs, value = "") => "<label>" + label + '<input name="' + name + '" required ' + attrs + ' value="' + e3(value) + '"></label>';
 var area = (name, label, min = 10, max = 600, value = "") => '<label class="wide270">' + label + '<textarea name="' + name + '" required rows="3" minlength="' + min + '" maxlength="' + max + '">' + e3(value) + "</textarea></label>";
 var options2 = (names) => names.map((x) => "<option>" + e3(x) + "</option>").join("");
 function form(op, id, fields, disclosure = "") {
@@ -1125,13 +1388,13 @@ function action(op, id) {
   const label = op === "report" ? "Opisz problem dla zespo\u0142u DaCrew" : op === "apply" ? "Co proponujesz marce?" : op === "proof" ? "Publiczny link do klipu Twitch lub VOD, bez parametr\xF3w \u015Bledz\u0105cych" : "Uzasadnienie widoczne dla uczestnik\xF3w";
   const check = { verify: "Sprawdzi\u0142em wpis w rejestrze, NIP, domen\u0119 i umocowanie osoby zg\u0142aszaj\u0105cej.", restore: "Ponownie zweryfikowa\u0142em firm\u0119 i jej oferty.", publish: "Sprawdzi\u0142em warunki, oznaczenie reklamy i tre\u015B\u0107. Nie ma pr\xF3\u015Bb o wp\u0142at\u0119, has\u0142a ani poufne dane.", apply: "Udost\u0119pniam marce i DaCrew nick Twitch i tre\u015B\u0107 zg\u0142oszenia. Znam warunki i obowi\u0105zek oznaczenia reklamy.", settle: "Potwierdzam rozliczenie poza aplikacj\u0105. Ta operacja nie zleca przelewu.", proof: "Udost\u0119pniam ten link DaCrew i firmie.", withdraw: "Ko\u0144cz\u0119 udzia\u0142. Nie b\u0119d\u0119 m\xF3g\u0142 ponownie zg\u0142osi\u0107 si\u0119 do tej kampanii." };
   const simple = ["shortlist", "withdraw"].includes(op);
-  return "<details><summary>" + labels3[op] + "</summary>" + form(op, id, simple ? "" : op === "proof" ? input("note", label, 'type="url" maxlength="600" placeholder="https://clips.twitch.tv/\u2026"') : area("note", label, ["apply", "report"].includes(op) ? 10 : 6), check[op] || (simple ? "Potwierdzam wyb\xF3r." : "")) + "</details>";
+  return "<details><summary>" + labels3[op] + "</summary>" + form(op, id, simple ? "" : op === "proof" ? input2("note", label, 'type="url" maxlength="600" placeholder="https://clips.twitch.tv/\u2026"') : area("note", label, ["apply", "report"].includes(op) ? 10 : 6), check[op] || (simple ? "Potwierdzam wyb\xF3r." : "")) + "</details>";
 }
 function registration(b) {
   return "<h3>Profil reklamodawcy</h3><p>Polskie firmy \u2022 bez zakupu licencji. DaCrew r\u0119cznie sprawdzi dane. Sam poprawny NIP nie potwierdza to\u017Csamo\u015Bci.</p>" + form(
     "brand",
     "",
-    input("company", "Nazwa rejestrowa", 'minlength="2" maxlength="80"', b?.company) + input("nip", "NIP \xB7 10 cyfr", 'inputmode="numeric" pattern="[0-9]{10}"', b?.nip) + input("domain", "Domena bez https://", 'maxlength="140" placeholder="firma.pl"', b?.domain) + area("focus", "Jakich tw\xF3rc\xF3w szukasz? Gry, tematyka, grupa odbiorc\xF3w", 3, 320, b?.focus),
+    input2("company", "Nazwa rejestrowa", 'minlength="2" maxlength="80"', b?.company) + input2("nip", "NIP \xB7 10 cyfr", 'inputmode="numeric" pattern="[0-9]{10}"', b?.nip) + input2("domain", "Domena bez https://", 'maxlength="140" placeholder="firma.pl"', b?.domain) + area("focus", "Jakich tw\xF3rc\xF3w szukasz? Gry, tematyka, grupa odbiorc\xF3w", 3, 320, b?.focus),
     "Reprezentuj\u0119 firm\u0119. Dane trafi\u0105 do zespo\u0142u DaCrew. Nazwa firmy pojawi si\u0119 przy zatwierdzonych ofertach."
   ) + "<p>Po zg\u0142oszeniu napisz z firmowej domeny na support@dacrew.pl i podaj numer wniosku. Nie przesy\u0142aj dokument\xF3w to\u017Csamo\u015Bci.</p>";
 }
@@ -1139,14 +1402,14 @@ function offerForm(today) {
   return "<details><summary>\uFF0B Utw\xF3rz kampani\u0119</summary>" + form(
     "offer",
     "",
-    '<b class="wide270">1 \xB7 Nazwa i grupa odbiorc\xF3w</b>' + input("title", "Tytu\u0142", 'minlength="4" maxlength="84"') + input("category", "Gra lub tematyka", 'minlength="2" maxlength="60"') + '<label>Format<select name="kind">' + options2(types) + "</select></label>" + input("amount", "PLN za osob\u0119 \xB7 0 tylko dla produktu", 'type="number" step="0.01" min="0" max="1000000"') + '<b class="wide270">2 \xB7 Zasi\u0119g i harmonogram</b><label>\u015Arednio widz\xF3w na tw\xF3rc\u0119 (prognoza)<input type="number" min="0" max="10000000" data-estimate></label><output class="wide270" data-cost></output>' + input("seats", "Liczba miejsc", 'type="number" min="1" max="200"', "1") + input("starts", "Pocz\u0105tek \xB7 czas polski", 'type="date" min="' + today + '"', today) + input("ends", "Ostatni dzie\u0144 \xB7 maks. rok od dzi\u015B", 'type="date" min="' + today + '"') + '<b class="wide270">3 \xB7 Realizacja i podgl\u0105d tekstu reklamy</b><div class="ad270 wide270" data-sim></div>' + area("brief", "Warunki, liczba emisji, grupa odbiorc\xF3w i wymagany dow\xF3d. Przy produkcie opisz wysy\u0142k\u0119 bez adres\xF3w.", 20, 1200) + '<div class="wide270 grid270" data-slot>' + input("caption", "Tekst obok oznaczenia REKLAMA", 'minlength="3" maxlength="62"') + input("seconds", "Czas emisji \xB7 5\u201390 s", 'type="number" min="5" max="90"', "20") + input("spacing", "Odst\u0119p w automacie \xB7 5\u2013180 min", 'type="number" min="5" max="180"', "30") + "</div>",
+    '<b class="wide270">1 \xB7 Nazwa i grupa odbiorc\xF3w</b>' + input2("title", "Tytu\u0142", 'minlength="4" maxlength="84"') + input2("category", "Gra lub tematyka", 'minlength="2" maxlength="60"') + '<label>Format<select name="kind">' + options2(types) + "</select></label>" + input2("amount", "PLN za osob\u0119 \xB7 0 tylko dla produktu", 'type="number" step="0.01" min="0" max="1000000"') + '<b class="wide270">2 \xB7 Zasi\u0119g i harmonogram</b><label>\u015Arednio widz\xF3w na tw\xF3rc\u0119 (prognoza)<input type="number" min="0" max="10000000" data-estimate></label><output class="wide270" data-cost></output>' + input2("seats", "Liczba miejsc", 'type="number" min="1" max="200"', "1") + input2("starts", "Pocz\u0105tek \xB7 czas polski", 'type="date" min="' + today + '"', today) + input2("ends", "Ostatni dzie\u0144 \xB7 maks. rok od dzi\u015B", 'type="date" min="' + today + '"') + '<b class="wide270">3 \xB7 Realizacja i podgl\u0105d tekstu reklamy</b><div class="ad270 wide270" data-sim></div>' + area("brief", "Warunki, liczba emisji, grupa odbiorc\xF3w i wymagany dow\xF3d. Przy produkcie opisz wysy\u0142k\u0119 bez adres\xF3w.", 20, 1200) + '<div class="wide270 grid270" data-slot>' + input2("caption", "Tekst obok oznaczenia REKLAMA", 'minlength="3" maxlength="62"') + input2("seconds", "Czas emisji \xB7 5\u201390 s", 'type="number" min="5" max="90"', "20") + input2("spacing", "Odst\u0119p w automacie \xB7 5\u2013180 min", 'type="number" min="5" max="180"', "30") + "</div>",
     "Akceptuj\u0119 r\u0119czn\u0105 kontrol\u0119 kampanii. Warunki b\u0119d\u0105 widoczne dla tw\xF3rc\xF3w. P\u0142atno\u015Bci w aplikacji s\u0105 wy\u0142\u0105czone."
   ) + "</details>";
 }
 function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "market") {
   let alive = true, busy2 = false, data = {}, tab = admin ? "review" : initial2, query = "", kind = "", timer = 0;
   root2.classList.add("dc270");
-  root2.innerHTML = "<header><div><small>DACREW\u3000 /\u3000 PARTNERZY</small><h2>Centrum wsp\xF3\u0142prac</h2></div>" + btn2("refresh", "Od\u015Bwie\u017C") + '</header><div data-live></div><div data-bar></div><div data-content></div><div role="status" aria-live="polite"></div>';
+  root2.innerHTML = "<header><div><small>DACREW\u3000 /\u3000 PARTNERZY</small><h2>Centrum wsp\xF3\u0142prac</h2></div>" + btn3("refresh", "Od\u015Bwie\u017C") + '</header><div data-live></div><div data-bar></div><div data-content></div><div role="status" aria-live="polite"></div>';
   const find = (s) => root2.querySelector(s);
   const message2 = (s) => {
     find("[role=status]").textContent = s;
@@ -1159,10 +1422,10 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       if (!alive) return;
       const on = r && (r.next || r.until > Date.now());
       const live = find("[data-live]");
-      live.innerHTML = on ? '<div class="strip270"><b>' + (r.until > Date.now() ? "Trwa emisja" : "Automat w\u0142\u0105czony") + "</b> \xB7 " + r.count + " start\xF3w" + (r.next ? " \xB7 kolejna " + time4(r.next) : "") + btn2("stop270", "Zatrzymaj") + "</div>" : e3(r?.reason);
+      live.innerHTML = on ? '<div class="strip270"><b>' + (r.until > Date.now() ? "Trwa emisja" : "Automat w\u0142\u0105czony") + "</b> \xB7 " + r.count + " start\xF3w" + (r.next ? " \xB7 kolejna " + time4(r.next) : "") + btn3("stop270", "Zatrzymaj") + "</div>" : e3(r?.reason);
       root2.querySelectorAll("[data-count]").forEach((x) => x.textContent = x.dataset.count === r?.id ? "Starty ostatniej kampanii w sesji: " + r.count : "");
     } catch {
-      if (alive) find("[data-live]").innerHTML = "Brak potwierdzenia stanu emisji. " + btn2("stop270", "Zatrzymaj");
+      if (alive) find("[data-live]").innerHTML = "Brak potwierdzenia stanu emisji. " + btn3("stop270", "Zatrzymaj");
     }
   }
   function render2() {
@@ -1178,7 +1441,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       find("header small").textContent = "DACREW\u3000 /\u3000 BUSINESS";
       find("h2").textContent = mine?.company || "Panel firmy";
     }
-    find("[data-bar]").innerHTML = '<div class="row270">' + Object.entries(nav).map(([k, name]) => btn2("tab", name, k, k === tab)).join("") + "</div>";
+    find("[data-bar]").innerHTML = '<div class="row270">' + Object.entries(nav).map(([k, name]) => btn3("tab", name, k, k === tab)).join("") + "</div>";
     const actions = (s, id) => s.map((op) => action(op, id)).join("");
     function brand(b) {
       const review = admin && data.owner && !b.mine;
@@ -1197,12 +1460,12 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
         if (a.phase === "accepted" && o.enabled && o.phase === "open" && o.starts <= data.today) choices.unshift("proof");
       }
       const play = tab === "mine" && a.mine && o.kind === "Overlay" && open(o) && o.starts <= data.today && a.phase === "accepted";
-      return '<div class="bid270">' + status(a.phase) + "<strong>" + e3(a.nick) + "</strong>" + note(a.pitch) + note(a.feedback) + (a.proof ? "<p>Dow\xF3d Twitch</p><code>" + e3(a.proof) + "</code>" : "") + (play ? desktop ? '<p>W Overlay Studio dodaj \u201EKampania partnera\u201D. Pod\u0142\u0105cz nak\u0142adk\u0119 do OBS. W\u0142\u0105cz oznaczenie tre\u015Bci sponsorowanej na Twitchu.</p><div class="row270">' + btn2("once", "Poka\u017C raz", a.id, true) + btn2("auto", "Powtarzaj co " + o.spacing + " min", a.id) + '</div><small data-count="' + a.id + '"></small><p>Starty oznaczaj\u0105 wys\u0142anie tekstu do nak\u0142adki. Ogl\u0105dalno\u015B\u0107 i widoczno\u015B\u0107 na transmisji wymagaj\u0105 osobnego sprawdzenia.</p>' : "<p>Uruchom emisj\u0119 w aplikacji Windows.</p>" : "") + actions(choices, a.id) + timeline272(data, a, o, admin) + "</div>";
+      return '<div class="bid270">' + status(a.phase) + "<strong>" + e3(a.nick) + "</strong>" + note(a.pitch) + note(a.feedback) + (a.proof ? "<p>Dow\xF3d Twitch</p><code>" + e3(a.proof) + "</code>" : "") + (play ? desktop ? '<p>W Overlay Studio dodaj \u201EKampania partnera\u201D. Pod\u0142\u0105cz nak\u0142adk\u0119 do OBS. W\u0142\u0105cz oznaczenie tre\u015Bci sponsorowanej na Twitchu.</p><div class="row270">' + btn3("once", "Poka\u017C raz", a.id, true) + btn3("auto", "Powtarzaj co " + o.spacing + " min", a.id) + '</div><small data-count="' + a.id + '"></small><p>Starty oznaczaj\u0105 wys\u0142anie tekstu do nak\u0142adki. Ogl\u0105dalno\u015B\u0107 i widoczno\u015B\u0107 na transmisji wymagaj\u0105 osobnego sprawdzenia.</p>' : "<p>Uruchom emisj\u0119 w aplikacji Windows.</p>" : "") + actions(choices, a.id) + timeline272(data, a, o, admin) + "</div>";
     }
     function offer(o) {
       const list = bids.filter((a) => a.offer === o.id && (tab !== "mine" || a.mine) && (tab !== "ledger" || ["done", "settled"].includes(a.phase)));
       const ops = admin && !o.mine && !list.some((a) => a.mine) ? o.phase === "review" ? ["publish", "rejectOffer"] : o.phase === "open" ? ["pause", "close"] : o.phase === "paused" ? ["resume", "close"] : [] : tab === "market" ? ["apply", "report"] : [];
-      return '<div class="card270" data-kind="' + e3(o.kind) + '"><div class="row270">' + status(!o.enabled ? "suspended" : o.ends < data.today && o.phase === "open" ? "Po terminie" : o.phase) + "<small>" + e3(o.company) + "</small></div><h3>" + e3(o.title) + '</h3><strong class="price270">' + money2(o.amount) + "</strong> / osoba<p>" + e3(o.kind) + " \xB7 " + e3(o.category) + " \xB7 " + (o.seats - o.filled) + " z " + o.seats + " miejsc wolnych</p><small>" + e3(o.starts) + " \u2014 " + e3(o.ends) + " \xB7 Warszawa</small>" + note(o.brief) + (tab === "market" && data.kit ? "<p>" + match272(o, data.kit).pct + "% \xB7 " + e3(match272(o, data.kit).why) + (data.invites?.includes(o.id) ? " \xB7 Zaproszenie od firmy" : "") + "</p>" : "") + (admin && data.owner ? ledger272(data, o) : "") + (tab === "brand" && o.mine ? btn2("copy272", "Powiel jako szkic", o.id) : "") + (o.kind === "Overlay" ? '<div class="ad270">REKLAMA \xB7 ' + e3(o.company.slice(0, 30)) + " \xB7 " + e3(o.caption) + "</div><small>" + o.seconds + " s co " + o.spacing + " min lub na przycisk</small>" : "") + (admin || o.mine ? note(o.feedback) + "<small>Kampania " + o.id + "</small>" : "") + (o.mine ? "<p>Planowany bud\u017Cet za komplet miejsc \xB7 " + money2(o.amount * o.seats) + "</p>" : "") + (tab !== "ledger" ? actions(ops, o.id) : "") + (tab === "brand" ? "" : list.map((a) => bid(a, o)).join("")) + "</div>";
+      return '<div class="card270" data-kind="' + e3(o.kind) + '"><div class="row270">' + status(!o.enabled ? "suspended" : o.ends < data.today && o.phase === "open" ? "Po terminie" : o.phase) + "<small>" + e3(o.company) + "</small></div><h3>" + e3(o.title) + '</h3><strong class="price270">' + money2(o.amount) + "</strong> / osoba<p>" + e3(o.kind) + " \xB7 " + e3(o.category) + " \xB7 " + (o.seats - o.filled) + " z " + o.seats + " miejsc wolnych</p><small>" + e3(o.starts) + " \u2014 " + e3(o.ends) + " \xB7 Warszawa</small>" + note(o.brief) + (tab === "market" && data.kit ? "<p>" + match272(o, data.kit).pct + "% \xB7 " + e3(match272(o, data.kit).why) + (data.invites?.includes(o.id) ? " \xB7 Zaproszenie od firmy" : "") + "</p>" : "") + (admin && data.owner ? ledger272(data, o) : "") + (tab === "brand" && o.mine ? btn3("copy272", "Powiel jako szkic", o.id) : "") + (o.kind === "Overlay" ? '<div class="ad270">REKLAMA \xB7 ' + e3(o.company.slice(0, 30)) + " \xB7 " + e3(o.caption) + "</div><small>" + o.seconds + " s co " + o.spacing + " min lub na przycisk</small>" : "") + (admin || o.mine ? note(o.feedback) + "<small>Kampania " + o.id + "</small>" : "") + (o.mine ? "<p>Planowany bud\u017Cet za komplet miejsc \xB7 " + money2(o.amount * o.seats) + "</p>" : "") + (tab !== "ledger" ? actions(ops, o.id) : "") + (tab === "brand" ? "" : list.map((a) => bid(a, o)).join("")) + "</div>";
     }
     const metrics = (entries) => '<div class="stats271">' + entries.map(([key2, n]) => "<div><small>" + e3(key2) + "</small><strong>" + e3(n) + "</strong></div>").join("") + "</div>";
     const value = (n) => (n / 100).toLocaleString("pl-PL", { style: "currency", currency: "PLN" });
@@ -1224,10 +1487,10 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
         html += '<div class="card270"><small>' + e3(o.company) + "</small><h3>" + e3(o.title) + "</h3>";
         if ((admin || business) && o.enabled && ["review", "paused", "open"].includes(o.phase)) {
           html += "<p>PNG, JPG, WebP lub MP4 do 25 MB. Wy\u015Blij tylko pliki z prawem do wykorzystania.</p>";
-          if (desktop) html += btn2("upload", "Dodaj plik do sprawdzenia", o.id, true);
+          if (desktop) html += btn3("upload", "Dodaj plik do sprawdzenia", o.id, true);
           else html += '<form data-op="upload" data-id="' + e3(o.id) + '"><label class="wide270">Wybierz materia\u0142<input required type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.mp4"></label><button class="hot270">Wy\u015Blij do DaCrew</button></form>';
         }
-        for (const f of assets) html += '<div class="bid270">' + status(f.phase) + " <strong>" + e3(f.title) + "</strong><p>" + e3((f.bytes / 1048576).toFixed(2)) + " MB \xB7 " + time4(f.created) + "</p>" + btn2("download", "Pobierz", f.id) + note(f.note) + (admin ? actions(f.phase === "review" ? ["approveFile", "rejectFile"] : f.phase === "approved" ? ["withdrawFile"] : [], f.id) : "") + "</div>";
+        for (const f of assets) html += '<div class="bid270">' + status(f.phase) + " <strong>" + e3(f.title) + "</strong><p>" + e3((f.bytes / 1048576).toFixed(2)) + " MB \xB7 " + time4(f.created) + "</p>" + btn3("download", "Pobierz", f.id) + note(f.note) + (admin ? actions(f.phase === "review" ? ["approveFile", "rejectFile"] : f.phase === "approved" ? ["withdrawFile"] : [], f.id) : "") + "</div>";
         html += (assets.length ? "" : "<p>Brak przes\u0142anych plik\xF3w.</p>") + "</div>";
       }
     } else if (tab === "company") {
@@ -1237,7 +1500,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       const budget = tab === "budget";
       html += "<h3>" + (budget ? "Bud\u017Cet kampanii" : "Wyniki kampanii") + "</h3><p>" + (budget ? "Kwoty obejmuj\u0105 kampanie poza odrzuconymi. Rozliczenia s\u0105 rejestrowane przez DaCrew. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone." : "Dane pochodz\u0105 ze zg\u0142osze\u0144 i potwierdzonych realizacji. Nie mierzymy liczby wy\u015Bwietle\u0144 u widz\xF3w.") + "</p>";
       const list = offers.filter((o) => o.phase !== "rejected");
-      html += btn2("csv272", "Eksport do Excela \xB7 CSV") + btn2("print272", "Drukuj / zapisz PDF");
+      html += btn3("csv272", "Eksport do Excela \xB7 CSV") + btn3("print272", "Drukuj / zapisz PDF");
       if (budget) html += totals(list);
       else html += metrics([["Kampanie", list.length], ["Nab\xF3r", list.filter(open).length], ["Zg\u0142oszenia", list.reduce((n, o) => n + resultRows(o).length, 0)], ["Wykonano", list.reduce((n, o) => n + finished(o), 0)]]);
       for (const o of list) html += '<div class="card270">' + status(o.phase) + "<h3>" + e3(o.title) + "</h3><small>" + e3(o.starts) + " \u2014 " + e3(o.ends) + "</small>" + (budget ? totals([o]) : outcomes(o) + resultRows(o).filter((a) => a.proof).map((a) => "<p>" + e3(a.nick) + " \xB7 " + status(a.phase) + "</p><code>" + e3(a.proof) + "</code>").join("")) + "</div>";
@@ -1377,7 +1640,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       p.rate = Math.round(Number(p.rate) * 100);
       p.goal = Number(p.goal);
     }
-    if (["fee272", "resolve272", "dispute272", "ship272"].includes(p.op)) p.admin = admin;
+    if (["fee272", "resolve272", "dispute272", "ship272", "terms275"].includes(p.op)) p.admin = admin;
     if (p.op === "offer") {
       if (p.kind !== "Produkt" && Number(p.amount) <= 0) {
         message2("Podaj wynagrodzenie. Barter jest dost\u0119pny dla produktu.");
@@ -1629,7 +1892,7 @@ function reports(auth2, root2) {
     parent.append(node);
     return node;
   }
-  const date = (x) => new Date(x).toLocaleString("pl-PL");
+  const date2 = (x) => new Date(x).toLocaleString("pl-PL");
   function back(offset) {
     add(list, "button", "Wr\xF3\u0107 do listy").onclick = () => load(offset);
   }
@@ -1644,7 +1907,7 @@ function reports(auth2, root2) {
       msg.textContent = data.length ? "" : "Brak zg\u0142oszonych wiadomo\u015Bci.";
       for (const t of data.slice(0, 20)) {
         const row = add(list, "details", "");
-        add(row, "summary", date(t.created) + " \xB7 " + t.status + " \xB7 " + t.author);
+        add(row, "summary", date2(t.created) + " \xB7 " + t.status + " \xB7 " + t.author);
         add(row, "p", "Zg\u0142asza " + t.reported_by);
         const form2 = add(row, "form", ""), label = add(form2, "label", "Pow\xF3d otwarcia");
         const reason = add(label, "input", "");
@@ -1672,7 +1935,7 @@ function reports(auth2, root2) {
             add(list, "blockquote", d.excerpt);
             add(list, "p", "Zg\u0142asza " + t.reported_by + " \xB7 " + d.details);
             add(list, "h4", "Ostatnie otwarcia w panelu WWW");
-            for (const h of d.history) add(list, "p", date(h.opened) + " \xB7 " + h.actor + " \xB7 " + h.reason);
+            for (const h of d.history) add(list, "p", date2(h.opened) + " \xB7 " + h.actor + " \xB7 " + h.reason);
             timeout = setTimeout(() => {
               panel.open = false;
               clear();
@@ -1977,17 +2240,17 @@ function webAdmin(auth2, root2) {
     clearTimeout(timer);
     result.textContent = "";
     try {
-      const hex = (b) => Array.from(new Uint8Array(b), (n) => n.toString(16).padStart(2, "0")).join("");
-      const code = "DC-" + hex(crypto.getRandomValues(new Uint8Array(20)));
-      const proof = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code.toLowerCase())));
+      const hex2 = (b) => Array.from(new Uint8Array(b), (n) => n.toString(16).padStart(2, "0")).join("");
+      const code = "DC-" + hex2(crypto.getRandomValues(new Uint8Array(20)));
+      const proof = hex2(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code.toLowerCase())));
       const reply = await auth2.rpc("dc_support", { p: { op: "gift", uid: target.value, proof, reason: "Zaproszenie z panelu WWW" } });
       if (!reply.data?.ok || reply.error) throw Error();
       result.textContent = "Skopiuj i przeka\u017C prywatnie. Kod zniknie za 90 s.";
-      const input2 = document.createElement("input");
-      input2.readOnly = true;
-      input2.value = code;
-      input2.onfocus = () => input2.select();
-      result.append(input2);
+      const input3 = document.createElement("input");
+      input3.readOnly = true;
+      input3.value = code;
+      input3.onfocus = () => input3.select();
+      result.append(input3);
       timer = setTimeout(() => result.replaceChildren(), 9e4);
     } catch {
       result.textContent = "Nie potwierdzono operacji. Sprawd\u017A konto przed ponowieniem.";
@@ -2152,38 +2415,38 @@ function security(auth2, account2, action3, message2) {
   }
 }
 function sessions272(auth2, box2) {
-  const host = document.createElement("details");
-  host.innerHTML = '<summary>Moje sesje i historia zmian</summary><p>Je\u015Bli nie rozpoznajesz sesji, zako\u0144cz j\u0105, zmie\u0144 has\u0142o i w\u0142\u0105cz Authenticator. Dost\u0119p offline mo\u017Ce dzia\u0142a\u0107 do ko\u0144ca wa\u017Cno\u015Bci lokalnej licencji.</p><div></div><a href="mailto:support@dacrew.pl?subject=Podejrzenie%20przej%C4%99cia%20konta">Zg\u0142o\u015B podejrzenie przej\u0119cia konta</a>';
-  box2.append(host);
-  const list = host.querySelector("div");
+  const host2 = document.createElement("details");
+  host2.innerHTML = '<summary>Moje sesje i historia zmian</summary><p>Je\u015Bli nie rozpoznajesz sesji, zako\u0144cz j\u0105, zmie\u0144 has\u0142o i w\u0142\u0105cz Authenticator. Dost\u0119p offline mo\u017Ce dzia\u0142a\u0107 do ko\u0144ca wa\u017Cno\u015Bci lokalnej licencji.</p><div></div><a href="mailto:support@dacrew.pl?subject=Podejrzenie%20przej%C4%99cia%20konta">Zg\u0142o\u015B podejrzenie przej\u0119cia konta</a>';
+  box2.append(host2);
+  const list = host2.querySelector("div");
   let loading = false, epoch = 0;
-  const date = (x) => x ? new Date(x).toLocaleString("pl-PL") : "\u2014";
+  const date2 = (x) => x ? new Date(x).toLocaleString("pl-PL") : "\u2014";
   async function load(key2) {
-    if (loading || !host.isConnected) return;
+    if (loading || !host2.isConnected) return;
     const i = ++epoch;
     loading = true;
     list.textContent = "Sprawdzam sesje\u2026";
     try {
       const { data, error } = await auth2.rpc("dc_security272", { p: { op: key2 ? "revoke272" : "sessions272", key: key2 } });
       if (error || !Array.isArray(data?.items)) throw Error();
-      if (!host.isConnected || i !== epoch) return;
+      if (!host2.isConnected || i !== epoch) return;
       list.replaceChildren();
       for (const s of data.items) {
         const row = document.createElement("p");
-        row.textContent = (s.current_session ? "To urz\u0105dzenie" : "Inna sesja") + " \xB7 start " + date(s.started) + " \xB7 od\u015Bwie\u017Cono " + date(s.last_seen) + (s.mfa ? " \xB7 2FA" : "");
+        row.textContent = (s.current_session ? "To urz\u0105dzenie" : "Inna sesja") + " \xB7 start " + date2(s.started) + " \xB7 od\u015Bwie\u017Cono " + date2(s.last_seen) + (s.mfa ? " \xB7 2FA" : "");
         if (!s.current_session) {
           const close = document.createElement("button");
           close.type = "button";
           close.textContent = "Zako\u0144cz sesj\u0119";
           close.onclick = () => {
-            if (confirm("Wylogowa\u0107 urz\u0105dzenie z sesj\u0105 rozpocz\u0119t\u0105 " + date(s.started) + "?")) void load(s.key);
+            if (confirm("Wylogowa\u0107 urz\u0105dzenie z sesj\u0105 rozpocz\u0119t\u0105 " + date2(s.started) + "?")) void load(s.key);
           };
           row.append(" ", close);
         }
         list.append(row);
       }
       const history2 = document.createElement("p");
-      history2.textContent = "Ostatnie zmiany konta \xB7 " + (data.history.map((x) => date(x.at_time) + " \xB7 " + ({ revoke272: "Wylogowanie innego urz\u0105dzenia", freeze272: "Blokada czasowa", test272: "Status testera", transfer272: "Przeniesienie licencji", logout272: "Zako\u0144czenie sesji" }[x.action] || x.action)).join(" / ") || "Brak wpis\xF3w");
+      history2.textContent = "Ostatnie zmiany konta \xB7 " + (data.history.map((x) => date2(x.at_time) + " \xB7 " + ({ revoke272: "Wylogowanie innego urz\u0105dzenia", freeze272: "Blokada czasowa", test272: "Status testera", transfer272: "Przeniesienie licencji", logout272: "Zako\u0144czenie sesji" }[x.action] || x.action)).join(" / ") || "Brak wpis\xF3w");
       const download = document.createElement("button");
       download.type = "button";
       download.textContent = "Pobierz histori\u0119 i sesje (JSON)";
@@ -2202,12 +2465,12 @@ function sessions272(auth2, box2) {
       loading = false;
     }
   }
-  host.ontoggle = () => {
-    if (host.open) void load();
+  host2.ontoggle = () => {
+    if (host2.open) void load();
   };
 }
 
-// node_modules/@noble/hashes/utils.js
+// ../../web274/portal/node_modules/@noble/hashes/utils.js
 /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 function isBytes(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
@@ -2286,11 +2549,11 @@ function bytesToHex(bytes) {
   abytes(bytes);
   if (hasHexBuiltin)
     return bytes.toHex();
-  let hex = "";
+  let hex2 = "";
   for (let i = 0; i < bytes.length; i++) {
-    hex += hexes[bytes[i]];
+    hex2 += hexes[bytes[i]];
   }
-  return hex;
+  return hex2;
 }
 var nextTick = async () => {
 };
@@ -2334,7 +2597,7 @@ var oidNist = (suffix) => ({
   oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
 });
 
-// node_modules/@noble/hashes/hmac.js
+// ../../web274/portal/node_modules/@noble/hashes/hmac.js
 var _HMAC = class {
   oHash;
   iHash;
@@ -2405,7 +2668,7 @@ var _HMAC = class {
 var hmac = (hash, key2, message2) => new _HMAC(hash, key2).update(message2).digest();
 hmac.create = (hash, key2) => new _HMAC(hash, key2);
 
-// node_modules/@noble/hashes/pbkdf2.js
+// ../../web274/portal/node_modules/@noble/hashes/pbkdf2.js
 function pbkdf2Init(hash, _password, _salt, _opts) {
   ahash(hash);
   const opts = checkOpts({ dkLen: 32, asyncTick: 10 }, _opts);
@@ -2450,7 +2713,7 @@ function pbkdf2(hash, password, salt, opts) {
   return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
 }
 
-// node_modules/@noble/hashes/_md.js
+// ../../web274/portal/node_modules/@noble/hashes/_md.js
 function Chi(a, b, c) {
   return a & b ^ ~a & c;
 }
@@ -2563,7 +2826,7 @@ var SHA256_IV = /* @__PURE__ */ Uint32Array.from([
   1541459225
 ]);
 
-// node_modules/@noble/hashes/sha2.js
+// ../../web274/portal/node_modules/@noble/hashes/sha2.js
 var SHA256_K = /* @__PURE__ */ Uint32Array.from([
   1116352408,
   1899447441,
@@ -2713,16 +2976,16 @@ var sha256 = /* @__PURE__ */ createHasher(
   /* @__PURE__ */ oidNist(1)
 );
 
-// node_modules/@noble/hashes/scrypt.js
-function XorAndSalsa(prev, pi, input2, ii, out, oi) {
-  let y00 = prev[pi++] ^ input2[ii++], y01 = prev[pi++] ^ input2[ii++];
-  let y02 = prev[pi++] ^ input2[ii++], y03 = prev[pi++] ^ input2[ii++];
-  let y04 = prev[pi++] ^ input2[ii++], y05 = prev[pi++] ^ input2[ii++];
-  let y06 = prev[pi++] ^ input2[ii++], y07 = prev[pi++] ^ input2[ii++];
-  let y08 = prev[pi++] ^ input2[ii++], y09 = prev[pi++] ^ input2[ii++];
-  let y10 = prev[pi++] ^ input2[ii++], y11 = prev[pi++] ^ input2[ii++];
-  let y12 = prev[pi++] ^ input2[ii++], y13 = prev[pi++] ^ input2[ii++];
-  let y14 = prev[pi++] ^ input2[ii++], y15 = prev[pi++] ^ input2[ii++];
+// ../../web274/portal/node_modules/@noble/hashes/scrypt.js
+function XorAndSalsa(prev, pi, input3, ii, out, oi) {
+  let y00 = prev[pi++] ^ input3[ii++], y01 = prev[pi++] ^ input3[ii++];
+  let y02 = prev[pi++] ^ input3[ii++], y03 = prev[pi++] ^ input3[ii++];
+  let y04 = prev[pi++] ^ input3[ii++], y05 = prev[pi++] ^ input3[ii++];
+  let y06 = prev[pi++] ^ input3[ii++], y07 = prev[pi++] ^ input3[ii++];
+  let y08 = prev[pi++] ^ input3[ii++], y09 = prev[pi++] ^ input3[ii++];
+  let y10 = prev[pi++] ^ input3[ii++], y11 = prev[pi++] ^ input3[ii++];
+  let y12 = prev[pi++] ^ input3[ii++], y13 = prev[pi++] ^ input3[ii++];
+  let y14 = prev[pi++] ^ input3[ii++], y15 = prev[pi++] ^ input3[ii++];
   let x00 = y00, x01 = y01, x02 = y02, x03 = y03, x04 = y04, x05 = y05, x06 = y06, x07 = y07, x08 = y08, x09 = y09, x10 = y10, x11 = y11, x12 = y12, x13 = y13, x14 = y14, x15 = y15;
   for (let i = 0; i < 8; i += 2) {
     x04 ^= rotl(x00 + x12 | 0, 7);
@@ -2775,16 +3038,16 @@ function XorAndSalsa(prev, pi, input2, ii, out, oi) {
   out[oi++] = y14 + x14 | 0;
   out[oi++] = y15 + x15 | 0;
 }
-function BlockMix(input2, ii, out, oi, r) {
+function BlockMix(input3, ii, out, oi, r) {
   let head = oi + 0;
   let tail = oi + 16 * r;
   for (let i = 0; i < 16; i++)
-    out[tail + i] = input2[ii + (2 * r - 1) * 16 + i];
+    out[tail + i] = input3[ii + (2 * r - 1) * 16 + i];
   for (let i = 0; i < r; i++, head += 16, ii += 16) {
-    XorAndSalsa(out, tail, input2, ii, out, head);
+    XorAndSalsa(out, tail, input3, ii, out, head);
     if (i > 0)
       tail += 16;
-    XorAndSalsa(out, head, input2, ii += 16, out, tail);
+    XorAndSalsa(out, head, input3, ii += 16, out, tail);
   }
 }
 function scryptInit(password, salt, _opts) {
@@ -3496,6 +3759,25 @@ function render() {
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="cc262" hidden></div><div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
   <section id="bezpieczenstwo"></section><h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
   identity();
+  if (active) {
+    const addMedia275 = (admin) => {
+      const panel = document.createElement("details");
+      panel.className = "media275";
+      panel.innerHTML = "<summary>" + (admin ? "Serwer \u2022 limity, moderacja i wydarzenia" : "DaCrew Cloud \u2022 pliki, galeria i misje CP") + "</summary><div></div>";
+      el("dostep").before(panel);
+      let clear;
+      panel.ontoggle = () => {
+        clear?.();
+        if (panel.open) clear = attachMedia(panel.lastElementChild, async (feature, p) => {
+          const { data, error } = await auth.rpc(feature === "transfer275" ? "dc_transfer275" : "dc_goals275", { p });
+          if (error) throw Error();
+          return data;
+        }, admin);
+      };
+    };
+    addMedia275(false);
+    if (isAdmin()) addMedia275(true);
+  }
   if (active) addCampaign(el("cc262"));
   if (active) openCenter(el("cc262")).catch(() => {
   });
