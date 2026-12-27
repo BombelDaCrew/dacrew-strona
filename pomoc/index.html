@@ -3,33 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pomoc — DaCrew Help Desk</title>
-    <meta
-      name="description"
-      content="Odpowiedzi na najczęstsze problemy z DaCrew Help Desk: instalacja, SHA-256, demo, Twitch, OBS, SHOT i Connect."
-    />
+    <title>Pomoc DaCrew – logowanie, OBS, Twitch i nagrywanie</title>
+    <link rel="canonical" href="https://dacrew.pl/pomoc/">
+    <meta name="description" content="Rozwiąż problemy z instalacją, logowaniem, nasłuchem i zapisem klipów. Sprawdź ustawienia Twitch i OBS lub skontaktuj się z pomocą DaCrew.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:site_name" content="DaCrew">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dacrew.pl/pomoc/">
+    <meta property="og:title" content="Pomoc DaCrew – logowanie, OBS, Twitch i nagrywanie">
+    <meta property="og:description" content="Rozwiąż problemy z instalacją, logowaniem, nasłuchem i zapisem klipów. Sprawdź ustawienia Twitch i OBS lub skontaktuj się z pomocą DaCrew.">
+    <meta property="og:image" content="https://dacrew.pl/studio-social.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DaCrew – Streamuj. Poznawaj. Zarabiaj.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pomoc DaCrew – logowanie, OBS, Twitch i nagrywanie">
+    <meta name="twitter:description" content="Rozwiąż problemy z instalacją, logowaniem, nasłuchem i zapisem klipów. Sprawdź ustawienia Twitch i OBS lub skontaktuj się z pomocą DaCrew.">
+    <meta name="twitter:image" content="https://dacrew.pl/studio-social.jpg">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dacrew.pl/pomoc/#page",
+          "name": "Pomoc DaCrew – logowanie, OBS, Twitch i nagrywanie",
+          "url": "https://dacrew.pl/pomoc/",
+          "description": "Rozwiąż problemy z instalacją, logowaniem, nasłuchem i zapisem klipów. Sprawdź ustawienia Twitch i OBS lub skontaktuj się z pomocą DaCrew.",
+          "inLanguage": "pl-PL",
+          "isPartOf": {
+            "@id": "https://dacrew.pl/#site"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "DaCrew",
+              "item": "https://dacrew.pl/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Pomoc DaCrew – logowanie, OBS, Twitch i nagrywanie",
+              "item": "https://dacrew.pl/pomoc/"
+            }
+          ]
+        }
+      ]
+    }</script>
     <meta name="theme-color" content="#100e1a" />
     <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://dacrew.pl/pomoc/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pl_PL" />
-    <meta property="og:url" content="https://dacrew.pl/pomoc/" />
-    <meta property="og:title" content="Pomoc — DaCrew Help Desk" />
-    <meta property="og:description" content="Wyszukaj odpowiedź albo otwórz link do konkretnego problemu." />
-    <meta property="og:image" content="https://dacrew.pl/og.jpg?v=studio1" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pomoc — DaCrew Help Desk" />
-    <meta name="twitter:description" content="Wyszukaj odpowiedź albo otwórz link do konkretnego problemu." />
-    <meta name="twitter:image" content="https://dacrew.pl/og.jpg?v=studio1" />
-    <link rel="stylesheet" href="/assets/account250.css?v=271"><script type="module" src="/assets/account250.js?v=271"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=271"></script>
+    <link rel="stylesheet" href="/assets/account250.css?v=272"><script type="module" src="/assets/account250.js?v=272"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=272"></script>
     <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
     <link rel="stylesheet" href="/assets/web.css" />
     <script type="module" src="/assets/web.js"></script>
@@ -82,8 +115,8 @@
           <h2>SHA-256 się nie zgadza</h2>
           <p>
             W PowerShell użyj <code>Get-FileHash -Algorithm SHA256 -LiteralPath "ścieżka do EXE"</code>. Porównaj wynik
-            z sumą na stronie wydania. Dla 2.7.1 suma to
-            <code>12bc8c47cc230d8bb346a9653b2c0a09159851cd820f431dcec4afee4f3df2f5</code>. Przy rozbieżności przerwij
+            z sumą na stronie wydania. Dla 2.7.2 suma to
+            <code>ec88883e31232a4b6ca432fd065d9cd5eae856a03242f026232e75a4b7d83ed1</code>. Przy rozbieżności przerwij
             instalację i nie uruchamiaj pliku.
           </p>
           <a class="permalink" href="#sha-niezgodne">Link do tej odpowiedzi</a>
@@ -142,7 +175,7 @@
           <p>
             Pełna wersja wymaga konta Twitch i dostępu przyznanego przez DaCrew. Chcesz dostęp do aplikacji? Napisz na
             naszym <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Discordzie</a> albo prywatnie na
-            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew. Jeśli przechodzisz z 2.4.x, zachowaj swoje konto. Aby przenieść dotychczasowy dostęp, <a href="/odzyskaj/">ustaw hasło</a> dla adresu z Twitcha. Wpisz jednorazowy kod z najnowszego e-maila. Jeśli masz już hasło DaCrew, zaloguj się nim. Nowy użytkownik może <a href="/rejestracja/">założyć konto</a>. Zaproszenie lub kod aktywuj w sekcji <a href="/konto/">Moje konto → Dostęp</a>. W wersji 2.7.1 zaloguj się adresem e-mail i hasłem.  Nie pokazuj go na streamie i nie wysyłaj w
+            <a href="https://www.twitch.tv/bombel_dacrew" rel="noopener noreferrer">Twitchu</a> do Bombel_DaCrew. Jeśli przechodzisz z 2.4.x, zachowaj swoje konto. Aby przenieść dotychczasowy dostęp, <a href="/odzyskaj/">ustaw hasło</a> dla adresu z Twitcha. Wpisz jednorazowy kod z najnowszego e-maila. Jeśli masz już hasło DaCrew, zaloguj się nim. Nowy użytkownik może <a href="/rejestracja/">założyć konto</a>. Zaproszenie lub kod aktywuj w sekcji <a href="/konto/">Moje konto → Dostęp</a>. W wersji 2.7.2 zaloguj się adresem e-mail i hasłem.  Nie pokazuj go na streamie i nie wysyłaj w
             raporcie. Jeśli dostęp jest już przypisany, aplikacja pominie ten krok.
           </p>
           <a class="permalink" href="#brak-dostepu">Link do tej odpowiedzi</a>
@@ -370,6 +403,7 @@
         <div>
           <p><a href="/start/">Pierwsze kroki</a></p>
           <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/wspolprace/">Współprace reklamowe</a></p>
           <p><a href="/pomoc/">Pomoc</a></p>
           <p><a href="/connect/">DaCrew Connect</a></p>
           <p><a href="/nowosci/">Nowości</a></p>

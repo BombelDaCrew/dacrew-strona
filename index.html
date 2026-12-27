@@ -3,77 +3,215 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DaCrew Help Desk — SHOT na streamie, klip na Twitchu</title>
-    <meta
-      name="description"
-      content="DaCrew Help Desk to aplikacja na Windows dla streamerów Twitcha. Mówisz SHOT i masz publiczny klip. Po streamie montujesz pionowy film z napisami. Demo działa bez logowania."
-    />
+    <title>DaCrew – program dla streamerów, lokalne AI i współprace</title>
+    <link rel="canonical" href="https://dacrew.pl/">
+    <meta name="description" content="Kontroluj OBS, montuj klipy z Twitcha z lokalnym AI i poznawaj twórców w DaCrew Connect. Znajdź kampanię dla kanału lub zaproś streamerów do reklamy.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:site_name" content="DaCrew">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dacrew.pl/">
+    <meta property="og:title" content="DaCrew – program dla streamerów, lokalne AI i współprace">
+    <meta property="og:description" content="Kontroluj OBS, montuj klipy z Twitcha z lokalnym AI i poznawaj twórców w DaCrew Connect. Znajdź kampanię dla kanału lub zaproś streamerów do reklamy.">
+    <meta property="og:image" content="https://dacrew.pl/studio-social.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DaCrew – Streamuj. Poznawaj. Zarabiaj.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DaCrew – program dla streamerów, lokalne AI i współprace">
+    <meta name="twitter:description" content="Kontroluj OBS, montuj klipy z Twitcha z lokalnym AI i poznawaj twórców w DaCrew Connect. Znajdź kampanię dla kanału lub zaproś streamerów do reklamy.">
+    <meta name="twitter:image" content="https://dacrew.pl/studio-social.jpg">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dacrew.pl/#page",
+          "name": "DaCrew – program dla streamerów, lokalne AI i współprace",
+          "url": "https://dacrew.pl/",
+          "description": "Kontroluj OBS, montuj klipy z Twitcha z lokalnym AI i poznawaj twórców w DaCrew Connect. Znajdź kampanię dla kanału lub zaproś streamerów do reklamy.",
+          "inLanguage": "pl-PL",
+          "isPartOf": {
+            "@id": "https://dacrew.pl/#site"
+          },
+          "mainEntity": {
+            "@id": "https://dacrew.pl/#app"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://dacrew.pl/#dacrew",
+          "name": "DaCrew",
+          "url": "https://dacrew.pl/",
+          "logo": "https://dacrew.pl/icon-512.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://dacrew.pl/#site",
+          "url": "https://dacrew.pl/",
+          "name": "DaCrew",
+          "inLanguage": "pl-PL",
+          "publisher": {
+            "@id": "https://dacrew.pl/#dacrew"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://dacrew.pl/#app",
+          "name": "DaCrew Help Desk",
+          "url": "https://dacrew.pl/",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Windows 10 x64, Windows 11 x64",
+          "inLanguage": "pl-PL",
+          "image": "https://dacrew.pl/studio-social.jpg",
+          "description": "Kontroluj OBS, montuj klipy z Twitcha z lokalnym AI i poznawaj twórców w DaCrew Connect. Znajdź kampanię dla kanału lub zaproś streamerów do reklamy.",
+          "publisher": {
+            "@id": "https://dacrew.pl/#dacrew"
+          }
+        }
+      ]
+    }</script>
     <meta name="theme-color" content="#100e1a" />
     <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://dacrew.pl/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pl_PL" />
-    <meta property="og:url" content="https://dacrew.pl/" />
-    <meta property="og:title" content="DaCrew Help Desk" />
-    <meta
-      property="og:description"
-      content="Mówisz SHOT na streamie i masz publiczny klip na Twitchu. Po streamie montujesz pionowy film z napisami."
-    />
-    <meta property="og:image" content="https://dacrew.pl/og.jpg?v=studio1" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="DaCrew Help Desk — Mówisz SHOT. Masz klip." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DaCrew Help Desk" />
-    <meta
-      name="twitter:description"
-      content="Mówisz SHOT na streamie i masz publiczny klip na Twitchu. Po streamie montujesz pionowy film z napisami."
-    />
-    <meta name="twitter:image" content="https://dacrew.pl/og.jpg?v=studio1" />
     <link rel="preload" href="/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="/assets/account250.css?v=271"><script type="module" src="/assets/account250.js?v=271"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=271"></script>
+    <link rel="stylesheet" href="/assets/account250.css?v=272"><script type="module" src="/assets/account250.js?v=272"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=272"></script>
     <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
     <link rel="stylesheet" href="/assets/web.css?v=kit1" />
     <script type="module" src="/assets/web.js"></script>
     <link rel="preload" href="/assets/shot.webp" as="image" fetchpriority="high" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "DaCrew Help Desk",
-        "url": "https://dacrew.pl/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Windows 10, Windows 11",
-        "inLanguage": "pl-PL",
-        "image": "https://dacrew.pl/og.jpg",
-        "description": "Narzędzia dla streamerów Twitch. Twórz klipy głosem, montuj pionowe filmy z napisami i przygotowuj nakładki OBS."
-      }
-    </script>
+    <link rel="stylesheet" href="/assets/home-studio.css?v=1" />
   </head>
-  <body class="has-mobile-bar">
+  <body class="studio-home">
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
     <header class="dc-head"><a href="/" class="dc-logo"><img src="/favicon.svg" width="36" height="32" alt="">DaCrew</a>
-<nav id="webnav" aria-label="Główne"><a href="/">Start</a><a href="/community/">Community</a><a href="/ranking/">Ranking</a><a href="/oferta/">Kup aplikację</a></nav>
+<nav id="webnav" aria-label="Główne"><a href="/">Start</a><a href="/community/">Community</a><a href="/ranking/">Ranking</a><a href="/oferta/">Oferta</a></nav>
 <div id="dc-user"><a href="/logowanie/">Zaloguj się</a><a class="dc-accent" href="/rejestracja/">Załóż konto</a></div>
 <button id="burger" aria-controls="webnav" hidden>Menu</button></header>
 
     <main id="tresc">
-      <section id="gora" class="splash">
-        <div class="hero-art"></div>
+
+      <section id="gora" class="opening" aria-labelledby="headline">
+        <div class="opening-art" aria-hidden="true"></div>
         <div class="frame">
-          <div class="hero-txt">
-            <div class="brow">
+          <div class="opening-content">
+            <p class="studio-label"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg> DaCrew dla streamerów</p>
+            <h1 id="headline">Streamuj. <br>Poznawaj. <br><em>Zarabiaj.</em></h1>
+            <p class="intro">Znajdź markę do współpracy, poznaj twórców w Connect i zmontuj klipy z Twitcha z pomocą lokalnego AI.</p>
+            <div class="pair">
+              <a class="step primary" href="#tworca">Jestem twórcą <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="step outline" href="#firmy">Reprezentuję firmę <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3"/></svg></a>
+            </div>
+            <div class="hero-links">
+              <a href="#pobierz"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l8-1v7H3z M14 3.5 22 2v9h-8z M3 14h8v7l-8-1z M14 14h8v9l-8-1.5z"/></svg> Pobierz na Windows</a>
+              <a href="#plany">Plany rozwoju <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <nav class="hubs frame" aria-label="Poznaj DaCrew">
+        <a href="#wspolprace"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3"/></svg><span><strong>Business</strong><small>Kampanie i marki</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#lokalne-ai"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><span><strong>Lokalne AI</strong><small>Analiza i montaż</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#dalej"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1 M17 5a3.5 3.5 0 0 1 0 7 M19 15q3 1 3 5"/></svg><span><strong>Connect</strong><small>Społeczność</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#funkcje"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg><span><strong>Creator Studio</strong><small>Sterowanie live</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+
+      <section id="wspolprace" class="frame business-zone" aria-labelledby="biz-title">
+        <p class="studio-label"><i></i> DaCrew Business</p>
+        <h2 class="display" id="biz-title">Marki i twórcy <em>na jednym kanale.</em></h2>
+        <div class="paths">
+          <article id="tworca">
+            <h3><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M17 7q4 5 0 10 M20 4q6 8 0 16 M7 7q-4 5 0 10 M4 4q-6 8 0 16"/></svg> Dla twórcy</h3>
+            <p>Nawet kameralny kanał może pasować do kampanii. Pokaż, kto Cię ogląda i jak wpleciesz produkt w swój stream.</p>
+            <ol>
+              <li>Załóż konto twórcy, aktywuj dostęp i połącz Twitch.</li>
+              <li>W zakładce Współprace sprawdź warunki i wynagrodzenie.</li>
+              <li>Zgłoś kanał. Po przyjęciu pobierzesz materiały do kampanii.</li>
+            </ol>
+            <div class="entry"><a class="step primary" href="/rejestracja/">Załóż konto twórcy <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/konto/#firmy">Moje współprace</a></div>
+          </article>
+          <article id="firmy">
+            <h3><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3"/></svg> Dla firmy</h3>
+            <p>Opisz, do jakiej społeczności chcesz dotrzeć. Sprawdź propozycje streamerów i wybierz twórców do współpracy.</p>
+            <ol>
+              <li>Zarejestruj firmę i przejdź weryfikację DaCrew.</li>
+              <li>Określ budżet, terminy i format reklamy. Prześlij materiały.</li>
+              <li>Porównaj zgłoszenia i śledź wyniki w panelu firmy.</li>
+            </ol>
+            <div class="entry"><a class="step lilac" href="/rejestracja/?typ=firma">Zarejestruj firmę <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/logowanie/?typ=firma">Panel firmy</a></div>
+          </article>
+        </div>
+        <p class="fineprint">DaCrew weryfikuje firmy i oferty. Zgłoszenie nie gwarantuje udziału w kampanii. Płatności w aplikacji są wyłączone.</p>
+        <p class="biz-link"><a href="/wspolprace/">Jak przygotować kampanię lub zgłoszenie? →</a></p>
+      </section>
+      <section class="frame ai-area" id="lokalne-ai" aria-labelledby="ai-title">
+        <div>
+          <p class="studio-label"><i></i> DaCrew AI</p>
+          <h2 class="display" id="ai-title">Twój materiał.<br><em>Twój komputer.</em></h2>
+          <p>Lokalne AI analizuje mowę, obraz i reakcje czatu. Pomaga wybrać ujęcia i przygotować pionowy film z napisami. Twoje oceny wpływają na kolejne propozycje, gdy włączysz personalizację.</p>
+          <p>Do lokalnej analizy nie potrzebujesz abonamentu AI. Po pobraniu narzędzi i modeli obliczenia wykonuje Twój komputer.</p>
+          <button type="button" class="step outline" id="tour"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg> Zobacz, jak działa SHOT</button>
+          <p class="fineprint">Pokaz jest symulacją. Podczas transmisji nowy SHOT zleca utworzenie publicznego klipu na Twitchu.</p>
+        </div>
+        <figure><img src="/screens/02-shoty.webp" loading="lazy" alt="Biblioteka shotów w DaCrew z ocenami i narzędziami do wyboru klipów"><figcaption><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg> Biblioteka shotów</figcaption></figure>
+      </section>
+<section class="frame block" id="dalej">
+        <div class="brow"><span></span> DaCrew Connect</div>
+        <div class="split">
+          <h2 class="display">Znajdź swoją <em>ekipę.</em></h2>
+          <a href="/community/"
+            >Przejdź do Community
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-arrow-up-right"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+        <p class="section-copy">W aplikacji i na stronie masz tę samą społeczność. Pisz na tablicy, poznawaj twórców i umawiaj wspólne streamy. <a href="/connect/">Otwórz rozmowy i znajomych →</a></p>
+        <div class="tiles">
+          <a href="/tworcy/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-users"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            <h3>
+              Twórcy
               <svg
                 aria-hidden="true"
-                class="lucide lucide-audio-lines"
+                class="lucide lucide-arrow-up-right"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -84,121 +222,162 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M2 10v3" />
-                <path d="M6 6v11" />
-                <path d="M10 3v18" />
-                <path d="M14 8v7" />
-                <path d="M18 5v13" />
-                <path d="M22 10v3" />
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
               </svg>
-              Dla streamerów Twitch
-            </div>
-            <h1>Mówisz <em>SHOT.</em><br />Masz klip.</h1>
-            <p>
-              Powiedz jedno słowo na żywo. DaCrew zapisze publiczny klip na Twitchu. Po streamie zmontujesz go w pionie
-              z napisami na swoim komputerze.
-            </p>
-            <div class="actions">
-              <a
-                class="d-btn fire"
-                data-download
-                href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.1/DaCrew-Setup-BETA-testy-2.7.1-Windows-x64.exe"
-                ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M1 3.8 10.4 2.5V11H1zm11-1.6L23 .7V11H12zM1 12.5h9.4v9L1 20.2zm11 0h11v10.8l-11-1.6z" />
-                </svg>
-                Pobierz na Windows</a
-              ><button class="d-btn outline" id="tour">
-                <svg
-                  aria-hidden="true"
-                  class="lucide lucide-circle-play"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
-                  />
-                  <circle cx="12" cy="12" r="10" />
-                </svg>
-                Zobacz, jak działa
-              </button>
-            </div>
-            <div class="spec">
-              Windows 10 / 11 x64 <b>·</b> Beta <span data-version>2.7.1</span> <b>·</b>
-              <span data-size>153,7 MB</span> <b>·</b> <a href="#wymagania">Wymagania</a>
-            </div>
-            <div class="spec access">
-              Demo bez konta <b>·</b>
-              <a href="https://discord.gg/BQWqXMk94u" rel="noreferrer">Poproś o pełny dostęp ↗</a>
-            </div>
-          </div>
-          <div class="waveplate" aria-hidden="true">
-            <div class="record"></div>
-            <div class="wave">
-              <i style="--h: 8%; --n: -0ms"></i><i style="--h: 15%; --n: -89ms"></i><i style="--h: 28%; --n: -178ms"></i
-              ><i style="--h: 14%; --n: -267ms"></i><i style="--h: 50%; --n: -356ms"></i
-              ><i style="--h: 79%; --n: -445ms"></i><i style="--h: 31%; --n: -534ms"></i
-              ><i style="--h: 50%; --n: -623ms"></i><i style="--h: 16%; --n: -712ms"></i
-              ><i style="--h: 35%; --n: -801ms"></i><i style="--h: 100%; --n: -890ms"></i
-              ><i style="--h: 61%; --n: -979ms"></i><i style="--h: 24%; --n: -1068ms"></i
-              ><i style="--h: 71%; --n: -1157ms"></i><i style="--h: 26%; --n: -1246ms"></i
-              ><i style="--h: 38%; --n: -1335ms"></i><i style="--h: 12%; --n: -1424ms"></i
-              ><i style="--h: 22%; --n: -1513ms"></i><i style="--h: 10%; --n: -1602ms"></i
-              ><i style="--h: 8%; --n: -1691ms"></i>
-            </div>
-            SHOT!
+            </h3>
+            <p>Znajdź partnera na wspólny stream albo udostępnij wizytówkę swojego kanału.</p></a
+          ><a href="/ranking/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trophy"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />
+              <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />
+              <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+              <path d="M6 9H4.5a1 1 0 0 1 0-5H6" />
+            </svg>
+            <h3>
+              Ranking
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Sprawdź, kto w tym miesiącu gromadzi widzów i regularnie nadaje.</p></a
+          ><a href="/osiagniecia/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-medal"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"
+              />
+              <path d="M11 12 5.12 2.2" />
+              <path d="m13 12 5.88-9.8" />
+              <path d="M8 7h8" />
+              <circle cx="12" cy="17" r="5" />
+              <path d="M12 18v-2h-.5" />
+            </svg>
+            <h3>
+              Osiągnięcia
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Wybierz kolejny cel spośród 144 wyzwań. Pokaż zdobyte odznaki na profilu.</p></a
+          ><a href="/galeria/">
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-clapperboard"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+              <path d="m6.2 5.3 3.1 3.9" />
+              <path d="m12.4 3.4 3.1 4" />
+              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+            </svg>
+            <h3>
+              Galeria shotów
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </h3>
+            <p>Zgłoś swój najlepszy klip z Twitcha i zbieraj serca społeczności.</p></a
+          >
+        </div>
+      </section>
+
+      <section id="plany" class="vision" aria-labelledby="vision-title">
+        <div class="frame">
+          <p class="studio-label"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h7 M17 16l3 3-3 3 M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Plany rozwoju</p>
+          <h2 id="vision-title" class="display">Jeden stream. <em>Wiele platform.</em></h2>
+          <p class="future-note">Dziś DaCrew współpracuje z OBS Studio. Poniżej pokazujemy, co planujemy. Te funkcje nie są jeszcze dostępne w becie.</p>
+          <div class="vision-grid">
+            <ol>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M17 7q4 5 0 10 M20 4q6 8 0 16 M7 7q-4 5 0 10 M4 4q-6 8 0 16"/></svg><div><h3>Multistreaming i czaty</h3><p>Chcemy umożliwić jednoczesne nadawanie na Twitchu, YouTube i Kicku oraz obsługę czatów tych platform z jednego panelu.</p></div></li>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg><div><h3>Własne studio zamiast OBS</h3><p>Naszym celem jest zastąpienie OBS Studio. W DaCrew wybierzesz źródła obrazu, ustawisz sceny, zmiksujesz dźwięk i rozpoczniesz transmisję.</p></div></li>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 6 6 0 0 1 0 11 M12 21V10m-4 4 4-4 4 4"/></svg><div><h3>Transmisja z chmury</h3><p>W dalszym etapie chcemy, żeby komputer wysyłał tylko jeden sygnał do chmury DaCrew. Serwer przekaże go na wybrane platformy, ograniczając obciążenie Twojego łącza.</p></div></li>
+            </ol>
+            <figure class="relay" aria-label="Planowany przepływ transmisji z komputera przez chmurę DaCrew do trzech platform">
+              <div class="source"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg> Twój komputer</div>
+              <div class="uplink"></div>
+              <div class="core"><img src="/favicon.svg" height="32" width="40" alt="">Chmura DaCrew</div>
+              <svg class="fork" aria-hidden="true" viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M150 0V64 M150 8C150 45 50 12 50 64 M150 8C150 45 250 12 250 64"/></svg>
+              <div class="channels"><span>Twitch</span><span>YouTube</span><span>Kick</span></div>
+              <figcaption>Koncepcja nadawania z chmury</figcaption>
+            </figure>
           </div>
         </div>
       </section>
-      <div class="brands">
-        <div class="frame">
-          <small>W Twoim streamie</small
-          ><span
-            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
-              />
-            </svg>
-            Twitch</span
-          ><span
-            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"
-              />
-            </svg>
-            OBS Studio</span
-          ><span
-            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
-              />
-            </svg>
-            TikTok</span
-          ><span
-            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-              />
-            </svg>
-            YouTube</span
-          ><span
-            ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
-              />
-            </svg>
-            Discord</span
-          >
-        </div>
-      </div>
-      <details class="dc-fold"><summary>Funkcje, społeczność i materiały dla twórców</summary><section class="frame block" id="funkcje">
-        <div class="brow"><span></span> DaCrew Help Desk</div>
+<section class="frame block" id="funkcje">
+        <div class="brow"><span></span> Creator Studio</div>
         <div class="split">
           <h2 class="display">Twoje centrum <em>streamu.</em></h2>
           <a href="/funkcje/"
@@ -221,6 +400,7 @@
             </svg>
           </a>
         </div>
+        <p class="section-copy">Steruj OBS, uruchamiaj gry dla widzów i twórz nakładki. Po zeskanowaniu kodu QR telefon zmieni się w mobilny Deck z przyciskami do obsługi transmisji.</p>
         <div class="feature-tabs">
           <button aria-pressed="true">
             <svg
@@ -432,196 +612,6 @@
           <p>Poznaj innych streamerów i umów wspólną transmisję w Connect.</p>
         </div>
       </section>
-      <section class="frame block" id="dalej">
-        <div class="brow"><span></span> Społeczność</div>
-        <div class="split">
-          <h2 class="display">Znajdź swoją <em>ekipę.</em></h2>
-          <a href="/connect/"
-            >Otwórz Connect
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-arrow-up-right"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </a>
-        </div>
-        <div class="tiles">
-          <a href="/tworcy/">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-users"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <circle cx="9" cy="7" r="4" />
-            </svg>
-            <h3>
-              Twórcy
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-up-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </h3>
-            <p>Znajdź partnera na wspólny stream albo udostępnij wizytówkę swojego kanału.</p></a
-          ><a href="/ranking/">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-trophy"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />
-              <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />
-              <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />
-              <path d="M4 22h16" />
-              <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
-              <path d="M6 9H4.5a1 1 0 0 1 0-5H6" />
-            </svg>
-            <h3>
-              Ranking
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-up-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </h3>
-            <p>Sprawdź, kto w tym miesiącu gromadzi widzów i regularnie nadaje.</p></a
-          ><a href="/osiagniecia/">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-medal"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"
-              />
-              <path d="M11 12 5.12 2.2" />
-              <path d="m13 12 5.88-9.8" />
-              <path d="M8 7h8" />
-              <circle cx="12" cy="17" r="5" />
-              <path d="M12 18v-2h-.5" />
-            </svg>
-            <h3>
-              Osiągnięcia
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-up-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </h3>
-            <p>Wybierz kolejny cel spośród 144 wyzwań. Pokaż zdobyte odznaki na profilu.</p></a
-          ><a href="/galeria/">
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-clapperboard"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
-              <path d="m6.2 5.3 3.1 3.9" />
-              <path d="m12.4 3.4 3.1 4" />
-              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-            </svg>
-            <h3>
-              Galeria shotów
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-up-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </h3>
-            <p>Zgłoś swój najlepszy klip z Twitcha i zbieraj serca społeczności.</p></a
-          >
-        </div>
-      </section>
       <section class="frame promo" id="media">
         <div>
           <div class="brow"><span></span> Pakiet dla streamerów</div>
@@ -645,7 +635,7 @@
           /><span>Pobierz nakładkę do OBS · PNG ↓</span></a
         >
       </section>
-      </details><dialog id="walk" aria-labelledby="walk-h">
+      <dialog id="walk" aria-labelledby="walk-h">
         <button class="exit" aria-label="Zamknij">
           <svg
             aria-hidden="true"
@@ -670,7 +660,7 @@
         <p></p>
         <button class="d-btn fire" id="next-shot">SHOT</button>
       </dialog>
-      <section class="section wrap" id="shot">
+      <details id="shot" class="frame shot-guide"><summary>Jak działa SHOT? Od reakcji do pionowego filmu</summary><section class="section wrap">
         <p class="kicker">Jak działa SHOT</p>
         <h2>Trzy kroki od reakcji na streamie do pionowego filmu.</h2>
         <p class="section-lead">
@@ -710,10 +700,7 @@
           <a href="/dane/#tylko-reczne">Jak ustawić tylko ręczne SHOT</a>.
         </p>
       </section>
-      <section class="phone-card wrap" id="firmy" aria-labelledby="marki"><div>
-          <p class="kicker">Dla marek i twórców</p><h2 id="marki">Znajdź partnera do transmisji</h2>
-          <p>Zgłoś firmę i opisz współpracę. DaCrew sprawdzi ofertę, a twórcy zgłoszą swoje kanały. Weryfikacja jest ręczna. Płatności w aplikacji są wyłączone.</p>
-          <a href="/rejestracja/?typ=firma">Zarejestruj firmę →</a> · <a href="/logowanie/?typ=firma">Zaloguj jako firma</a></div></section>
+      </details>
       <section class="section wrap demo" id="demo">
         <p class="kicker">Demo</p>
         <h2>Wypróbuj bez logowania i bez konta.</h2>
@@ -812,7 +799,7 @@
             <h3>Pełna wersja</h3>
             <p>
               Do aktywacji pełnej wersji potrzebujesz internetu, konta Twitch oraz dostępu przyznanego przez DaCrew.
-              Jeśli przechodzisz z 2.4.x, zachowaj swoje konto. Aby przenieść dotychczasowy dostęp, <a href="/odzyskaj/">ustaw hasło</a> dla adresu z Twitcha. Wpisz jednorazowy kod z najnowszego e-maila. Jeśli masz już hasło DaCrew, zaloguj się nim. Nowy użytkownik może <a href="/rejestracja/">założyć konto</a>. Zaproszenie lub kod aktywuj w sekcji <a href="/konto/">Moje konto → Dostęp</a>. W wersji 2.7.1 zaloguj się adresem e-mail i hasłem.
+              Jeśli przechodzisz z 2.4.x, zachowaj swoje konto. Aby przenieść dotychczasowy dostęp, <a href="/odzyskaj/">ustaw hasło</a> dla adresu z Twitcha. Wpisz jednorazowy kod z najnowszego e-maila. Jeśli masz już hasło DaCrew, zaloguj się nim. Nowy użytkownik może <a href="/rejestracja/">założyć konto</a>. Zaproszenie lub kod aktywuj w sekcji <a href="/konto/">Moje konto → Dostęp</a>. W wersji 2.7.2 zaloguj się adresem e-mail i hasłem.
             </p>
           </article>
           <article>
@@ -828,7 +815,7 @@
           uruchomienia jest przy
           <a
             data-setup
-            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.1/PIERWSZE-URUCHOMIENIE.txt"
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.2/PIERWSZE-URUCHOMIENIE.txt"
             rel="noopener noreferrer"
             >pliku wydania</a
           >
@@ -839,7 +826,7 @@
         <details class="installer-proof">
           <summary>Pokaż SHA-256 instalatora</summary>
           <p class="sha" data-sha-wrap>
-            SHA-256: <code data-sha>12bc8c47cc230d8bb346a9653b2c0a09159851cd820f431dcec4afee4f3df2f5</code>
+            SHA-256: <code data-sha>ec88883e31232a4b6ca432fd065d9cd5eae856a03242f026232e75a4b7d83ed1</code>
           </p>
         </details>
         <div id="store-slot"></div>
@@ -848,6 +835,8 @@
         <p class="kicker">FAQ</p>
         <h2>Krótko, zanim pobierzesz betę.</h2>
         <div class="faq">
+          <details><summary>Czy do streamowania nadal potrzebuję OBS?</summary><p>DaCrew obsługuje dziś sterowanie OBS. Nadawanie bez OBS i multistreaming z chmury to <a href="#plany">plany rozwoju</a>.</p></details>
+          <details><summary>Czym różni się konto firmy od konta twórcy?</summary><p>Firma zarządza kampaniami, zgłoszeniami i materiałami reklamowymi. Konto firmowe nie daje dostępu do Creator Studio ani do społeczności twórców. <a href="#wspolprace">Porównaj obie ścieżki</a>.</p></details>
           <details>
             <summary>Czy demo wymaga konta?</summary>
             <p>
@@ -877,8 +866,8 @@
             </p>
           </details>
           <details>
-            <summary>Czy aplikacja jest już w Microsoft Store?</summary>
-            <p>Wersja w Microsoft Store czeka na weryfikację. Teraz pobierasz betę na Windows z publicznego wydania.</p>
+            <summary>Skąd pobrać aktualną betę na Windows?</summary>
+            <p>Na tej stronie pobierzesz instalator bieżącej bety z GitHub Releases. Wersja w Microsoft Store może być starsza i mieć ograniczoną dostępność.</p>
           </details>
           <details>
             <summary>Czy DaCrew należy do Twitcha, OBS albo Microsoftu?</summary>
@@ -890,12 +879,12 @@
       <div id="nowosci" class="frame"><a href="/nowosci/">Co nowego w DaCrew? →</a></div>
       <section class="section wrap download-end" id="pobierz">
         <h2>Pobierz betę na komputer z Windows.</h2>
-        <p>Wersja <span data-version>2.7.1</span> · <span data-size>153,7 MB</span></p>
+        <p>Wersja <span data-version>2.7.2</span> · <span data-size>153,7 MB</span></p>
         <div class="cta-row">
           <a
             class="btn btn-orange"
             data-download
-            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.1/DaCrew-Setup-BETA-testy-2.7.1-Windows-x64.exe"
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.2/DaCrew-Setup-BETA-testy-2.7.2-Windows-x64.exe"
           >
             Pobierz betę na Windows
           </a>
@@ -913,7 +902,7 @@
           na
           <a
             data-release
-            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.7.1"
+            href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/tag/v2.7.2"
             rel="noopener noreferrer"
             >stronie wydania</a
           >.
@@ -937,8 +926,10 @@
         <div>
           <p><a href="/start/">Pierwsze kroki</a></p>
           <p><a href="/funkcje/">Funkcje</a></p>
+          <p><a href="/wspolprace/">Współprace reklamowe</a></p>
           <p><a href="/pomoc/">Pomoc</a></p>
           <p><a href="/connect/">DaCrew Connect</a></p>
+          <p><a href="#plany">Plany rozwoju</a></p>
           <p><a href="/nowosci/">Nowości</a></p>
           <p><a href="/dane/">Dane i klipy publiczne</a></p>
           <p><a href="/autor/">Autor</a></p>
@@ -961,12 +952,12 @@
       </div>
     </footer>
 
-    <div class="mobile-bar" role="region" aria-label="Szybkie działania">
+    <div hidden class="mobile-bar" role="region" aria-label="Szybkie działania">
       <button class="btn btn-ghost" type="button" id="copy-link-bar">Kopiuj link</button>
       <a
         class="btn btn-orange"
         data-download
-        href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.1/DaCrew-Setup-BETA-testy-2.7.1-Windows-x64.exe"
+        href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.2/DaCrew-Setup-BETA-testy-2.7.2-Windows-x64.exe"
         >Pobierz betę</a
       >
     </div>
@@ -984,9 +975,9 @@
 
     <noscript>
       <p class="wrap honest">
-        Bez JavaScriptu pobierzesz betę 2.7.1:
+        Bez JavaScriptu pobierzesz betę 2.7.2:
         <a
-          href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.1/DaCrew-Setup-BETA-testy-2.7.1-Windows-x64.exe"
+          href="https://github.com/BombelDaCrew/DaCrew-Updates/releases/download/v2.7.2/DaCrew-Setup-BETA-testy-2.7.2-Windows-x64.exe"
           >instalator Windows x64</a
         >.
       </p>

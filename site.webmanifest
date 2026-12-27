@@ -1,7 +1,7 @@
 {
   "name": "DaCrew Help Desk",
   "short_name": "DaCrew",
-  "description": "Aplikacja na Windows dla streamerów Twitcha. Mówisz SHOT i masz publiczny klip.",
+  "description": "Poznaj twórców w DaCrew Connect, zgłoś kanał do kampanii i korzystaj z lokalnego AI podczas streamu. Prowadzisz firmę? Znajdź partnerów do reklamy.",
   "lang": "pl",
   "start_url": "./",
   "display": "browser",

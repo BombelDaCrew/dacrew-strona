@@ -136,6 +136,13 @@ body.dc-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18%
 .practice271 span{flex:1 1 270px}.practice271 button{font-size:14px}
 .roles271 + p + #credentials{max-width:none}
 
+.risk272{border-top:1px solid #984959;margin:18px 0;padding-top:10px}
+.risk272 dialog{margin:auto;box-sizing:border-box;width:min(460px,94vw);max-height:90vh;overflow:auto;overflow-wrap:anywhere;border:1px solid #fb7185;border-radius:16px;background:#191427;color:#fff;padding:22px}
+.risk272 dialog::backdrop{background:#080613cf}
+.risk272 dialog label,.risk272 dialog input{display:block;width:100%;margin:12px 0;box-sizing:border-box}
+.risk272 button.danger272{background:#891832;color:white;border:1px solid #fc8094}
+.risk272 button:disabled{opacity:.5}.risk272 button:focus-visible{outline:3px solid #ffd391}
+
 body em.dcOwner,body .appFounder em.dcOwner,body .cnMeta em.dcOwner,body .crCard em.dcOwner{display:inline-flex!important;vertical-align:middle;align-items:center;width:fit-content;max-width:100%;margin:3px 4px;padding:4px 11px 4px 8px;line-height:1.28;font-family:Impact,"Arial Narrow","Segoe UI",sans-serif;font-weight:900;font-size:11px;font-style:italic;letter-spacing:1px;color:#fff4f4!important;background:linear-gradient(115deg,#c40a2d,#990823);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);white-space:normal;overflow-wrap:normal}
 body em.dcOwner:before{content:"";width:3px;min-width:3px;height:12px;transform:skew(-16deg);margin:0 10px 0 1px;background:white;box-shadow:5px 0 #ff99a8}
 body .appFounder,body .dc260 .appFounder,body button.crCard.appFounder{border:1px solid #ee456788!important;background:radial-gradient(ellipse at 92% -45%,#ad163959,transparent 71%),linear-gradient(120deg,#30121f,#191528)!important;box-shadow:inset 4px 0 #ff3658,0 8px 26px #ae0b2514;padding:16px;border-radius:16px}
@@ -264,3 +271,15 @@ body .crew263 label input:not([type=checkbox]){width:98%;min-width:0}
 .dc270 input[type=file]{padding:10px;width:100%}
 .dc270 [data-bar]{margin-bottom:18px}
 .dc270 .stats271 small{margin:0;display:block}
+.dc270 .kit272{border-top:4px solid #ac8dff;background:linear-gradient(125deg,#2c1c46,#181624);padding:20px;overflow-wrap:anywhere}
+.dc270 .kit272.ember{border-color:#ff894a;background:linear-gradient(125deg,#442321,#171322)}
+.dc270 .kit272.ice{border-color:#64dcf8;background:linear-gradient(125deg,#123b46,#161326)}
+.dc270 .kit272 a{color:#fee1c2}.dc270 .kit272 p{white-space:pre-line}
+@media print{
+ body:has(.print272) *{visibility:hidden}
+ body:has(.print272) .print272,body:has(.print272) .print272 *{visibility:visible;color:black!important;background:white!important}
+ body:has(.print272) .print272{position:absolute;inset:0 auto auto 0;width:100%;height:auto;overflow:visible}
+ .print272 button,.print272 form,.print272 [data-bar],.print272 [role=status],.print272 [data-live],.print272 [data-content]:has(.kit272)>:not(.kit272){display:none!important}
+ .print272 article,.print272 .card270{break-inside:avoid}
+ .print272 a:after{content:" (" attr(href) ")"}
+}
