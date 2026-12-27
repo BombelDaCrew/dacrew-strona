@@ -555,7 +555,7 @@ function mountControl(root2, call, mine) {
     if (d.tiers) html += '<div class="ccStats">' + cards(d.tiers) + "</div>";
     if (d.items) {
       const states2 = ["site", "communications"].includes(area2) ? [...phases, "Opublikowane"] : phases;
-      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.2 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
+      if (canWrite) html += `<details><summary>\uFF0B Dodaj ${area2 === "communications" ? "og\u0142oszenie" : area2 === "site" ? "aktualno\u015B\u0107" : "wpis zespo\u0142u"}</summary><form data-op="save"><input name="title" required maxlength="100" placeholder="Tytu\u0142"><input name="tag" maxlength="70" placeholder="${area2 === "communications" ? "Ranga lub UUID \xB7 puste = wszyscy" : "Etykieta / wersja"}">${area2 === "communications" ? '<input name="version" placeholder="Dok\u0142adna wersja, np. 2.7.3 \xB7 puste = wszystkie" maxlength="30">' : ""}<input name="assignee"  placeholder="Osoba odpowiedzialna" maxlength="60"><label>Termin<input type="datetime-local" name="start"></label><textarea placeholder="Tre\u015B\u0107" name="body" required maxlength="3000"></textarea><select name="state">${options(states2)}</select><button>Zapisz</button></form></details>`;
       html += '<input data-filter type="search" placeholder="Filtruj wpisy na tej stronie"> ' + button2("export", "", "Eksport JSON");
       for (const x of d.items) html += `<details data-item><summary>${esc(x.state)} \xB7 ${esc(x.title)} \xB7 ${time(x.start_at)}</summary><small>${esc(x.version266)} ${esc(x.tag)}\u3000${esc(x.assignee)}</small><p>${esc(x.body)}</p>${canWrite ? `<form data-op="status" data-id="${x.id}"><select name="state">${options(states2, x.state)}</select><button>Zmie\u0144 status</button></form>` : ""}</details>`;
       if (!d.items.length) html += "<p>Brak wpis\xF3w zespo\u0142u na tej stronie.</p>";
@@ -1494,6 +1494,79 @@ function exampleCampaigns() {
     }
     return { ok: true };
   };
+}
+
+// sessions.js
+var portal = "dacrew-account-250";
+var chat = "dacrew-connect-session";
+var owner = "dc-connect-consent-273";
+var page = location.pathname.split("/")[1];
+var chatViews = ["connect", "galeria", "tworcy", "community"].includes(page);
+function read(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+var uid = (value) => read(value)?.user?.id || "";
+var current = () => uid(localStorage.getItem(portal));
+function forgetTab() {
+  for (const k of ["dacrew-connect-people", "dc-lookup", "dc-open-panel"]) sessionStorage.removeItem(k);
+}
+function conceal() {
+  if (!chatViews) return;
+  for (const id of ["connect-session", "studio", "public", "community260"]) {
+    const view = document.getElementById(id);
+    if (view) {
+      view.hidden = true;
+      view.replaceChildren();
+    }
+  }
+}
+function accepted(id, channel) {
+  return !!id && id === current() && localStorage.getItem(owner) === JSON.stringify([id, channel]);
+}
+function remember(id, channel) {
+  if (!id || id !== current()) throw Error("Konto DaCrew uleg\u0142o zmianie.");
+  localStorage.setItem(owner, JSON.stringify([id, channel]));
+}
+function discardLegacy() {
+  for (const k of [chat, chat + "-code-verifier", chat + "-user", "dc-connect-owner-v1"]) localStorage.removeItem(k);
+  sessionStorage.removeItem("dacrew-connect-people");
+}
+async function endConnect() {
+  conceal();
+  forgetTab();
+  discardLegacy();
+  localStorage.removeItem(owner);
+}
+function guardSessions() {
+  discardLegacy();
+  const initial2 = current();
+  if (read(localStorage.getItem(owner))?.[0] !== initial2) localStorage.removeItem(owner);
+  const reload = () => {
+    forgetTab();
+    conceal();
+    if (page === "odzyskaj" && !location.search) return;
+    if (chatViews) location.replace(location.pathname);
+    else location.reload();
+  };
+  window.addEventListener("storage", (e4) => {
+    if (e4.storageArea !== localStorage) return;
+    if (e4.key === chat && e4.newValue) {
+      discardLegacy();
+      return;
+    }
+    if (e4.key === null || e4.key === portal && (!e4.newValue || uid(e4.newValue) !== uid(e4.oldValue)) || chatViews && e4.key === owner && e4.newValue !== e4.oldValue) reload();
+  });
+  window.addEventListener("pageshow", (e4) => {
+    if (e4.persisted || chatViews && initial2 !== current()) reload();
+  });
+  if (chatViews) window.addEventListener("pagehide", () => {
+    conceal();
+    sessionStorage.removeItem("dacrew-connect-people");
+  });
 }
 
 // ../src/shared/owner272.ts
@@ -2766,81 +2839,6 @@ async function scryptAsync(password, salt, opts) {
   return scryptOutput(password, dkLen, B, V, tmp);
 }
 
-// sessions.js
-var portal = "dacrew-account-250";
-var chat = "dacrew-connect-session";
-var owner = "dc-connect-owner-v1";
-var page = location.pathname.split("/")[1];
-var chatViews = ["connect", "galeria", "tworcy", "community"].includes(page);
-function read(value) {
-  try {
-    return JSON.parse(value);
-  } catch {
-    return null;
-  }
-}
-var uid = (value) => read(value)?.user?.id || "";
-var current = () => uid(localStorage.getItem(portal));
-function forgetTab() {
-  for (const k of ["dacrew-connect-people", "dc-lookup", "dc-open-panel", "dc-return"]) sessionStorage.removeItem(k);
-}
-function conceal() {
-  if (!chatViews) return;
-  for (const id of ["connect-session", "studio", "public", "community260"]) {
-    const view = document.getElementById(id);
-    if (view) {
-      view.hidden = true;
-      view.replaceChildren();
-    }
-  }
-}
-async function endConnect() {
-  const token = read(localStorage.getItem(chat))?.access_token;
-  conceal();
-  forgetTab();
-  for (const k of [chat, chat + "-code-verifier", chat + "-user", owner]) localStorage.removeItem(k);
-  if (!token) return;
-  try {
-    const { apiOrigin, publishable } = await import("/assets/connect-client-tPBgaxlO.js?v=260");
-    await fetch(apiOrigin + "/auth/v1/logout?scope=local", {
-      method: "POST",
-      redirect: "error",
-      keepalive: true,
-      headers: { apikey: publishable, Authorization: "Bearer " + token },
-      signal: AbortSignal.timeout(3500)
-    });
-  } catch {
-  }
-}
-function guardSessions() {
-  const prior = localStorage.getItem(owner), user = current();
-  if (prior !== null && prior !== user || !prior && user && (localStorage.getItem(chat) || localStorage.getItem(chat + "-code-verifier"))) {
-    void endConnect();
-    if (chatViews) location.replace(location.pathname);
-  }
-  if (!localStorage.getItem(chat)) sessionStorage.removeItem("dacrew-connect-people");
-  document.getElementById("connect-signin")?.addEventListener("click", () => {
-    localStorage.setItem(owner, current());
-  }, true);
-  window.addEventListener("storage", (e4) => {
-    if (e4.storageArea !== localStorage) return;
-    const siteChange = e4.key === portal && (!e4.newValue || uid(e4.newValue) !== uid(e4.oldValue));
-    const chatChange = e4.key === chat && (!e4.newValue || uid(e4.newValue) !== uid(e4.oldValue));
-    if (!siteChange && !chatChange && e4.key !== null) return;
-    forgetTab();
-    conceal();
-    if (page === "odzyskaj" && !location.search) return;
-    if (chatViews) location.replace(location.pathname);
-    else if (siteChange || e4.key === null) location.reload();
-  });
-  window.addEventListener("pageshow", (e4) => {
-    if (e4.persisted) {
-      conceal();
-      location.reload();
-    }
-  });
-}
-
 // account.js
 if (/^#polecenie=[a-f0-9]{32}$/.test(location.hash)) sessionStorage.setItem("invite264", location.hash.slice(11));
 var standalone = navigator.userAgent.includes("DaCrewBusiness/271");
@@ -2906,7 +2904,7 @@ async function openCenter(node) {
   mountControl(node, call, mine);
 }
 if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(async () => {
-  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=260");
+  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=273");
   const r = await fetch(sdk.apiOrigin + "/rest/v1/rpc/dc_news262", { headers: { apikey: sdk.publishable } });
   if (!r.ok) return;
   for (const x of (await r.json()).reverse()) {
@@ -2918,16 +2916,59 @@ if (location.pathname === "/") fetch("/config.json").then((r) => r.json()).then(
   }
 }).catch(() => {
 });
-var boardClient;
 var disposeBoard;
+async function connectAccount(consent = false) {
+  await loaded;
+  const user = current();
+  if (!user || !auth) {
+    if (consent) {
+      sessionStorage.setItem("dc-return", "connect");
+      location.assign("/logowanie/");
+    }
+    return null;
+  }
+  if (failed || challenge || forceEnroll) throw Error("Doko\u0144cz logowanie do DaCrew w zak\u0142adce Moje konto.");
+  if (account?.business || account?.state !== "active") throw Error("Connect wymaga aktywnego konta tw\xF3rcy DaCrew.");
+  const expected = account.links?.twitch;
+  if (!expected) throw Error("Najpierw po\u0142\u0105cz sw\xF3j Twitch w aplikacji DaCrew w zak\u0142adce Konta.");
+  if (!consent && !accepted(user, expected)) return null;
+  const { data: channel, error } = await auth.rpc("dc_connect_account", {});
+  if (error || current() !== user || channel !== expected || !/^\d{1,20}$/.test(channel))
+    throw Error("Nie mo\u017Cna potwierdzi\u0107 powi\u0105zania Twitch. Sprawd\u017A konto DaCrew i zaloguj si\u0119 ponownie.");
+  if (consent) remember(user, channel);
+  const check = () => {
+    if (!accepted(user, channel)) throw Error("Sesja Connect uleg\u0142a zmianie.");
+  };
+  check();
+  const client = {
+    auth: auth.auth,
+    channel: (...a) => {
+      check();
+      return auth.channel(...a);
+    },
+    removeChannel: (c) => auth.removeChannel(c),
+    async rpc(method, args) {
+      check();
+      const p = { ...args.p, account: channel };
+      const r = await auth.rpc(method, { p });
+      check();
+      if (r.error?.message === "IDENTITY" || r.error?.message === "DENIED" && method === "dacrew_connect" && ["join", "sync"].includes(p.op) || r.status === 401) {
+        await endConnect();
+        location.replace("/konto/");
+        throw Error("Sesja Connect wygas\u0142a.");
+      }
+      return r;
+    }
+  };
+  return { channel, client };
+}
 async function startBoard(node) {
-  if (!localStorage.getItem("dacrew-connect-session")) return;
-  const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=260");
-  if (!node.isConnected || node.hidden) return;
-  boardClient ??= sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: false, storageKey: "dacrew-connect-session" } });
+  const connection = await connectAccount();
+  if (!connection || !node.isConnected || node.hidden) return;
+  disposeBoard?.();
   disposeBoard = mountBoard(node, async (p) => {
-    if (!localStorage.getItem("dacrew-connect-session") || node.hidden) throw Error("Po\u0142\u0105cz ponownie Connect.");
-    const { data, error } = await boardClient.rpc("dc_community", { p });
+    if (node.hidden || !node.isConnected) throw Error("Po\u0142\u0105cz ponownie Connect.");
+    const { data, error } = await connection.client.rpc("dc_community", { p });
     if (error) throw Error({ DENIED: "Sprawd\u017A po\u0142\u0105czenie z Connect i uprawnienia do spo\u0142eczno\u015Bci.", CHANGED: "Sk\u0142ad ekipy si\u0119 zmieni\u0142. Od\u015Bwie\u017C tablic\u0119.", SLOW: "Za du\u017Co operacji. Odczekaj minut\u0119.", INVALID: "Sprawd\u017A wprowadzone dane." }[error.message] || "Nie uda\u0142o si\u0119 od\u015Bwie\u017Cy\u0107 tablicy. Sprawd\u017A po\u0142\u0105czenie z Connect.");
     return data;
   });
@@ -3479,7 +3520,7 @@ var callback = /[?&#](code|error)=/.test(location.search + location.hash);
 async function init() {
   try {
     if (root || localStorage.getItem(key)) {
-      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=260");
+      const sdk = await import("/assets/connect-client-tPBgaxlO.js?v=273");
       const kitId = new URLSearchParams(location.search).get("media");
       if (route === "konto" && root && /^[a-f0-9-]{36}$/.test(kitId || "")) {
         const client = sdk.createClient(sdk.apiOrigin, sdk.publishable, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
@@ -3538,12 +3579,11 @@ async function init() {
       }
       const { data, error } = await auth.auth.getSession();
       if (error) failed = true;
-      if (route !== "odzyskaj" && localStorage.getItem("dc-connect-owner-v1") && !data.session && !error) await endConnect();
       if (resetSession || route === "odzyskaj" && data.session && sessionStorage.getItem(stamp)) await beginChange(data.session);
       if (data.session && route !== "odzyskaj") {
         email = data.session.user.email;
         if (!await rpc("status")) failed = true;
-        else if (account?.business && localStorage.getItem("dacrew-connect-session")) await endConnect();
+        else if (account?.business) await endConnect();
         else if (route === "konto" && account?.tier === "owner" && account.state === "active" && !account.devices) {
           const fresh = await auth.auth.getUser();
           if (fresh.error || fresh.data.user?.id !== data.session.user.id) throw Error();
@@ -3556,7 +3596,7 @@ async function init() {
   }
   render();
 }
-init();
+var loaded = init();
 document.addEventListener("keydown", (e4) => {
   if (e4.key === "Escape") el("dc-user").querySelector("details")?.removeAttribute("open");
 });
@@ -3583,3 +3623,7 @@ var fold = () => {
 };
 fold();
 window.addEventListener("hashchange", fold);
+export {
+  connectAccount,
+  endConnect
+};

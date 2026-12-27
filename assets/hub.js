@@ -280,7 +280,7 @@ async function load(offset = 0) {
   try {
     awards ??= await fetch("/assets/awards.json").then((r) => r.json());
     if (page === "osiagniecia") return catalogue();
-    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=260");
+    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=273");
     const r = await fetch(apiOrigin + "/rest/v1/rpc/dacrew_showcase", {
       method: "POST",
       headers: { apikey: publishable, "content-type": "application/json" },
@@ -291,11 +291,10 @@ async function load(offset = 0) {
     if (!r.ok) throw Error();
     feed = await r.json();
     try {
-      if ((page === "galeria" || nick) && feed.clips.length && localStorage.getItem("dacrew-connect-session")) {
-        client ??= createClient(apiOrigin, publishable, {
-          auth: { storageKey: "dacrew-connect-session", flowType: "pkce", detectSessionInUrl: false },
-        });
-        member = await studio(client, "get").catch(() => null);
+      if ((page === "galeria" || nick) && feed.clips.length){
+        const {connectAccount} = await import("/assets/account250.js?v=273");
+        client = (await connectAccount())?.client;
+        member = client ? await studio(client, "get").catch(() => null) : null;
       }
     } catch {
       member = null;

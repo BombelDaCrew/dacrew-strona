@@ -65,8 +65,8 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/assets/account250.css?v=272"><script type="module" src="/assets/account250.js?v=272"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
-    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=272"></script>
+    <link rel="stylesheet" href="/assets/account250.css?v=272"><script type="module" src="/assets/account250.js?v=273"></script><script type="module" crossorigin src="/assets/preload-helper-D3w1SgxO.js"></script>
+    <script type="module" crossorigin src="/assets/main-GFy5qzwp.js?v=273"></script>
     <link rel="stylesheet" crossorigin href="/assets/main-BYGm6N8u.css" />
     <link rel="stylesheet" href="/assets/web.css" />
     <script type="module" src="/assets/web.js"></script>
@@ -107,25 +107,24 @@
             </p>
             <p>Po zalogowaniu otwórz <b>Moja wizytówka</b>. Twój profil będzie publiczny dopiero po zapisaniu zgody.</p>
             <div class="connect-notice">
-              <p>Przy pierwszym wejściu potwierdź konto Twitch. Użyj tego samego konta Twitch co w DaCrew.</p>
+              <p>Connect otwiera profil Twitch przypisany do zalogowanego konta DaCrew. Konto Twitch w przeglądarce nie zmienia tego wyboru.</p>
               <p>
-                Connect korzysta z Supabase. Logowanie udostępnia tej usłudze dane identyfikacyjne Twitch, w tym e-mail.
+                Connect korzysta z Supabase. Dostęp do profilu potwierdza serwer DaCrew.
                 Użytkownicy widzą Twój nick, awatar, opis i status. Wiadomości są przechowywane na serwerze bez
                 szyfrowania end-to-end. Dostęp do prywatnej rozmowy mają jej uczestnicy.
               </p>
               <p>
-                Ta strona zapisuje w przeglądarce sesję logowania oraz listę osób i rozmów bez treści wiadomości. Treść
-                prywatnych wiadomości zostaje tylko w pamięci tej karty. Wylogowanie tutaj kończy sesję na tej stronie.
-                Aplikacja zostaje zalogowana.
+                Strona zapamiętuje zgodę dla Twojego konta. Rozłączenie Connect pozostawia zalogowane konto DaCrew.
+                Na wspólnym komputerze wyloguj się także z DaCrew na stronie i w aplikacji.
               </p>
             </div>
             <label class="connect-consent">
               <input id="connect-consent" type="checkbox" />
               Chcę korzystać z Connect na tym koncie
             </label>
-            <p class="note" id="connect-consent-hint">Zaznacz zgodę, zanim połączysz konto Twitch.</p>
+            <p class="note" id="connect-consent-hint">Zaznacz zgodę, aby otworzyć Connect.</p>
             <p>
-              <button class="btn btn-orange" id="connect-signin" type="button" disabled>Połącz przez Twitch</button>
+              <button class="btn btn-orange" id="connect-signin" type="button" disabled>Otwórz Connect</button> <a href="/konto/">Moje konto DaCrew</a>
             </p>
           </div>
 
@@ -324,13 +323,13 @@
           <article class="guide-step">
             <ol>
               <li>
-                Zainstaluj DaCrew Help Desk i zaloguj się przez Twitch. Pełna wersja wymaga dostępu przyznanego przez
+                Zainstaluj DaCrew Help Desk i zaloguj się na konto DaCrew. Pełna wersja wymaga dostępu przyznanego przez
                 DaCrew.
               </li>
               <li>W zakładce Konta połącz swoje konto Twitch.</li>
               <li>Otwórz Socjalna.</li>
-              <li>Przeczytaj informację o danych, zaznacz zgodę i potwierdź to samo konto Twitch w przeglądarce.</li>
-              <li>Pozwól przeglądarce wrócić do aplikacji.</li>
+              <li>Przeczytaj informację o danych, zaznacz zgodę i wybierz „Otwórz Connect”.</li>
+              <li>Na wspólnym komputerze wyloguj się z DaCrew po zakończeniu pracy.</li>
             </ol>
             <p>
               Nie zakładasz osobnego konta do Connect. Używasz tego samego konta Twitch co w DaCrew. Nie przekazuj
