@@ -86,21 +86,48 @@ img, video, svg, canvas { max-width: 100%; height: auto; }
 .connect-next[hidden] { display: none !important; }
 .connect-next p { margin: 0 0 8px; }
 .connect-signin-blocked { opacity: 0.92; }
-.password-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 6px 0 10px;
+.password-field {
+  position: relative;
+  display: block;
+  width: 100%;
 }
-.password-tools button {
-  font: inherit;
+.password-field input {
+  width: 100%;
+  padding-right: 46px !important;
+  box-sizing: border-box;
+}
+.dc-page .password-toggle,
+#credentials .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #f0e7ff;
   cursor: pointer;
-  border: 1px solid #766395;
-  background: #1b1628;
-  color: #f4f0ff;
-  border-radius: 10px;
-  padding: 6px 10px;
+}
+.dc-page .password-toggle:hover,
+.dc-page .password-toggle:focus-visible,
+#credentials .password-toggle:hover,
+#credentials .password-toggle:focus-visible {
+  background: #2a223c;
+  color: #ffb282;
+  outline: 2px solid #ffd2a8;
+  outline-offset: 1px;
+}
+.password-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 .hint-static { display: block; margin-top: 4px; color: #c9c0da; font-size: 13px; }
 .lightbox-scroll img, #lightbox-image {
