@@ -3,25 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="google-site-verification" content="GYWieSKzsesH1xO7-rVx7StIOfDRNmrCiPMvY2XW8MA" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DaCrew – streaming na Twitchu, OBS i klipy z AI</title>
+    <title>DaCrew Help Desk – aplikacja dla streamerów na Windows</title>
     <link rel="canonical" href="https://dacrew.pl/">
-    <meta name="description" content="DaCrew Help Desk to polska aplikacja dla streamerów na Windows. Steruj OBS podczas live, montuj klipy lokalnie z AI i znajdź twórców lub marki do współpracy.">
+    <meta name="description" content="DaCrew Help Desk to aplikacja na Windows dla twórców i streamerów: sterowanie OBS, klipy, DaCrew Connect i współprace z markami. Pobierz betę 2.7.6.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:site_name" content="DaCrew">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dacrew.pl/">
-    <meta property="og:title" content="DaCrew – streaming na Twitchu, OBS i klipy z AI">
-    <meta property="og:description" content="DaCrew Help Desk to polska aplikacja dla streamerów na Windows. Steruj OBS podczas live, montuj klipy lokalnie z AI i znajdź twórców lub marki do współpracy.">
+    <meta property="og:title" content="DaCrew Help Desk – aplikacja dla streamerów na Windows">
+    <meta property="og:description" content="DaCrew Help Desk to aplikacja na Windows dla twórców i streamerów: sterowanie OBS, klipy, DaCrew Connect i współprace z markami. Pobierz betę 2.7.6.">
     <meta property="og:image" content="https://dacrew.pl/studio-social.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="DaCrew – Streamuj. Poznawaj. Zarabiaj.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DaCrew – streaming na Twitchu, OBS i klipy z AI">
-    <meta name="twitter:description" content="DaCrew Help Desk to polska aplikacja dla streamerów na Windows. Steruj OBS podczas live, montuj klipy lokalnie z AI i znajdź twórców lub marki do współpracy.">
+    <meta name="twitter:title" content="DaCrew Help Desk – aplikacja dla streamerów na Windows">
+    <meta name="twitter:description" content="DaCrew Help Desk to aplikacja na Windows dla twórców i streamerów: sterowanie OBS, klipy, DaCrew Connect i współprace z markami. Pobierz betę 2.7.6.">
     <meta name="twitter:image" content="https://dacrew.pl/studio-social.jpg">
     <script type="application/ld+json">{
       "@context": "https://schema.org",
@@ -29,9 +30,9 @@
         {
           "@type": "WebPage",
           "@id": "https://dacrew.pl/#page",
-          "name": "DaCrew – streaming na Twitchu, OBS i klipy z AI",
+          "name": "DaCrew Help Desk – aplikacja dla streamerów na Windows",
           "url": "https://dacrew.pl/",
-          "description": "DaCrew Help Desk to polska aplikacja dla streamerów na Windows. Steruj OBS podczas live, montuj klipy lokalnie z AI i znajdź twórców lub marki do współpracy.",
+          "description": "DaCrew Help Desk to aplikacja na Windows dla twórców i streamerów: sterowanie OBS, klipy, DaCrew Connect i współprace z markami. Pobierz betę 2.7.6.",
           "inLanguage": "pl-PL",
           "isPartOf": {
             "@id": "https://dacrew.pl/#site"
@@ -75,7 +76,7 @@
           "operatingSystem": "Windows 10 x64, Windows 11 x64",
           "inLanguage": "pl-PL",
           "image": "https://dacrew.pl/studio-social.jpg",
-          "description": "DaCrew Help Desk to polska aplikacja dla streamerów na Windows. Steruj OBS podczas live, montuj klipy lokalnie z AI i znajdź twórców lub marki do współpracy.",
+          "description": "DaCrew Help Desk to aplikacja na Windows dla twórców i streamerów: sterowanie OBS, klipy, DaCrew Connect i współprace z markami. Pobierz betę 2.7.6.",
           "publisher": {
             "@id": "https://dacrew.pl/#dacrew"
           },
@@ -117,12 +118,14 @@
     <link rel="preload" href="/assets/shot.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/assets/home-studio.css?v=1" />
     <link rel="stylesheet" href="/assets/poradniki.css?v=1" />
+      <link rel="stylesheet" href="/assets/ux276.css?v=1" />
+    <script type="module" src="/assets/ux276.js?v=1"></script>
   </head>
   <body class="studio-home">
     <a class="skip" href="#tresc">Przejdź do treści</a>
 
     <header class="dc-head"><a href="/" class="dc-logo"><img src="/favicon.svg" width="36" height="32" alt="">DaCrew</a>
-<nav id="webnav" aria-label="Główne"><a href="/">Start</a><a href="/community/">Community</a><a href="/ranking/">Ranking</a><a href="/nowosci/">Zmiany</a><a href="/oferta/">Oferta</a></nav>
+<nav id="webnav" aria-label="Główne"><a href="/">Start</a><a href="/community/">Connect</a><a href="/ranking/">Ranking</a><a href="/nowosci/">Zmiany</a><a href="/oferta/">Oferta</a></nav>
 <div id="dc-user"><a href="/logowanie/">Zaloguj się</a><a class="dc-accent" href="/rejestracja/">Załóż konto</a></div>
 <button id="burger" aria-controls="webnav" hidden>Menu</button></header>
 
@@ -133,14 +136,15 @@
         <div class="frame">
           <div class="opening-content">
             <h1 id="headline"><span class="studio-label"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg> DaCrew · streaming na Twitchu</span> Streamuj. <br>Poznawaj. <br><em>Zarabiaj.</em></h1>
-            <p class="intro">DaCrew Help Desk to polska aplikacja dla streamerów i marek. Steruj OBS podczas live na Twitchu, montuj klipy z lokalnym AI i poznawaj twórców w Connect.</p>
-            <div class="pair">
-              <a class="step primary" href="#tworca">Jestem twórcą <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-              <a class="step outline" href="#firmy">Reprezentuję firmę <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3"/></svg></a>
+            <p class="intro">DaCrew Help Desk to aplikacja na Windows do OBS, klipów i społeczności streamerów. Pobierz betę, a współprace z markami uruchomisz na koncie twórcy albo firmy.</p>
+            <div class="hero-download">
+              <a class="step primary" href="#pobierz">Pobierz betę na Windows <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="step outline" href="/start/">Instrukcja instalacji</a>
             </div>
-            <div class="hero-links">
-              <a href="#pobierz"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l8-1v7H3z M14 3.5 22 2v9h-8z M3 14h8v7l-8-1z M14 14h8v9l-8-1.5z"/></svg> Pobierz na Windows</a>
-              <a href="#plany">Plany rozwoju <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <p class="path-label">Współprace z markami:</p>
+            <div class="pair">
+              <a class="step outline" href="#tworca">Jestem twórcą <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="step outline" href="#firmy">Reprezentuję firmę <svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3"/></svg></a>
             </div>
           </div>
         </div>
@@ -151,6 +155,25 @@
         <a href="#dalej"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1 M17 5a3.5 3.5 0 0 1 0 7 M19 15q3 1 3 5"/></svg><span><strong>Connect</strong><small>Społeczność</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="#funkcje"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg><span><strong>Creator Studio</strong><small>Sterowanie live</small></span><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
+
+      <section class="frame quick-start" id="szybki-start" aria-labelledby="qs-title">
+        <h2 id="qs-title">Trzy kroki na start</h2>
+        <div class="qs-grid">
+          <article>
+            <h3>1. Pobierz aplikację</h3>
+            <p>Beta 2.7.6 działa na Windows 10 i 11 x64. Demo uruchomisz bez konta.</p>
+          </article>
+          <article>
+            <h3>2. Steruj live i klipami</h3>
+            <p>OBS, SHOT i lokalny montaż zostają na Twoim komputerze.</p>
+          </article>
+          <article>
+            <h3>3. Wejdź do Connect</h3>
+            <p>Po aktywacji konta połącz Twitch w aplikacji i otwórz społeczność twórców.</p>
+          </article>
+        </div>
+        <p><a class="step primary" href="#pobierz">Pobierz betę na Windows</a></p>
+      </section>
 
       <section id="wspolprace" class="frame business-zone" aria-labelledby="biz-title">
         <p class="studio-label"><i></i> DaCrew Business</p>
@@ -196,7 +219,7 @@
         <div class="split">
           <h2 class="display">Znajdź swoją <em>ekipę.</em></h2>
           <a href="/community/"
-            >Przejdź do Community
+            >Przejdź do Connect
             <svg
               aria-hidden="true"
               class="lucide lucide-arrow-up-right"
@@ -394,28 +417,6 @@
         <a href="/klipy-twitch/">Klipy z Twitcha i lokalne AI<span aria-hidden="true">↗</span></a>
         <a href="/gry-na-czacie/">Gry i ankiety na czacie<span aria-hidden="true">↗</span></a>
       </nav>
-      </section>
-      <section id="plany" class="vision" aria-labelledby="vision-title">
-        <div class="frame">
-          <p class="studio-label"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h7 M17 16l3 3-3 3 M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Plany rozwoju</p>
-          <h2 id="vision-title" class="display">Jeden stream. <em>Wiele platform.</em></h2>
-          <p class="future-note">Dziś DaCrew współpracuje z OBS Studio. Poniżej pokazujemy, co planujemy. Te funkcje nie są jeszcze dostępne w becie.</p>
-          <div class="vision-grid">
-            <ol>
-              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M17 7q4 5 0 10 M20 4q6 8 0 16 M7 7q-4 5 0 10 M4 4q-6 8 0 16"/></svg><div><h3>Multistreaming i czaty</h3><p>Chcemy umożliwić jednoczesne nadawanie na Twitchu, YouTube i Kicku oraz obsługę czatów tych platform z jednego panelu.</p></div></li>
-              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg><div><h3>Własne studio zamiast OBS</h3><p>Naszym celem jest zastąpienie OBS Studio. W DaCrew wybierzesz źródła obrazu, ustawisz sceny, zmiksujesz dźwięk i rozpoczniesz transmisję.</p></div></li>
-              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 6 6 0 0 1 0 11 M12 21V10m-4 4 4-4 4 4"/></svg><div><h3>Transmisja z chmury</h3><p>W dalszym etapie chcemy, żeby komputer wysyłał tylko jeden sygnał do chmury DaCrew. Serwer przekaże go na wybrane platformy, ograniczając obciążenie Twojego łącza.</p></div></li>
-            </ol>
-            <figure class="relay" aria-label="Planowany przepływ transmisji z komputera przez chmurę DaCrew do trzech platform">
-              <div class="source"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg> Twój komputer</div>
-              <div class="uplink"></div>
-              <div class="core"><img src="/favicon.svg" height="32" width="40" alt="">Chmura DaCrew</div>
-              <svg class="fork" aria-hidden="true" viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M150 0V64 M150 8C150 45 50 12 50 64 M150 8C150 45 250 12 250 64"/></svg>
-              <div class="channels"><span>Twitch</span><span>YouTube</span><span>Kick</span></div>
-              <figcaption>Koncepcja nadawania z chmury</figcaption>
-            </figure>
-          </div>
-        </div>
       </section>
 <section class="frame block" id="funkcje">
         <div class="brow"><span></span> Creator Studio</div>
@@ -918,6 +919,28 @@
         <p class="note"><a href="/pomoc/">Więcej odpowiedzi w Pomocy</a></p>
       </section>
       <div id="nowosci" class="frame"><a href="/nowosci/">Co nowego w DaCrew? →</a></div>
+      <section id="plany" class="vision" aria-labelledby="vision-title">
+        <div class="frame">
+          <p class="studio-label"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h7 M17 16l3 3-3 3 M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Plany rozwoju</p>
+          <h2 id="vision-title" class="display">Jeden stream. <em>Wiele platform.</em></h2>
+          <p class="future-note">Dziś DaCrew współpracuje z OBS Studio. Poniżej pokazujemy, co planujemy. Te funkcje nie są jeszcze dostępne w becie.</p>
+          <div class="vision-grid">
+            <ol>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M17 7q4 5 0 10 M20 4q6 8 0 16 M7 7q-4 5 0 10 M4 4q-6 8 0 16"/></svg><div><h3>Multistreaming i czaty</h3><p>Chcemy umożliwić jednoczesne nadawanie na Twitchu, YouTube i Kicku oraz obsługę czatów tych platform z jednego panelu.</p></div></li>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg><div><h3>Własne studio zamiast OBS</h3><p>Naszym celem jest zastąpienie OBS Studio. W DaCrew wybierzesz źródła obrazu, ustawisz sceny, zmiksujesz dźwięk i rozpoczniesz transmisję.</p></div></li>
+              <li><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 6 6 0 0 1 0 11 M12 21V10m-4 4 4-4 4 4"/></svg><div><h3>Transmisja z chmury</h3><p>W dalszym etapie chcemy, żeby komputer wysyłał tylko jeden sygnał do chmury DaCrew. Serwer przekaże go na wybrane platformy, ograniczając obciążenie Twojego łącza.</p></div></li>
+            </ol>
+            <figure class="relay" aria-label="Planowany przepływ transmisji z komputera przez chmurę DaCrew do trzech platform">
+              <div class="source"><svg class="dc-line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4 M7 21h10 M10 8l5 2.5L10 13z"/></svg> Twój komputer</div>
+              <div class="uplink"></div>
+              <div class="core"><img src="/favicon.svg" height="32" width="40" alt="">Chmura DaCrew</div>
+              <svg class="fork" aria-hidden="true" viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M150 0V64 M150 8C150 45 50 12 50 64 M150 8C150 45 250 12 250 64"/></svg>
+              <div class="channels"><span>Twitch</span><span>YouTube</span><span>Kick</span></div>
+              <figcaption>Koncepcja nadawania z chmury</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
       <section class="section wrap download-end" id="pobierz">
         <h2>Pobierz betę na komputer z Windows.</h2>
         <p>Wersja <span data-version>2.7.6</span> · <span data-size>153,8 MB</span></p>
@@ -948,6 +971,7 @@
             >stronie wydania</a
           >.
         </p>
+        <p class="download-trust">Windows 10 1803+ lub Windows 11 x64 · około 4 GB miejsca · pierwsze uruchomienie pobiera około 700 MB narzędzi. <a href="/start/">Instrukcja instalacji krok po kroku</a>.</p>
       </section>
     </main>
 
@@ -990,7 +1014,7 @@
               >Wydania na GitHubie</a
             >
           </p>
-          <p id="legal-links" hidden></p>
+          <p id="legal-links"><a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/regulamin/">Regulamin</a></p>
         </div>
         <p class="disclaimer">DaCrew jest niezależną aplikacją i nie jest powiązana z Twitchem, OBS ani Microsoftem.</p>
       </div>
@@ -1011,7 +1035,7 @@
         <p id="lightbox-title">Zrzut aplikacji</p>
         <button class="btn btn-ghost" type="button" id="lightbox-close">Zamknij</button>
       </div>
-      <p class="lightbox-hint">Przesuń zrzut, żeby odczytać tekst. Na telefonie obraz jest szerszy niż ekran.</p>
+      <p class="lightbox-hint">Zrzut dopasowuje się do szerokości ekranu. Na telefonie możesz powiększyć obraz gestem.</p>
       <div class="lightbox-scroll">
         <img id="lightbox-image" alt="" />
       </div>

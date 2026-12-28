@@ -11,7 +11,20 @@ const hours = (s) => Math.floor(s / 3600) + " h " + Math.floor((s % 3600) / 60) 
 const medal =
   '<svg aria-hidden="true" viewBox="0 0 32 32" width="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15 4 3h7l5 8 5-8h7l-8 12"/><circle cx="16" cy="21" r="9"/><path d="m16 16 1.5 3.2 3.5.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.5-.5Z" fill="currentColor" stroke="none"/></svg>';
 const formSearch = (label) => `<input type="search" placeholder="${label}" aria-label="${label}" maxlength="80">`;
-const connect = '<a class="d-btn fire" href="/connect/#studio">Moja wizytówka ↗</a>';
+const connectReady = '<a class="d-btn fire" href="/connect/#studio">Moja wizytówka ↗</a>';
+const connectWait =
+  '<div class="ux-note">Wizytówka będzie dostępna po aktywacji dostępu i połączeniu Twitcha. <a href="/konto/#dostep">Aktywuj dostęp</a> · <a href="/connect/">Jak działa Connect</a></div>';
+let connect = connectReady;
+async function resolveConnectCta() {
+  try {
+    const { connectAccount } = await import("/assets/account250.js?v=2.7.6");
+    await connectAccount(false);
+    connect = connectReady;
+  } catch (err) {
+    const msg = String(err?.message || "");
+    connect = /aktywnego|Twitch|Dokończ|Sprawdź/i.test(msg) ? connectWait : connectReady;
+  }
+}
 const empty = (title, text, cta = connect) =>
   `<div class="empty"><div><h2>${title}</h2><p>${text}</p></div>${cta}</div>`;
 const none = () => empty("Brak wyników", "Zmień wyszukiwany tekst lub usuń filtr.", "");
@@ -142,8 +155,10 @@ function gallery() {
         )
       : empty(
           "Pokaż najlepszy moment",
-          "Galeria czeka na pierwszy zatwierdzony klip. Wyślij link ze swojego kanału Twitch. Zgłoszenie nie publikuje nowego klipu.",
-          '<a class="d-btn fire" href="/connect/#studio">Zgłoś swój klip ↗</a>',
+          "Galeria czeka na pierwszy zatwierdzony klip. Zgłoś link ze swojego kanału Twitch — po akceptacji pojawi się tutaj i na profilu. Do tego czasu możesz też przejrzeć twórców i ranking.",
+          connect === connectWait
+            ? connectWait
+            : '<a class="d-btn fire" href="/connect/#studio">Zgłoś swój klip ↗</a>',
         ) + doors;
     return;
   }
@@ -278,6 +293,7 @@ root.onclick = async (ev) => {
 async function load(offset = 0) {
   root.innerHTML = '<p role="status">Ładowanie…</p>';
   try {
+    await resolveConnectCta();
     awards ??= await fetch("/assets/awards.json").then((r) => r.json());
     if (page === "osiagniecia") return catalogue();
     const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=2.7.6");

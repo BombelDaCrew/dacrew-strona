@@ -3,8 +3,8 @@
     "enabled": false,
     "url": ""
   },
-  "privacyUrl": "",
-  "termsUrl": "",
+  "privacyUrl": "/polityka-prywatnosci/",
+  "termsUrl": "/regulamin/",
   "connect": {
     "enabled": true
   }
