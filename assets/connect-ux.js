@@ -31,13 +31,13 @@ function refreshConnectUx() {
   const open = session && !session.hidden;
   if (open) {
     if (box) box.hidden = true;
-    status?.classList.remove("is-attention");
-    button?.classList.remove("connect-signin-blocked");
+    if (status?.classList.contains("is-attention")) status.classList.remove("is-attention");
+    if (button?.classList.contains("connect-signin-blocked")) button.classList.remove("connect-signin-blocked");
     return;
   }
   if (blockedReason(text)) {
-    status?.classList.add("is-attention");
-    button?.classList.add("connect-signin-blocked");
+    if (status && !status.classList.contains("is-attention")) status.classList.add("is-attention");
+    if (button && !button.classList.contains("connect-signin-blocked")) button.classList.add("connect-signin-blocked");
     if (box) {
       box.hidden = false;
       const line = document.getElementById("connect-next-text");
@@ -66,7 +66,7 @@ button?.addEventListener("click", () => {
 });
 
 if (status) {
-  new MutationObserver(refreshConnectUx).observe(status, { childList: true, characterData: true, subtree: true, attributes: true });
+  new MutationObserver(refreshConnectUx).observe(status, { childList: true, characterData: true, subtree: true });
 }
 if (session) {
   new MutationObserver(refreshConnectUx).observe(session, { attributes: true, attributeFilter: ["hidden"] });
