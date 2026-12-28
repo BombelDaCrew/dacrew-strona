@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /konto/
+Disallow: /logowanie/
+Disallow: /rejestracja/
+Disallow: /odzyskaj/
 
 Sitemap: https://dacrew.pl/sitemap.xml

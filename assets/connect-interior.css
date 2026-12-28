@@ -1,0 +1,340 @@
+/* Portal społecznościowy Connect i czat w stylu Messengera.
+   Tylko wygląd. Istniejące ID, zdarzenia i przepływy zostają bez zmian. */
+#connect-session[hidden] { display: none !important; }
+
+body:has(#connect-session:not([hidden])) #connect-app.wrap,
+body:has(#connect-session:not([hidden])) #connect-app {
+  width: min(calc(100vw - 32px), 1240px);
+  max-width: 1240px;
+}
+body:has(#connect-session:not([hidden])) .page-hero,
+body:has(#connect-session:not([hidden])) #connect-app ~ .section {
+  display: none;
+}
+
+#connect-session {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+  align-items: start;
+}
+
+#connect-session .connect-profile,
+#connect-session .connect-form,
+#connect-session .connect-message,
+#connect-session .connect-person-card,
+#connect-session .connect-confirm,
+#studio:not(:empty),
+#connect-session .connect-side,
+#connect-session .connect-own-profile,
+#studio details {
+  border: 1px solid #6d5c8c;
+  background: #1a1526;
+  color: #f7f3ff;
+  border-radius: 16px;
+}
+
+#connect-session .connect-profile {
+  padding: 16px;
+  gap: 12px;
+}
+#connect-session .connect-profile h3,
+#connect-thread-title,
+#connect-session .connect-side h3,
+#studio h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+#connect-session .connect-profile .kicker {
+  margin: 0 0 4px;
+  color: #ffb06a;
+}
+#connect-session .connect-profile img,
+#connect-session .connect-message-head img,
+#connect-session .connect-person img,
+#connect-session .connect-room img,
+#connect-session .connect-person-card img {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #7a6898;
+}
+
+#connect-session .connect-own-profile,
+#studio details { padding: 4px 14px 12px; }
+#connect-session .connect-own-profile summary,
+#studio summary {
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+#studio p,
+#connect-session .note {
+  color: #e7def5;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#studio a { color: #ffb282; }
+#studio label,
+#connect-session .connect-form label,
+#panel-people label {
+  color: #f3edff;
+  font-weight: 700;
+}
+#studio textarea,
+#studio input:not([type="checkbox"]),
+#connect-session .connect-form textarea,
+#connect-session .connect-form select,
+#connect-people-search {
+  background: #100e18;
+  border: 1px solid #7d6b9c;
+  color: #fff;
+  border-radius: 12px;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+#connect-session .connect-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #6d5c8c;
+  border-radius: 16px;
+  background: #14101d;
+}
+#connect-session .connect-tabs .btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #221b30;
+  border-color: #5d4e78;
+  color: #f4eeff;
+}
+#connect-session .connect-tabs [aria-selected="true"] {
+  background: #ff9948;
+  border-color: #ff9948;
+  color: #1c1008;
+}
+
+#connect-session .connect-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+}
+#connect-session .connect-side {
+  min-width: 0;
+  padding: 14px;
+}
+#connect-session .connect-side h3 { margin-bottom: 10px; }
+
+#connect-session .connect-channels,
+#connect-session .connect-room-list,
+#connect-session .connect-people-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+#connect-session .connect-channels .btn,
+#connect-session .connect-room,
+#connect-session .connect-person {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 46px;
+  border-radius: 12px;
+  background: #221b30;
+  border: 1px solid #5d4e78;
+  color: #f7f3ff;
+  padding: 8px 12px;
+}
+#connect-session .connect-channels [aria-current="true"],
+#connect-session .connect-room[aria-current="true"] {
+  border-color: #ff9948;
+  background: #3a2718;
+  color: #fff;
+  box-shadow: inset 3px 0 0 #ff9948;
+}
+#connect-session .connect-unread {
+  margin-left: auto;
+  color: #1c1008;
+  background: #ff9948;
+  border-radius: 999px;
+  min-width: 1.4rem;
+  padding: 0 6px;
+  font-weight: 800;
+  text-align: center;
+}
+
+#connect-thread {
+  min-width: 0;
+  border: 1px solid #7a6898;
+  background: #161221;
+  color: #f7f3ff;
+  box-shadow: 0 18px 50px #00000088;
+}
+.connect-chat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 8px;
+}
+.connect-chat-bar strong {
+  color: #fff;
+  font-size: 0.95rem;
+}
+.connect-chat-tools {
+  display: flex;
+  gap: 6px;
+}
+.connect-chat-tools button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid #6d5c8c;
+  background: #241c33;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+#connect-chat-bubble {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1250;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #ff9948;
+  color: #1c1008;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 30px #00000066;
+}
+#connect-chat-bubble[hidden] { display: none !important; }
+
+#connect-session .connect-messages {
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  padding-right: 2px;
+}
+#connect-session .connect-message {
+  margin: 0;
+  padding: 12px 14px;
+}
+#connect-session .connect-message-head strong { color: #fff; }
+#connect-session .connect-body {
+  color: #f6f1ff;
+  font-size: 15.5px;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+#connect-session .connect-quote {
+  color: #efe6ff;
+  background: #241c33;
+  border-left: 3px solid #ff9948;
+  border-radius: 0 10px 10px 0;
+  padding: 8px 10px;
+  margin: 8px 0 0;
+}
+#connect-session .connect-reactions { color: #ffd2a8; margin: 8px 0 0; }
+#connect-session .connect-actions { margin-top: 10px; gap: 6px; }
+#connect-session .connect-actions .btn,
+#connect-session .btn-small {
+  min-height: 38px;
+  border-radius: 10px;
+  background: #241c33;
+  border-color: #6d5c8a;
+  color: #f7f3ff;
+}
+#connect-session .connect-form { margin-top: 10px; padding: 12px; }
+#connect-session .connect-confirm {
+  border-color: #ff9948;
+  background: #2a1c14;
+  padding: 14px;
+}
+#connect-status {
+  color: #f7f3ff;
+  border-color: #6d5c8c;
+  background: #1c1728;
+}
+#studio .modrow { border-top-color: #5d4e78; color: #f4eeff; }
+#studio [role="status"]:not(:empty) {
+  background: #2c2340;
+  border: 1px solid #7a6898;
+  color: #fff;
+}
+
+@media (min-width: 980px) {
+  #connect-session {
+    grid-template-columns: 240px minmax(0, 1fr) 250px;
+    grid-template-areas:
+      "tabs studio profile"
+      "nav studio profile"
+      "nav studio own"
+      "nav studio own";
+  }
+  #connect-session .connect-tabs { grid-area: tabs; }
+  #connect-session .connect-workspace { grid-area: nav; }
+  #studio { grid-area: studio; }
+  #connect-session .connect-profile { grid-area: profile; }
+  #connect-session .connect-own-profile { grid-area: own; }
+  #connect-session .connect-confirm { grid-column: 2; }
+  #connect-thread {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1240;
+    width: min(360px, calc(100vw - 28px));
+    height: min(430px, calc(100vh - 250px));
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 18px 18px 12px 12px;
+  }
+  #connect-thread .connect-messages { flex: 1; max-height: none; }
+  #connect-session.chat-min #connect-thread,
+  #connect-session.chat-closed #connect-thread,
+  #connect-workspace.people-tab #connect-thread {
+    display: none !important;
+  }
+}
+
+@media (max-width: 979px) {
+  #connect-session { grid-template-columns: minmax(0, 1fr); padding-bottom: 84px; }
+  #connect-session .connect-profile .btn { width: 100%; }
+  #connect-workspace:not(.is-open) #connect-thread,
+  #connect-session.chat-closed #connect-thread {
+    display: none !important;
+  }
+  #connect-workspace.is-open #connect-thread {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    z-index: 1240;
+    height: min(78vh, 680px);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 10px;
+    border-radius: 18px 18px 0 0;
+  }
+  #connect-back { display: inline-flex !important; }
+  #connect-thread .connect-messages { flex: 1; max-height: none; }
+  #connect-chat-bubble {
+    right: 12px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  #connect-session.chat-closed #connect-thread { display: none !important; }
+}

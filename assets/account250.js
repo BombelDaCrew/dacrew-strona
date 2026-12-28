@@ -1877,7 +1877,7 @@ function action(op, id) {
   return "<details><summary>" + labels4[op] + "</summary>" + form(op, id, simple ? "" : op === "proof" ? input2("note", label, 'type="url" maxlength="600" placeholder="https://clips.twitch.tv/\u2026"') : area("note", label, ["apply", "report"].includes(op) ? 10 : 6), check[op] || (simple ? "Potwierdzam wyb\xF3r." : "")) + "</details>";
 }
 function registration(b) {
-  return "<h3>Profil reklamodawcy</h3><p>Polskie firmy \u2022 bez zakupu licencji. DaCrew r\u0119cznie sprawdzi dane. Sam poprawny NIP nie potwierdza to\u017Csamo\u015Bci.</p>" + form(
+  return "<h3>Profil reklamodawcy</h3><p>Polskie firmy \u2022 bez zakupu licencji. DaCrew r\u0119cznie sprawdzi dane. Sam poprawny NIP nie potwierdza to\u017Csamo\u015Bci.</p><div class=\"ux-note\"><strong>Co dalej?</strong><ol class=\"ux-steps\"><li>Wy\u015Blij profil firmy.</li><li>Napisz z firmowej domeny na support@dacrew.pl i podaj numer wniosku.</li><li>Weryfikacja zwykle trwa do kilku dni roboczych.</li><li>W tym czasie mo\u017Cesz pozna\u0107 panel przez \u201EWypr\xF3buj na przyk\u0142adzie\u201D.</li></ol></div>" + form(
     "brand",
     "",
     input2("company", "Nazwa rejestrowa", 'minlength="2" maxlength="80"', b?.company) + input2("nip", "NIP \xB7 10 cyfr", 'inputmode="numeric" pattern="[0-9]{10}"', b?.nip) + input2("domain", "Domena bez https://", 'maxlength="140" placeholder="firma.pl"', b?.domain) + area("focus", "Jakich tw\xF3rc\xF3w szukasz? Gry, tematyka, grupa odbiorc\xF3w", 3, 320, b?.focus),
@@ -1981,6 +1981,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       }
     } else if (tab === "company") {
       html += mine ? brand(mine) : "";
+      if (mine?.phase === "verified") html += "<p class=\"ux-note\">Po weryfikacji zmiana nazwy, NIP-u, domeny albo opisu wymaga ponownego sprawdzenia. Napisz z firmowej domeny na <a href=\"mailto:support@dacrew.pl\">support@dacrew.pl</a> i podaj numer wniosku.</p>";
       if (!mine || mine.phase === "rejected") html += registration(mine);
     } else if (tab === "budget" || tab === "results") {
       const budget = tab === "budget";
@@ -3672,7 +3673,14 @@ async function scryptAsync(password, salt, opts) {
 // account.js
 if (/^#polecenie=[a-f0-9]{32}$/.test(location.hash)) sessionStorage.setItem("invite264", location.hash.slice(11));
 var standalone = navigator.userAgent.includes("DaCrewBusiness/271");
-var businessLogin = standalone || new URLSearchParams(location.search).get("typ") === "firma" || location.hash === "#firmy";
+var businessLogin = standalone || new URLSearchParams(location.search).get("typ") === "firma";
+var keepHash = /^#[a-z0-9-]+$/i.test(location.hash) ? location.hash : "";
+if (keepHash) sessionStorage.setItem("dc-hash", keepHash);
+function accountHome() {
+  const hash = keepHash || sessionStorage.getItem("dc-hash") || "";
+  sessionStorage.removeItem("dc-hash");
+  return "/konto/" + hash;
+}
 var loginURL = (biz) => "/logowanie/" + (biz ? "?typ=firma" : "");
 function addCampaign(node, admin = false) {
   const details = document.createElement("details");
@@ -3715,7 +3723,7 @@ async function openCenter(node) {
   if (!node.isConnected || !mine?.staff) return;
   node.hidden = false;
   if (!mine.mfa) {
-    node.textContent = "Control Center wymaga aktywnego Authenticatora i zalogowania z kodem.";
+    node.innerHTML = 'Control Center wymaga aktywnego Authenticatora i zalogowania z kodem. <a href="/konto/#bezpieczenstwo">Włącz Authenticator</a>.';
     return;
   }
   if (mine.owner || mine.rights?.includes("marketing") && mine.rights?.includes("marketing.write")) addCampaign(node, true);
@@ -4004,7 +4012,7 @@ function secondFactor(card) {
       if (resetSession) {
         challenge = null;
         render();
-      } else location.replace(location.hash === "#firmy" ? "/konto/#firmy" : "/konto/");
+      } else location.replace(accountHome());
     } catch {
       message(hint);
     } finally {
@@ -4099,7 +4107,7 @@ function authForm(card) {
   const change = forgot && resetSession;
   if (forgot && !change) return recoveryForm(card, location.hash === "#kod", "", notice);
   const title2 = join ? "Za\u0142\xF3\u017C konto" : change ? "Wybierz nowe has\u0142o" : "Witaj ponownie";
-  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz licencj\u0119 z wersji 2.4.x? Wybierz \u201EUstaw has\u0142o\u201D i u\u017Cyj adresu z Twitcha." : forgot ? "Wpisz dwukrotnie nowe has\u0142o. U\u017Cyj co najmniej 12 znak\xF3w." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Je\u015Bli masz ju\u017C dost\u0119p przez Twitch, wybierz \u201EUstaw lub odzyskaj has\u0142o\u201D i podaj dotychczasowy adres.";
+  const info = join ? "Potwierd\u017A adres e-mail w tej samej przegl\u0105darce. Platformy dodasz p\xF3\u017Aniej. Masz dost\u0119p z wcze\u015Bniejszej wersji? Ustaw has\u0142o i u\u017Cyj dotychczasowego adresu." : forgot ? "Wpisz dwukrotnie nowe has\u0142o. U\u017Cyj co najmniej 12 znak\xF3w." : "U\u017Cyj adresu e-mail i has\u0142a DaCrew. Masz dost\u0119p z wcze\u015Bniejszej wersji? Ustaw has\u0142o tutaj.";
   const username = '<label>Login \xB7 e-mail<input id="email" type="email" autocomplete="username" maxlength="254" required placeholder="Adres e-mail"></label>';
   const password = `<label>Has\u0142o DaCrew<input id="password" type="password" autocomplete="${join || change ? "new-password" : "current-password"}" minlength="${join || change ? 12 : 1}" maxlength="512" required placeholder="${join || change ? "Minimum 12 znak\xF3w" : "Has\u0142o"}"></label>`;
   const biz = !change && businessLogin;
@@ -4110,8 +4118,8 @@ function authForm(card) {
   ${join || change ? '<label>Powt\xF3rz has\u0142o<input type="password" autocomplete="new-password" maxlength="512" required id="repeat"></label>' : ""}
   <button type="submit" id="submit">${join ? "Za\u0142\xF3\u017C konto" : change ? "Zapisz nowe has\u0142o" : "Zaloguj si\u0119"}</button>
   </form><p>${change ? signout : join ? '<a href="/logowanie/">Wr\xF3\u0107 do logowania</a>' : '<a href="/odzyskaj/">Ustaw lub odzyskaj has\u0142o</a> \xB7 <a href="/rejestracja/">Za\u0142\xF3\u017C konto</a>'}</p>
-  ${join ? '<p><a href="/odzyskaj/">Ustaw has\u0142o do dotychczasowego konta</a></p>' : ""}
-  <small>${change ? "Po zapisaniu has\u0142a zaloguj si\u0119 ponownie." : "Sesja zostaje w przegl\u0105darce do wylogowania lub wyga\u015Bni\u0119cia. Connect ma osobn\u0105 sesj\u0119."} <a href="/dane/">Dane i prywatno\u015B\u0107</a></small>`);
+  ${join ? '<p><a href="/odzyskaj/">Ustaw has\u0142o do dotychczasowego konta</a></p><p>Zak\u0142adaj\u0105c konto, akceptujesz <a href="/regulamin/">regulamin</a> i <a href="/polityka-prywatnosci/">polityk\u0119 prywatno\u015Bci</a>.</p>' : ""}
+  <small>${change ? "Po zapisaniu has\u0142a zaloguj si\u0119 ponownie." : "Po zalogowaniu sesja zostaje w tej przegl\u0105darce, dop\xF3ki si\u0119 nie wylogujesz."} <a href="/dane/">Dane i prywatno\u015B\u0107</a> \xB7 <a href="/regulamin/">Regulamin</a></small>`);
   if (biz) {
     for (const a of root.querySelectorAll('a[href="/rejestracja/"],a[href="/logowanie/"],a[href="/odzyskaj/"]')) a.href += url;
     if (join) root.querySelector("form + p + p")?.remove();
@@ -4162,7 +4170,7 @@ function authForm(card) {
         await a.signOut({ scope: "local" });
         return message(check.error || !check.data ? hint : biz ? "Ten adres nale\u017Cy do tw\xF3rcy. Wybierz Tw\xF3rca lub u\u017Cyj osobnego adresu firmy." : "To konto firmy. Wybierz Firma.");
       }
-      location.replace(!biz && location.hash === "#pliki" ? "/konto/#pliki" : "/konto/");
+      location.replace(accountHome());
     } catch {
       message(hint);
     } finally {
@@ -4238,10 +4246,10 @@ function render() {
   if (route === "community") {
     disposeBoard?.();
     root.closest("main").classList.add("social260");
-    card("DaCrew Connect", "Community", `<p>Odkrywaj kana\u0142y i najlepsze momenty ze stream\xF3w.</p>
+    card("DaCrew Connect", "Connect", `<p>Odkrywaj kana\u0142y i najlepsze momenty ze stream\xF3w.</p>
    <div class="tiles"><a href="/tworcy/">Tw\xF3rcy \u2197<small>Publiczne wizyt\xF3wki</small></a><a href="/galeria/">Galeria \u2197<small>Wyr\xF3\u017Cnione shoty</small></a>
    <a href="/osiagniecia/">Osi\u0105gni\u0119cia \u2197<small>Odznaki tw\xF3rc\xF3w</small></a><a href="/connect/">Connect \u2197<small>Rozmowy i znajomi</small></a></div>
-   <div id="community260"><h2>Tablica tw\xF3rc\xF3w</h2><p>Znajd\u017A ekip\u0119 na stream, poka\u017C shota lub zapytaj innych tw\xF3rc\xF3w o zdanie.</p><a class="hot" href="/connect/">Po\u0142\u0105cz Connect</a><p>Po po\u0142\u0105czeniu wr\xF3\u0107 do Community.</p></div>`);
+   <div id="community260"><h2>Tablica tw\xF3rc\xF3w</h2><p>Znajd\u017A ekip\u0119 na stream, poka\u017C shota lub zapytaj innych tw\xF3rc\xF3w o zdanie.</p><a class="hot" href="/connect/">Po\u0142\u0105cz Connect</a><p>Po po\u0142\u0105czeniu wr\xF3\u0107 do Connect.</p></div>`);
     startBoard(el("community260")).catch(() => message("Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z Connect. Od\u015Bwie\u017C stron\u0119."));
     return;
   }
@@ -4251,8 +4259,10 @@ function render() {
   <h2>Jedna p\u0142atno\u015B\u0107 w becie</h2><p class="price251">49,99 z\u0142 <small>brutto \xB7 jednorazowo</small></p>
   <p>Pe\u0142ny dost\u0119p na sta\u0142e, tak\u017Ce po premierze. Bez automatycznego abonamentu.</p>
   <ul><li>SHOT, sterowanie OBS i gry czatu</li><li>Lokalna analiza i monta\u017C klip\xF3w</li><li>Overlay Studio i DaCrew Connect</li></ul>
-  <button id="buy-beta" disabled>Kup dost\u0119p \xB7 49,99 z\u0142</button>
-  <p>Sprzeda\u017C jeszcze nie ruszy\u0142a. P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
+  <p class="ux-note"><strong>Sprzeda\u017C wkr\xF3tce.</strong> P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Mo\u017Cesz pobra\u0107 bezp\u0142atne demo albo napisa\u0107 po dost\u0119p.</p>
+  <button id="buy-beta" disabled>Sprzeda\u017C wkr\xF3tce \xB7 49,99 z\u0142</button>
+  <p><a href="/#demo">Pobierz bezp\u0142atne demo</a> \xB7 <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Napisz po dost\u0119p</a></p>
+  <p>Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
   <a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></section>
   <section><h2>Reprezentujesz mark\u0119?</h2><p>Za\u0142\xF3\u017C bezp\u0142atne konto DaCrew i zg\u0142o\u015B firm\u0119 do weryfikacji. Zaplanuj reklam\u0119 na \u017Cywo, lokowanie produktu lub wsp\xF3\u0142prac\u0119 ambasadorsk\u0105. W panelu zobaczysz zg\u0142oszenia i dowody realizacji.</p><a class="hot" href="/rejestracja/?typ=firma">Przejd\u017A do Strefy firmy \u2192</a></section>
   <div class="tiles"><article><h2>Bezp\u0142atne demo</h2><p>Przetestuj studio bez zak\u0142adania konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
@@ -4296,7 +4306,13 @@ function render() {
       return;
     }
     root.closest("main").classList.add("business271");
-    root.innerHTML = '<div class="practice271"><span id="practice-info">DaCrew Business</span><button class="quiet" id="practice-toggle">Wypr\xF3buj na przyk\u0142adzie</button></div><div id="business-panel"></div><details id="account271"><summary>Dane konta i bezpiecze\u0144stwo</summary>' + who + '<section id="bezpieczenstwo"></section>' + signout + "</details>";
+    root.innerHTML = '<div class="practice271"><span id="practice-info">DaCrew Business</span><button class="quiet" id="practice-toggle">Wypr\xF3buj na przyk\u0142adzie</button></div><div id="firmy"></div><div id="business-panel"></div><details id="account271"><summary>Dane konta i bezpiecze\u0144stwo</summary>' + who + '<section id="bezpieczenstwo"></section>' + signout + "</details>";
+    if (location.hash === "#dostep") {
+      const note = document.createElement("p");
+      note.className = "ux-note";
+      note.innerHTML = 'Konto firmy nie ma licencji tw\xF3rcy. Dost\u0119p do aplikacji Windows aktywujesz na <a href="/logowanie/">koncie tw\xF3rcy</a>. Panel kampanii jest poni\u017Cej.';
+      root.prepend(note);
+    }
     identity();
     security(auth, account, action2, message);
     const showSecurity = () => {
@@ -4329,9 +4345,9 @@ function render() {
     return;
   }
   const active = account.state === "active", inactive = account.state === "inactive";
-  const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W aktualnej wersji zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p>
+  const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W aktualnej wersji zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p><p class="ux-note">Connect wymaga po\u0142\u0105czonego Twitcha. W aplikacji DaCrew otw\xF3rz zak\u0142adk\u0119 <strong>Konta</strong>, po\u0142\u0105cz kana\u0142 i wr\xF3\u0107 do <a href="/connect/">Connect</a>.</p>
   <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<div id="pay" role="status"></div><p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
-  <label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim">Aktywuj bezp\u0142atnie</button></div><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
+  <form id="claim-form"><label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim" type="submit">Aktywuj bezp\u0142atnie</button></div></form><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="cc262" hidden></div><div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
   <section id="bezpieczenstwo"></section><h3>Powi\u0105zane platformy</h3><div id="bound"></div><small>Wylogowanie nie usuwa przypisania. Korekty dokonuje administrator.</small><div class="device"><a href="/connect/#studio">${account.connected ? "Moja wizyt\xF3wka" : "Poznaj Connect"} \u2197</a>${signout}</div>`);
   identity();
@@ -4373,6 +4389,15 @@ function render() {
     openAdmin();
   }
   if (location.hash === "#bezpieczenstwo") el("bezpieczenstwo").scrollIntoView();
+  if (location.hash === "#dostep" && el("dostep")) el("dostep").scrollIntoView();
+  if (!active && location.hash === "#firmy" && !el("firmy")) {
+    const box = document.createElement("section");
+    box.id = "firmy";
+    box.className = "ux-note";
+    box.innerHTML = "Wsp\xF3\u0142prace z markami pojawiaj\u0105 si\u0119 po aktywacji dost\u0119pu tw\xF3rcy. <a href=\"/konto/#dostep\">Aktywuj dost\u0119p</a>.";
+    el("dostep")?.after(box);
+    box.scrollIntoView();
+  }
   for (const [k, v] of Object.entries(account.links || {})) {
     const p = document.createElement("p");
     p.textContent = k + " \xB7 " + v;
@@ -4394,6 +4419,10 @@ function render() {
   if (inactive) {
     el("pay").textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
     action2("claim", claim);
+    el("claim-form")?.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      el("claim").click();
+    });
     el("code").onkeydown = (ev) => {
       if (ev.key === "Enter") el("claim").click();
     };
