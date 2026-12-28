@@ -236,8 +236,8 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
 #connect-session .connect-message-head strong { color: #fff; }
 #connect-session .connect-body {
   color: #f6f1ff;
-  font-size: 15.5px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.5;
   margin: 6px 0 0;
 }
 #connect-session .connect-quote {
@@ -296,18 +296,23 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
     right: 18px;
     bottom: 18px;
     z-index: 1240;
-    width: min(360px, calc(100vw - 28px));
-    height: min(430px, calc(100vh - 250px));
+    width: min(400px, calc(100vw - 28px));
+    height: min(540px, calc(100vh - 80px));
     display: flex;
     flex-direction: column;
     padding: 12px;
     border-radius: 18px 18px 12px 12px;
   }
   #connect-thread .connect-messages { flex: 1; max-height: none; }
-  #connect-session.chat-min #connect-thread,
   #connect-session.chat-closed #connect-thread,
   #connect-workspace.people-tab #connect-thread {
     display: none !important;
+  }
+
+  #dc-chat-dock #connect-thread {
+    position: relative;
+    right: auto;
+    bottom: auto;
   }
 }
 
@@ -315,8 +320,13 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
   #connect-session { grid-template-columns: minmax(0, 1fr); padding-bottom: 84px; }
   #connect-session .connect-profile .btn { width: 100%; }
   #connect-workspace:not(.is-open) #connect-thread,
-  #connect-session.chat-closed #connect-thread {
+  #connect-session.chat-closed #connect-thread,
+  #connect-session.chat-min #dc-chat-dock #connect-thread {
     display: none !important;
+  }
+
+  #dc-chat-dock #connect-thread {
+    display: flex !important;
   }
   #connect-workspace.is-open #connect-thread {
     position: fixed;
@@ -324,7 +334,7 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
     right: 0;
     bottom: calc(68px + env(safe-area-inset-bottom));
     z-index: 1240;
-    height: min(78vh, 680px);
+    height: 82vh;
     display: flex;
     flex-direction: column;
     padding: 12px 12px 10px;
@@ -337,4 +347,10 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
     bottom: calc(78px + env(safe-area-inset-bottom));
   }
   #connect-session.chat-closed #connect-thread { display: none !important; }
+  #dc-chat-dock #connect-thread {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
 }
