@@ -1,0 +1,736 @@
+/* DaCrew — jasne panele administracyjne i panel firmy.
+   Tylko wygląd i układ. ID, formularze i zdarzenia zostają bez zmian. */
+
+:root {
+  --adm-bg: #f4f1ea;
+  --adm-card: #ffffff;
+  --adm-soft: #f7f4ee;
+  --adm-ink: #1b1624;
+  --adm-muted: #4a4358;
+  --adm-line: #d5cde0;
+  --adm-line-strong: #b7adc8;
+  --adm-orange: #f49449;
+  --adm-orange-ink: #2a1608;
+  --adm-orange-text: #9a4b0d;
+  --adm-purple: #7c4dff;
+  --adm-purple-text: #4c2f86;
+  --adm-purple-soft: #efe8ff;
+  --adm-green: #0f8a5f;
+  --adm-green-soft: #e5f8ef;
+  --adm-danger: #b42318;
+  --adm-danger-soft: #fdecea;
+  --adm-shadow: 0 10px 28px #1b162414;
+  --adm-radius: 16px;
+}
+
+/* Szerszy pulpit, gdy na koncie są panele administracyjne. */
+.dc-page main:has(#administracja),
+.dc-page main:has(#cc262:not([hidden])),
+.dc-page main:has(#kampanie-admin),
+.dc-page main:has(.dc-admin-fold) {
+  width: min(96%, 1240px);
+}
+
+/* Panel firmy: jasna strona konta Business. */
+body.dc-page:has(> main.business271) {
+  background: var(--adm-bg);
+  color: var(--adm-ink);
+}
+body.dc-page:has(> main.business271) .dc-head {
+  background: #fff;
+  border-bottom-color: var(--adm-line);
+  color: var(--adm-ink);
+}
+body.dc-page:has(> main.business271) .dc-head a,
+body.dc-page:has(> main.business271) a {
+  color: #4c2f86;
+}
+body.dc-page:has(> main.business271) .dc-head .dc-logo {
+  color: var(--adm-ink);
+}
+body.dc-page:has(> main.business271) .dc-head nav a[aria-current],
+body.dc-page:has(> main.business271) .dc-head a:not(.dc-accent):hover {
+  color: var(--adm-orange-text);
+}
+body.dc-page:has(> main.business271) footer a {
+  color: #4c2f86;
+}
+body.dc-page:has(> main.business271) #dc-user summary,
+body.dc-page:has(> main.business271) #dc-user a {
+  color: var(--adm-ink);
+}
+body.dc-page:has(> main.business271) #dc-user details[open] > *:not(summary) {
+  color: var(--adm-ink);
+  background: #fff;
+  border-color: var(--adm-line);
+}
+.dc-page main.business271 {
+  width: min(96%, 1240px);
+}
+.dc-page .business271 #dc-content {
+  color: var(--adm-ink);
+}
+.business271 .practice271 {
+  color: var(--adm-ink);
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.dc-page.business271 button.quiet,
+.dc-page main.business271 button.quiet,
+body:has(> main.business271) .practice271 button {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+}
+.business271 #account271 {
+  background: #fff;
+  border-color: var(--adm-line);
+  color: var(--adm-ink);
+}
+.business271 #account271 summary,
+.business271 #account271 p,
+.business271 #account271 small,
+.business271 #account271 label,
+.business271 #account271 h2 {
+  color: var(--adm-ink);
+}
+.business271 #account271 input,
+.business271 #account271 select {
+  background: #fff;
+  color: var(--adm-ink);
+  border-color: var(--adm-line-strong);
+}
+
+/* Wspólna jasna karta panelu. */
+.dc-admin-fold,
+#kampanie-admin,
+#administracja,
+.media275.dc-admin-fold {
+  background: var(--adm-card) !important;
+  border: 1px solid var(--adm-line) !important;
+  border-radius: var(--adm-radius) !important;
+  color: var(--adm-ink) !important;
+  box-shadow: var(--adm-shadow);
+  padding: 16px 18px !important;
+  margin: 14px 0 !important;
+}
+.dc-admin-fold > summary,
+#kampanie-admin > summary,
+#administracja > summary,
+.media275.dc-admin-fold > summary {
+  color: var(--adm-ink) !important;
+  font-size: 18px !important;
+  font-weight: 750;
+  padding: 6px 2px 12px !important;
+  border-bottom: 1px solid var(--adm-line);
+  margin-bottom: 12px;
+}
+
+/* Control Center */
+#cc262.cc262,
+.cc262.dc-admin {
+  --edge: var(--adm-line);
+  color: var(--adm-ink);
+  background: var(--adm-soft);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  padding: 18px;
+  overflow-wrap: break-word;
+}
+.cc262 h2,
+.cc262 button,
+.dc270.dc-admin h2,
+.dc270.dc-admin button,
+#business-panel.dc270 h2,
+#business-panel.dc270 button,
+#kampanie-admin .dc270 h2,
+#kampanie-admin .dc270 button {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+}
+.cc262 header small,
+.cc262 header b {
+  color: #b45309;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.cc262 h2,
+.cc262 h3,
+.cc262 h4 {
+  color: var(--adm-ink);
+}
+.cc262 h2 { font-size: clamp(26px, 3vw, 34px); }
+.cc262 h3 { font-size: 22px; margin: 8px 0; }
+.cc262 h4 { font-size: 17px; margin: 18px 0 8px; }
+.cc262 p,
+.cc262 small,
+.cc262 output,
+.dc-page #cc262 output,
+.dc-page #cc262 [role="status"],
+.dc-page .cc262.dc-admin output,
+.dc-page .cc262.dc-admin [role="status"] {
+  color: var(--adm-muted);
+  font-size: 15px;
+}
+.cc262 nav {
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+.cc262 button,
+.cc262 input,
+.cc262 select,
+.cc262 textarea {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 15px;
+  min-height: 42px;
+}
+.cc262 button:hover,
+.cc262 summary:hover {
+  border-color: var(--adm-purple);
+  color: var(--adm-ink);
+  background: var(--adm-purple-soft);
+}
+.cc262 button[aria-pressed="true"],
+.cc262 nav button[aria-pressed="true"] {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+  border-color: transparent;
+  font-weight: 750;
+}
+.cc262 form button {
+  background: var(--adm-purple);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+}
+.cc262 details {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.cc262 summary { color: var(--adm-ink); font-size: 16px; }
+.cc262 .ccStats {
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.cc262 .ccStats > div {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--adm-shadow);
+}
+.cc262 .ccStats strong {
+  color: var(--adm-ink);
+  font-size: 28px;
+  margin-top: 4px;
+}
+.cc262 .ccStats small { color: var(--adm-muted); font-size: 14px; }
+.cc262 .ccPlot {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  padding: 12px;
+  height: 120px;
+}
+.cc262 .ccPlot i {
+  background: linear-gradient(#f49449, #7c4dff);
+}
+.cc262 label { color: var(--adm-ink); font-size: 15px; }
+.cc262 .ccChecks {
+  background: var(--adm-soft);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+/* Kampanie: panel firmy i moderacja */
+.dc270.dc-admin,
+#business-panel.dc270,
+#kampanie-admin .dc270 {
+  --vio: #5b3cc4;
+  --edge: var(--adm-line);
+  --ink: var(--adm-ink);
+  color: var(--adm-ink);
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  border-radius: 18px;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  padding: 18px;
+  box-shadow: var(--adm-shadow);
+}
+.dc270.dc-admin header,
+#business-panel.dc270 header,
+#kampanie-admin .dc270 header {
+  background: linear-gradient(120deg, #fff7ef, #f4eeff);
+  border: 1px solid var(--adm-line);
+  padding: 18px 20px;
+}
+.dc270.dc-admin header small,
+#business-panel.dc270 header small,
+#kampanie-admin .dc270 header small {
+  color: #b45309;
+  font-size: 13px;
+}
+.dc270.dc-admin h2,
+#business-panel.dc270 h2,
+#kampanie-admin .dc270 h2 {
+  color: var(--adm-ink);
+  font-size: clamp(26px, 3vw, 34px);
+}
+.dc270.dc-admin h3,
+#business-panel.dc270 h3,
+#kampanie-admin .dc270 h3 {
+  color: var(--adm-ink);
+  font-size: 20px;
+}
+.dc-page .dc270.dc-admin p,
+.dc-page .dc270.dc-admin small,
+.dc-page #business-panel.dc270 p,
+.dc-page #business-panel.dc270 small,
+.dc-page #kampanie-admin .dc270 p,
+.dc-page #kampanie-admin .dc270 small,
+.dc270.dc-admin p,
+.dc270.dc-admin small,
+#business-panel.dc270 p,
+#business-panel.dc270 small,
+#kampanie-admin .dc270 p,
+#kampanie-admin .dc270 small {
+  color: var(--adm-muted);
+  font-size: 15px;
+}
+.dc270.dc-admin .brief270,
+#business-panel.dc270 .brief270,
+#kampanie-admin .dc270 .brief270 {
+  color: var(--adm-ink);
+}
+.dc270.dc-admin [data-bar],
+#business-panel.dc270 [data-bar],
+#kampanie-admin .dc270 [data-bar] {
+  background: var(--adm-soft);
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  padding: 10px;
+  margin: 14px 0;
+}
+.dc270.dc-admin button,
+#business-panel.dc270 button,
+#kampanie-admin .dc270 button {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  font-size: 15px;
+  min-height: 42px;
+  padding: 10px 14px;
+}
+.dc270.dc-admin button.hot270,
+#business-panel.dc270 button.hot270,
+#kampanie-admin .dc270 button.hot270,
+.dc270.dc-admin [data-bar] button.hot270,
+#business-panel.dc270 [data-bar] button.hot270 {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+  border-color: transparent;
+  font-weight: 750;
+}
+.dc270.dc-admin .card270,
+.dc270.dc-admin .empty270,
+.dc270.dc-admin .bid270,
+#business-panel.dc270 .card270,
+#business-panel.dc270 .empty270,
+#business-panel.dc270 .bid270,
+#kampanie-admin .dc270 .card270,
+#kampanie-admin .dc270 .empty270,
+#kampanie-admin .dc270 .bid270 {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  color: var(--adm-ink);
+  padding: 18px;
+}
+.dc270.dc-admin .bid270,
+#business-panel.dc270 .bid270,
+#kampanie-admin .dc270 .bid270 {
+  background: var(--adm-soft);
+}
+.dc270.dc-admin .tag270,
+#business-panel.dc270 .tag270,
+#kampanie-admin .dc270 .tag270 {
+  background: var(--adm-purple-soft);
+  color: #4c2f86;
+  font-size: 13px;
+  font-weight: 750;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.dc270.dc-admin .price270,
+#business-panel.dc270 .price270,
+#kampanie-admin .dc270 .price270 {
+  color: var(--adm-orange-text);
+  font-size: 22px;
+}
+.dc270.dc-admin label,
+#business-panel.dc270 label,
+#kampanie-admin .dc270 label {
+  color: var(--adm-ink);
+  font-size: 15px;
+}
+.dc-page #business-panel.dc270 [data-selection] legend,
+.dc-page #kampanie-admin .dc270 [data-selection] legend,
+.dc-page .dc270.dc-admin [data-selection] legend,
+#business-panel.dc270 [data-selection] legend,
+#kampanie-admin .dc270 [data-selection] legend,
+.dc270.dc-admin [data-selection] legend {
+  color: var(--adm-ink);
+  font-weight: 650;
+}
+.dc-page #business-panel.dc270 [data-selection] label.card270:has(:checked),
+.dc-page #kampanie-admin .dc270 [data-selection] label.card270:has(:checked),
+.dc270.dc-admin [data-selection] label.card270:has(:checked) {
+  background: #fff7ef;
+  border-color: var(--adm-orange);
+  color: var(--adm-ink);
+}
+.dc270.dc-admin input:not([type="checkbox"]),
+.dc270.dc-admin textarea,
+.dc270.dc-admin select,
+#business-panel.dc270 input:not([type="checkbox"]),
+#business-panel.dc270 textarea,
+#business-panel.dc270 select,
+#kampanie-admin .dc270 input:not([type="checkbox"]),
+#kampanie-admin .dc270 textarea,
+#kampanie-admin .dc270 select {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  min-height: 44px;
+  font-size: 16px;
+}
+.dc270.dc-admin .stats271 > div,
+#business-panel.dc270 .stats271 > div,
+#kampanie-admin .dc270 .stats271 > div {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  box-shadow: var(--adm-shadow);
+}
+.dc270.dc-admin .stats271 strong,
+#business-panel.dc270 .stats271 strong,
+#kampanie-admin .dc270 .stats271 strong {
+  color: var(--adm-ink);
+  font-size: 28px;
+}
+.dc270.dc-admin .stats271 small,
+#business-panel.dc270 .stats271 small,
+#kampanie-admin .dc270 .stats271 small {
+  color: var(--adm-muted);
+  font-size: 14px;
+}
+.dc270.dc-admin .strip270,
+.dc270.dc-admin .ad270,
+.dc270.dc-admin [role="status"]:not(:empty),
+#business-panel.dc270 .strip270,
+#business-panel.dc270 .ad270,
+#business-panel.dc270 [role="status"]:not(:empty),
+#kampanie-admin .dc270 .strip270,
+#kampanie-admin .dc270 .ad270,
+#kampanie-admin .dc270 [role="status"]:not(:empty) {
+  background: #fff7ef;
+  color: var(--adm-ink);
+  border: 1px solid #f0d2b4;
+}
+.dc270.dc-admin .ad270,
+#business-panel.dc270 .ad270,
+#kampanie-admin .dc270 .ad270 {
+  border-left: 4px solid var(--adm-orange);
+  background: #fff;
+}
+.dc270.dc-admin summary,
+#business-panel.dc270 summary,
+#kampanie-admin .dc270 summary {
+  color: #5b3cc4;
+  font-size: 15px;
+}
+.dc270.dc-admin .thread278,
+#business-panel.dc270 .thread278,
+#kampanie-admin .dc270 .thread278 {
+  background: var(--adm-soft);
+  border-color: var(--adm-line);
+}
+.dc270.dc-admin [data-history] article,
+#business-panel.dc270 [data-history] article,
+#kampanie-admin .dc270 [data-history] article {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+}
+.dc270.dc-admin [data-history] p,
+#business-panel.dc270 [data-history] p,
+#kampanie-admin .dc270 [data-history] p {
+  color: var(--adm-ink);
+}
+.dc270.dc-admin .kit272,
+#business-panel.dc270 .kit272,
+#kampanie-admin .dc270 .kit272 {
+  background: #fff;
+  color: var(--adm-ink);
+  border-top-color: var(--adm-purple);
+}
+.dc270.dc-admin .empty270,
+#business-panel.dc270 .empty270,
+#kampanie-admin .dc270 .empty270 {
+  background: var(--adm-soft);
+  color: var(--adm-muted);
+}
+
+/* Crew Point — tylko widok administracyjny */
+.crew263.dc-admin,
+.social264.dc-admin {
+  color: var(--adm-ink);
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  max-height: none;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  padding: 18px;
+  box-shadow: var(--adm-shadow);
+}
+.dc-page .crew263.dc-admin p,
+.dc-page .crew263.dc-admin small,
+.dc-page .crew263.dc-admin label,
+.dc-page .social264.dc-admin p,
+.dc-page .social264.dc-admin small,
+.dc-page .social264.dc-admin label,
+.crew263.dc-admin small,
+.crew263.dc-admin label,
+.social264.dc-admin small,
+.social264.dc-admin label {
+  color: var(--adm-muted);
+  font-size: 15px;
+}
+.crew263.dc-admin header strong {
+  color: var(--adm-orange-text);
+  font-size: 32px;
+}
+.crew263.dc-admin article,
+.social264.dc-admin article {
+  background: var(--adm-soft);
+  border: 1px solid var(--adm-line);
+  color: var(--adm-ink);
+}
+.crew263.dc-admin button[data-do],
+.crew263.dc-admin input,
+.crew263.dc-admin select,
+.social264.dc-admin button[data-do] {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  font-size: 15px;
+  min-height: 40px;
+}
+.crew263.dc-admin nav button[data-do]:disabled,
+.crew263.dc-admin button[data-do="save"] {
+  background: var(--adm-orange);
+  border-color: transparent;
+  color: var(--adm-orange-ink);
+  font-weight: 750;
+}
+.crew263.dc-admin button[data-do]:hover {
+  border-color: var(--adm-purple);
+  background: var(--adm-purple-soft);
+  color: var(--adm-ink);
+}
+.crew263.dc-admin [role="status"] {
+  color: #9a4b0d;
+  background: #fff7ef;
+}
+.bar264:has(+ * .crew263.dc-admin) button[data-do],
+.dc-admin-fold .bar264 button[data-do] {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  font-size: 15px;
+}
+.dc-admin-fold .bar264 button[data-do][aria-pressed="true"] {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+  border-color: transparent;
+}
+
+/* Magazyn / serwer — widok administracyjny */
+.cloud275.dc-admin {
+  color: var(--adm-ink);
+  font-size: 16px;
+}
+.cloud275.dc-admin header b { font-size: 22px; color: var(--adm-ink); }
+.cloud275.dc-admin form label,
+.cloud275.dc-admin small,
+.cloud275.dc-admin p {
+  color: var(--adm-muted);
+  font-size: 15px;
+}
+.cloud275.dc-admin :is(input, textarea, button, select) {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+  font-size: 15px;
+  min-height: 42px;
+}
+.cloud275.dc-admin button:is(:hover, [aria-pressed="true"]) {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+  border-color: transparent;
+}
+.cloud275.dc-admin output { color: #9a4b0d; font-size: 15px; }
+.cloud275.dc-admin article {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  color: var(--adm-ink);
+}
+.cloud275.dc-admin .chart275 {
+  background: var(--adm-soft);
+  border-radius: 10px;
+  height: 56px;
+}
+
+/* Panel właściciela */
+#administracja p,
+#administracja small,
+#administracja label,
+#administracja h3,
+.dc-page #administracja,
+.dc-page #administracja p,
+.dc-page #administracja small {
+  color: var(--adm-ink);
+  font-size: 16px;
+}
+#administracja .support251 details,
+.dc-page #administracja {
+  background: #fff;
+}
+#administracja input,
+#administracja select,
+#administracja textarea,
+.dc-page #administracja input,
+.dc-page #administracja select {
+  background: #fff !important;
+  color: var(--adm-ink) !important;
+  border: 1px solid var(--adm-line-strong) !important;
+  font-size: 16px;
+  min-height: 44px;
+}
+#administracja button,
+.dc-page #administracja button {
+  background: #fff !important;
+  color: var(--adm-ink) !important;
+  border: 1px solid var(--adm-line-strong) !important;
+  font-size: 15px;
+  min-height: 42px;
+}
+#administracja form button,
+#administracja button[type="submit"],
+#dmReports form button,
+.dc-page #administracja form button,
+.dc-page #administracja button[type="submit"],
+.dc-page #dmReports form button {
+  background: var(--adm-orange) !important;
+  color: var(--adm-orange-ink) !important;
+  border-color: transparent !important;
+  font-weight: 750;
+}
+#administracja details {
+  background: var(--adm-soft);
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+#administracja summary { color: var(--adm-ink); font-size: 16px; }
+#dmReports blockquote {
+  background: #fff;
+  color: var(--adm-ink);
+  border-left-color: var(--adm-orange);
+}
+#dmReports .reports { color: var(--adm-ink); }
+
+/* Moderacja zgłoszeń na tablicy Connect */
+.network276:has([data-do="resolve"]) {
+  color: var(--adm-ink);
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.network276:has([data-do="resolve"]) :is(button, input, textarea, select) {
+  background: #fff;
+  color: var(--adm-ink);
+  border-color: var(--adm-line-strong);
+  font-size: 15px;
+}
+.network276:has([data-do="resolve"]) button:is(:hover, [aria-pressed="true"], [type="submit"]) {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+  border-color: transparent;
+}
+.network276:has([data-do="resolve"]) :is(form, article) {
+  background: var(--adm-soft);
+  border-color: var(--adm-line);
+  color: var(--adm-ink);
+}
+.network276:has([data-do="resolve"]) :is(.nStatus, small, summary) {
+  color: #9a4b0d;
+}
+.network276:has([data-do="resolve"]) h3,
+.network276:has([data-do="resolve"]) p,
+.dc-page .network276:has([data-do="resolve"]) label,
+.network276:has([data-do="resolve"]) label {
+  color: var(--adm-ink);
+}
+
+/* Przyciski niszczące, gdy mają istniejącą klasę. */
+.dc-admin .danger272,
+#administracja .danger272,
+.risk272 button.danger272 {
+  background: var(--adm-danger) !important;
+  color: #fff !important;
+  border-color: var(--adm-danger) !important;
+}
+
+@media (max-width: 720px) {
+  .dc-admin-fold,
+  #kampanie-admin,
+  #administracja,
+  .media275.dc-admin-fold,
+  #cc262.cc262,
+  .dc270.dc-admin,
+  #business-panel.dc270,
+  .crew263.dc-admin {
+    padding: 12px !important;
+  }
+  .cc262 nav,
+  .dc270 [data-bar] .row270,
+  .crew263.dc-admin nav,
+  .cloud275.dc-admin nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .cc262 header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cc262 h2 { font-size: 28px; }
+  .cc262 nav button,
+  .dc270.dc-admin [data-bar] button,
+  #business-panel.dc270 [data-bar] button,
+  .crew263.dc-admin nav button[data-do] {
+    flex: 1 1 calc(50% - 8px);
+    justify-content: center;
+    white-space: normal;
+  }
+}

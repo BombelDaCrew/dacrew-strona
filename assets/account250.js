@@ -473,6 +473,7 @@ function attachMedia(root2, call, admin = false, filesFirst = false) {
   let tab = admin ? "admin" : filesFirst ? "list" : "goals", busy2 = false, data = {}, search = "", urls = [], destroyed = false;
   const stop = new AbortController();
   root2.classList.add("cloud275");
+  if (admin) root2.classList.add("dc-admin");
   root2.innerHTML = "<header><b>" + (admin ? "Serwer i magazyn" : "DaCrew Cloud") + "</b><span></span></header><nav>" + (admin ? btn("admin", "Stan serwera") + btn("users", "Limity i blokady") + btn("moderation", "Zg\u0142oszenia") : btn("list", "Moje pliki") + btn("explore", "Galeria Connect") + btn("saved", "Zapisane") + btn("trash", "Kosz")) + btn("goals", "Misje CP") + btn("refresh", "Od\u015Bwie\u017C") + '</nav><output role="status"></output><progress hidden></progress><div class="mediaBody"></div>';
   const body = root2.querySelector(".mediaBody"), out = root2.querySelector("output"), bar = root2.querySelector("progress");
   const say = (message2) => {
@@ -1396,7 +1397,7 @@ function mountControl(root2, call, mine) {
   if (!mine?.staff || !mine.mfa) return;
   let activity = "", batch = 0, area2 = "", seq = 0, page2 = 0, q = "", latest = {}, preview, active = true;
   const allowed = (key2) => preview ? preview.rights.includes(key2) : mine.owner || mine.rights.includes(key2);
-  root2.classList.add("cc262");
+  root2.classList.add("cc262", "dc-admin");
   root2.innerHTML = '<header><div><small>DACREW\u3000 /\u3000 ZESP\xD3\u0141</small><h2>Control Center</h2></div><b></b><button data-reload>Od\u015Bwie\u017C</button></header><nav></nav><output role="status"></output><div class="ccBody"></div>';
   const body = root2.querySelector(".ccBody"), out = root2.querySelector("output"), nav = root2.querySelector("nav");
   const status2 = (s) => {
@@ -1584,7 +1585,7 @@ var time2 = (x) => new Date(x).toLocaleString("pl-PL");
 var themes = { violet: "Fiolet", ember: "Zach\xF3d", ice: "L\xF3d" };
 function mountSocial264(host2, call, admin) {
   const root2 = document.createElement("div");
-  root2.className = "crew263 social264";
+  root2.className = "crew263 social264" + (admin ? " dc-admin" : "");
   const holder = document.createElement("div");
   const menu = document.createElement("div");
   menu.className = "bar264";
@@ -1785,7 +1786,7 @@ function mountCrew(host2, call, admin = false) {
   let tab = admin ? "Konta" : "Portfel", uid = "", search = "", page2 = 0, busy2 = false, closed2 = false, data = {}, edit;
   const tabs = admin ? ["Konta", "Odznaki", "Nagrody", "Wnioski", "Realizacja", "Historia", "Progi", "Logi"] : ["Portfel", "Nagrody", "Kolekcja", "Wnioski", "Historia", "Progi"];
   const root2 = document.createElement("div");
-  root2.className = "crew263";
+  root2.className = "crew263" + (admin ? " dc-admin" : "");
   const social = mountSocial264(host2, call, admin);
   social.holder.replaceChildren(root2);
   social.holder.addEventListener("return", () => {
@@ -2273,6 +2274,7 @@ function offerForm(today) {
 function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "market") {
   let alive2 = true, busy2 = false, data = {}, tab = admin ? "review" : initial2, query = "", kind = "", timer = 0;
   root2.classList.add("dc270");
+  if (admin || root2.id === "business-panel") root2.classList.add("dc-admin");
   root2.innerHTML = "<header><div><small>DACREW\u3000 /\u3000 PARTNERZY</small><h2>Centrum wsp\xF3\u0142prac</h2></div>" + btn3("refresh", "Od\u015Bwie\u017C") + '</header><div data-live></div><div data-bar></div><div data-content></div><div role="status" aria-live="polite"></div>';
   const find = (s) => root2.querySelector(s);
   const message2 = (s) => {
@@ -4076,6 +4078,7 @@ var loginURL = (biz) => "/logowanie/" + (biz ? "?typ=firma" : "");
 function addCampaign(node, admin = false) {
   const details = document.createElement("details");
   details.id = admin ? "kampanie-admin" : "firmy";
+  if (admin) details.classList.add("dc-admin-fold");
   details.innerHTML = "<summary>" + (admin ? "Control Center \xB7 Firmy i kampanie" : "Wsp\xF3\u0142prace \xB7 Oferty i materia\u0142y reklamowe") + "</summary><div></div>";
   node.before(details);
   let stop;
@@ -4090,6 +4093,7 @@ function addCampaign(node, admin = false) {
 }
 function addCrew(node, admin = false) {
   const details = document.createElement("details");
+  if (admin) details.classList.add("dc-admin-fold");
   details.innerHTML = '<summary class="cp263">\u2726 ' + (admin ? "Control Center \xB7 Crew Point i odznaki" : "Crew Point i nagrody") + "</summary><div></div>";
   node.before(details);
   let stop;
@@ -4120,6 +4124,7 @@ async function openCenter(node) {
   if (mine.owner || mine.rights?.includes("marketing") && mine.rights?.includes("marketing.write")) addCampaign(node, true);
   if (mine.owner) addCrew(node, true);
   const group = document.createElement("details");
+  group.classList.add("dc-admin-fold");
   group.innerHTML = "<summary>Control Center \xB7 role i uprawnienia</summary>";
   node.before(group);
   group.append(node);
@@ -4747,7 +4752,7 @@ function render() {
   if (active) {
     const addMedia275 = (admin) => {
       const panel = document.createElement("details");
-      panel.className = "media275";
+      panel.className = "media275" + (admin ? " dc-admin-fold" : "");
       if (!admin) panel.id = "pliki";
       panel.innerHTML = "<summary>" + (admin ? "Serwer \u2022 limity, moderacja i wydarzenia" : "DaCrew Cloud \u2022 pliki, galeria i misje CP") + "</summary><div></div>";
       el("dostep").before(panel);
