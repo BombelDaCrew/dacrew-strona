@@ -1986,162 +1986,214 @@ function mountCrew(host2, call, admin = false) {
 }
 
 // ../src/shared/selection278.ts
-var fields2 = [["views", "\u015Arednie wy\u015Bwietlenia transmisji"], ["duration", "\u015Arednia d\u0142ugo\u015B\u0107 transmisji (min)"], ["followers", "Obserwuj\u0105cy na Twitchu"], ["weekly", "\u015Arednio godzin w tygodniu"], ["audience", "\u015Arednio widz\xF3w live"]];
-function inRanges278(p, bounds) {
-  return bounds.every(([key2, min, max]) => min === null && max === null || Number.isFinite(p[key2]) && (min === null || p[key2] >= min) && (max === null || p[key2] <= max));
-}
-function selection278(host2, call, offers, own) {
-  const el2 = (parent, tag, text = "") => {
-    const x = document.createElement(tag);
-    x.textContent = text;
-    parent.append(x);
-    return x;
+"use strict";
+var Selection282 = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
   };
-  const act = (parent, text) => {
-    const a = el2(parent, "button", text);
-    a.type = "button";
-    return a;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
   };
-  const num = (parent, title2, v) => {
-    const label = el2(parent, "label", title2);
-    const input3 = el2(label, "input");
-    input3.type = "number";
-    input3.min = "0";
-    input3.max = "10000000000";
-    input3.step = own ? "1" : "any";
-    input3.value = String(v ?? "");
-    return input3;
-  };
-  const request = (mode, p = {}) => call({ op: "selection278", mode, ...p });
-  const result = el2(host2, "p", "Pobieram dane\u2026");
-  result.setAttribute("aria-live", "polite");
-  const val = (i) => i.value === "" ? null : i.valueAsNumber;
-  const fail = () => {
-    result.textContent = "Nie potwierdzono operacji. Sprawd\u017A dost\u0119p, stan kampanii i po\u0142\u0105czenie. Od\u015Bwie\u017C przed ponowieniem.";
-  };
-  void request(own ? "own" : "list").then((r) => {
-    if (!host2.isConnected) return;
-    if (!r?.ok) return fail();
-    result.textContent = "";
-    if (own) {
-      el2(host2, "h3", "Zasi\u0119g na Twitchu");
-      el2(host2, "p", "Opcjonalne dane deklarowane za 30 dni dla DaCrew i zweryfikowanych firm. Widoczne tylko po w\u0142\u0105czeniu widoczno\u015Bci w bazie. Aby usun\u0105\u0107 dane, wyczy\u015B\u0107 pola i zapisz.");
-      const row = el2(host2, "div");
-      row.className = "row270";
-      const views = num(row, fields2[0][1], r.views), followers = num(row, fields2[2][1], r.followers);
-      const save = act(row, "Zapisz zasi\u0119g");
-      save.onclick = async () => {
-        if (!views.reportValidity() || !followers.reportValidity()) return;
-        save.disabled = true;
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/shared/selection278.ts
+  var selection278_exports = {};
+  __export(selection278_exports, {
+    inRanges278: () => inRanges278,
+    selection278: () => selection278
+  });
+  var fields = [["views", "\u015Arednie wy\u015Bwietlenia transmisji"], ["duration", "\u015Arednia d\u0142ugo\u015B\u0107 transmisji (min)"], ["followers", "Obserwuj\u0105cy na Twitchu"], ["weekly", "\u015Arednio godzin w tygodniu"], ["audience", "\u015Arednio widz\xF3w live"]];
+  function inRanges278(p, bounds) {
+    return bounds.every(([key, min, max]) => min === null && max === null || Number.isFinite(p[key]) && (min === null || p[key] >= min) && (max === null || p[key] <= max));
+  }
+  function selection278(host, call, offers, own) {
+    const el = (parent, tag, text = "") => {
+      const x = document.createElement(tag);
+      x.textContent = text;
+      parent.append(x);
+      return x;
+    };
+    const act = (parent, text) => {
+      const a = el(parent, "button", text);
+      a.type = "button";
+      return a;
+    };
+    const num = (parent, title, v) => {
+      const label = el(parent, "label", title);
+      const input = el(label, "input");
+      input.type = "number";
+      input.min = "0";
+      input.max = "10000000000";
+      input.step = own ? "1" : "any";
+      input.value = String(v ?? "");
+      return input;
+    };
+    const request = (mode, p = {}) => call({ op: "selection278", mode, ...p });
+    const result = el(host, "p", "Pobieram dane\u2026");
+    result.setAttribute("aria-live", "polite");
+    const val = (i) => i.value === "" ? null : i.valueAsNumber;
+    const fail = () => {
+      result.textContent = "Nie potwierdzono operacji. Sprawd\u017A dost\u0119p, stan kampanii i po\u0142\u0105czenie. Od\u015Bwie\u017C przed ponowieniem.";
+    };
+    void request(own ? "own" : "list").then((r) => {
+      if (!host.isConnected) return;
+      if (!r?.ok) return fail();
+      result.textContent = "";
+      if (own) {
+        el(host, "h3", "Zasi\u0119g na Twitchu");
+        el(host, "p", "Opcjonalne dane deklarowane za 30 dni dla DaCrew i zweryfikowanych firm. Widoczne tylko po w\u0142\u0105czeniu widoczno\u015Bci w bazie. Aby usun\u0105\u0107 dane, wyczy\u015B\u0107 pola i zapisz.");
+        const row = el(host, "div");
+        row.className = "row270";
+        const views = num(row, fields[0][1], r.views), followers = num(row, fields[2][1], r.followers);
+        const save = act(row, "Zapisz zasi\u0119g");
+        save.onclick = async () => {
+          if (!views.reportValidity() || !followers.reportValidity()) return;
+          save.disabled = true;
+          try {
+            if (!(await request("metrics", { views: val(views), followers: val(followers) }))?.ok) throw Error();
+            result.textContent = "Zapisano zasi\u0119g.";
+          } catch {
+            fail();
+          } finally {
+            save.disabled = false;
+          }
+        };
+        return;
+      }
+      el(host, "h3", "Zapro\u015B tw\xF3rc\xF3w do kampanii");
+      el(host, "p", "Zaproszenie trafia do Ofert tw\xF3rcy. Nie zajmuje miejsca i nie zast\u0119puje jego zg\u0142oszenia. Otwarty nab\xF3r pozostaje widoczny dla innych tw\xF3rc\xF3w.");
+      if (!offers.length) result.textContent = "Mo\u017Cesz przegl\u0105da\u0107 statystyki. Zaproszenia b\u0119d\u0105 dost\u0119pne po otwarciu naboru.";
+      const choice = el(el(host, "label", "Kampania"), "select");
+      if (!offers.length) {
+        choice.add(new Option("Brak otwartych nabor\xF3w", ""));
+        choice.disabled = true;
+      }
+      for (const o of offers) choice.add(new Option(o.company + " \xB7 " + o.title + " \xB7 do " + o.ends, o.id));
+      el(host, "p", "Ostatnie 30 dni \u2022 Puste pola nie ograniczaj\u0105 wynik\xF3w. Filtr pomija osoby bez danych dla wybranego kryterium. Wy\u015Bwietlenia i obserwuj\u0105cych deklaruje tw\xF3rca.");
+      const filters = el(host, "div");
+      filters.className = "ranges282";
+      const pairs = fields.map(([key, title]) => {
+        const field = el(filters, "fieldset");
+        el(field, "legend", title);
+        field.className = "range282";
+        return { key, low: num(field, "Od"), high: num(field, "Do") };
+      });
+      const bar = el(host, "div");
+      bar.className = "tools282";
+      const search = el(el(bar, "label", "Nazwa lub gra"), "input");
+      const sort = el(el(bar, "label", "Sortowanie"), "select");
+      for (const [key, name] of [["display", "Nazwa A\u2013Z"], ["audience", "Widzowie live"], ["hours", "Godziny"], ["peak", "Szczyt"], ["followers", "Obserwuj\u0105cy"]]) sort.add(new Option(name, key));
+      const reload = act(bar, "Od\u015Bwie\u017C");
+      reload.onclick = () => {
+        host.replaceChildren();
+        selection278(host, call, offers, own);
+      };
+      const clear = act(bar, "Wyczy\u015B\u0107 filtry"), all = act(bar, "Zaznacz widocznych"), send = act(bar, "Zapro\u015B");
+      send.className = "hot270";
+      const report = el(host, "p"), list = el(host, "div");
+      list.className = "people282";
+      const people = r.people, selected = /* @__PURE__ */ new Set();
+      let shown = [], busy = false;
+      const count = () => {
+        send.textContent = "Zapro\u015B wybranych \xB7 " + selected.size;
+        send.disabled = busy || !selected.size || selected.size > 50;
+        all.disabled = busy || !shown.length || shown.length > 50;
+      };
+      function paint() {
+        if (busy) return;
+        list.replaceChildren();
+        selected.clear();
+        shown = [];
+        const bounds = pairs.map(({ key, low, high }) => [key, val(low), val(high)]);
+        if (pairs.some(({ low, high }) => !low.validity.valid || !high.validity.valid) || bounds.some(([, l, h]) => l !== null && h !== null && l > h)) {
+          report.textContent = "Sprawd\u017A zakresy. Warto\u015B\u0107 \u201Eod\u201D nie mo\u017Ce przekracza\u0107 \u201Edo\u201D.";
+          count();
+          return;
+        }
+        const matches = people.filter((p) => inRanges278(p, bounds) && (p.display + " " + p.games).toLowerCase().includes(search.value.trim().toLowerCase()));
+        if (sort.value !== "display") matches.sort((a, b) => (b[sort.value] ?? -1) - (a[sort.value] ?? -1));
+        else matches.sort((a, b) => a.display.localeCompare(b.display, "pl"));
+        for (const p of matches) {
+          const row = el(list, "label");
+          row.className = "creator282";
+          const box = el(row, "input");
+          box.type = "checkbox";
+          const status = p.applied?.includes(choice.value) ? "Zg\u0142oszenie z\u0142o\u017Cone" : p.invited?.includes(choice.value) ? "Zaproszono" : "";
+          box.disabled = !!status || !choice.value;
+          if (!box.disabled) shown.push(p);
+          box.onchange = () => {
+            if (box.checked) selected.add(p.id);
+            else selected.delete(p.id);
+            count();
+          };
+          const head = el(row, "div");
+          el(head, "strong", p.display);
+          el(head, "small", [p.games, status].filter(Boolean).join(" \xB7 ") || "Brak kategorii");
+          const metrics = el(row, "div");
+          metrics.className = "metrics282";
+          for (const [key, name, suffix] of [["audience", "\u015Ar. widz\xF3w", ""], ["peak", "Szczyt", ""], ["streams", "Transmisje", ""], ["hours", "Czas \u0142\u0105cznie", " h"], ["duration", "\u015Ar. d\u0142ugo\u015B\u0107", " min"], ["weekly", "Na tydzie\u0144", " h"], ["views", "Wy\u015Bwietlenia\xB9", ""], ["followers", "Obserwuj\u0105cy\xB9", ""]]) {
+            const cell = el(metrics, "div");
+            el(cell, "small", name);
+            const n = p[key];
+            el(cell, "b", Number.isFinite(n) ? Number(n).toLocaleString("pl-PL", { maximumFractionDigits: 2 }) + suffix : "\u2014");
+          }
+          const label = p.origin === "both" ? "Pomiar i historia" : p.origin === "history" ? "Historia" : p.origin === "twitch" ? "Twitch \u2022 pomiar serwera" : p.duration != null ? "Historia DaCrew" : "Brak pomiaru transmisji w tym okresie";
+          const checked = p.checked ? " \u2022 Sprawdzono " + new Date(p.checked).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }) : "";
+          el(row, "small", label + checked + (p.lastDay ? " \u2022 Ostatni live " + p.lastDay : "") + " \xB7 \xB9 Deklaracja tw\xF3rcy").className = "source282";
+        }
+        if (!matches.length) el(list, "p", people.length ? "Brak dopasowa\u0144. Zmie\u0144 zakres lub wyczy\u015B\u0107 filtry." : "Brak tw\xF3rc\xF3w w bazie.");
+        report.textContent = "Pasuje " + matches.length + " z " + people.length + " \xB7 do zaproszenia " + shown.length + " \xB7 maksymalnie 50 naraz";
+        count();
+      }
+      filters.oninput = search.oninput = sort.onchange = choice.onchange = paint;
+      clear.onclick = () => {
+        for (const p of pairs) p.low.value = p.high.value = "";
+        search.value = "";
+        paint();
+      };
+      all.onclick = () => {
+        const mark = selected.size !== shown.length;
+        list.querySelectorAll("input:enabled").forEach((b) => {
+          if (b.checked !== mark) b.click();
+        });
+      };
+      send.onclick = async () => {
+        if (!choice.value || busy || !selected.size || selected.size > 50 || !confirm("Wys\u0142a\u0107 zaproszenia do " + selected.size + " tw\xF3rc\xF3w? " + choice.selectedOptions[0].text)) return;
+        const kits = [...selected], id = choice.value;
+        busy = true;
+        host.inert = true;
+        count();
         try {
-          if (!(await request("metrics", { views: val(views), followers: val(followers) }))?.ok) throw Error();
-          result.textContent = "Zapisano zasi\u0119g.";
+          const reply = await request("invite", { id, kits });
+          if (!reply?.ok) throw Error();
+          for (const p of people) if (kits.includes(p.id)) (p.invited ??= []).push(id);
+          result.textContent = "Nowe zaproszenia \xB7 " + reply.added + " z " + kits.length + ". Powt\xF3rki s\u0105 pomijane.";
         } catch {
           fail();
         } finally {
-          save.disabled = false;
+          busy = false;
+          host.inert = false;
+          paint();
+          result.scrollIntoView({ block: "nearest" });
         }
       };
-      return;
-    }
-    el2(host2, "h3", "Zapro\u015B tw\xF3rc\xF3w do kampanii");
-    el2(host2, "p", "Zaproszenie trafia do Ofert tw\xF3rcy. Nie zajmuje miejsca i nie zast\u0119puje jego zg\u0142oszenia. Otwarty nab\xF3r pozostaje widoczny dla innych tw\xF3rc\xF3w.");
-    if (!offers.length) {
-      result.textContent = "Brak otwartych kampanii z wolnymi miejscami.";
-      return;
-    }
-    const choice = el2(el2(host2, "label", "Kampania"), "select");
-    for (const o of offers) choice.add(new Option(o.company + " \xB7 " + o.title + " \xB7 do " + o.ends, o.id));
-    el2(host2, "p", "Ostatnie 30 dni. Wy\u015Bwietlenia i obserwuj\u0105cych podaje tw\xF3rca. Pozosta\u0142e warto\u015Bci pochodz\u0105 z pomiaru DaCrew. Puste pole nie ogranicza wynik\xF3w. Brak danych wyklucza z aktywnego filtra.");
-    const filters2 = el2(host2, "div");
-    filters2.className = "grid270";
-    const pairs = fields2.map(([key2, title2]) => {
-      const field3 = el2(filters2, "fieldset");
-      el2(field3, "legend", title2);
-      field3.className = "row270";
-      return { key: key2, low: num(field3, "Od"), high: num(field3, "Do") };
-    });
-    const bar = el2(host2, "div");
-    bar.className = "row270";
-    const search = el2(el2(bar, "label", "Nazwa lub gra"), "input");
-    const clear = act(bar, "Wyczy\u015B\u0107 filtry"), all = act(bar, "Zaznacz widocznych"), send = act(bar, "Zapro\u015B");
-    send.className = "hot270";
-    const report = el2(host2, "p"), list = el2(host2, "div");
-    list.className = "grid270";
-    const people = r.people, selected = /* @__PURE__ */ new Set();
-    let shown = [], busy2 = false;
-    const count = () => {
-      send.textContent = "Zapro\u015B wybranych \xB7 " + selected.size;
-      send.disabled = busy2 || !selected.size || selected.size > 50;
-      all.disabled = busy2 || !shown.length || shown.length > 50;
-    };
-    function paint() {
-      if (busy2) return;
-      list.replaceChildren();
-      selected.clear();
-      shown = [];
-      const bounds = pairs.map(({ key: key2, low, high }) => [key2, val(low), val(high)]);
-      if (pairs.some(({ low, high }) => !low.validity.valid || !high.validity.valid) || bounds.some(([, l, h]) => l !== null && h !== null && l > h)) {
-        report.textContent = "Sprawd\u017A zakresy. Warto\u015B\u0107 \u201Eod\u201D nie mo\u017Ce przekracza\u0107 \u201Edo\u201D.";
-        count();
-        return;
-      }
-      const matches = people.filter((p) => inRanges278(p, bounds) && (p.display + " " + p.games).toLowerCase().includes(search.value.trim().toLowerCase()));
-      for (const p of matches) {
-        const row = el2(list, "label");
-        row.className = "card270";
-        const box2 = el2(row, "input");
-        box2.type = "checkbox";
-        const status2 = p.applied?.includes(choice.value) ? "Zg\u0142oszenie z\u0142o\u017Cone" : p.invited?.includes(choice.value) ? "Zaproszono" : "";
-        box2.disabled = !!status2;
-        if (!status2) shown.push(p);
-        box2.onchange = () => {
-          if (box2.checked) selected.add(p.id);
-          else selected.delete(p.id);
-          count();
-        };
-        el2(row, "strong", p.display + " \xB7 " + p.games + (status2 ? " \xB7 " + status2 : ""));
-        for (const [key2, name] of fields2) el2(row, "small", name + " \xB7 " + (p[key2] ?? "brak danych"));
-      }
-      report.textContent = "Pasuje " + matches.length + " z " + people.length + " \xB7 do zaproszenia " + shown.length + " \xB7 maksymalnie 50 naraz";
-      count();
-    }
-    filters2.oninput = search.oninput = choice.onchange = paint;
-    clear.onclick = () => {
-      for (const p of pairs) p.low.value = p.high.value = "";
-      search.value = "";
       paint();
-    };
-    all.onclick = () => {
-      const mark = selected.size !== shown.length;
-      list.querySelectorAll("input:enabled").forEach((b) => {
-        if (b.checked !== mark) b.click();
-      });
-    };
-    send.onclick = async () => {
-      if (busy2 || !selected.size || selected.size > 50 || !confirm("Wys\u0142a\u0107 zaproszenia do " + selected.size + " tw\xF3rc\xF3w? " + choice.selectedOptions[0].text)) return;
-      const kits = [...selected], id = choice.value;
-      busy2 = true;
-      host2.inert = true;
-      count();
-      try {
-        const reply = await request("invite", { id, kits });
-        if (!reply?.ok) throw Error();
-        for (const p of people) if (kits.includes(p.id)) (p.invited ??= []).push(id);
-        result.textContent = "Nowe zaproszenia \xB7 " + reply.added + " z " + kits.length + ". Powt\xF3rki s\u0105 pomijane.";
-      } catch {
-        fail();
-      } finally {
-        busy2 = false;
-        host2.inert = false;
-        paint();
-        result.scrollIntoView({ block: "nearest" });
-      }
-    };
-    paint();
-  }).catch(fail);
-}
+    }).catch(fail);
+  }
+  return __toCommonJS(selection278_exports);
+})();
 
+const {selection278}=Selection282;
 // ../src/shared/thread278.ts
 var next278 = {
   pending: "Firma mo\u017Ce wskaza\u0107 tw\xF3rc\u0119. Ostateczn\u0105 decyzj\u0119 podejmuje DaCrew.",

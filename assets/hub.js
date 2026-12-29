@@ -17,7 +17,7 @@ const connectWait =
 let connect = connectReady;
 async function resolveConnectCta() {
   try {
-    const { connectAccount } = await import("/assets/account250.js?v=2.7.8");
+    const { connectAccount } = await import("/assets/account250.js?v=2.8.2");
     await connectAccount(false);
     connect = connectReady;
   } catch (err) {
@@ -308,7 +308,7 @@ async function load(offset = 0) {
     feed = await r.json();
     try {
       if ((page === "galeria" || nick) && feed.clips.length){
-        const {connectAccount} = await import("/assets/account250.js?v=2.7.8");
+        const {connectAccount} = await import("/assets/account250.js?v=2.8.2");
         client = (await connectAccount())?.client;
         member = client ? await studio(client, "get").catch(() => null) : null;
       }
