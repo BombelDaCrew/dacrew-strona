@@ -9,7 +9,7 @@ var r = sessionStorage.getItem(`dacrew-connect-proba`) === `1`,
 if (i && o) {
   (a && (a.hidden = !0), (o.hidden = !1));
   let { startConnect: e } = await t(async () => {
-    let { startConnect: t } = await import("./connect-client-tPBgaxlO.js?v=2.7.6");
+    let { startConnect: t } = await import("./connect-client-tPBgaxlO.js?v=2.7.8");
     return { startConnect: t };
   }, []);
   const session = document.getElementById("connect-session");
@@ -28,7 +28,7 @@ if (i && o) {
     title.textContent = "Twoje konto Connect";
     panel.textContent = "Wczytuję wizytówkę…";
     try {
-      const { siteClient } = await import("./connect-client-tPBgaxlO.js?v=2.7.6");
+      const { siteClient } = await import("./connect-client-tPBgaxlO.js?v=2.7.8");
       const { mount } = await import("./studio.js");
       if (!session.hidden) await mount(siteClient);
     } catch {

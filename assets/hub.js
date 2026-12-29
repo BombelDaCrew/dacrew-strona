@@ -17,7 +17,7 @@ const connectWait =
 let connect = connectReady;
 async function resolveConnectCta() {
   try {
-    const { connectAccount } = await import("/assets/account250.js?v=2.7.6");
+    const { connectAccount } = await import("/assets/account250.js?v=2.7.8");
     await connectAccount(false);
     connect = connectReady;
   } catch (err) {
@@ -296,7 +296,7 @@ async function load(offset = 0) {
     await resolveConnectCta();
     awards ??= await fetch("/assets/awards.json").then((r) => r.json());
     if (page === "osiagniecia") return catalogue();
-    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=2.7.6");
+    const { apiOrigin, publishable, createClient } = await import("./connect-client-tPBgaxlO.js?v=2.7.8");
     const r = await fetch(apiOrigin + "/rest/v1/rpc/dacrew_showcase", {
       method: "POST",
       headers: { apikey: publishable, "content-type": "application/json" },
@@ -308,7 +308,7 @@ async function load(offset = 0) {
     feed = await r.json();
     try {
       if ((page === "galeria" || nick) && feed.clips.length){
-        const {connectAccount} = await import("/assets/account250.js?v=2.7.6");
+        const {connectAccount} = await import("/assets/account250.js?v=2.7.8");
         client = (await connectAccount())?.client;
         member = client ? await studio(client, "get").catch(() => null) : null;
       }

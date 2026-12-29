@@ -54,17 +54,6 @@ function ensureLeft() {
   }
 }
 
-function parkBoardChrome() {
-  const left = document.getElementById("community-left");
-  const right = document.getElementById("community-right");
-  const nav = document.getElementById("boardNav");
-  const aside = document.getElementById("boardAside");
-  const activity = document.querySelector("#community260 .socActivity");
-  if (left && nav && nav.parentElement !== left) left.append(nav);
-  if (right && activity && !right.contains(activity)) right.prepend(activity);
-  else if (right && aside && !right.contains(aside)) right.append(aside);
-}
-
 function ensureSide() {
   if (!content || document.getElementById("community-right")) return;
   const side = document.createElement("aside");
@@ -271,7 +260,7 @@ function layout() {
   ensureHero();
   ensureLeft();
   ensureSide();
-  parkBoardChrome();
+  // Board controls must remain inside the event delegation root.
   refreshSide();
   ensureChatChrome();
   ensureThreadBar();

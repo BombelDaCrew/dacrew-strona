@@ -295,6 +295,25 @@ body .release-list{display:block}
 .seriesGroup .release:target{border-color:#ffa467}
 .seriesGroup .release li{margin:10px 0;line-height:1.55}
 .seriesGroup .release h2{font-size:clamp(1.22rem,3vw,1.8rem)}
+.dc270 .thread278{border:1px solid var(--edge);border-radius:12px;background:#171522;padding:12px;margin:10px 0}
+.dc270 .thread278 summary{cursor:pointer;color:#dfceff;font-weight:700}
+.dc270 .thread278 small{display:block}.dc270 [data-history]{max-height:290px;overflow:auto;display:grid;gap:6px;margin:10px auto}
+.dc270 [data-history] article{padding:8px 12px;border-radius:12px;background:#2e293c;width:92%}
+.dc270 [data-history] .sent278{justify-self:end;background:#42305c}
+.dc270 [data-history] p{white-space:pre-wrap;color:#fff;overflow-wrap:anywhere}
+.dc270 .thread278 form{display:grid;grid-template-columns:1fr;gap:6px}
+.dc270 [data-phase]>.brief270:first-of-type{color:#ffc999}
+.dc270 .grid270:has([data-phase]){grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.dc270 [data-bar] .row270{gap:6px;padding:8px 0}.dc270 [data-bar] button{flex:1 1 auto}
+@media print{.dc270 .thread278{display:none!important}}
+.dc270 [data-selection] fieldset{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0}
+.dc270 [data-selection] fieldset label{flex:1}
+.dc270 [data-selection] legend{color:#debaff;font-weight:650}
+.dc270 [data-selection] label.card270{display:grid;grid-template-columns:24px 1fr;gap:6px;cursor:pointer}
+.dc270 [data-selection] label.card270 small{grid-column:2;margin:0}
+.dc270 [data-selection] input[type=checkbox]{width:19px;height:19px}
+.dc270 [data-selection] label.card270:has(:checked){border-color:#ffb377;background:#392c43}
+.dc270{box-sizing:border-box}
 /* Connect 276 */
 .network276{max-width:100%;margin-bottom:12px;min-width:0;overflow-wrap:anywhere;line-height:1.55;color:#f5efff}
 .network276 :is(.nTabs,.nActions){display:flex;flex-flow:row wrap;gap:6px;margin-block:8px}
