@@ -1,5 +1,5 @@
 /* Warstwa wizualna portalu i wielu okien czatu. Nie zmienia RPC, sesji ani wysyłki. */
-import { createChatDock, enforceLimit, snapshotWindow } from "./chat-dock.js";
+import { createChatDock, enforceLimit, snapshotWindow } from "./chat-dock.js?v=2";
 
 const session = document.getElementById("connect-session");
 const bubble = document.getElementById("connect-chat-bubble");
@@ -32,16 +32,33 @@ function findWindow(id) {
   return windows.find((w) => w.id === id);
 }
 
-function rememberActive(state = "open") {
+function isMobileChat() {
+  return window.matchMedia("(max-width: 979px)").matches;
+}
+
+function rememberActive(state, { create = false } = {}) {
   if (!sessionOpen() || !live) return;
   const room = activeRoom();
   const existing = findWindow(room.id);
-  const entry = existing || { id: room.id, title: room.title, html: "", state, expanded: false, touched: Date.now() };
+  if (!existing && !create && state == null) return;
+  const entry = existing || {
+    id: room.id,
+    title: room.title,
+    html: "",
+    state: state || "open",
+    expanded: false,
+    touched: Date.now(),
+  };
   entry.title = room.title;
   entry.html = liveHtml();
-  entry.state = state;
+  if (state) entry.state = state;
   entry.touched = Date.now();
   if (!existing) windows.push(entry);
+}
+
+function syncMobileWorkspace(open) {
+  if (!isMobileChat() || !workspace) return;
+  workspace.classList.toggle("is-open", Boolean(open));
 }
 
 function ensureLiveBar() {
@@ -62,6 +79,7 @@ function ensureLiveBar() {
 
 function renderDock() {
   if (!sessionOpen() || !live) {
+    if (live?.parentElement === dock) workspace?.append(live);
     dock.hidden = true;
     pills.hidden = true;
     dock.replaceChildren();
@@ -69,14 +87,14 @@ function renderDock() {
     return;
   }
   const room = activeRoom();
-  rememberActive(findWindow(room.id)?.state === "min" ? "open" : findWindow(room.id)?.state || "open");
+  if (findWindow(room.id)) rememberActive();
   enforceLimit(windows, room.id);
   const active = findWindow(room.id);
-  if (active) active.state = active.state === "closed" ? "open" : active.state;
 
+  if (live.parentElement === dock) workspace?.append(live);
   dock.replaceChildren();
   pills.replaceChildren();
-  const mobile = window.matchMedia("(max-width: 979px)").matches;
+  const mobile = isMobileChat();
   const open = windows.filter((w) => w.state === "open");
   const showLive = active && active.state === "open" && !workspace?.classList.contains("people-tab");
 
@@ -108,19 +126,21 @@ function renderDock() {
   pills.hidden = pills.childElementCount === 0;
   if (bubble) bubble.hidden = true;
   session.classList.toggle("chat-min", Boolean(active && active.state === "min"));
-  session.classList.toggle("chat-closed", windows.every((w) => w.state === "closed") || !windows.length);
+  session.classList.toggle("chat-closed", !active || active.state === "closed" || windows.every((w) => w.state === "closed"));
+  if (mobile) syncMobileWorkspace(Boolean(showLive));
 }
 
 function setChat(state) {
   if (!session || syncing) return;
   syncing = true;
-  rememberActive(state === "open" ? "open" : state);
+  rememberActive(state === "open" ? "open" : state, { create: true });
   const current = findWindow(activeRoom().id);
   if (current) current.state = state;
   if (state === "closed" && current) {
     const idx = windows.indexOf(current);
     if (idx >= 0) windows.splice(idx, 1);
   }
+  if (state !== "open") syncMobileWorkspace(false);
   renderDock();
   syncing = false;
 }
@@ -129,8 +149,8 @@ function openChat() {
   if (!sessionOpen()) return;
   const current = findWindow(activeRoom().id);
   if (current) current.state = "open";
-  else rememberActive("open");
-  if (window.matchMedia("(max-width: 979px)").matches) workspace?.classList.add("is-open");
+  else rememberActive("open", { create: true });
+  syncMobileWorkspace(true);
   renderDock();
 }
 
@@ -144,7 +164,7 @@ async function focusRoom(id) {
     live?.querySelector("textarea")?.focus();
     return;
   }
-  rememberActive(findWindow(room.id)?.state || "open");
+  rememberActive(findWindow(room.id)?.state || "open", { create: true });
   const target = findWindow(id);
   if (target) target.state = "open";
   switching = true;
@@ -152,7 +172,7 @@ async function focusRoom(id) {
   button?.click();
   switching = false;
   window.setTimeout(() => {
-    rememberActive("open");
+    rememberActive("open", { create: true });
     renderDock();
     live?.querySelector("textarea")?.focus();
   }, 80);
@@ -160,6 +180,9 @@ async function focusRoom(id) {
 
 document.getElementById("connect-chat-min")?.addEventListener("click", () => setChat("min"));
 document.getElementById("connect-chat-close")?.addEventListener("click", () => setChat("closed"));
+document.getElementById("connect-back")?.addEventListener("click", () => {
+  if (isMobileChat()) setChat("closed");
+});
 bubble?.addEventListener("click", openChat);
 
 live?.addEventListener("click", (ev) => {
@@ -227,7 +250,9 @@ if (session) {
       session.classList.remove("chat-min", "chat-closed");
       return;
     }
-    if (!windows.length) rememberActive("open");
+    if (!windows.length && !session.classList.contains("chat-closed")) {
+      rememberActive("open", { create: true });
+    }
     renderDock();
   }).observe(session, { attributes: true, attributeFilter: ["hidden"] });
 }
@@ -236,13 +261,21 @@ const messages = document.getElementById("connect-messages");
 if (messages) {
   new MutationObserver(() => {
     if (!sessionOpen() || syncing) return;
-    rememberActive(findWindow(activeRoom().id)?.state || "open");
+    const current = findWindow(activeRoom().id);
+    if (current) rememberActive();
   }).observe(messages, { childList: true, subtree: true });
 }
 
 if (workspace) {
   new MutationObserver(() => {
     if (syncing || !sessionOpen()) return;
+    if (isMobileChat() && !workspace.classList.contains("is-open") && !workspace.classList.contains("people-tab")) {
+      const current = findWindow(activeRoom().id);
+      if (current?.state === "open") {
+        setChat("closed");
+        return;
+      }
+    }
     renderDock();
   }).observe(workspace, { attributes: true, attributeFilter: ["class"] });
 }

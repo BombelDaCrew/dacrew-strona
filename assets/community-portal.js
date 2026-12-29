@@ -1,5 +1,5 @@
 /* Warstwa wizualna /community/. Nie zmienia RPC, sesji ani wysyłki. */
-import { createChatDock, enforceLimit, snapshotWindow } from "./chat-dock.js";
+import { createChatDock, enforceLimit, snapshotWindow } from "./chat-dock.js?v=2";
 
 const content = document.getElementById("dc-content");
 const page = location.pathname.split("/")[1];
@@ -144,8 +144,16 @@ function ensureThreadBar() {
     if (current) current.expanded = !current.expanded;
     net.classList.toggle("is-expanded", Boolean(current?.expanded));
   });
-  bar.querySelector('[data-community-chat="min"]')?.addEventListener("click", () => setChat("min"));
-  bar.querySelector('[data-community-chat="close"]')?.addEventListener("click", closeThread);
+  bar.querySelector('[data-community-chat="min"]')?.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    minimizeThread();
+  });
+  bar.querySelector('[data-community-chat="close"]')?.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    closeThread();
+  });
 }
 
 function activeGroupId() {
@@ -172,8 +180,8 @@ function renderGroupDock() {
   const activeId = activeGroupId();
   enforceLimit(groupWindows, activeId);
   chatDock.dock.querySelectorAll(".dc-chat-window").forEach((node) => node.remove());
-  chatDock.pills.replaceChildren();
   if (!threadOpen()) {
+    if (chatDock.pills.childElementCount) chatDock.pills.replaceChildren();
     chatDock.dock.hidden = true;
     chatDock.pills.hidden = true;
     return;
@@ -184,15 +192,27 @@ function renderGroupDock() {
       chatDock.dock.append(snapshotWindow(entry));
     }
   }
-  for (const entry of groupWindows.filter((w) => w.state === "min")) {
-    const pill = document.createElement("button");
-    pill.type = "button";
-    pill.dataset.chatId = entry.id;
-    pill.textContent = entry.title;
-    chatDock.pills.append(pill);
+  const minimized = groupWindows.filter((w) => w.state === "min");
+  if (chatState === "min" && !minimized.length) {
+    const current = groupWindows.find((w) => w.id === activeId);
+    if (current) minimized.push(current);
   }
-  chatDock.dock.hidden = false;
-  chatDock.pills.hidden = chatDock.pills.childElementCount === 0;
+  const pillKey = minimized.map((entry) => `${entry.id || activeId}:${entry.title}`).join("|");
+  if (chatDock.pills.dataset.key !== pillKey) {
+    chatDock.pills.replaceChildren();
+    for (const entry of minimized) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.dataset.chatId = entry.id || activeId;
+      pill.textContent = entry.title;
+      chatDock.pills.append(pill);
+    }
+    chatDock.pills.dataset.key = pillKey;
+  }
+  const hideDock = chatState === "min" || chatState === "closed";
+  if (chatDock.dock.hidden !== hideDock) chatDock.dock.hidden = hideDock;
+  const hidePills = chatDock.pills.childElementCount === 0;
+  if (chatDock.pills.hidden !== hidePills) chatDock.pills.hidden = hidePills;
   if (net) {
     net.classList.add("is-active");
     const current = groupWindows.find((w) => w.id === activeId);
@@ -225,10 +245,23 @@ async function focusGroup(id) {
   }, 160);
 }
 
+function minimizeThread() {
+  const id = activeGroupId() || document.querySelector(".network276 .nBody h3")?.textContent?.trim();
+  rememberGroup(id, document.querySelector(".network276 .nBody h3")?.textContent?.trim(), "min");
+  setChat("min");
+  renderGroupDock();
+}
+
 function closeThread() {
   const back = document.querySelector('.network276 button[data-do="refresh"]');
   if (back && /Wróć|Wr/.test(back.textContent || "")) back.click();
+  const id = activeGroupId();
+  if (id) {
+    const idx = groupWindows.findIndex((w) => w.id === id);
+    if (idx >= 0) groupWindows.splice(idx, 1);
+  }
   setChat("closed");
+  renderGroupDock();
 }
 
 function setChat(state) {
@@ -241,7 +274,7 @@ function setChat(state) {
   document.body.classList.toggle("community-chat-min", state === "min");
   document.body.classList.toggle("community-chat-closed", state === "closed");
   if (dock) dock.hidden = openThread || state !== "open";
-  if (bubble) bubble.hidden = state === "open";
+  if (bubble) bubble.hidden = state === "open" || (state === "min" && openThread);
 }
 
 function openChat() {
@@ -265,7 +298,11 @@ function layout() {
   ensureChatChrome();
   ensureThreadBar();
   if (threadOpen()) {
-    rememberGroup(activeGroupId() || document.querySelector(".network276 .nBody h3")?.textContent?.trim(), document.querySelector(".network276 .nBody h3")?.textContent?.trim(), chatState === "min" || chatState === "closed" ? chatState : "open");
+    rememberGroup(
+      activeGroupId() || document.querySelector(".network276 .nBody h3")?.textContent?.trim(),
+      document.querySelector(".network276 .nBody h3")?.textContent?.trim(),
+      chatState === "min" || chatState === "closed" ? chatState : "open",
+    );
     renderGroupDock();
   } else renderGroupDock();
   if (threadOpen() && chatState !== "min" && chatState !== "closed") setChat("open");
@@ -275,7 +312,7 @@ function layout() {
     document.body.classList.remove("community-thread-open", "community-chat-open", "community-chat-min", "community-chat-closed");
   } else setChat(chatState === "idle" ? "closed" : chatState);
   const bubble = document.getElementById("community-chat-bubble");
-  if (bubble && chatState !== "open") bubble.hidden = false;
+  if (bubble && chatState !== "open") bubble.hidden = chatState === "min" && threadOpen();
   syncing = false;
 }
 
@@ -333,7 +370,15 @@ chatDock.dock.addEventListener("click", (ev) => {
 
 chatDock.pills.addEventListener("click", (ev) => {
   const id = ev.target.closest("button")?.dataset.chatId;
-  if (id) focusGroup(id);
+  if (!id) return;
+  if (activeGroupId() === id && threadOpen()) {
+    const entry = groupWindows.find((w) => w.id === id);
+    if (entry) entry.state = "open";
+    setChat("open");
+    renderGroupDock();
+    return;
+  }
+  focusGroup(id);
 });
 
 layout();

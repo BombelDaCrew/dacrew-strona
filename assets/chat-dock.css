@@ -112,6 +112,7 @@
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
+  touch-action: manipulation;
 }
 
 .dc-chat-window .dc-chat-messages,
@@ -217,7 +218,7 @@
 
 #dc-chat-pills button {
   max-width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 0;
   border-radius: 999px;
@@ -231,13 +232,21 @@
   box-shadow: 0 10px 30px #00000066;
 }
 
+#connect-session.chat-min #connect-thread,
+#connect-session.chat-closed #connect-thread {
+  display: none !important;
+}
+
 @media (max-width: 979px) {
   #dc-chat-dock {
-    left: 0;
-    right: 0;
-    bottom: calc(68px + env(safe-area-inset-bottom));
+    top: env(safe-area-inset-top, 0px);
+    left: env(safe-area-inset-left, 0px);
+    right: env(safe-area-inset-right, 0px);
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     max-width: none;
+    height: auto;
     gap: 0;
+    align-items: stretch;
   }
 
   .dc-chat-window,
@@ -247,9 +256,88 @@
   #dc-chat-dock #connect-thread.is-expanded,
   #dc-chat-dock .network276.is-expanded {
     width: 100%;
-    height: 82vh;
-    max-height: calc(100vh - 120px);
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     border-radius: 18px 18px 0 0;
+  }
+
+  .dc-chat-bar,
+  .connect-chat-bar,
+  .community-chat-bar {
+    flex: none;
+    min-height: 52px;
+    padding: 6px 8px;
+  }
+
+  .dc-chat-tools button,
+  .connect-chat-tools button,
+  .community-chat-tools button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  #connect-back,
+  #dc-chat-dock .network276 button[data-do="refresh"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  #connect-thread .connect-messages,
+  #dc-chat-dock .nThread,
+  #dc-chat-dock .nBody {
+    min-height: 0;
+  }
+
+  #connect-thread .connect-messages {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #connect-thread .connect-form,
+  .network276 .nBody form,
+  .dc-chat-window .dc-chat-compose {
+    flex: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  #connect-thread .connect-form textarea,
+  .network276 .nBody textarea,
+  .dc-chat-window textarea {
+    min-height: 56px;
+  }
+
+  #dc-chat-dock .network276 {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #dc-chat-dock .network276 .nBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #dc-chat-dock .network276 .nBody > button,
+  #dc-chat-dock .network276 .nBody > h3,
+  #dc-chat-dock .network276 .nBody > form,
+  #dc-chat-dock .network276 .nBody > .nPeers {
+    flex: none;
+  }
+
+  #dc-chat-dock .network276 .nThread {
+    flex: 1 1 auto;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .connect-body,
@@ -261,6 +349,6 @@
 
   #dc-chat-pills {
     right: 12px;
-    bottom: calc(78px + env(safe-area-inset-bottom));
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
 }
