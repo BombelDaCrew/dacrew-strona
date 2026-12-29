@@ -1092,3 +1092,34 @@ body.dc-page:has(> main.business271) .steps271 { grid-template-columns: repeat(4
   .steps271,
   body.dc-page.business-auth .steps271 { grid-template-columns: 1fr; }
 }
+
+/* Filtry zaproszeń: kolumny mieszczą się w karcie, także przy trzech polach obok siebie. */
+#kampanie-admin .dc270 [data-selection],
+#business-panel.dc270 [data-selection],
+.dc270.dc-admin [data-selection] {
+  max-width: 100%;
+  min-width: 0;
+}
+#kampanie-admin .dc270 [data-selection] > .grid270,
+#business-panel.dc270 [data-selection] > .grid270,
+.dc270.dc-admin [data-selection] > .grid270 {
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+#kampanie-admin .dc270 [data-selection] fieldset,
+#business-panel.dc270 [data-selection] fieldset,
+.dc270.dc-admin [data-selection] fieldset {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+#kampanie-admin .dc270 [data-selection] fieldset input,
+#business-panel.dc270 [data-selection] fieldset input,
+.dc270.dc-admin [data-selection] fieldset input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
