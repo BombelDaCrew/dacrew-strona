@@ -27,7 +27,8 @@
 .dc-page main:has(#administracja),
 .dc-page main:has(#cc262:not([hidden])),
 .dc-page main:has(#kampanie-admin),
-.dc-page main:has(.dc-admin-fold) {
+.dc-page main:has(.dc-admin-fold),
+.dc-page main:has(#firmy .creator270) {
   width: min(96%, 1240px);
 }
 
@@ -108,7 +109,8 @@ body:has(> main.business271) .practice271 button {
 .dc-admin-fold,
 #kampanie-admin,
 #administracja,
-.media275.dc-admin-fold {
+.media275.dc-admin-fold,
+#firmy:has(.creator270) {
   background: var(--adm-card) !important;
   border: 1px solid var(--adm-line) !important;
   border-radius: var(--adm-radius) !important;
@@ -120,7 +122,8 @@ body:has(> main.business271) .practice271 button {
 .dc-admin-fold > summary,
 #kampanie-admin > summary,
 #administracja > summary,
-.media275.dc-admin-fold > summary {
+.media275.dc-admin-fold > summary,
+#firmy:has(.creator270) > summary {
   color: var(--adm-ink) !important;
   font-size: 18px !important;
   font-weight: 750;
@@ -732,7 +735,20 @@ body:has(> main.business271) .practice271 button {
 #kampanie-admin .dc270 .reject270 h3 { margin-top: 8px; }
 #kampanie-admin .dc270 .reject270 p,
 #business-panel.dc270 .reject-filter { color: var(--adm-ink); }
-#business-panel.dc270 .reject-filter { margin: 12px 0; }
+#business-panel.dc270 .reject-filter,
+#firmy .dc270 .reject-filter { margin: 12px 0; }
+#firmy .dc270.creator270 { margin-top: 8px; }
+#firmy > summary { font-weight: 700; }
+.dc270.dc-admin code {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--adm-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--adm-ink);
+  overflow-wrap: anywhere;
+}
 
 @media (max-width: 720px) {
   .dc-admin-fold,
@@ -969,14 +985,16 @@ body.dc-page:has(> main.business271) .steps271 { grid-template-columns: repeat(4
   }
   body.dc-page.business-auth .dc-head nav#webnav { display: none; }
   body.dc-page.business-auth { padding-bottom: 24px; }
-  #business-panel.dc270 [data-bar] .row270 {
+  #business-panel.dc270 [data-bar] .row270,
+  #firmy .dc270 [data-bar] .row270 {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 8px;
     padding-bottom: 6px;
   }
-  #business-panel.dc270 [data-bar] button {
+  #business-panel.dc270 [data-bar] button,
+  #firmy .dc270 [data-bar] button {
     flex: 0 0 auto;
     white-space: nowrap;
   }
