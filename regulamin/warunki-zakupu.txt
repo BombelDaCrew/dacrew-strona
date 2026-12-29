@@ -1,0 +1,52 @@
+DaCrew Help Desk | Warunki zakupu licencji w becie
+https://dacrew.pl/regulamin/
+
+Sprzedawca i warunki zakupu
+
+Sprzedawcą i usługodawcą jest Dawid Kozłowski, działający pod nazwą DaCrew. Kontakt w sprawach zamówień, reklamacji i odstąpienia od umowy przez support@dacrew.pl.
+
+Te zasady dotyczą zakupu na dacrew.pl (https://dacrew.pl/oferta/). Zakup jest możliwy tylko wtedy, gdy sklep udostępnia płatność na koncie twórcy. Gdy sprzedaż jest wyłączona, nie można złożyć płatnego zamówienia. Możesz nadal korzystać z bezpłatnego demo lub aktywować otrzymany kod.
+
+49,99 zł brutto jednorazowo to cała cena dostępu kupionego w becie. Brak kosztów dostawy, opłat za wybraną metodę płatności i automatycznego odnowienia. Po zakończeniu bety kupujący zachowuje pełny dostęp do aplikacji bez obowiązku wykupienia abonamentu. Oferta nie obejmuje kosztów internetu, sprzętu ani płatnych usług podmiotów zewnętrznych.
+
+Zamówienie i płatność · Reklamacje · Odstąpienie i zwrot · Pobierz warunki i wzór odstąpienia (https://dacrew.pl/regulamin/warunki-zakupu.txt)
+
+Co otrzymujesz
+
+Otrzymujesz bezterminową, niewyłączną licencję na DaCrew Help Desk dla jednego konta twórcy i jednego stanowiska. Możesz wykorzystywać aplikację do własnych transmisji, także zarobkowych. Nie odsprzedawaj dostępu ani nie udostępniaj danych logowania. Zmieniając komputer, odłącz poprzednią instalację w sekcji „Moje konto”.
+
+Aplikacja wymaga Windows 10 lub 11 w wersji x64, konta DaCrew z potwierdzonym adresem e-mail i internetu do aktywacji i okresowego sprawdzania licencji. Na stronie potrzebujesz aktualnej przeglądarki z JavaScript. Pełna obsługa transmisji wymaga połączenia konta Twitch. Sterowanie OBS wymaga OBS Studio z WebSocket, a obsługa głosu wymaga mikrofonu i składników rozpoznawania mowy. Funkcje zewnętrznych platform zależą od ich dostępności i uprawnień.
+
+Program jest w fazie beta. Sprawdź dostępne funkcje (https://dacrew.pl/funkcje/) i działanie demo przed zakupem. Funkcje opisane jako planowane nie są częścią bieżącej oferty. Informacja o wersji beta nie ogranicza praw z tytułu niezgodności z umową.
+
+Zamówienie, HotPay i aktywacja
+
+1. Zaloguj się na konto twórcy, przejdź do sekcji Dostęp (https://dacrew.pl/konto/#dostep) i sprawdź adres e-mail, produkt i cenę. Jeśli to inne konto, wyloguj się i wybierz właściwe. Przed zamówieniem możesz poprawić dane lub zrezygnować, zamykając stronę.
+
+2. Zapoznaj się z regulaminem i polityką prywatności (https://dacrew.pl/polityka-prywatnosci/#hotpay). Zaznacz akceptację regulaminu i kliknij „Zamawiam i płacę 49,99 zł”. W ten sposób składasz zamówienie z obowiązkiem zapłaty. Umowa zostaje zawarta po przyjęciu zamówienia przez DaCrew, gdy operator potwierdzi skuteczne opłacenie zakupu i DaCrew aktywuje dostęp.
+
+3. Zapłać w złotych w serwisie HotPay. Wybierz dostępną metodę, np. BLIK, i zatwierdź płatność zgodnie z instrukcją banku. Nie podawaj kodu BLIK w DaCrew ani pracownikom pomocy. Operatorem wskazanym na ekranie płatności i potwierdzeniu jest ePłatności sp. z o.o. sp.k. (KRS 0000655383) albo HotPay B2B sp. z o.o. (KRS 0000873149). Obie spółki mają siedzibę przy ul. 27 Stycznia 9, 34-120 Andrychów. Warunki operatora (https://hotpay.pl/umowy-i-regulaminy/).
+
+4. Dostawa jest elektroniczna. DaCrew automatycznie przypisuje licencję do konta po otrzymaniu prawidłowego potwierdzenia zapłaty. Nie wysyłamy fizycznego produktu. Sprawdź stan w sekcji Dostęp, pobierz program i zaloguj się na to samo konto. Potwierdzenie zakupu możesz pobrać na koncie.
+
+Sam powrót ze strony banku nie potwierdza zapłaty. Jeżeli środki pobrano, a licencja nie jest aktywna, nie płać ponownie. Odśwież stan i zgłoś problem na support@dacrew.pl. Gdy płatność została odrzucona i środki nie zostały pobrane, możesz ponowić próbę.
+
+Reklamacje i zgodność z umową
+
+Sprzedawca odpowiada za dostarczenie i zgodność treści oraz usług cyfrowych z umową, w tym za wymagane prawem aktualizacje bezpieczeństwa. Problem z aktywacją, aplikacją, kontem lub rozliczeniem zgłoś na support@dacrew.pl. Pomocne będą e-mail konta, data i numer zamówienia, opis problemu oraz oczekiwane rozwiązanie. Nie podawaj haseł ani danych bankowych. Odpowiedź na reklamację konsumenta otrzymasz e-mailem w ciągu 14 dni od jej otrzymania.
+
+W razie niedostarczenia możesz wezwać sprzedawcę do dostarczenia dostępu, a w przypadkach określonych ustawą odstąpić od umowy. W razie niezgodności możesz żądać nieodpłatnego doprowadzenia do zgodności w rozsądnym czasie i bez nadmiernych niedogodności. Gdy zachodzą ustawowe przesłanki, możesz żądać obniżenia ceny lub odstąpić od umowy. Skorzystanie z pomocy technicznej nie jest warunkiem reklamacji.
+
+Reklamację dotyczącą wykonania usługi płatniczej można też złożyć bezpośrednio u operatora wskazanego na potwierdzeniu. Konsument może skorzystać z pomocy rzecznika konsumentów i informacji o pozasądowym rozwiązywaniu sporów (https://polubowne.uokik.gov.pl/).
+
+Odstąpienie od umowy i zwrot
+
+Konsument może w ciągu 14 dni od zawarcia umowy na odległość odstąpić od niej bez podawania powodu. Wystarczy przed końcem terminu wysłać jednoznaczne oświadczenie, np. na support@dacrew.pl. Nie jest wymagane użycie formularza. Sama prośba o szybką aktywację nie oznacza zrzeczenia się tego prawa.
+
+Po skutecznym odstąpieniu płatny dostęp wygasa. Sprzedawca zwraca należne płatności niezwłocznie, najpóźniej w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności, chyba że wyraźnie zgodzisz się na inny sposób, który nie wiąże się dla Ciebie z kosztami.
+
+Przykładowe oświadczenie
+
+Do Dawida Kozłowskiego, DaCrew, support@dacrew.pl. Niniejszym odstępuję od umowy o dostęp do DaCrew Help Desk zawartej dnia … . Numer zamówienia (jeśli znany) … . Imię i nazwisko … . Adres … . E-mail powiązany z kontem … . Data … . Podpis tylko w przypadku dokumentu papierowego.
+
+Ochrona konsumencka przysługuje również osobom fizycznym prowadzącym działalność gospodarczą w zakresie przewidzianym przepisami. Regulamin nie wyłącza ani nie ogranicza ustawowych praw kupującego.

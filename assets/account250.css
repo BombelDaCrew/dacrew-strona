@@ -334,3 +334,12 @@ body .release-list{display:block}
 
 .network276 .nAvatar{width:53px;height:53px;object-fit:cover;float:left;margin-right:10px;border-radius:50%}
 .network276 .nBanner{width:100%;object-fit:cover;max-height:160px;border-radius:10px;margin-bottom:8px}
+
+#pay .plan251{margin-block:14px 22px;padding:clamp(14px,3vw,24px);border:1px solid #7953a0;border-radius:18px;background:linear-gradient(135deg,#251b3b,#191523)}
+#pay .sale-check{display:flex;align-items:flex-start;gap:12px;line-height:1.55;margin:18px 0}
+#pay .sale-check input{flex:0 0 20px;width:20px;height:20px;margin:2px 0;accent-color:#ff9f56}
+#purchase{width:100%;white-space:normal}
+#purchase:disabled,#buy-beta:disabled{opacity:.6;cursor:not-allowed}
+#purchase-proof,#sale-note,#pay{overflow-wrap:anywhere}
+#purchase-proof small{font-variant-numeric:tabular-nums}
+#dostep{scroll-margin-top:94px}

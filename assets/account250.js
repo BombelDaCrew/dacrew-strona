@@ -1,3 +1,133 @@
+const dcSale=(()=>{
+const product='DaCrew Help Desk · pełny dostęp na stałe'
+const terms='<a href="/regulamin/#zakup" target="_blank" rel="noopener">Warunki sprzedaży</a> · <a href="/polityka-prywatnosci/#hotpay" target="_blank" rel="noopener">Prywatność</a>'
+const support='<a href="mailto:support@dacrew.pl">support@dacrew.pl</a>'
+async function invoke(auth,op,expected){
+ const {data,error}=await auth.functions.invoke('dc-checkout',{
+   body:{op,expected,...(op==='begin'?{accept:'beta-pln-4999'}:{})},
+   signal:AbortSignal.timeout(24000)
+ })
+ if(error || !data?.state)throw Error()
+ return data
+}
+async function offer(auth,account){
+ const button=document.getElementById('buy-beta'),note=document.getElementById('sale-note')
+ if(!button||!note)return
+ if(account?.state==='active'){button.remove();note.textContent='Masz już dostęp. Nie musisz płacić ponownie.';return}
+ try{
+  const result=await invoke(auth,'offer')
+  if(!button.isConnected)return
+  if(result.state!=='available'){
+   button.disabled=true
+   note.textContent='Zakup jest obecnie niedostępny. Nadal możesz aktywować kod lub skorzystać z demo.'
+   return
+  }
+  const link=document.createElement('a')
+  link.className='hot'
+  link.href=account?'/konto/#dostep':'/logowanie/#dostep'
+  link.textContent=account?'Przejdź do licencji':'Zaloguj się, aby kupić'
+  button.replaceWith(link)
+  note.innerHTML='Płatność w HotPay, w tym BLIK. Do pełnej wersji potrzebujesz konta twórcy i połączenia z Twitchem.'
+ }catch{note.textContent='Nie można sprawdzić dostępności zakupu. Odśwież stronę lub sprawdź licencję na koncie.'}
+}
+
+async function receipt(auth,user){
+ const box=document.getElementById('purchase-proof')
+ if(!box||!user)return
+ try{
+  const {doc}=await invoke(auth,'receipt',user)
+  if(!box.isConnected||!doc||doc.total!==4999||doc.currency!=='PLN'||!/^[a-f0-9-]{36}$/.test(doc.order))return
+  const when=new Date(doc.at).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw'})+' (Polska)'
+  box.innerHTML='<p>Płatność potwierdzona · 49,99 zł</p><small></small><p><a class="hot">Pobierz potwierdzenie zakupu</a></p>'
+  box.querySelector('small').textContent=when+' · '+doc.order
+  const link=box.querySelector('a')
+  const content=[product,'Jednorazowo 49,99 PLN brutto · HotPay','Potwierdzono '+when,'Zamówienie '+doc.order,
+   'Dostęp do aplikacji Windows na jednym stanowisku, również po zakończeniu bety. Bez subskrypcji.',
+   'Kontakt i reklamacje: support@dacrew.pl','Warunki i odstąpienie: https://dacrew.pl/regulamin/#zakup',
+   'Potwierdzenie płatności nie jest fakturą.'].join('\r\n')
+  link.href='data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFF'+content)
+  link.download='DaCrew-'+doc.order+'.txt'
+ }catch{box.textContent='Nie udało się sprawdzić historii zakupu. Odśwież stronę, aby spróbować ponownie.'}
+}
+async function payment(auth,user,action,message){
+ const box=document.getElementById('pay')
+ if(!box||!user)return
+ let attempts=0
+ const returning=new URLSearchParams(location.search).has('platnosc')
+ const refresh='<button id="refresh-pay" class="quiet">Sprawdź dostęp</button>'
+ function show({state,order}){
+  if(!box.isConnected)return
+  const retry=()=>action('refresh-pay',()=>location.reload())
+  if(state==='disabled'){
+    box.textContent='Zakup jest obecnie niedostępny. Możesz aktywować darmowy kod poniżej.'
+    return
+  }
+  if(['paid','licensed'].includes(state)){
+   box.innerHTML='<p>Dostęp aktywny. Odśwież konto, aby zobaczyć licencję.</p>'+refresh
+   retry()
+   if(state==='licensed'&&!sessionStorage.getItem('dc-licensed-refresh')){
+    sessionStorage.setItem('dc-licensed-refresh','1')
+    location.reload()
+   }
+   return
+  }
+  sessionStorage.removeItem('dc-licensed-refresh')
+  if(state==='creating'&&attempts>=8)state='retry'
+  if(['pending','creating'].includes(state)||(state==='open'&&returning&&attempts<8)){
+   box.innerHTML='<p>'+(state==='creating'?'Trwa przygotowanie zamówienia. Po 5 minutach można ponowić próbę.':'Czekamy na potwierdzenie z HotPay. Jeśli płatność została zlecona, nie płać ponownie.')+'</p>'+refresh
+   retry()
+   if(attempts++<8)setTimeout(check,4500)
+
+   return
+  }
+  if(!['none','open','canceled','retry'].includes(state)){
+   box.innerHTML='<p>'+(state==='wait'?'Zbyt wiele prób. Spróbuj ponownie za godzinę.':'Zamówienie wymaga sprawdzenia. Nie ponawiaj płatności. Napisz do '+support+'.')+'</p>'+refresh
+   retry()
+   return
+  }
+  const resume=state==='open'
+  box.innerHTML='<section class="plan251"><small class="eyebrow">DaCrew Help Desk · Windows 10/11 x64</small><h3>Pełny dostęp na stałe</h3>'+
+   '<p class="price251">49,99 zł <small>brutto · jednorazowo</small></p>'+
+   '<p>Jedno stanowisko, także po becie. Bez abonamentu. Licencję otrzyma zalogowane konto twórcy po potwierdzeniu wpłaty. Do pełnej obsługi potrzebujesz Twitcha.</p>'+
+   (resume?'<p>Masz otwarte zamówienie. Jeżeli pieniądze już pobrano, sprawdź dostęp zamiast ponawiać płatność.</p>'+refresh:
+    state==='retry'?'<p>Nie odebrano linku. Po 5 minutach od rozpoczęcia spróbuj ponownie.</p>':state==='canceled'?'<p>Poprzednia płatność nie powiodła się.</p>':'')+
+   '<p>W HotPay wybierz BLIK i potwierdź w aplikacji banku. Nie wpisuj kodu BLIK w DaCrew.</p><p>'+terms+'</p>'+
+   '<label class="sale-check"><input id="sale-accept" type="checkbox"> Akceptuję regulamin i zamawiam dostęp na tym koncie. Proszę o aktywację od razu po potwierdzeniu płatności.</label>'+
+   '<button id="purchase" disabled></button></section>'
+  if(resume)retry()
+  const buy=box.querySelector('#purchase'),consent=box.querySelector('#sale-accept')
+  buy.textContent=resume?'Wróć do HotPay · 49,99 zł':'Zamawiam i płacę 49,99 zł'
+  consent.onchange=()=>{buy.disabled=!consent.checked}
+  action('purchase',async()=>{
+   if(!consent.checked||!box.isConnected)return
+   consent.disabled=true
+   attempts=0
+   try{
+    const result=await invoke(auth,'begin',user)
+    if(!box.isConnected)return
+    if(result.state!=='open'){message('');return show(result)}
+    const url=new URL(result.url)
+    if(url.origin!=='https://platnosc.hotpay.pl'||url.username||url.password)throw Error()
+    box.textContent='Przejście do HotPay…'
+    location.assign(url.href)
+   }catch{
+    if(!box.isConnected)return
+    message('')
+    box.innerHTML='<p>Nie potwierdzono przejścia do HotPay. Odśwież stan zamówienia. Nie ponawiaj opłaconej transakcji.</p>'+refresh
+    retry()
+   }
+  })
+ }
+ async function check(){
+  if(!box.isConnected)return
+  try{show(await invoke(auth,'status',user))}
+  catch{if(box.isConnected)box.textContent='Nie można sprawdzić płatności. Odśwież stronę. Kody działają niezależnie.'}
+ }
+ await check()
+}
+
+return {offer,receipt,payment}
+})();
 // ../src/shared/network276.ts
 var labels = { profile: "Odkrywaj", group: "Grupy", event: "Wydarzenia", guide: "Wiedza i us\u0142ugi", reports: "Zg\u0142oszenia" };
 var fields = { game: "Gry", topic: "Tematy", language: "J\u0119zyk", schedule: "Dni i godziny", audience: "\u015Arednia widownia", availability: "Dost\u0119pno\u015B\u0107", style: "Styl i wsp\xF3\u0142prace", experience: "Sta\u017C", gear: "Sprz\u0119t", partner: "Partnerzy", portfolio: "Portfolio", offer: "Oferta", address: "Adres kana\u0142u", rules: "Regulamin", logo: "Symbol grupy", type: "Rodzaj" };
@@ -4520,14 +4650,16 @@ function render() {
   <h2>Jedna p\u0142atno\u015B\u0107 w becie</h2><p class="price251">49,99 z\u0142 <small>brutto \xB7 jednorazowo</small></p>
   <p>Pe\u0142ny dost\u0119p na sta\u0142e, tak\u017Ce po premierze. Bez automatycznego abonamentu.</p>
   <ul><li>SHOT, sterowanie OBS i gry czatu</li><li>Lokalna analiza i monta\u017C klip\xF3w</li><li>Overlay Studio i DaCrew Connect</li></ul>
-  <p class="ux-note"><strong>Sprzeda\u017C wkr\xF3tce.</strong> P\u0142atno\u015Bci s\u0105 wy\u0142\u0105czone. Mo\u017Cesz pobra\u0107 bezp\u0142atne demo albo napisa\u0107 po dost\u0119p.</p>
-  <button id="buy-beta" disabled>Sprzeda\u017C wkr\xF3tce \xB7 49,99 z\u0142</button>
+  <button id="buy-beta" disabled>Kup dostęp · 49,99 zł</button>
+  <p id="sale-note" role="status">Sprawdzam dostępność zakupu…</p>
+  <p><a href="/regulamin/#zakup">Warunki sprzedaży</a> · <a href="/polityka-prywatnosci/#hotpay">Prywatność</a></p>
   <p><a href="/#demo">Pobierz bezp\u0142atne demo</a> \xB7 <a href="https://discord.gg/BQWqXMk94u" rel="noopener noreferrer">Napisz po dost\u0119p</a></p>
   <p>Do pe\u0142nej wersji potrzebujesz konta DaCrew i po\u0142\u0105czenia z Twitchem.</p>
   <a href="/konto/#dostep">${account?.state === "active" ? "Moja licencja" : "Mam kod aktywacyjny"} \u2192</a></section>
   <section><h2>Reprezentujesz mark\u0119?</h2><p>Za\u0142\xF3\u017C bezp\u0142atne konto DaCrew i zg\u0142o\u015B firm\u0119 do weryfikacji. Zaplanuj reklam\u0119 na \u017Cywo, lokowanie produktu lub wsp\xF3\u0142prac\u0119 ambasadorsk\u0105. W panelu zobaczysz zg\u0142oszenia i dowody realizacji.</p><a class="hot" href="/rejestracja/?typ=firma">Przejd\u017A do Strefy firmy \u2192</a></section>
   <div class="tiles"><article><h2>Bezp\u0142atne demo</h2><p>Przetestuj studio bez zak\u0142adania konta.</p><a href="/#demo">Wypr\xF3buj demo \u2192</a></article>
   <article><h2>Po becie</h2><p>Planowane 29,99 z\u0142 miesi\u0119cznie tylko dla nowych klient\xF3w. Dotychczasowe licencje i bezterminowe kody zachowuj\u0105 wa\u017Cno\u015B\u0107.</p></article></div>`);
+    void dcSale.offer(auth,account);
     return;
   }
   if (failed) {
@@ -4606,7 +4738,7 @@ function render() {
     return;
   }
   const active = account.state === "active", inactive = account.state === "inactive";
-  const access = active ? `<p id="valid"></p><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W aktualnej wersji zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p><p class="ux-note">Connect wymaga po\u0142\u0105czonego Twitcha. W aplikacji DaCrew otw\xF3rz zak\u0142adk\u0119 <strong>Konta</strong>, po\u0142\u0105cz kana\u0142 i wr\xF3\u0107 do <a href="/connect/">Connect</a>.</p>
+  const access = active ? `<p id="valid"></p><div id="purchase-proof"></div><a class="hot" href="/#pobierz">Pobierz aktualne wydanie \u2197</a> <button class="quiet" id="copy">Skopiuj link do pobrania na komputer</button><p>W aktualnej wersji zaloguj si\u0119 e-mailem i has\u0142em lub kliknij \u201ESprawd\u017A ponownie\u201D. Po\u0142\u0105czenia platform znajdziesz w zak\u0142adce Konta. Wersja 2.4.x obs\u0142uguje tylko dotychczasowy dost\u0119p Twitch.</p><p class="ux-note">Connect wymaga po\u0142\u0105czonego Twitcha. W aplikacji DaCrew otw\xF3rz zak\u0142adk\u0119 <strong>Konta</strong>, po\u0142\u0105cz kana\u0142 i wr\xF3\u0107 do <a href="/connect/">Connect</a>.</p>
   <h3 id="devices"></h3><div id="machines"></div><small>Od\u0142\u0105czenie zwalnia miejsce. Wcze\u015Bniejsza sesja offline mo\u017Ce dzia\u0142a\u0107 jeszcze przez maksymalnie 48 godzin.</small>` : inactive ? `<div id="pay" role="status"></div><p>Kod daje bezp\u0142atny, bezterminowy dost\u0119p. Aktywacja na stronie wymaga aplikacji 2.5.0 lub nowszej do logowania e-mailem. Wersja 2.4.x korzysta z Twitcha. Sprawd\u017A adres przed aktywacj\u0105.</p>
   <form id="claim-form"><label for="code">Kod aktywacyjny</label><div class="device"><input type="password" id="code" maxlength="43" autocomplete="off" placeholder="4 cyfry lub DC-\u2026"><button id="claim" type="submit">Aktywuj bezp\u0142atnie</button></div></form><a href="/oferta/">Poznaj opcje dost\u0119pu \u2192</a>` : '<p>Skontaktuj si\u0119 z <a href="/pomoc/#brak-dostepu">pomoc\u0105 DaCrew</a>.</p>';
   card("Studio tw\xF3rcy", "Moje konto", who + `<div id="cc262" hidden></div><div id="owner-area"></div><section id="dostep"><h2>Dost\u0119p \xB7 ${states[account.state]}</h2>${access}</section>
@@ -4666,6 +4798,7 @@ function render() {
   }
   if (!el("bound").childElementCount) el("bound").textContent = "Brak po\u0142\u0105czonych platform.";
   if (active) {
+    if(account.tier==="permanent")void dcSale.receipt(auth,account.user);
     el("valid").textContent = account.expires ? "Wa\u017Cna do " + new Date(account.expires).toLocaleDateString("pl-PL") : "Licencja bezterminowa";
     action2("copy", async () => {
       try {
@@ -4678,7 +4811,7 @@ function render() {
     devices();
   }
   if (inactive) {
-    el("pay").textContent = "Sprzeda\u017C jeszcze nie ruszy\u0142a. Mo\u017Cesz aktywowa\u0107 darmowy kod poni\u017Cej.";
+    void dcSale.payment(auth,account.user,action2,message);
     action2("claim", claim);
     el("claim-form")?.addEventListener("submit", (ev) => {
       ev.preventDefault();
@@ -4688,7 +4821,8 @@ function render() {
       if (ev.key === "Enter") el("claim").click();
     };
   }
-  if (sessionStorage.getItem("dc-return") === "connect" && route === "konto") {
+  if(location.hash==="#dostep")el("dostep")?.scrollIntoView();
+  if (sessionStorage.getItem("dc-return") === "connect" && route === "konto" && !location.search.includes("platnosc=") && location.hash!=="#dostep") {
     sessionStorage.removeItem("dc-return");
     location.replace("/connect/");
   }
