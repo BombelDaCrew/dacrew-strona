@@ -51,8 +51,14 @@ function when(value) {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 function photoOk(src) {
-  return /^https:\/\/static-cdn\.jtvnw\.net\/jtv_user_pictures\/[a-z\d_-]+\.(?:png|jpeg|jpg|webp)$/i.test(src || "");
+  return /^https:\/\/static-cdn\.jtvnw\.net\/(?:jtv_user_pictures|user-default-pictures(?:-uv)?)\/[A-Za-z0-9._-]+\.(?:png|jpeg|jpg|webp)$/i.test(src || "");
 }
+function coverOk(src) {
+  return /^data:image\/jpeg;base64,/.test(src || "")
+    || /^https:\/\/nctkegwtgmjdboexmoyg\.supabase\.co\/storage\/v1\/object\/public\/connect-covers\/[0-9a-f-]{36}\/cover\.jpg(?:\?.*)?$/i.test(src || "");
+}
+const COVER_HOST = "https://nctkegwtgmjdboexmoyg.supabase.co";
+const COVER_KEY = "sb_publishable_DjwhHxy9Fu3hTlPkb-0MSA_C0-ozxSl";
 function face(person) {
   const nick = person?.nick || "?";
   if (photoOk(person?.photo)) return `<img class="cs-face" src="${esc(person.photo)}" alt="" referrerpolicy="no-referrer">`;
@@ -86,17 +92,17 @@ async function social(payload) {
 }
 
 function demoStore() {
-  const key = "dc-social-preview";
+  const key = "dc-social-preview-v2";
   const saved = sessionStorage.getItem(key);
   if (saved) return JSON.parse(saved);
   const now = Date.now();
   const data = {
-    me: "1401374462", nick: "bombel_dacrew", photo: "", staff: true,
+    me: "1401374462", nick: "bombel_dacrew", photo: "https://static-cdn.jtvnw.net/jtv_user_pictures/0d60e59f-b56b-4325-a82f-9c3537fe578a-profile_image-300x300.png", staff: true,
     people: [
-      { u: "1401374462", nick: "bombel_dacrew", creator: true, bio: "Klikam w komputer, streamuję i buduję DaCrew — aplikację, która łączy streamerów.", rank: { name: "Twórca" } },
-      { u: "780274278", nick: "dr_alpaka111", creator: false, bio: "Gram i streamuję z ekipą.", rank: { name: "Moderator" } },
-      { u: "1002556857", nick: "fifiklopsikits", creator: false, bio: "Szukam osób do wspólnego live. Gram, gadam i testuję DaCrew na czacie.", rank: { name: "Beta Tester" } },
-      { u: "1403427473", nick: "paplota_", creator: false, bio: "Partner DaCrew.", rank: { name: "Partner" } },
+      { u: "1401374462", nick: "bombel_dacrew", creator: true, photo: "https://static-cdn.jtvnw.net/jtv_user_pictures/0d60e59f-b56b-4325-a82f-9c3537fe578a-profile_image-300x300.png", bio: "Klikam w komputer, streamuję i buduję DaCrew — aplikację, która łączy streamerów.", rank: { name: "Twórca" } },
+      { u: "780274278", nick: "dr_alpaka111", creator: false, photo: "https://static-cdn.jtvnw.net/jtv_user_pictures/9eb71b71-94ff-48a5-8cd1-37bb8aab93e3-profile_image-300x300.png", bio: "Gram i streamuję z ekipą.", rank: { name: "Moderator" } },
+      { u: "1002556857", nick: "fifiklopsikits", creator: false, photo: "https://static-cdn.jtvnw.net/jtv_user_pictures/0373310e-6d0a-43d4-afb1-b64c7ae606fd-profile_image-300x300.jpeg", bio: "Szukam osób do wspólnego live. Gram, gadam i testuję DaCrew na czacie.", rank: { name: "Beta Tester" } },
+      { u: "1403427473", nick: "paplota_", creator: false, photo: "https://static-cdn.jtvnw.net/jtv_user_pictures/de2c0e03-caf0-4e16-b66e-d12c5b1cf0d0-profile_image-300x300.png", bio: "Partner DaCrew.", rank: { name: "Partner" } },
     ],
     posts: [
       { id: "11111111-1111-4111-8111-111111111111", u: "1401374462", body: "Connect ma wyglądać jak miejsce, do którego wchodzisz po streamie: tablica, profil i rozmowa w jednym oknie. Dajcie znać, czy taki układ jest czytelny.", created: new Date(now - 3600000).toISOString(), kind: "post", counts: [18, 4, 2], reaction: 1, comments: [
@@ -113,7 +119,7 @@ function demoStore() {
   sessionStorage.setItem(key, JSON.stringify(data));
   return data;
 }
-function saveDemo(data) { sessionStorage.setItem("dc-social-preview", JSON.stringify(data)); }
+function saveDemo(data) { sessionStorage.setItem("dc-social-preview-v2", JSON.stringify(data)); }
 function personOf(data, id) { return data.people.find((p) => p.u === id) || { u: id, nick: "Twórca" }; }
 function packPost(data, post) {
   const author = personOf(data, post.u);
@@ -261,7 +267,7 @@ function renderFeed() {
 }
 
 function profileForm(profile) {
-  return `<form class="cs-card cs-profile-edit" id="cs-profile-form"><h3>Edytuj profil</h3><label>Opis<textarea name="bio" maxlength="180" rows="3">${esc(profile.person?.bio || "")}</textarea></label><label>O mnie<textarea name="about" maxlength="240" rows="3">${esc(profile.passport?.about || "")}</textarea></label><label>Gry<input name="games" maxlength="80" value="${esc(profile.passport?.games || "")}"></label><label>Link Twitch / YouTube / TikTok<input name="site" maxlength="150" value="${esc(profile.passport?.site || "")}" placeholder="https://twitch.tv/twojkanal"></label><button class="cs-btn-main" type="submit">Zapisz profil</button></form>`;
+  return `<form class="cs-card cs-profile-edit" id="cs-profile-form"><h3>Edytuj profil</h3><label>Opis<textarea name="bio" maxlength="180" rows="3">${esc(profile.person?.bio || "")}</textarea></label><label>O mnie<textarea name="about" maxlength="240" rows="3">${esc(profile.passport?.about || "")}</textarea></label><label>Gry<input name="games" maxlength="80" value="${esc(profile.passport?.games || "")}"></label><label>Link Twitch / YouTube / TikTok<input name="site" maxlength="150" value="${esc(profile.passport?.site || "")}" placeholder="https://twitch.tv/twojkanal"></label><label>Zdjęcie w tle<input class="cs-cover-input" id="cs-cover-file-edit" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="cs-btn" type="button" id="cs-cover-pick-edit">Zmień zdjęcie w tle</button> <button class="cs-btn-main" type="submit">Zapisz profil</button></form>`;
 }
 
 function renderProfile() {
@@ -270,8 +276,9 @@ function renderProfile() {
   const person = profile.person || {};
   const mine = person.u === state.me;
   const tab = state.tab;
-  const cover = profile.passport?.cover && /^data:image\/jpeg;base64,/.test(profile.passport.cover) ? `style="background-image:url('${profile.passport.cover}')"` : "";
-  $("#cs-main").innerHTML = `<article class="cs-profile"><div class="cs-cover" ${cover}></div><div class="cs-profile-head">${face(person)}<div class="cs-who"><h1>${esc(person.nick)}${badge(person)}</h1><p class="cs-muted">${esc(person.bio || profile.siteBio || profile.passport?.about || "Streamer w DaCrew Connect")}</p></div><div class="cs-actions">${mine ? '<button class="cs-btn" type="button" id="cs-edit-profile">Edytuj profil</button>' : `<button class="cs-btn-main cs-btn" type="button" data-follow="${esc(person.u)}" data-v="${profile.following ? "0" : "1"}">${profile.following ? "Obserwujesz" : "Obserwuj"}</button> <button class="cs-btn" type="button" id="cs-write">Napisz</button>`}</div></div><div class="cs-stats"><span>${profile.followers || 0} obserwujących</span><span>${profile.followingCount || 0} obserwuje</span><span>${(profile.friends || []).length} znajomych</span></div><div class="cs-tabs" role="tablist"><button type="button" data-tab="posts" aria-selected="${tab === "posts"}">Posty</button><button type="button" data-tab="about" aria-selected="${tab === "about"}">O mnie</button><button type="button" data-tab="clips" aria-selected="${tab === "clips"}">Klipy</button><button type="button" data-tab="friends" aria-selected="${tab === "friends"}">Znajomi</button></div><div class="cs-profile-body" id="cs-profile-body"></div></article>`;
+  const cover = coverOk(profile.passport?.cover) ? `style="background-image:url('${esc(profile.passport.cover)}')"` : "";
+  const coverBtn = mine ? '<button class="cs-btn cs-cover-btn" type="button" id="cs-cover-pick">Zmień zdjęcie w tle</button><input class="cs-cover-input" id="cs-cover-file" type="file" accept="image/jpeg,image/png,image/webp">' : (state.staff && profile.passport?.cover ? '<button class="cs-btn cs-cover-btn" type="button" id="cs-cover-clear">Usuń zdjęcie w tle</button>' : "");
+  $("#cs-main").innerHTML = `<article class="cs-profile"><div class="cs-cover" ${cover}>${coverBtn}</div><div class="cs-profile-head">${face(person)}<div class="cs-who"><h1>${esc(person.nick)}${badge(person)}</h1><p class="cs-muted">${esc(person.bio || profile.siteBio || profile.passport?.about || "Streamer w DaCrew Connect")}</p></div><div class="cs-actions">${mine ? '<button class="cs-btn" type="button" id="cs-edit-profile">Edytuj profil</button>' : `<button class="cs-btn-main cs-btn" type="button" data-follow="${esc(person.u)}" data-v="${profile.following ? "0" : "1"}">${profile.following ? "Obserwujesz" : "Obserwuj"}</button> <button class="cs-btn" type="button" id="cs-write">Napisz</button>`}</div></div><div class="cs-stats"><span>${profile.followers || 0} obserwujących</span><span>${profile.followingCount || 0} obserwuje</span><span>${(profile.friends || []).length} znajomych</span></div><div class="cs-tabs" role="tablist"><button type="button" data-tab="posts" aria-selected="${tab === "posts"}">Posty</button><button type="button" data-tab="about" aria-selected="${tab === "about"}">O mnie</button><button type="button" data-tab="clips" aria-selected="${tab === "clips"}">Klipy</button><button type="button" data-tab="friends" aria-selected="${tab === "friends"}">Znajomi</button></div><div class="cs-profile-body" id="cs-profile-body"></div></article>`;
   const body = $("#cs-profile-body");
   if (tab === "about") {
     const site = profile.passport?.site;
@@ -333,6 +340,7 @@ async function render() {
     else if (state.route.view === "channels") { renderSimple("Kanały", "Publiczne kanały zostają w czacie Connect.", "/connect/", "Otwórz kanały"); openChat(); }
     else if (state.route.view === "messages") { renderSimple("Wiadomości", "Prywatne rozmowy otwierają się w dotychczasowych oknach czatu.", "/connect/", "Otwórz wiadomości"); openChat(); }
     else { await loadFeed(); renderFeed(); }
+    renderChrome();
     await refreshSide();
     renderRight();
     setStatus("");
@@ -390,6 +398,9 @@ async function onClick(ev) {
   const tab = ev.target.closest("[data-tab]");
   if (tab) { state.tab = tab.dataset.tab; renderProfile(); return; }
   if (ev.target.id === "cs-edit-profile") { state.tab = "about"; renderProfile(); return; }
+  if (ev.target.id === "cs-cover-pick") { $("#cs-cover-file")?.click(); return; }
+  if (ev.target.id === "cs-cover-pick-edit") { $("#cs-cover-file-edit")?.click(); return; }
+  if (ev.target.id === "cs-cover-clear") { await clearCover(state.profile?.person?.u); return; }
   if (ev.target.id === "cs-write") { openChat(); return; }
   if (ev.target.id === "cs-more") { state.pageNo += 1; await loadFeed(false); renderFeed(); return; }
   if (ev.target.id === "cs-me" || ev.target.closest("#cs-me")) { toggleMenu(); return; }
@@ -431,6 +442,88 @@ function toggleMenu() {
   document.body.append(menu);
 }
 
+function sessionPresent() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("dacrew-account-250") || "null");
+    return Boolean(stored?.user?.id && stored?.refresh_token && stored?.access_token);
+  } catch {
+    return false;
+  }
+}
+function companyAccount() {
+  return Boolean(document.querySelector('#dc-user summary')?.textContent?.includes("Konto firmy") || document.querySelector('nav a[href="/konto/"]')?.textContent === "Panel firmy");
+}
+function showGate(kind) {
+  document.documentElement.classList.add("cs-gated");
+  document.body.classList.add("cs-gate");
+  document.body.classList.remove("cs-on", "cs-profile", "cs-crop");
+  const app = $("#cs-app");
+  if (app) app.hidden = true;
+  let card = $("#cs-gate");
+  if (!card) {
+    card = document.createElement("section");
+    card.id = "cs-gate";
+    card.className = "cs-gate-card";
+    document.body.append(card);
+  }
+  const company = kind === "company";
+  card.innerHTML = `<h1>Connect jest tylko dla zalogowanych twórców</h1><p>${company ? "Konto firmy nie ma dostępu do tablicy, profili ani wpisów Connect." : "Zaloguj się kontem twórcy, żeby zobaczyć tablicę, profile i rozmowy."}</p><p><a href="/logowanie/">Zaloguj się</a></p>${company ? '<p class="cs-gate-note"><a href="/konto/">Przejdź do panelu firmy</a></p>' : ""}`;
+}
+function hideGate() {
+  document.documentElement.classList.remove("cs-gated");
+  document.body.classList.remove("cs-gate");
+  $("#cs-gate")?.remove();
+}
+function sessionToken() {
+  try { return JSON.parse(localStorage.getItem("dacrew-account-250") || "null")?.access_token || ""; }
+  catch { return ""; }
+}
+function sessionUid() {
+  try {
+    const token = sessionToken();
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return payload.sub || "";
+  } catch { return ""; }
+}
+async function cropCover(file) {
+  if (!file || file.size > 5 * 1024 * 1024) throw Error("Zdjęcie może mieć najwyżej 5 MB.");
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw Error("Wybierz plik JPG, PNG albo WebP.");
+  const bitmap = await createImageBitmap(file);
+  const width = 1200, height = 360;
+  const scale = Math.max(width / bitmap.width, height / bitmap.height);
+  const sw = width / scale, sh = height / scale;
+  const sx = (bitmap.width - sw) / 2, sy = (bitmap.height - sh) / 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = width; canvas.height = height;
+  canvas.getContext("2d").drawImage(bitmap, sx, sy, sw, sh, 0, 0, width, height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.86));
+  if (!blob || blob.size > 5 * 1024 * 1024) throw Error("Nie udało się przygotować zdjęcia.");
+  return blob;
+}
+async function uploadCover(file) {
+  const blob = await cropCover(file);
+  if (preview) {
+    const data = demoStore();
+    data.cover = await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(blob); });
+    saveDemo(data);
+    return;
+  }
+  const uid = sessionUid();
+  const token = sessionToken();
+  if (!uid || !token) throw Error("Zaloguj się ponownie.");
+  const uploaded = await fetch(`${COVER_HOST}/storage/v1/object/connect-covers/${uid}/cover.jpg`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, apikey: COVER_KEY, "Content-Type": "image/jpeg", "x-upsert": "true" },
+    body: blob,
+  });
+  if (!uploaded.ok) throw Error("Nie udało się zapisać zdjęcia w tle.");
+  await social({ action: "saveCover", cover: `${COVER_HOST}/storage/v1/object/public/connect-covers/${uid}/cover.jpg` });
+}
+async function clearCover(id) {
+  if (!confirm("Usunąć zdjęcie w tle?")) return;
+  await social({ action: "clearCover", id });
+  await render();
+}
 function loggedIn() {
   return Boolean(document.querySelector("#dc-user details, #logout, #connect-session:not([hidden])"));
 }
@@ -442,20 +535,29 @@ function connectReady() {
 async function bootClient() {
   if (preview) {
     const demo = demoStore();
-    state.me = demo.me; state.nick = demo.nick; state.staff = true;
+    state.me = demo.me; state.nick = demo.nick; state.photo = demo.photo; state.staff = true;
     return true;
   }
   const src = [...document.scripts].map((s) => s.src).find((s) => s.includes("account250.js"));
   if (!src) return false;
   const { connectAccount } = await import(src);
-  const connected = await connectAccount(false);
-  if (!connected) return false;
-  state.client = connected.client;
-  return true;
+  try {
+    const connected = await connectAccount(false);
+    if (!connected) return false;
+    state.client = connected.client;
+    return true;
+  } catch (err) {
+    if (/twórcy|firm|BUSINESS/i.test(err.message || "")) showGate(companyAccount() || /firm/i.test(err.message || "") ? "company" : "guest");
+    return false;
+  }
 }
 
 async function mount() {
   if (!["community", "connect"].includes(page)) return;
+  if (preview && params.get("bramka") === "firma") { showGate("company"); return; }
+  if (preview && params.get("bramka") === "gosc") { showGate("guest"); return; }
+  if (!preview && !sessionPresent()) { showGate("guest"); return; }
+  if (!preview && companyAccount()) { showGate("company"); return; }
   if (document.body.classList.contains("cs-on") && $("#cs-app") && !$("#cs-app").hidden) return;
   if (!preview && !loggedIn()) return;
   if (!connectReady() && !preview) return;
@@ -470,6 +572,7 @@ async function mount() {
     });
   }
   if (!await bootClient()) return;
+  hideGate();
   document.body.classList.add("cs-on");
   app.hidden = false;
   await render();
@@ -479,6 +582,15 @@ window.addEventListener("hashchange", () => { if (document.body.classList.contai
 window.addEventListener("dc-connect-cleared", () => {
   document.body.classList.remove("cs-on", "cs-profile", "cs-crop");
   const app = $("#cs-app"); if (app) app.hidden = true;
+  if (!preview) showGate(companyAccount() ? "company" : "guest");
+});
+window.addEventListener("dc-connect-company-gate", () => { if (!preview) showGate("company"); });
+document.addEventListener("change", (ev) => {
+  if (ev.target?.id === "cs-cover-file" || ev.target?.id === "cs-cover-file-edit") {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    uploadCover(file).then(() => render()).catch((err) => setStatus(err.message || "Nie zapisano zdjęcia."));
+  }
 });
 const start = () => { void mount(); };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

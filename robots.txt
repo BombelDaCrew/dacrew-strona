@@ -4,5 +4,7 @@ Disallow: /konto/
 Disallow: /logowanie/
 Disallow: /rejestracja/
 Disallow: /odzyskaj/
+Disallow: /community/
+Disallow: /connect/
 
 Sitemap: https://dacrew.pl/sitemap.xml
