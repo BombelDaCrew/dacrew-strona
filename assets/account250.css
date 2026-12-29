@@ -346,7 +346,7 @@ body .release-list{display:block}
 /* Metrics 282 */
 .dc270 [data-selection]{display:block;min-width:0;max-width:100%;container-type:inline-size}
 .dc270 [data-selection] :is(label,legend,small,strong,b,button,fieldset,select,input){min-width:0;max-width:100%;position:static;overflow-wrap:anywhere;white-space:normal;line-height:1.45;height:auto}
-.dc270 [data-selection] :is(.ranges282,.tools282,.people282,.metrics282){display:grid;align-items:stretch;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr));margin-block:14px}
+.dc270 [data-selection] :is(.ranges282,.tools282,.people282,.metrics282){display:grid;align-items:stretch;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-block:14px}
 .dc270 [data-selection] .range282{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;border-radius:12px;min-inline-size:0}
 .dc270 [data-selection] legend{padding:0 6px;font-size:13px}
 .dc270 [data-selection] .tools282{align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr))}
