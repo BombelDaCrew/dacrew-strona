@@ -332,15 +332,21 @@ body:has(#connect-session:not([hidden])) #connect-app ~ .section {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(68px + env(safe-area-inset-bottom));
+    top: env(safe-area-inset-top, 0px);
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     z-index: 1240;
-    height: 82vh;
+    height: auto;
+    max-height: none;
     display: flex;
     flex-direction: column;
     padding: 12px 12px 10px;
     border-radius: 18px 18px 0 0;
   }
-  #connect-back { display: inline-flex !important; }
+  #connect-back { display: inline-flex !important; min-height: 44px; }
+  #connect-session.chat-min #connect-thread,
+  #connect-session.chat-closed #connect-thread {
+    display: none !important;
+  }
   #connect-thread .connect-messages { flex: 1; max-height: none; }
   #connect-chat-bubble {
     right: 12px;
