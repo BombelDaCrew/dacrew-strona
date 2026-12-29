@@ -287,6 +287,19 @@ function openChat() {
 
 function layout() {
   if (syncing || page !== "community" || !content) return;
+  if (document.body.classList.contains("cs-on")) {
+    ensureChatChrome();
+    ensureThreadBar();
+    if (threadOpen()) {
+      rememberGroup(
+        activeGroupId() || document.querySelector(".network276 .nBody h3")?.textContent?.trim(),
+        document.querySelector(".network276 .nBody h3")?.textContent?.trim(),
+        chatState === "min" || chatState === "closed" ? chatState : "open",
+      );
+      renderGroupDock();
+    } else renderGroupDock();
+    return;
+  }
   syncing = true;
   document.body.classList.add("community-portal");
   content.closest("main")?.classList.add("social260");
