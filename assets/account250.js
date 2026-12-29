@@ -2016,12 +2016,12 @@ function selection278(host2, call, offers, own) {
   const result = el2(host2, "p", "Pobieram dane\u2026");
   result.setAttribute("aria-live", "polite");
   const val = (i) => i.value === "" ? null : i.valueAsNumber;
-  const fail = () => {
-    result.textContent = "Nie potwierdzono operacji. Sprawd\u017A dost\u0119p, stan kampanii i po\u0142\u0105czenie. Od\u015Bwie\u017C przed ponowieniem.";
+  const fail = (why) => {
+    result.textContent = typeof why === "string" && why ? why : "Nie uda\u0142o si\u0119 pobra\u0107 listy tw\xF3rc\xF3w. Sprawd\u017A dost\u0119p i po\u0142\u0105czenie, potem od\u015Bwie\u017C stron\u0119.";
   };
   void request(own ? "own" : "list").then((r) => {
     if (!host2.isConnected) return;
-    if (!r?.ok) return fail();
+    if (!r?.ok || (!own && !Array.isArray(r.people))) return fail();
     result.textContent = "";
     if (own) {
       el2(host2, "h3", "Zasi\u0119g na Twitchu");
@@ -2086,7 +2086,7 @@ function selection278(host2, call, offers, own) {
         count();
         return;
       }
-      const matches = people.filter((p) => inRanges278(p, bounds) && (p.display + " " + p.games).toLowerCase().includes(search.value.trim().toLowerCase()));
+      const matches = people.filter((p) => inRanges278(p, bounds) && ((p.display || "") + " " + (p.games || "")).toLowerCase().includes(search.value.trim().toLowerCase()));
       for (const p of matches) {
         const row = el2(list, "label");
         row.className = "card270";
@@ -2100,10 +2100,10 @@ function selection278(host2, call, offers, own) {
           else selected.delete(p.id);
           count();
         };
-        el2(row, "strong", p.display + " \xB7 " + p.games + (status2 ? " \xB7 " + status2 : ""));
+        el2(row, "strong", (p.display || "Tw\xF3rca") + (p.games ? " \xB7 " + p.games : "") + (status2 ? " \xB7 " + status2 : ""));
         for (const [key2, name] of fields2) el2(row, "small", name + " \xB7 " + (p[key2] ?? "brak danych"));
       }
-      report.textContent = "Pasuje " + matches.length + " z " + people.length + " \xB7 do zaproszenia " + shown.length + " \xB7 maksymalnie 50 naraz";
+      report.textContent = people.length ? "Pasuje " + matches.length + " z " + people.length + " \xB7 do zaproszenia " + shown.length + " \xB7 maksymalnie 50 naraz" : "Brak tw\xF3rc\xF3w do zaproszenia. Lista jest pusta, bo \u017Caden tw\xF3rca nie spe\u0142nia warunk\xF3w widoczno\u015Bci.";
       count();
     }
     filters2.oninput = search.oninput = choice.onchange = paint;

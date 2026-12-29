@@ -306,8 +306,11 @@ body .release-list{display:block}
 .dc270 .grid270:has([data-phase]){grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
 .dc270 [data-bar] .row270{gap:6px;padding:8px 0}.dc270 [data-bar] button{flex:1 1 auto}
 @media print{.dc270 .thread278{display:none!important}}
-.dc270 [data-selection] fieldset{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0}
-.dc270 [data-selection] fieldset label{flex:1}
+.dc270 [data-selection]{max-width:100%;min-width:0}
+.dc270 [data-selection]>.grid270{width:100%;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.dc270 [data-selection] fieldset{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.dc270 [data-selection] fieldset label{flex:1 1 7rem;min-width:0}
+.dc270 [data-selection] fieldset input{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .dc270 [data-selection] legend{color:#debaff;font-weight:650}
 .dc270 [data-selection] label.card270{display:grid;grid-template-columns:24px 1fr;gap:6px;cursor:pointer}
 .dc270 [data-selection] label.card270 small{grid-column:2;margin:0}
