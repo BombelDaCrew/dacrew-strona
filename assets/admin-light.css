@@ -27,7 +27,8 @@
 .dc-page main:has(#administracja),
 .dc-page main:has(#cc262:not([hidden])),
 .dc-page main:has(#kampanie-admin),
-.dc-page main:has(.dc-admin-fold) {
+.dc-page main:has(.dc-admin-fold),
+.dc-page main:has(#firmy .creator270) {
   width: min(96%, 1240px);
 }
 
@@ -103,12 +104,29 @@ body:has(> main.business271) .practice271 button {
   color: var(--adm-ink);
   border-color: var(--adm-line-strong);
 }
+.business271 #account271 section,
+.business271 #bezpieczenstwo {
+  background: #fff;
+  border-color: var(--adm-line);
+  color: var(--adm-ink);
+}
+.business271 #account271 a,
+.business271 #bezpieczenstwo a {
+  color: #4c2f86;
+}
+.business271 #account271 button,
+.business271 #bezpieczenstwo button {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+}
 
 /* Wspólna jasna karta panelu. */
 .dc-admin-fold,
 #kampanie-admin,
 #administracja,
-.media275.dc-admin-fold {
+.media275.dc-admin-fold,
+#firmy:has(.creator270) {
   background: var(--adm-card) !important;
   border: 1px solid var(--adm-line) !important;
   border-radius: var(--adm-radius) !important;
@@ -120,7 +138,8 @@ body:has(> main.business271) .practice271 button {
 .dc-admin-fold > summary,
 #kampanie-admin > summary,
 #administracja > summary,
-.media275.dc-admin-fold > summary {
+.media275.dc-admin-fold > summary,
+#firmy:has(.creator270) > summary {
   color: var(--adm-ink) !important;
   font-size: 18px !important;
   font-weight: 750;
@@ -279,7 +298,7 @@ body:has(> main.business271) .practice271 button {
 .dc270.dc-admin header small,
 #business-panel.dc270 header small,
 #kampanie-admin .dc270 header small {
-  color: #b45309;
+  color: #7a3e0a;
   font-size: 13px;
 }
 .dc270.dc-admin h2,
@@ -314,6 +333,48 @@ body:has(> main.business271) .practice271 button {
 #kampanie-admin .dc270 .brief270 {
   color: var(--adm-ink);
 }
+.dc270.dc-admin [data-phase] > .brief270:first-of-type,
+.dc270.dc-admin .next-step270,
+#business-panel.dc270 [data-phase] > .brief270:first-of-type,
+#business-panel.dc270 .next-step270,
+#kampanie-admin .dc270 [data-phase] > .brief270:first-of-type,
+#kampanie-admin .dc270 .next-step270 {
+  color: #1b1624;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 10px 0;
+  padding: 8px 10px 8px 12px;
+  background: #fff;
+  border-left: 4px solid #4c2f86;
+  border-radius: 0 8px 8px 0;
+}
+.dc270.dc-admin .bid270[data-phase="accepted"] > .next-step270,
+.dc270.dc-admin .bid270[data-phase="proof"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="accepted"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="proof"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="accepted"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="proof"] > .next-step270 {
+  border-left-color: #9a4b0d;
+}
+.dc270.dc-admin .bid270[data-phase="done"] > .next-step270,
+.dc270.dc-admin .bid270[data-phase="settled"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="done"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="settled"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="done"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="settled"] > .next-step270 {
+  border-left-color: #0f8a5f;
+}
+.dc270.dc-admin .bid270[data-phase="declined"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="declined"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="declined"] > .next-step270 {
+  border-left-color: #b42318;
+}
+.dc270.dc-admin .bid270[data-phase="withdrawn"] > .next-step270,
+#business-panel.dc270 .bid270[data-phase="withdrawn"] > .next-step270,
+#kampanie-admin .dc270 .bid270[data-phase="withdrawn"] > .next-step270 {
+  border-left-color: #4a4358;
+}
 .dc270.dc-admin [data-bar],
 #business-panel.dc270 [data-bar],
 #kampanie-admin .dc270 [data-bar] {
@@ -342,6 +403,17 @@ body:has(> main.business271) .practice271 button {
   color: var(--adm-orange-ink);
   border-color: transparent;
   font-weight: 750;
+}
+body.dc-page:has(> main.business271) button:disabled,
+body.dc-page.business-auth button:disabled,
+#firmy .dc270.creator270 button:disabled,
+#kampanie-admin .dc270 button:disabled,
+#business-panel.dc270 button:disabled {
+  opacity: 1;
+  background: #efe8e0;
+  color: #1b1624;
+  border-color: #b7adc8;
+  cursor: not-allowed;
 }
 .dc270.dc-admin .card270,
 .dc270.dc-admin .empty270,
@@ -696,10 +768,55 @@ body:has(> main.business271) .practice271 button {
 /* Przyciski niszczące, gdy mają istniejącą klasę. */
 .dc-admin .danger272,
 #administracja .danger272,
-.risk272 button.danger272 {
+.risk272 button.danger272,
+#kampanie-admin .dc270 summary.danger272,
+#kampanie-admin .dc270 button.danger272 {
   background: var(--adm-danger) !important;
   color: #fff !important;
   border-color: var(--adm-danger) !important;
+}
+#kampanie-admin .dc270 .decide270 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 10px;
+}
+#kampanie-admin .dc270 .decide270 details {
+  flex: 1 1 240px;
+  margin: 0;
+}
+#kampanie-admin .dc270 .decide270 summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  list-style: none;
+}
+#kampanie-admin .dc270 .decide270 summary::-webkit-details-marker { display: none; }
+#kampanie-admin .dc270 .reject270,
+#business-panel.dc270 .reject-filter {
+  background: #fff;
+}
+#kampanie-admin .dc270 .reject270 h3 { margin-top: 8px; }
+#kampanie-admin .dc270 .reject270 p,
+#business-panel.dc270 .reject-filter { color: var(--adm-ink); }
+#business-panel.dc270 .reject-filter,
+#firmy .dc270 .reject-filter { margin: 12px 0; }
+#firmy .dc270.creator270 { margin-top: 8px; }
+#firmy > summary { font-weight: 700; }
+.dc270.dc-admin code {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--adm-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--adm-ink);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 720px) {
@@ -733,4 +850,245 @@ body:has(> main.business271) .practice271 button {
     justify-content: center;
     white-space: normal;
   }
+}
+
+/* Czytelny panel firmy: kroki, formularze, telefon */
+.steps271 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.steps271 li {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--adm-muted);
+  font-size: 13px;
+}
+.steps271 strong { display: block; color: var(--adm-ink); font-size: 14px; }
+.steps271 .now { border-color: var(--adm-orange); background: #fff7ef; }
+.steps271 .done { background: var(--adm-green-soft); }
+.help270, .dc270 .help270, #business-panel .help270 {
+  display: block;
+  font-weight: 450;
+  color: var(--adm-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.next270 {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #fff7ef;
+  border: 1px solid #f0d2b4;
+  border-radius: 12px;
+  color: var(--adm-ink);
+}
+.offer-card {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 0 0 4px;
+}
+.offer-card > b { display: block; font-size: 20px; margin-bottom: 12px; color: var(--adm-ink); }
+.dc-page #business-panel.dc270 section.offer-open,
+#business-panel.dc270 .offer-open {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  color: var(--adm-ink);
+  padding: 18px;
+  margin: 16px 0 0;
+  border-radius: 16px;
+}
+.offer-open h3 { margin-bottom: 6px; color: var(--adm-ink); }
+#business-panel.dc270 .offer-open > p,
+#business-panel.dc270 label.confirm270 {
+  color: var(--adm-ink);
+}
+#business-panel.dc270 form,
+.dc270.dc-admin form {
+  align-items: start;
+}
+#business-panel.dc270 form button.hot270,
+#business-panel.dc270 .biz-form button.hot270,
+#business-panel.dc270 form[data-op="upload"] button.hot270 {
+  grid-column: 1 / -1;
+  width: 100%;
+  justify-content: center;
+  min-height: 50px;
+  font-size: 17px;
+}
+#business-panel.dc270 button.locked270 {
+  opacity: 0.72;
+  cursor: not-allowed;
+  background: var(--adm-soft);
+  color: var(--adm-muted);
+}
+.sum270 {
+  display: block;
+  padding: 14px 16px;
+  background: #fff7ef;
+  border: 1px solid #f0d2b4;
+  border-radius: 12px;
+  color: var(--adm-ink);
+  font-weight: 650;
+}
+.date-pl { position: relative; display: block; }
+.date-pl-text { width: 100%; }
+.date-pl-native {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 46px;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-pl input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.file-pl { position: relative; }
+.file-pl-ui {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 10px;
+  background: #fff;
+}
+.file-pl-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--adm-soft);
+  border: 1px solid var(--adm-line-strong);
+  font-weight: 700;
+}
+.file-pl-name { color: var(--adm-muted); }
+
+/* Logowanie i rejestracja firmy w jasnym stylu */
+body.dc-page.business-auth {
+  background: var(--adm-bg);
+  color: var(--adm-ink);
+}
+body.dc-page.business-auth .dc-head {
+  background: #fff;
+  border-bottom-color: var(--adm-line);
+  color: var(--adm-ink);
+}
+body.dc-page.business-auth .dc-head a,
+body.dc-page.business-auth a { color: #4c2f86; }
+body.dc-page.business-auth .dc-head .dc-logo { color: var(--adm-ink); }
+body.dc-page.business-auth .dc-head .dc-accent,
+body.dc-page.business-auth button,
+body.dc-page.business-auth a.hot {
+  background: var(--adm-orange);
+  color: var(--adm-orange-ink);
+}
+body.dc-page.business-auth #dc-content {
+  background: #fff;
+  border-color: var(--adm-line);
+  box-shadow: var(--adm-shadow);
+  color: var(--adm-ink);
+}
+body.dc-page.business-auth h1,
+body.dc-page.business-auth h2,
+body.dc-page.business-auth label,
+body.dc-page.business-auth #credentials label { color: var(--adm-ink); }
+body.dc-page.business-auth .password-toggle {
+  color: var(--adm-ink);
+  background: transparent;
+}
+body.dc-page.business-auth .password-toggle:hover,
+body.dc-page.business-auth .password-toggle:focus-visible {
+  background: var(--adm-soft);
+  color: var(--adm-ink);
+}
+body.dc-page.business-auth p,
+body.dc-page.business-auth small { color: var(--adm-muted); }
+body.dc-page.business-auth .eyebrow { color: var(--adm-purple-text); }
+body.dc-page.business-auth input,
+body.dc-page.business-auth select {
+  background: #fff;
+  color: var(--adm-ink);
+  border-color: var(--adm-line-strong);
+}
+body.dc-page.business-auth .roles271 a {
+  background: #fff;
+  color: var(--adm-ink);
+  border-color: var(--adm-line);
+}
+body.dc-page.business-auth .roles271 a[aria-current="true"] {
+  background: #fff7ef;
+  border-color: var(--adm-orange);
+  color: var(--adm-orange-text);
+}
+body.dc-page.business-auth button.quiet {
+  background: #fff;
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line-strong);
+}
+body.dc-page.business-auth #dc-user summary,
+body.dc-page.business-auth #dc-user a { color: var(--adm-ink); }
+body.dc-page.business-auth:not(:has(> main.business271)) .steps271 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body.dc-page:has(> main.business271) .steps271 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 940px) {
+  body.dc-page.business-auth:has(.dc-head),
+  body.dc-page:has(> main.business271),
+  body.dc-page:has(#firmy .creator270),
+  body.dc-page:has(#kampanie-admin .dc270) {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+  #firmy:has(.creator270),
+  #kampanie-admin,
+  #business-panel.dc270 {
+    margin-bottom: 28px;
+  }
+  #firmy .dc270.creator270,
+  #kampanie-admin .dc270,
+  #business-panel.dc270 {
+    padding-bottom: 40px;
+  }
+  body.dc-page:has(> main.business271) .dc-head nav#webnav,
+  body.dc-page.business-auth .dc-head nav#webnav {
+    background: #fff;
+    border-top-color: var(--adm-line);
+    grid-template-columns: 1fr 1fr;
+  }
+  body.dc-page:has(> main.business271) .dc-head nav a,
+  body.dc-page.business-auth .dc-head nav a {
+    color: var(--adm-ink);
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  body.dc-page.business-auth .dc-head nav#webnav { display: none; }
+  body.dc-page.business-auth { padding-bottom: 24px; }
+  #business-panel.dc270 [data-bar] .row270,
+  #firmy .dc270 [data-bar] .row270 {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  #business-panel.dc270 [data-bar] button,
+  #firmy .dc270 [data-bar] button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .steps271,
+  body.dc-page.business-auth .steps271 { grid-template-columns: 1fr; }
 }
