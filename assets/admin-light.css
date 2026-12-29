@@ -11,7 +11,9 @@
   --adm-line-strong: #b7adc8;
   --adm-orange: #f49449;
   --adm-orange-ink: #2a1608;
+  --adm-orange-text: #9a4b0d;
   --adm-purple: #7c4dff;
+  --adm-purple-text: #4c2f86;
   --adm-purple-soft: #efe8ff;
   --adm-green: #0f8a5f;
   --adm-green-soft: #e5f8ef;
@@ -48,7 +50,7 @@ body.dc-page:has(> main.business271) .dc-head .dc-logo {
 }
 body.dc-page:has(> main.business271) .dc-head nav a[aria-current],
 body.dc-page:has(> main.business271) .dc-head a:not(.dc-accent):hover {
-  color: #c45d12;
+  color: var(--adm-orange-text);
 }
 body.dc-page:has(> main.business271) footer a {
   color: #4c2f86;
@@ -167,7 +169,11 @@ body:has(> main.business271) .practice271 button {
 .cc262 h4 { font-size: 17px; margin: 18px 0 8px; }
 .cc262 p,
 .cc262 small,
-.cc262 output {
+.cc262 output,
+.dc-page #cc262 output,
+.dc-page #cc262 [role="status"],
+.dc-page .cc262.dc-admin output,
+.dc-page .cc262.dc-admin [role="status"] {
   color: var(--adm-muted);
   font-size: 15px;
 }
@@ -369,7 +375,7 @@ body:has(> main.business271) .practice271 button {
 .dc270.dc-admin .price270,
 #business-panel.dc270 .price270,
 #kampanie-admin .dc270 .price270 {
-  color: #c45d12;
+  color: var(--adm-orange-text);
   font-size: 22px;
 }
 .dc270.dc-admin label,
@@ -377,6 +383,22 @@ body:has(> main.business271) .practice271 button {
 #kampanie-admin .dc270 label {
   color: var(--adm-ink);
   font-size: 15px;
+}
+.dc-page #business-panel.dc270 [data-selection] legend,
+.dc-page #kampanie-admin .dc270 [data-selection] legend,
+.dc-page .dc270.dc-admin [data-selection] legend,
+#business-panel.dc270 [data-selection] legend,
+#kampanie-admin .dc270 [data-selection] legend,
+.dc270.dc-admin [data-selection] legend {
+  color: var(--adm-ink);
+  font-weight: 650;
+}
+.dc-page #business-panel.dc270 [data-selection] label.card270:has(:checked),
+.dc-page #kampanie-admin .dc270 [data-selection] label.card270:has(:checked),
+.dc270.dc-admin [data-selection] label.card270:has(:checked) {
+  background: #fff7ef;
+  border-color: var(--adm-orange);
+  color: var(--adm-ink);
 }
 .dc270.dc-admin input:not([type="checkbox"]),
 .dc270.dc-admin textarea,
@@ -493,7 +515,7 @@ body:has(> main.business271) .practice271 button {
   font-size: 15px;
 }
 .crew263.dc-admin header strong {
-  color: #c45d12;
+  color: var(--adm-orange-text);
   font-size: 32px;
 }
 .crew263.dc-admin article,
@@ -665,7 +687,9 @@ body:has(> main.business271) .practice271 button {
   color: #9a4b0d;
 }
 .network276:has([data-do="resolve"]) h3,
-.network276:has([data-do="resolve"]) p {
+.network276:has([data-do="resolve"]) p,
+.dc-page .network276:has([data-do="resolve"]) label,
+.network276:has([data-do="resolve"]) label {
   color: var(--adm-ink);
 }
 
