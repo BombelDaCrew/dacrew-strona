@@ -3,7 +3,12 @@ https://dacrew.pl/regulamin/
 
 Sprzedawca i warunki zakupu
 
-Sprzedawcą i usługodawcą jest Dawid Kozłowski, działający pod nazwą DaCrew. Kontakt w sprawach zamówień, reklamacji i odstąpienia od umowy przez support@dacrew.pl.
+Sprzedawcą i usługodawcą jest Dawid Kozłowski, działający pod nazwą DaCrew.
+
+W sprawach zamówień, reklamacji i odstąpienia od umowy możesz napisać na adres support@dacrew.pl lub wysłać list na adres sprzedawcy.
+
+Adres sprzedawcy
+Dawid Kozłowski, DaCrew, ul. Zacisze 7, 31-346 Zielonki, Polska.
 
 Te zasady dotyczą zakupu na dacrew.pl (https://dacrew.pl/oferta/). Zakup jest możliwy tylko wtedy, gdy sklep udostępnia płatność na koncie twórcy. Gdy sprzedaż jest wyłączona, nie można złożyć płatnego zamówienia. Możesz nadal korzystać z bezpłatnego demo lub aktywować otrzymany kod.
 
@@ -47,6 +52,10 @@ Po skutecznym odstąpieniu płatny dostęp wygasa. Sprzedawca zwraca należne p�
 
 Przykładowe oświadczenie
 
-Do Dawida Kozłowskiego, DaCrew, support@dacrew.pl. Niniejszym odstępuję od umowy o dostęp do DaCrew Help Desk zawartej dnia … . Numer zamówienia (jeśli znany) … . Imię i nazwisko … . Adres … . E-mail powiązany z kontem … . Data … . Podpis tylko w przypadku dokumentu papierowego.
+Adresat
+Dawid Kozłowski, DaCrew, ul. Zacisze 7, 31-346 Zielonki, Polska
+support@dacrew.pl
+
+Niniejszym odstępuję od umowy o dostęp do DaCrew Help Desk zawartej dnia … . Numer zamówienia (jeśli znany) … . Imię i nazwisko … . Adres … . E-mail powiązany z kontem … . Data … . Podpis tylko w przypadku dokumentu papierowego.
 
 Ochrona konsumencka przysługuje również osobom fizycznym prowadzącym działalność gospodarczą w zakresie przewidzianym przepisami. Regulamin nie wyłącza ani nie ogranicza ustawowych praw kupującego.
