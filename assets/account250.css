@@ -377,3 +377,23 @@ body .release-list{display:block}
 .dc270 .ad2814{max-width:760px;line-height:1.55;padding:16px;overflow-wrap:anywhere}
 .dc270 .ad2814 button{margin:6px 6px 6px 0}
 .dc270 .ad2814 input{display:block;width:100%;max-width:100%;box-sizing:border-box}
+
+/* 2815 */
+.dc270 .mine2815{display:block;min-width:0;margin:12px 0;padding:16px;border:1px solid #765bae;border-radius:16px;background:linear-gradient(125deg,#2c1f46,#181326 62%);color:#fcf9ff;overflow-wrap:anywhere}
+.dc270 .mine2815 [hidden]{display:none!important}
+.dc270 .mine2815 :is(h3,p){margin:.65em 0;line-height:1.55}
+.dc270 .mine2815 small,.dc270 .mine2815 [data-health]{color:#e1c8ff;font-weight:650}
+.dc270 .mine2815 :is(fieldset,details,[data-list] section){display:block;min-width:0;margin:12px 0;padding:12px;border:1px solid #55486c;border-radius:12px;background:#100e1a85}
+.dc270 .mine2815 :is(legend,summary){font-weight:700;color:#eedfff}
+.dc270 .mine2815 label{display:block;margin:10px 0;line-height:1.6}
+.dc270 .mine2815 input:not([type=checkbox]),.dc270 .mine2815 textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.dc270 .mine2815 input[type=checkbox]{display:inline-block;width:17px;height:17px;vertical-align:middle;accent-color:#b084fc}
+.dc270 .mine2815 .pair2815{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;align-items:center}
+.dc270 .mine2815 .pair2815 .pair2815{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.dc270 .mine2815 button{min-width:fit-content;white-space:normal;word-break:normal;overflow-wrap:normal}
+.dc270 .mine2815 :is([data-decide=decline],[data-stop]){background:#491d32;color:#ffc8cc;border:1px solid #dc788b}
+.dc270 .mine2815 :is([data-final],[data-save],[data-decide=accept]){background:#ffbf88;color:#24122d;border:1px solid #ffe4c7}
+.dc270 .mine2815 .art2815{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:16/9;text-align:center;padding:8px;max-width:520px;gap:6px;border-radius:10px;background:linear-gradient(135deg,#100c20,#41266a);font-size:13px}
+.dc270 .mine2815 img{max-width:100%;max-height:160px;object-fit:contain}
+.dc270 .mine2815 li{margin:8px 0;line-height:1.4}
+.dc270 .mine2815 [role=status]:not(:empty){position:static;box-shadow:none}

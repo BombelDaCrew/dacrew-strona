@@ -2421,6 +2421,7 @@ function bindFilesPl(root2) {
   });
 }
 "use strict";
+"use strict";
 var AdsCampaign = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2443,7 +2444,10 @@ var AdsCampaign = (() => {
   // src/shared/adPanel2814.ts
   var adPanel2814_exports = {};
   __export(adPanel2814_exports, {
+    bindOwn2815: () => bindOwn2815,
     mountAds: () => mountAds,
+    mountOwner2815: () => mountOwner2815,
+    ownButtons2815: () => ownButtons2815,
     publishArt: () => publishArt
   });
   function mountAds(host, call, desktop) {
@@ -2509,6 +2513,219 @@ var AdsCampaign = (() => {
       bitmap.close();
     }
   }
+  var labels2815 = { accept: "Akceptuj tw\xF3rc\u0119", decline: "Odrzu\u0107 tw\xF3rc\u0119", restoreBid: "Przywr\xF3\u0107 zg\u0142oszenie", complete: "Potwierd\u017A wykonanie", revise: "Popro\u015B o popraw\u0119" };
+  function ownButtons2815(a, o, today) {
+    if (!a.mine || o.mine || !/^[a-f0-9-]{36}$/i.test(a.id)) return "";
+    const open = o.enabled && o.phase === "open" && o.ends >= today;
+    const choices = ["pending", "shortlisted"].includes(a.phase) ? open && o.filled < o.seats ? ["accept", "decline"] : ["decline"] : a.phase === "declined" && open ? ["restoreBid"] : a.phase === "proof" ? ["complete", "revise"] : [];
+    if (!choices.length) return a.phase === "accepted" && o.kind === "Overlay" ? '<button type="button" data-op="tab" data-id="owner2815">Moje reklamy</button>' : "";
+    return `<section class="mine2815" data-ownid="${a.id}"><strong>Twoje zg\u0142oszenie \xB7 decyzja w\u0142a\u015Bciciela</strong>
+ <div class="row270">${choices.map((c) => '<button type="button" data-decide="' + c + '">' + labels2815[c] + "</button>").join("")}</div>
+ ${choices.length === 1 && choices[0] === "decline" ? "<p>Akceptacja wymaga otwartej oferty, zweryfikowanej firmy i wolnego miejsca.</p>" : ""}
+ <div hidden><label>Uzasadnienie widoczne dla obu stron (6\u2013540 znak\xF3w)<textarea maxlength="540" rows="2"></textarea></label>
+ <div class="row270"><button type="button" data-final></button><button type="button" data-cancel>Anuluj</button></div><p role="status"></p></div></section>`;
+  }
+  function bindOwn2815(root, call, reload) {
+    root.querySelectorAll("[data-ownid]").forEach((el) => {
+      const box = el.querySelector("div[hidden]"), field = box.querySelector("textarea"), final = box.querySelector("[data-final]"), status = box.querySelector("p");
+      let action = "";
+      el.querySelectorAll("[data-decide]").forEach((b) => b.onclick = () => {
+        action = b.dataset.decide;
+        final.textContent = "Potwierd\u017A \u2022 " + labels2815[action];
+        status.textContent = "Decyzja o w\u0142asnym zg\u0142oszeniu zostanie zapisana w historii.";
+        box.hidden = false;
+        field.focus();
+      });
+      box.querySelector("[data-cancel]").onclick = () => {
+        box.hidden = true;
+        field.value = "";
+      };
+      final.onclick = async () => {
+        const note = field.value.trim();
+        if (note.length < 6) {
+          status.textContent = "Podaj co najmniej 6 znak\xF3w.";
+          field.focus();
+          return;
+        }
+        el.querySelectorAll("button").forEach((b) => b.disabled = true);
+        try {
+          const r = await call({ op: "ads2814owner", action, id: el.dataset.ownid, note });
+          if (!r?.ok || !r.phase) throw Error();
+          status.textContent = "Decyzja zapisana.";
+          await reload();
+        } catch {
+          status.textContent = "Brak potwierdzenia. Od\u015Bwie\u017C zg\u0142oszenia i sprawd\u017A miejsca oraz weryfikacj\u0119 w\u0142a\u015Bciciela.";
+        } finally {
+          el.querySelectorAll("button").forEach((b) => b.disabled = false);
+        }
+      };
+    });
+  }
+  function mountOwner2815(host, call, offers, bids, desktop, today) {
+    host.innerHTML = `<article class="mine2815">
+ <small>W\u0141A\u015ACICIEL\u3000 /\u3000 KANA\u0141 TWITCH</small>
+ <div class="row270"><h3>Moje reklamy</h3><button type="button" data-refresh>Od\u015Bwie\u017C stan</button><button type="button" data-stop>Zatrzymaj reklamy</button></div>
+ <p data-health>Sprawdzam po\u0142\u0105czenie\u2026</p>
+ <details open><summary>\u0179r\xF3d\u0142o emisji \xB7 DaCrew lub OBS</summary><div data-source></div></details>
+ <p>Plansza zakrywa obraz na \u017Cywo. Najpierw ustaw harmonogram. W\u0142\u0105czone \u017Ar\xF3d\u0142o mo\u017Ce od razu pokaza\u0107 aktywn\u0105 kampani\u0119 sponsora. Podgl\u0105d jest prywatny.</p>
+ <p role="status" data-info></p>
+ <fieldset disabled><legend>Autopromocja DaCrew</legend>
+ <div class="pair2815"><div>
+ <label>Has\u0142o<input maxlength="120" data-caption></label>
+ <label>Grafika opcjonalna \xB7 PNG, JPG lub WebP do 10 MB<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+ <label><input type="checkbox" data-clear> Usu\u0144 grafik\u0119</label>
+ <div class="pair2815"><label>Czas (5\u201390 s)<input type="number" min="5" max="90" data-seconds></label>
+ <label>Odst\u0119p (5\u2013180 min)<input type="number" min="5" max="180" data-spacing></label></div>
+ </div><div><small>PODGL\u0104D \u2022 BEZ EMISJI</small><div class="art2815"><img hidden alt=""><b>DaCrew \xB7 AUTOPROMOCJA</b><span></span></div></div></div>
+ <label><input type="checkbox" data-promo> Automatyczna autopromocja DaCrew</label>
+ <label><input type="checkbox" data-sponsor> Automatyczna rotacja przyj\u0119tych kampanii sponsor\xF3w</label>
+ <div class="row270"><button type="button" data-save>Zapisz ustawienia</button><button type="button" data-once>Poka\u017C DaCrew raz</button></div>
+ <h3>Sponsorzy</h3><div data-list></div><p data-result role="status"></p></fieldset>
+ <details><summary>Historia \u2022 ostatnie 25 dzia\u0142a\u0144</summary><ol data-log></ol><p>Start oznacza przekazanie planszy do \u017Ar\xF3d\u0142a. Nie potwierdza liczby widz\xF3w ani wyp\u0142aty.</p></details></article>`;
+    const get = (s) => host.querySelector(s);
+    const input = (s) => host.querySelector(s);
+    const caption = input("[data-caption]"), file = input("[type=file]"), clear = input("[data-clear]"), seconds = input("[data-seconds]"), spacing = input("[data-spacing]"), promo = input("[data-promo]"), sponsor = input("[data-sponsor]");
+    const api = async (action, params = {}) => {
+      const r = await call({ op: "ads2814owner", action, ...params });
+      if (!r?.ok) throw Error();
+      return r;
+    };
+    const info = (s) => {
+      get("[data-info]").textContent = s;
+      get("[data-result]").textContent = s;
+    };
+    const picture = (box, src, text) => {
+      const img = box.querySelector("img");
+      img.hidden = !src?.startsWith("data:image/webp;base64,");
+      if (img.hidden) img.removeAttribute("src");
+      else img.src = src;
+      box.querySelector("span").textContent = text;
+    };
+    let loaded = false, dirty = false, saved = "", image = "", seq = 0, busy = false, reading = false;
+    const preview = () => picture(get(".art2815"), clear.checked ? "" : image || saved, caption.value);
+    const refresh = async (reset = false) => {
+      const n = ++seq, r = await api("view");
+      if (n !== seq) return;
+      get("[data-health]").textContent = [r.mode === "desktop" ? "DaCrew" : r.mode === "obs" ? "OBS" : "\u0179r\xF3d\u0142o wy\u0142\u0105czone", r.recent ? "\u017Ar\xF3d\u0142o po\u0142\u0105czone" : "czekam na \u017Ar\xF3d\u0142o", r.live ? "Twitch na \u017Cywo" : "brak potwierdzenia live na Twitchu"].join("  \xB7  ");
+      const log = get("[data-log]");
+      log.replaceChildren();
+      for (const entry of r.history || []) {
+        const li = document.createElement("li");
+        li.textContent = new Date(entry.stamp).toLocaleString("pl-PL") + " \xB7 " + entry.note;
+        log.append(li);
+      }
+      if (!log.childElementCount) log.textContent = "Brak zarejestrowanych dzia\u0142a\u0144.";
+      if (reset || !loaded || !dirty) {
+        caption.value = r.caption ?? "DaCrew \xB7 dacrew.pl";
+        saved = r.image || "";
+        seconds.value = r.seconds ?? 20;
+        spacing.value = r.spacing ?? 30;
+        promo.checked = r.promo === true;
+        sponsor.checked = r.sponsor ?? true;
+        image = "";
+        file.value = "";
+        clear.checked = false;
+        preview();
+        loaded = true;
+        dirty = false;
+      }
+      host.querySelector("fieldset").disabled = busy;
+    };
+    const fail = () => info("Sprawd\u017A po\u0142\u0105czenie i potwierd\u017A dost\u0119p w\u0142a\u015Bciciela w Authenticatorze.");
+    const perform = async (action, params = {}) => {
+      if (busy && action !== "stop") return;
+      if (action === "once" && (dirty || reading)) {
+        info("Najpierw zapisz zmiany.");
+        return;
+      }
+      if (action === "once" && !confirm("Pokaza\u0107 pe\u0142noekranow\u0105 reklam\u0119 na \u017Cywo na wszystkich wyj\u015Bciach wybranego \u017Ar\xF3d\u0142a?")) return;
+      if (action === "save" && (!caption.value.trim() || !seconds.value || !spacing.value || !seconds.reportValidity() || !spacing.reportValidity() || reading)) {
+        info("Sprawd\u017A has\u0142o, czas, odst\u0119p i grafik\u0119.");
+        return;
+      }
+      if (action === "save" && (promo.checked || sponsor.checked) && !confirm("Zastosowa\u0107 harmonogram? Przy aktywnym \u017Ar\xF3dle reklamy mog\u0105 pojawi\u0107 si\u0119 na \u017Cywo.")) return;
+      busy = true;
+      host.querySelector("fieldset").disabled = true;
+      try {
+        await api(action, params);
+        info(action === "once" ? "Zlecono jedn\u0105 plansz\u0119. \u0179r\xF3d\u0142o ma 45 s na odbi\xF3r." : action === "stop" ? "Zatrzymano rotacj\u0119. Plansza zniknie przy od\u015Bwie\u017Ceniu \u017Ar\xF3d\u0142a." : "Ustawienia zapisane.");
+        if (action === "stop") {
+          promo.checked = sponsor.checked = false;
+        }
+        await refresh(action === "save");
+      } catch {
+        info(action === "once" ? "Brak potwierdzenia. Sprawd\u017A transmisj\u0119 Twitch, odbi\xF3r \u017Ar\xF3d\u0142a, histori\u0119 i odst\u0119p kampanii." : "Brak potwierdzenia zapisu. Sprawd\u017A histori\u0119 i po\u0142\u0105czenie.");
+      } finally {
+        busy = false;
+        host.querySelector("fieldset").disabled = !loaded;
+      }
+    };
+    host.querySelector("fieldset").oninput = () => {
+      dirty = true;
+      preview();
+    };
+    file.onchange = async () => {
+      const f = file.files?.[0];
+      image = "";
+      if (!f) {
+        preview();
+        return;
+      }
+      reading = true;
+      file.disabled = true;
+      try {
+        image = await publishArt(f);
+        clear.checked = false;
+        info("Grafika gotowa. Zapisz zmiany.");
+      } catch {
+        file.value = "";
+        info("Sprawd\u017A format i rozmiar grafiki.");
+      } finally {
+        reading = false;
+        file.disabled = false;
+        dirty = true;
+        preview();
+      }
+    };
+    get("[data-save]").onclick = () => void perform("save", { caption: caption.value.trim(), seconds: Number(seconds.value), spacing: Number(spacing.value), promo: promo.checked, sponsor: sponsor.checked, clear: clear.checked, ...image ? { image } : {} });
+    get("[data-once]").onclick = () => void perform("once");
+    get("[data-stop]").onclick = () => void perform("stop");
+    get("[data-refresh]").onclick = () => void refresh().catch(fail);
+    const list = get("[data-list]");
+    for (const bid of bids.filter((a) => a.mine && a.phase === "accepted")) {
+      const o = offers.find((o2) => o2.id === bid.offer && o2.kind === "Overlay" && o2.enabled && o2.phase === "open" && o2.ends >= today);
+      if (!o) continue;
+      const el = document.createElement("section");
+      el.innerHTML = '<strong></strong><p></p><div class="row270"><button type="button">Podgl\u0105d</button><button type="button">Poka\u017C raz</button></div><div class="art2815" hidden><img hidden alt=""><b></b><span></span></div>';
+      el.querySelector("strong").textContent = o.company + " \xB7 " + o.title;
+      el.querySelector("p").textContent = o.starts + " \u2013 " + o.ends + " \xB7 " + o.seconds + " s co " + o.spacing + " min";
+      const [peek, show] = Array.from(el.querySelectorAll("button")), box = el.querySelector(".art2815");
+      peek.onclick = async () => {
+        if (!box.hidden) {
+          box.hidden = true;
+          return;
+        }
+        try {
+          const r = await api("preview", { id: bid.id });
+          box.hidden = false;
+          box.querySelector("b").textContent = "REKLAMA \xB7 " + o.company;
+          picture(box, r.image, r.caption);
+        } catch {
+          fail();
+        }
+      };
+      show.disabled = o.starts > today;
+      show.onclick = () => void perform("once", { id: bid.id });
+      list.append(el);
+    }
+    if (!list.childElementCount) list.textContent = "Brak przyj\u0119tych kampanii Overlay w otwartym naborze. Zajrzyj do Zg\u0142osze\u0144.";
+    mountAds(get("[data-source]"), async (p) => {
+      const r = await call(p);
+      if (p.op !== "ads2814status") void refresh().catch(fail);
+      return r;
+    }, desktop);
+    void refresh().catch(fail);
+  }
   return __toCommonJS(adPanel2814_exports);
 })();
 
@@ -2545,7 +2762,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     const business = data.business === true && !admin;
     const creator = creatorPanel && !business;
     const files = data.files || [];
-    const nav = admin ? adminTabs : business ? { brand: "Moje kampanie", targeting: "Dob\xF3r tw\xF3rc\xF3w", applicants: "Zg\u0142oszenia", results: "Wyniki kampanii", budget: "Bud\u017Cet", files: "Materia\u0142y reklamowe", company: "Profil firmy", directory: "Baza tw\xF3rc\xF3w" } : { kit: "Media Kit", schedule: "Terminy i zarobki", market: "Oferty \xB7 " + market.length, mine: "Moje zg\u0142oszenia \xB7 " + own.length, files: "Materia\u0142y reklamowe" };
+    const nav = admin ? (data.owner ? {...adminTabs,owner2815:"Moje reklamy"} : adminTabs) : business ? { brand: "Moje kampanie", targeting: "Dob\xF3r tw\xF3rc\xF3w", applicants: "Zg\u0142oszenia", results: "Wyniki kampanii", budget: "Bud\u017Cet", files: "Materia\u0142y reklamowe", company: "Profil firmy", directory: "Baza tw\xF3rc\xF3w" } : { kit: "Media Kit", schedule: "Terminy i zarobki", market: "Oferty \xB7 " + market.length, mine: "Moje zg\u0142oszenia \xB7 " + own.length, files: "Materia\u0142y reklamowe" };
     if(!admin&&!business)nav.ads='Overlay reklamowy';
     const lockedBiz = business && mine?.phase !== "verified";
     if (lockedBiz && !["brand", "company"].includes(tab)) tab = "brand";
@@ -2609,7 +2826,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       const reason = a.phase === "declined" ? "<p>Pow\xF3d: " + e3(a.feedback || "bez powodu") + "</p>" : note(a.feedback);
       const decide = admin && choices.includes("decline") ? '<div class="row270 decide270">' + actions(choices, a.id) + "</div>" : actions(choices, a.id);
       const bidTag = creator && a.mine ? '<b class="tag270">' + e3(creatorStatus(a, o)) + "</b>" : tag(a.phase);
-      return '<div class="bid270" data-phase="' + e3(a.phase) + '">' + bidTag + "<strong>" + e3(a.nick) + "</strong>" + (why ? '<p class="brief270 next-step270">' + e3(why) + "</p>" : "") + note(a.pitch) + reason + (a.proof ? "<p>Link do nagrania</p><code>" + e3(a.proof) + "</code>" : "") + (play ? desktop ? '<p>W Overlay Studio dodaj \u201EKampania partnera\u201D. Pod\u0142\u0105cz nak\u0142adk\u0119 do OBS. W\u0142\u0105cz oznaczenie tre\u015Bci sponsorowanej na Twitchu.</p><div class="row270">' + btn3("once", "Poka\u017C raz", a.id, true) + btn3("auto", "Powtarzaj co " + o.spacing + " min", a.id) + '</div><small data-count="' + a.id + '"></small><p>Starty oznaczaj\u0105 wys\u0142anie tekstu do nak\u0142adki. Ogl\u0105dalno\u015B\u0107 i widoczno\u015B\u0107 na transmisji wymagaj\u0105 osobnego sprawdzenia.</p>' : "<p>Uruchom emisj\u0119 w aplikacji Windows.</p>" : "") + decide + (o.enabled && a.phase !== "withdrawn" && (admin || o.mine || a.mine) ? threads278(a.id, admin, business) : "") + timeline272(data, a, o, admin) + "</div>";
+      return '<div class="bid270" data-phase="' + e3(a.phase) + '">' + bidTag + "<strong>" + e3(a.nick) + "</strong>" + (why ? '<p class="brief270 next-step270">' + e3(why) + "</p>" : "") + note(a.pitch) + reason + (a.proof ? "<p>Link do nagrania</p><code>" + e3(a.proof) + "</code>" : "") + (play ? desktop ? '<p>W Overlay Studio dodaj \u201EKampania partnera\u201D. Pod\u0142\u0105cz nak\u0142adk\u0119 do OBS. W\u0142\u0105cz oznaczenie tre\u015Bci sponsorowanej na Twitchu.</p><div class="row270">' + btn3("once", "Poka\u017C raz", a.id, true) + btn3("auto", "Powtarzaj co " + o.spacing + " min", a.id) + '</div><small data-count="' + a.id + '"></small><p>Starty oznaczaj\u0105 wys\u0142anie tekstu do nak\u0142adki. Ogl\u0105dalno\u015B\u0107 i widoczno\u015B\u0107 na transmisji wymagaj\u0105 osobnego sprawdzenia.</p>' : "<p>Uruchom emisj\u0119 w aplikacji Windows.</p>" : "") + (admin&&data.owner?AdsCampaign.ownButtons2815(a,o,data.today):"") + decide + (o.enabled && a.phase !== "withdrawn" && (admin || o.mine || a.mine) ? threads278(a.id, admin, business) : "") + timeline272(data, a, o, admin) + "</div>";
     }
     function offer(o) {
       const list = bids.filter((a) => a.offer === o.id && (tab !== "mine" || a.mine) && (tab !== "ledger" || ["done", "settled"].includes(a.phase)) && (!declinedOnly || a.phase === "declined")).sort((a, b) => admin && tab === "applicants" ? Number(["pending", "shortlisted", "proof"].includes(b.phase)) - Number(["pending", "shortlisted", "proof"].includes(a.phase)) : 0);
@@ -2629,7 +2846,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
     const totals = (list) => metrics([["Plan", value(list.reduce((n, o) => n + o.amount * o.seats, 0))], ["Przydzielone", value(list.reduce((n, o) => n + o.amount * o.filled, 0))], ["Do rozliczenia", value(list.reduce((n, o) => n + o.amount * finished(o) - paid(o), 0))], ["Rozliczone", value(list.reduce((n, o) => n + paid(o), 0))]]);
     const outcomes = (o) => metrics([["Zg\u0142oszenia", resultRows(o).length], ["Przydzia\u0142", o.filled + " / " + o.seats], ["Dowody", resultRows(o).filter((a) => a.proof).length], ["Wykonano", finished(o)]]);
     let html = "";
-    if(tab==='ads')html='<div data-ads></div>';else if (tab === "targeting") html = "<div data-selection></div>";
+    if(tab==='owner2815'&&admin&&data.owner)html='<div data-owner2815></div>';else if(tab==='ads')html='<div data-ads></div>';else if (tab === "targeting") html = "<div data-selection></div>";
     else if (tab === "directory") html += directory272(data);
     else if (tab === "kit") html += data.creator ? preferences272(data.kit) : "Po\u0142\u0105cz Twitch z aktywnym kontem tw\xF3rcy.";
     else if (tab === "schedule") html += schedule272(data);
@@ -2670,7 +2887,7 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       for (const row of rows) {
         const o = row.offer, a = row.bid;
         const canRestore = data.owner && o && o.phase === "open" && o.enabled && o.ends >= data.today;
-        html += '<article class="card270 reject270"><b class="tag270">Odrzucony</b><h3>' + e3(a.nick) + "</h3><p>Kampania: " + e3(o?.title || "\u2014") + "</p><p>Firma: " + e3(o?.company || "\u2014") + "</p><p>Data odrzucenia: " + e3(stampPl(a.declined_at || a.created)) + "</p><p>Pow\xF3d: " + e3(a.feedback || "bez powodu") + "</p><p>Odrzuci\u0142: " + e3(a.declined_by || "DaCrew") + "</p>" + (canRestore ? restoreCreator(a.id) : "<p>Przywr\xF3cenie jest dost\u0119pne tylko dla w\u0142a\u015Bciciela, gdy nab\xF3r kampanii jest otwarty.</p>") + "</article>";
+        html += '<article class="card270 reject270"><b class="tag270">Odrzucony</b><h3>' + e3(a.nick) + "</h3><p>Kampania: " + e3(o?.title || "\u2014") + "</p><p>Firma: " + e3(o?.company || "\u2014") + "</p><p>" + (a.declined_at ? "Data odrzucenia" : "Data zgłoszenia") + " • " + e3(stampPl(a.declined_at || a.created)) + "</p><p>Pow\xF3d: " + e3(a.feedback || "bez powodu") + "</p><p>Odrzuci\u0142: " + e3(a.mine && a.feedback?.startsWith("Właściciel · własne zgłoszenie") ? "Właściciel • własne zgłoszenie" : a.declined_by || "DaCrew") + "</p>" + (canRestore && a.mine ? AdsCampaign.ownButtons2815(a,o,data.today) : canRestore ? restoreCreator(a.id) : "<p>Przywr\xF3cenie jest dost\u0119pne tylko dla w\u0142a\u015Bciciela, gdy nab\xF3r kampanii jest otwarty.</p>") + "</article>";
       }
     } else {
       let items = offers;
@@ -2714,6 +2931,10 @@ function mountCampaign(root2, call, desktop = false, admin = false, initial2 = "
       else if (tab !== "brand" && !(business && tab === "applicants" && declinedOnly) && !(creator && tab === "mine" && declinedOnly)) html += '<div class="empty270"><h3>' + (tab === "market" ? "Czekamy na pierwsze dost\u0119pne oferty" : "Tu jeszcze nic nie ma") + "</h3><p>" + (tab === "market" ? "Pojawi\u0105 si\u0119 tu kampanie po weryfikacji firmy i akceptacji przez DaCrew." : "Wybierz inn\u0105 sekcj\u0119 lub od\u015Bwie\u017C list\u0119.") + "</p></div>";
     }
     find("[data-content]").innerHTML = html;
+    if(admin&&data.owner){
+      AdsCampaign.bindOwn2815(find('[data-content]'),call,()=>run())
+      if(tab==='owner2815')AdsCampaign.mountOwner2815(find('[data-owner2815]'),call,offers,bids,false,data.today)
+    }
     if(tab==='ads'&&!admin&&!business)AdsCampaign.mountAds(find('[data-ads]'),call,false);
     bind278(root2, call, admin);
     bindDatesPl(root2);
