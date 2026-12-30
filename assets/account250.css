@@ -369,3 +369,11 @@ body .release-list{display:block}
 .dc270 [data-selection] .creator282 .metrics282 div:first-child b{color:#ffb57d!important}
 .dc270 [data-selection] label.creator282{background:#201b2f!important}
 .dc270 [data-selection] .creator282 .metrics282 div{background:#151124!important}
+
+
+.dc270 button[data-op="reason2814"]{background:#562039;color:#ffdce7;border:1px solid #ef809f;font-weight:700;min-height:36px;padding:8px 14px}
+.dc270 .reject2814{min-width:min(100%,184px);flex:1}
+.dc270 .reject2814 [hidden],.dc270 .ad2814 [hidden]{display:none!important}
+.dc270 .ad2814{max-width:760px;line-height:1.55;padding:16px;overflow-wrap:anywhere}
+.dc270 .ad2814 button{margin:6px 6px 6px 0}
+.dc270 .ad2814 input{display:block;width:100%;max-width:100%;box-sizing:border-box}
